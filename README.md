@@ -4,7 +4,7 @@ Mesa virtual 2D para mestrar e jogar com amigos. **Todo o MVP é 2D.** Uma migra
 
 ## Estado real · 13 de novembro de 2026
 
-**Marco 1 — prova online 0.1.0 implementada.** Tabuleiro 8×8, um mago e dois goblins, com modo local, hospedagem e entrada por código usando Unity Relay. O Mestre hospeda no Mac ou Windows; até dois convidados podem entrar. Neste encontro há um único mago: o primeiro convidado recebe seu controle, o segundo acompanha, e o Mestre pode transferir o controle pela barra superior. Fichas individuais fazem parte do marco 2.
+**Marco 1 — prova online 0.1.1 implementada.** Tabuleiro 8×8, um mago e dois goblins, com modo local, hospedagem e entrada por código usando Unity Relay. O Mestre hospeda no Mac ou Windows; até dois convidados podem entrar. Neste encontro há um único mago: o primeiro convidado recebe seu controle, o segundo acompanha, e o Mestre pode transferir o controle pela barra superior. Fichas individuais fazem parte do marco 2.
 
 - Regras e estado em C# independente do Unity; interface e rede em camadas separadas.
 - Host valida permissão, revisão do estado, sequência do pedido, movimento, turno, magia e ajuste de PV. Clientes enviam pedidos; não sorteiam dados nem confirmam dano.
@@ -19,7 +19,7 @@ Mesa virtual 2D para mestrar e jogar com amigos. **Todo o MVP é 2D.** Uma migra
 
 ## Baixar e jogar no Windows
 
-1. Abra a [release 0.1.0 — prova online](https://github.com/Jota0404/RPGzin-Prototipo/releases/tag/v0.1.0-online), conectado ao GitHub com uma conta que tenha acesso ao repositório privado. Se aparecer 404, confira a conta e o convite ao repositório.
+1. Abra a [release 0.1.1 — prova online](https://github.com/Jota0404/RPGzin-Prototipo/releases/tag/v0.1.1-display), conectado ao GitHub com uma conta que tenha acesso ao repositório privado. Se aparecer 404, confira a conta e o convite ao repositório.
 2. Em **Assets**, baixe **RPGzin-Windows.zip**. Os arquivos **Source code** não são o jogo pronto.
 3. Clique com o botão direito no ZIP → **Extrair Tudo**. Abra a pasta extraída e execute **RPGzin.exe**. Mantenha todas as pastas e DLLs juntas. Unity e VS Code não são necessários no PC do jogador.
 4. Para jogar sozinho como Mestre, escolha **Jogar localmente**.
@@ -66,3 +66,7 @@ Dungeon curta com até três encontros. O Mestre joga no Mac e recebe um ou dois
 ## Como manter este registro
 
 Ao fechar uma etapa, atualize o estado do projeto e marque o item correspondente. Registre a data, a mudança jogável, como ela foi testada e o próximo passo. Atualize as instruções de teste quando mudar o fluxo da demo.
+
+## Opções de vídeo · 0.1.1
+
+Menu e barra da sala proporcionais à tela. Abra **Opções de vídeo** no menu ou **Opções** durante a partida. Escolha resolução e Janela/Tela cheia, clique Aplicar e Manter. Sem confirmação em 15 segundos, a configuração anterior retorna. A escolha confirmada fica salva. Builds Mac e Windows compiladas; escala em tela cheia observada no Mac. Troca de resolução, retorno automático e persistência ainda requerem teste manual completo, especialmente no Windows.

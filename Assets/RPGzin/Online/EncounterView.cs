@@ -160,8 +160,8 @@ public class EncounterView : MonoBehaviour
         return Mathf.Abs(casa.x - centro.x) <= Raio && Mathf.Abs(casa.y - centro.y) <= Raio;
     }
 
-    private static float Escala => Mathf.Min(Screen.width / 1080f, (Screen.height - 70) / 650f);
-    private static Vector2 Margem => new Vector2((Screen.width - 1080 * Escala) / 2, 70 + (Screen.height - 70 - 650 * Escala) / 2);
+    private static float Escala => Mathf.Min(Screen.width / 1080f, (Screen.height - 70 * ScreenLayout.Scale) / 650f);
+    private static Vector2 Margem => new Vector2((Screen.width - 1080 * Escala) / 2, 70 * ScreenLayout.Scale + (Screen.height - 70 * ScreenLayout.Scale - 650 * Escala) / 2);
 
     private void Update()
     {

@@ -11,23 +11,33 @@ namespace RPGzin.Online
         bool legacyMode, diagnostic;
         string code="";
         Vector2 scroll;
-        bool history;
+        bool history, options;
+        DisplayOptions display;
+        Vector2 resolutionsScroll;
         void Start()
         {
             session=GetComponent<TableSession>();
+            display=gameObject.AddComponent<DisplayOptions>();
             var demos=FindObjectsByType<MoverHeroi>(FindObjectsSortMode.None);
             foreach(var demo in demos) { demo.enabled=false; if(demo.GetComponent<SpriteRenderer>()!=null) demo.GetComponent<SpriteRenderer>().enabled=false; if(legacy==null || demo.GetComponent<SpriteRenderer>()!=null) legacy=demo; }
         }
         void Update()
         {
-            BlocksBoard = history;
+            BlocksBoard = history || options;
             if(session.Active && view==null) view=gameObject.AddComponent<EncounterView>();
             if(!session.Active && view!=null) { Destroy(view); view=null; }
         }
         void OnGUI()
         {
+            var previous=GUI.matrix;
+            GUI.matrix=Matrix4x4.Scale(Vector3.one*ScreenLayout.Scale);
+            try { DrawMenu(); } finally { GUI.matrix=previous; }
+        }
+        void DrawMenu()
+        {
             if(session==null) return;
             GUI.depth=-10;
+            if(options) { DrawOptions(); return; }
             if(legacyMode)
             {
                 if(GUI.Button(new Rect(5,5,140,25),"Voltar ao menu")) { legacy.enabled=false; legacyMode=false; }
@@ -35,10 +45,11 @@ namespace RPGzin.Online
             }
             if(session.Active)
             {
-                GUILayout.BeginArea(new Rect(10,3,Screen.width-20,65));
+                GUILayout.BeginArea(new Rect(10,3,ScreenLayout.Width-20,65));
                 GUILayout.BeginHorizontal("box");
                 GUILayout.Label(session.Status+(session.Code.Length>0?" · Código: "+session.Code:""));
                 if(session.Code.Length>0 && GUILayout.Button("Copiar código",GUILayout.Width(110))) GUIUtility.systemCopyBuffer=session.Code;
+                if(GUILayout.Button("Opções",GUILayout.Width(80))) { display.Sync(); options=true; history=false; }
                 if(GUILayout.Button("Histórico",GUILayout.Width(90))) history=!history;
                 if(GUILayout.Button("Sair da mesa",GUILayout.Width(110))) { history=false; session.Leave(); }
                 GUILayout.EndHorizontal();
@@ -53,8 +64,8 @@ namespace RPGzin.Online
                 if(history && session.State!=null)
                 {
                     var previous=GUI.color; GUI.color=new Color(0.06f,0.075f,0.10f);
-                    GUI.DrawTexture(new Rect(40,80,Screen.width-80,Screen.height-110),Texture2D.whiteTexture); GUI.color=previous;
-                    GUILayout.BeginArea(new Rect(55,95,Screen.width-110,Screen.height-140));
+                    GUI.DrawTexture(new Rect(40,80,ScreenLayout.Width-80,ScreenLayout.Height-110),Texture2D.whiteTexture); GUI.color=previous;
+                    GUILayout.BeginArea(new Rect(55,95,ScreenLayout.Width-110,ScreenLayout.Height-140));
                     GUILayout.Label("HISTÓRICO CONFIRMADO · últimos 40 eventos");
                     scroll=GUILayout.BeginScrollView(scroll);
                     foreach(string entry in session.State.history) GUILayout.Label(entry);
@@ -65,9 +76,9 @@ namespace RPGzin.Online
                 return;
             }
             var tint=GUI.color; GUI.color=new Color(0.06f,0.075f,0.10f);
-            GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture); GUI.color=tint;
-            float width=Mathf.Min(560,Screen.width-30);
-            GUILayout.BeginArea(new Rect((Screen.width-width)/2,50,width,Screen.height-65),GUI.skin.box);
+            GUI.DrawTexture(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height),Texture2D.whiteTexture); GUI.color=tint;
+            float width=Mathf.Min(560,ScreenLayout.Width-30);
+            GUILayout.BeginArea(new Rect((ScreenLayout.Width-width)/2,Mathf.Max(20,(ScreenLayout.Height-600)/2),width,600),GUI.skin.box);
             GUILayout.Label("RPGzin pros crias",new GUIStyle(GUI.skin.label){fontSize=30,fontStyle=FontStyle.Bold});
             GUILayout.Label("PROVA ONLINE · Encontro do mago\nUm Mestre e até dois convidados. O Mestre escolhe quem controla o mago.");
             GUILayout.Space(20); GUI.enabled=!session.Busy && session.Network==null;
@@ -86,9 +97,43 @@ namespace RPGzin.Online
                 GUILayout.EndHorizontal();
             }
             GUI.enabled=true;
+            if(GUILayout.Button("Opções de vídeo",GUILayout.Height(36))) { display.Sync(); options=true; }
             GUILayout.Space(15); GUILayout.Label(session.Status,new GUIStyle(GUI.skin.label){wordWrap=true});
             if(!session.Busy && session.Network!=null && GUILayout.Button("Voltar e tentar novamente")) { history=false; session.Leave(); }
             GUILayout.EndArea();
         }
+        void DrawOptions()
+        {
+            var tint=GUI.color; GUI.color=new Color(0.06f,0.075f,0.10f);
+            GUI.DrawTexture(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height),Texture2D.whiteTexture); GUI.color=tint;
+            GUILayout.BeginArea(new Rect((ScreenLayout.Width-600)/2,(ScreenLayout.Height-600)/2,600,600),GUI.skin.box);
+            GUILayout.Label("Opções de vídeo",new GUIStyle(GUI.skin.label){fontSize=28,fontStyle=FontStyle.Bold});
+            GUILayout.Label("O menu e os controles acompanham automaticamente o tamanho da tela.",new GUIStyle(GUI.skin.label){wordWrap=true});
+            GUILayout.Space(16);
+            GUILayout.Label($"Em uso: {Screen.width} × {Screen.height} · {(Screen.fullScreen?"Tela cheia":"Janela")}");
+            GUI.enabled=!display.Pending;
+            display.Fullscreen=GUILayout.Toolbar(display.Fullscreen?1:0,new[]{"Janela","Tela cheia"},GUILayout.Height(38))==1;
+            GUILayout.Space(14); GUILayout.Label("Resolução");
+            resolutionsScroll=GUILayout.BeginScrollView(resolutionsScroll,GUILayout.Height(190));
+            display.Selected=GUILayout.SelectionGrid(display.Selected,display.Labels,2,GUILayout.MinHeight(36*((display.Labels.Length+1)/2)));
+            GUILayout.EndScrollView();
+            GUILayout.Label("Em tela cheia, o sistema pode usar a resolução nativa do monitor. Em janela, a resolução define o tamanho da área do jogo.",new GUIStyle(GUI.skin.label){wordWrap=true});
+            GUILayout.Space(12);
+            if(GUILayout.Button("Aplicar",GUILayout.Height(40))) display.Apply();
+            GUI.enabled=true;
+            if(display.Pending)
+            {
+                GUILayout.Label($"Manter esta configuração? Retorno automático em {display.Seconds} s.");
+                GUILayout.BeginHorizontal();
+                if(GUILayout.Button("Manter",GUILayout.Height(40))) display.Confirm();
+                if(GUILayout.Button("Reverter",GUILayout.Height(40))) display.Revert();
+                GUILayout.EndHorizontal();
+            }
+            else GUILayout.Label("A configuração confirmada será lembrada ao abrir o jogo novamente.");
+            GUILayout.Space(10);
+            if(GUILayout.Button("Voltar",GUILayout.Height(36))) { display.Revert(); options=false; }
+            GUILayout.EndArea();
+        }
+
     }
 }
