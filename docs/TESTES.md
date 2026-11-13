@@ -45,3 +45,12 @@ Um mago compartilhado, dois goblins imóveis, regras numéricas provisórias da 
 - Testes em Windows, redes distintas, latência/perda simulada e duas horas de sessão: **não executados neste ambiente**.
 
 - Build final: host Mac aberto pelo menu **Hospedar sala** e dois convidados simultâneos pelo Relay. Estados dos dois convidados idênticos: revisão 9, dados 2 e 5, PV 6 e 5 após ajuste, turno 2. Evidências `evidence/two-guests-controller.json` e `evidence/two-guests-observer.json`. Saída pelo botão **Sair da mesa** voltou ao menu sem erro. Teste manual local também confirmou movimento, início e magia (1+4, ambos com 7 PV).
+
+## Prévia 0.2 — roteiro de masmorra
+
+1. Em dois ou três computadores, use a mesma build. Mestre hospeda em Masmorra, convidados entram com o código e criam fichas diferentes. Na preparação, deixe a entrada 3 × 3 livre; coloque paredes, uma porta normal, uma trancada e monstros separados nos grupos 1, 2 e 3. Marque um monstro como manual e outro como automático.
+2. Antes de criar a ficha, confira que o convidado não recebe nem enxerga o mapa do Mestre. Depois, confirme que paredes e portas fechadas ocultam o outro lado e que abrir a porta altera a visão. Compare humano com elfo ou anão. Confira também que cada pessoa controla somente sua ficha.
+3. Inicie a aventura; confirme que edição e novos monstros foram bloqueados. Abra a porta comum. Na trancada, tente Destreza e Força; verifique que falhar mantém fechada e, em combate, consome a ação.
+4. Inicie cada combate na ordem. Confira iniciativa com e sem surpresa, movimento, ataques, 20 e 1 naturais, CA, ataque de oportunidade, desengajar, PV e as três opções de cada classe. Teste uma Bola de Fogo atingindo vários alvos e confirme dados únicos de dano e salvamentos separados no histórico; confira dano em aliados.
+5. Verifique que o automático anda até um alvo alcançável e dá preferência a caminhos sem oportunidade. Controle outro monstro manualmente. Ajuste PV como Mestre e confira o registro. Termine até três encontros.
+6. Compare os estados autorizados, registre latência e faça uma sessão prolongada. Valide instalação e execução no Windows, configuração de vídeo e conexão entre redes domésticas distintas. Uma passagem entre processos no mesmo Mac não substitui estes testes. Não há salvamento ou recuperação se o host fechar.

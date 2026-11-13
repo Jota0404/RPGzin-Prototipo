@@ -7,6 +7,8 @@ namespace RPGzin.Online
         public static bool BlocksBoard { get; private set; }
         TableSession session;
         EncounterView view;
+        DungeonView dungeonView;
+        bool dungeonMode=true;
         MoverHeroi legacy;
         bool legacyMode, diagnostic;
         string code="";
@@ -24,8 +26,10 @@ namespace RPGzin.Online
         void Update()
         {
             BlocksBoard = history || options;
-            if(session.Active && view==null) view=gameObject.AddComponent<EncounterView>();
-            if(!session.Active && view!=null) { Destroy(view); view=null; }
+            if(session.Active && session.DungeonMode && dungeonView==null) dungeonView=gameObject.AddComponent<DungeonView>();
+            if((!session.Active || !session.DungeonMode) && dungeonView!=null) { Destroy(dungeonView); dungeonView=null; }
+            if(session.Active && !session.DungeonMode && view==null) view=gameObject.AddComponent<EncounterView>();
+            if((!session.Active || session.DungeonMode) && view!=null) { Destroy(view); view=null; }
         }
         void OnGUI()
         {
@@ -50,10 +54,10 @@ namespace RPGzin.Online
                 GUILayout.Label(session.Status+(session.Code.Length>0?" · Código: "+session.Code:""));
                 if(session.Code.Length>0 && GUILayout.Button("Copiar código",GUILayout.Width(110))) GUIUtility.systemCopyBuffer=session.Code;
                 if(GUILayout.Button("Opções",GUILayout.Width(80))) { display.Sync(); options=true; history=false; }
-                if(GUILayout.Button("Histórico",GUILayout.Width(90))) history=!history;
+                if(!session.DungeonMode && GUILayout.Button("Histórico",GUILayout.Width(90))) history=!history;
                 if(GUILayout.Button("Sair da mesa",GUILayout.Width(110))) { history=false; session.Leave(); }
                 GUILayout.EndHorizontal();
-                if(session.Master && !session.Local && session.Network!=null)
+                if(!session.DungeonMode && session.Master && !session.Local && session.Network!=null)
                 {
                     GUILayout.BeginHorizontal(); GUILayout.Label("Controle do mago:",GUILayout.Width(130));
                     foreach(ulong id in session.Network.ConnectedClientsIds)
@@ -61,7 +65,7 @@ namespace RPGzin.Online
                     GUILayout.EndHorizontal();
                 }
                 GUILayout.EndArea();
-                if(history && session.State!=null)
+                if(history && session.State!=null && !session.DungeonMode)
                 {
                     var previous=GUI.color; GUI.color=new Color(0.06f,0.075f,0.10f);
                     GUI.DrawTexture(new Rect(40,80,ScreenLayout.Width-80,ScreenLayout.Height-110),Texture2D.whiteTexture); GUI.color=previous;
@@ -80,20 +84,21 @@ namespace RPGzin.Online
             float width=Mathf.Min(560,ScreenLayout.Width-30);
             GUILayout.BeginArea(new Rect((ScreenLayout.Width-width)/2,Mathf.Max(20,(ScreenLayout.Height-600)/2),width,600),GUI.skin.box);
             GUILayout.Label("RPGzin pros crias",new GUIStyle(GUI.skin.label){fontSize=30,fontStyle=FontStyle.Bold});
-            GUILayout.Label("PROVA ONLINE · Encontro do mago\nUm Mestre e até dois convidados. O Mestre escolhe quem controla o mago.");
+            GUILayout.Label("Um Mestre e até dois jogadores. Todos escolhem o mesmo modo.");
+            dungeonMode=GUILayout.Toolbar(dungeonMode?0:1,new[]{"Masmorra (em desenvolvimento)","Demo do mago"})==0;
             GUILayout.Space(20); GUI.enabled=!session.Busy && session.Network==null;
-            if(GUILayout.Button("Jogar localmente",GUILayout.Height(42))) session.StartLocal();
-            if(GUILayout.Button("Hospedar sala",GUILayout.Height(42))) session.Connect(true,"");
+            if(GUILayout.Button("Jogar localmente",GUILayout.Height(42))) session.StartLocal(dungeonMode);
+            if(GUILayout.Button("Hospedar sala",GUILayout.Height(42))) session.Connect(true,"",false,dungeonMode);
             GUILayout.Space(12); GUILayout.Label("Código da sala"); code=GUILayout.TextField(code,12);
-            if(GUILayout.Button("Entrar na sala",GUILayout.Height(42)) && !string.IsNullOrWhiteSpace(code)) session.Connect(false,code);
+            if(GUILayout.Button("Entrar na sala",GUILayout.Height(42)) && !string.IsNullOrWhiteSpace(code)) session.Connect(false,code,false,dungeonMode);
             GUILayout.Space(10);
             if(legacy!=null && GUILayout.Button("Abrir demo original (local)")) { legacyMode=true; legacy.enabled=true; }
             diagnostic=GUILayout.Toggle(diagnostic,"Teste de conexão no mesmo computador (sem internet)");
             if(diagnostic)
             {
                 GUILayout.BeginHorizontal();
-                if(GUILayout.Button("Hospedar teste local")) session.Connect(true,"",true);
-                if(GUILayout.Button("Entrar no teste local")) session.Connect(false,"",true);
+                if(GUILayout.Button("Hospedar teste local")) session.Connect(true,"",true,dungeonMode);
+                if(GUILayout.Button("Entrar no teste local")) session.Connect(false,"",true,dungeonMode);
                 GUILayout.EndHorizontal();
             }
             GUI.enabled=true;
