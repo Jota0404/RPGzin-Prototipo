@@ -120,7 +120,7 @@ try:
     send('two','attack',actor=two,target=mobs[3])
     if actor(mobs[3])['hp']==0: send('host','hp',actor=mobs[3],value=100)
     send('host','hp',actor=mobs[3],value=-100); send('two','turn',actor=two)
-    assert state()['encounters']==3 and state()['phase']=='exploração'
+    assert state()['encounters']==3 and state()['phase']=='concluída'
     for role in ('host','one','two'):
         (out/(role+'.final.json')).write_text(json.dumps(state(role),ensure_ascii=False,indent=2))
     print('PASS: duas fichas, sigilo, portas normal/trancadas, surpresa, oportunidade, habilidades e três encontros em '+mode)

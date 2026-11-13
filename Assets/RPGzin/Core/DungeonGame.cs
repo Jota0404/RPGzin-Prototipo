@@ -31,6 +31,7 @@ namespace RPGzin.Core
         readonly List<DungeonActor> actors=new List<DungeonActor>();
         readonly List<string> history=new List<string>();
         readonly Dictionary<ulong,List<string>> playerHistory=new Dictionary<ulong,List<string>>();
+        readonly HashSet<ulong> animationViewers=new HashSet<ulong>();
         readonly Dictionary<ulong,int> sequences=new Dictionary<ulong,int>();
         readonly IDice dice;
         int revision, nextId=1, round, turnId, animation, fromX, fromY, toX, toY, encounters;
@@ -59,8 +60,21 @@ namespace RPGzin.Core
                 log.Add(text); if(log.Count>60) log.RemoveAt(0);
             }
         }
+        static string TerrainLabel(Terrain value)
+        {
+            switch(value) { case Terrain.Floor:return "piso"; case Terrain.Wall:return "parede"; case Terrain.ClosedDoor:return "porta fechada"; case Terrain.LockedDoor:return "porta trancada"; case Terrain.OpenDoor:return "porta aberta"; default:return "casa"; }
+        }
         bool Reject(out string error,string message="Ação indisponível.") { error=message; return false; }
-        void Animate(string kind,int x,int y,int xx,int yy) { effect=kind; fromX=x; fromY=y; toX=xx; toY=yy; animation++; }
+        void Animate(string kind,int x,int y,int xx,int yy)
+        {
+            effect=kind; fromX=x; fromY=y; toX=xx; toY=yy; animation++; animationViewers.Clear(); UpdateVision();
+            foreach(var viewer in actors)
+            {
+                if(viewer.monster || viewer.hp<=0) continue;
+                var visible=map.ViewFor(viewer.owner,false);
+                if(visible.cells.Exists(c=>c.x==x && c.y==y) && visible.cells.Exists(c=>c.x==xx && c.y==yy)) animationViewers.Add(viewer.owner);
+            }
+        }
         void UpdateVision()
         {
             map.Creatures.Clear();
@@ -82,7 +96,7 @@ namespace RPGzin.Core
             else
             {
                 if(playerHistory.TryGetValue(viewer,out var log)) state.history.AddRange(log);
-                if(visibility.cells.Exists(c=>c.x==fromX && c.y==fromY) && visibility.cells.Exists(c=>c.x==toX && c.y==toY))
+                if(animationViewers.Contains(viewer) && visibility.cells.Exists(c=>c.x==fromX && c.y==fromY) && visibility.cells.Exists(c=>c.x==toX && c.y==toY))
                 { state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
                 if(!state.actors.Exists(a=>a.id==turnId)) state.turnId=0;
             }
@@ -102,7 +116,7 @@ namespace RPGzin.Core
             {
                 case "tile":
                     if(!master || !preparation || !map.Inside(c.x,c.y) || Occupied(c.x,c.y) || !Enum.TryParse(c.choice,out Terrain t)) return Reject(out error);
-                    map.Set(c.x,c.y,t); Log($"Mestre preparou {t} em {c.x+1},{c.y+1}."); break;
+                    map.Set(c.x,c.y,t); Log($"Mestre preparou {TerrainLabel(t)} em {c.x+1},{c.y+1}."); break;
                 case "hero":
                     if(!preparation || (c.choice!="guerreiro" && c.choice!="mago" && c.choice!="ranger") || (c.species!="humano" && c.species!="elfo" && c.species!="anão") || actors.Exists(z=>!z.monster && z.owner==sender) || actors.FindAll(z=>!z.monster).Count>=2) return Reject(out error);
                     int hx=c.x, hy=c.y;
@@ -186,7 +200,7 @@ namespace RPGzin.Core
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;
-                    foreach(var unit in actors) { var u=new TacticalUnit{id=unit.id,x=unit.x,y=unit.y,hp=unit.hp,alive=unit.hp>0,monster=unit.monster,reaction=unit.reaction}; units.Add(u); if(unit.id==a.id) active=u; }
+                    foreach(var unit in actors) { var u=new TacticalUnit{id=unit.id,x=unit.x,y=unit.y,hp=unit.hp,alive=unit.hp>0,monster=unit.monster,reaction=unit.reaction,active=!unit.monster || unit.encounter==encounters}; units.Add(u); if(unit.id==a.id) active=u; }
                     var plan=MonsterPlanning.FindMeleePlan(map,units,active,Math.Min(128,Width*Height));
                     if(plan!=null)
                     {
@@ -211,7 +225,7 @@ namespace RPGzin.Core
         {
             int bonus=a.monster?4:6, mod=a.monster?1:3, sides=a.monster?6:8, advantage=0;
             bool disadvantage=a.prone || (b.prone && a.kind=="ranger" && !opportunity);
-            bool adv=(b.prone && (a.kind!="ranger" || opportunity)) || (a.kind=="lobo" && actors.Exists(z=>z!=a && z.monster && z.hp>0 && Distance(z.x,z.y,b.x,b.y)==1));
+            bool adv=(b.prone && (a.kind!="ranger" || opportunity)) || (a.kind=="lobo" && actors.Exists(z=>z!=a && z.monster && z.hp>0 && z.encounter==encounters && Distance(z.x,z.y,b.x,b.y)==1));
             advantage=adv==disadvantage?0:adv?1:-1;
             var attack=CombatMath.D20(dice,bonus,advantage); int natural=attack.total-bonus;
             bool critical=natural==20, hit=natural!=1 && (critical || attack.total>=b.armor+(b.shieldActive?5:0));
@@ -247,7 +261,14 @@ namespace RPGzin.Core
         }
         void NextTurn()
         {
-            if(actors.Count==0) return; if(!actors.Exists(z=>!z.monster && z.hp>0) || !actors.Exists(z=>z.monster && z.hp>0 && z.encounter==encounters)) { phase="exploração"; turnId=0; Log("Combate terminou."); return; } int index=actors.FindIndex(z=>z.id==turnId);
+            if(actors.Count==0) return;
+            if(!actors.Exists(z=>!z.monster && z.hp>0)) { phase="derrota"; turnId=0; Log("O grupo caiu."); return; }
+            if(!actors.Exists(z=>z.monster && z.hp>0 && z.encounter==encounters))
+            {
+                bool finished=encounters>=3 && !actors.Exists(z=>z.monster && z.hp>0);
+                phase=finished?"concluída":"exploração"; turnId=0; Log(finished?"Aventura concluída.":"Combate terminou."); return;
+            }
+            int index=actors.FindIndex(z=>z.id==turnId);
             for(int i=1;i<=actors.Count;i++) { int next=(index+i)%actors.Count; if(actors[next].hp<=0 || (actors[next].monster && actors[next].encounter!=encounters)) continue; if(turnId!=0 && next<=index) round++; var a=actors[next]; turnId=a.id; a.movement=6; a.attackCommitted=false; a.shieldActive=false; a.disengaged=false; a.action=true; a.bonus=true; a.reaction=true; a.attacks=(a.kind=="guerreiro" || a.kind=="ranger")?2:1; LogVisible($"Rodada {round}: turno de {a.name}.",a); return; }
             phase="exploração"; turnId=0;
         }

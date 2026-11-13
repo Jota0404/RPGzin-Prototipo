@@ -13,6 +13,9 @@ namespace RPGzin.Online
         string animationEffect;
         int animFromX,animFromY,animToX,animToY;
         Vector2 scroll;
+        DungeonAudio audio;
+        void OnEnable() { audio=gameObject.AddComponent<DungeonAudio>(); }
+        void OnDisable() { if(audio!=null) Destroy(audio); }
         static readonly string[] HeroNames={"guerreiro","mago","ranger"}, Species={"humano","elfo","anão"};
         static readonly string[] Terrains={"Floor","Wall","ClosedDoor","LockedDoor","OpenDoor"};
         void Update()
@@ -20,7 +23,7 @@ namespace RPGzin.Online
             var s=Session.DungeonState;
             if(s==null) return;
             if(animationTime>0) animationTime-=Time.deltaTime;
-            if(s.animation>observedAnimation) { observedAnimation=s.animation; animationTime=.5f; animationEffect=s.effect; animFromX=s.fromX; animFromY=s.fromY; animToX=s.toX; animToY=s.toY; }
+            if(s.animation>observedAnimation) { observedAnimation=s.animation; animationTime=.5f; animationEffect=s.effect; if(audio!=null) audio.Play(s.effect); animFromX=s.fromX; animFromY=s.fromY; animToX=s.toX; animToY=s.toY; }
             if(!Session.Master || s.phase!="combate") return;
             var current=s.actors.Find(a=>a.id==s.turnId);
             if(current!=null && current.monster && current.automatic) Session.SendDungeon("runauto",actor:current.id);
@@ -52,6 +55,7 @@ namespace RPGzin.Online
             GUILayout.BeginArea(new Rect(630,20,470,700),GUI.skin.box);
             scroll=GUILayout.BeginScrollView(scroll);
             GUILayout.Label("PERSONAGEM / AÇÕES",new GUIStyle(GUI.skin.label){fontSize=19,fontStyle=FontStyle.Bold});
+            if(audio!=null) audio.SetEnabled(GUILayout.Toggle(audio.Enabled,"Som dos efeitos"));
             var actor=s.actors.Find(a=>a.id==selected);
             if(actor!=null) GUILayout.Label(actor.name+" · "+(actor.maxHp>0?$"PV {actor.hp}/{actor.maxHp} · CA {actor.armor}\nMovimento {actor.movement} · ataques {actor.attacks}":"visível"));
             if(actor!=null && actor.maxHp>0 && !actor.monster)

@@ -63,6 +63,9 @@ class Program
   var left=new TacticalUnit{id=1,x=4,y=2,hp=8}; var right=new TacticalUnit{id=2,x=4,y=4,hp=8}; var ally=new TacticalUnit{id=11,x=5,y=4,monster=true};
   var equalPlan=MonsterPlanning.FindMeleePlan(equalArena,new System.Collections.Generic.List<TacticalUnit>{lead,left,right,ally},lead,5);
   Check(equalPlan!=null && equalPlan.targetId==2,"IA desempata pelo número de aliados adjacentes");
+  ally.active=false;
+  var inactivePlan=MonsterPlanning.FindMeleePlan(equalArena,new System.Collections.Generic.List<TacticalUnit>{lead,left,right,ally},lead,5);
+  Check(inactivePlan!=null && inactivePlan.targetId==1,"grupo futuro não desempata alvo como aliado ativo");
   var inaccessible=new DungeonMap(7,5); for(int y=0;y<5;y++) inaccessible.Set(3,y,Terrain.Wall);
   Check(MonsterPlanning.FindMeleePlan(inaccessible,units,monster,6)==null,"IA não escolhe alvo inalcançável");
   var dungeon=new DungeonGame(new FixedDice()); var seqs=new System.Collections.Generic.Dictionary<ulong,int>();
@@ -147,7 +150,7 @@ class Program
   {
       Check(Three("combat") && three.View(0,true).encounters==group,"inicia encontro "+group);
       var unit=three.View(0,true).actors.Find(z=>z.monster && z.encounter==group);
-      Check(Three("hp",actor:unit.id,value:-100) && Three("turn",actor:h3) && three.View(0,true).phase=="exploração","encerra encontro "+group);
+      Check(Three("hp",actor:unit.id,value:-100) && Three("turn",actor:h3) && (group==3?three.View(0,true).phase=="concluída":three.View(0,true).phase=="exploração"),"encerra encontro "+group);
   }
   Check(!Three("combat"),"impede quarto encontro");
   var actions=new DungeonGame(new SequenceDice(20,1,2,1)); int acseq=0;
@@ -168,6 +171,16 @@ class Program
   var sp=skip.View(0,true); int sph=sp.actors.Find(z=>!z.monster).id, spm=sp.actors.Find(z=>z.monster && z.encounter==1).id;
   Check(Skip("surprise",actor:spm) && Skip("begin") && Skip("combat") && Skip("hp",actor:spm,value:-100) && Skip("turn",actor:sph),"primeiro encontro concluído");
   Check(Skip("combat") && skip.View(0,true).encounters==3,"grupo vazio não bloqueia o terceiro encontro");
+  var secrecy=new DungeonGame(new FixedDice()); var secSeq=new System.Collections.Generic.Dictionary<ulong,int>();
+  bool Sec(ulong id,string action,int actor=0,int x=0,int y=0,int target=0,string choice="",string species="") { secSeq.TryGetValue(id,out int n); secSeq[id]=++n; return secrecy.Apply(id,id==0,new DungeonCommand{sequence=n,revision=secrecy.Revision,action=action,actor=actor,x=x,y=y,target=target,choice=choice,species=species},out _); }
+  Check(Sec(7,"hero",choice:"guerreiro",species:"humano") && Sec(8,"hero",choice:"ranger",species:"humano") && Sec(0,"monster",x:9,y:1,choice:"goblin"),"prepara evento oculto");
+  var secretState=secrecy.View(0,true); int viewer=secretState.actors.Find(z=>z.owner==7 && !z.monster).id, shooter=secretState.actors.Find(z=>z.owner==8 && !z.monster).id, hiddenMob=secretState.actors.Find(z=>z.monster).id;
+  Check(Sec(8,"move",actor:shooter,x:3,y:1) && Sec(8,"move",actor:shooter,x:4,y:1) && Sec(8,"move",actor:shooter,x:5,y:1) && Sec(0,"begin") && Sec(0,"combat"),"posiciona arqueiro fora da visão do alvo pelo observador");
+  while(secrecy.View(0,true).turnId!=shooter) Check(Sec(0,"turn",actor:secrecy.View(0,true).turnId),"avança para arqueiro");
+  Check(Sec(8,"attack",actor:shooter,target:hiddenMob) && secrecy.View(7,false).animation==0,"evento oculto não é enviado");
+  while(secrecy.View(0,true).turnId!=viewer) Check(Sec(0,"turn",actor:secrecy.View(0,true).turnId),"avança para observador");
+  Check(Sec(7,"move",actor:viewer,x:2,y:1) && Sec(7,"move",actor:viewer,x:3,y:1) && Sec(7,"move",actor:viewer,x:4,y:1),"observador aproxima-se depois do evento");
+  Check(secrecy.View(7,false).actors.Exists(z=>z.id==hiddenMob) && secrecy.View(7,false).animation==0,"aproximação não revela nem reproduz evento secreto antigo");
   var secure=new SecureDice(); for(int i=0;i<10000;i++) {int r=secure.Roll(6); if(r<1 || r>6) throw new Exception("dado fora do intervalo");}
   Check(true,"10 mil dados dentro do intervalo");
   Console.WriteLine($"{checks} verificações aprovadas.");

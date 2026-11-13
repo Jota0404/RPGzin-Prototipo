@@ -6,7 +6,7 @@ namespace RPGzin.Core
     public sealed class TacticalUnit
     {
         public int id, x, y, hp;
-        public bool monster, alive = true, reaction = true;
+        public bool monster, alive = true, reaction = true, active = true;
     }
     public sealed class MonsterPlan
     {
@@ -53,7 +53,7 @@ namespace RPGzin.Core
             {
                 if(!candidate.alive || candidate.monster) continue;
                 int adjacentAllies=0;
-                foreach(var other in units) if(other.alive && other.monster && other!=actor && Adjacent(other.x,other.y,candidate.x,candidate.y)) adjacentAllies++;
+                foreach(var other in units) if(other.alive && other.active && other.monster && other!=actor && Adjacent(other.x,other.y,candidate.x,candidate.y)) adjacentAllies++;
                 for(int k=0;k<=movement;k++) for(int i=0;i<size;i++)
                 {
                     if(risk[k,i]==int.MaxValue || !Adjacent(i%map.Width,i/map.Width,candidate.x,candidate.y) || !map.HasLineOfSight(i%map.Width,i/map.Width,candidate.x,candidate.y)) continue;

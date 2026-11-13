@@ -16,7 +16,7 @@ namespace RPGzin.Editor
         static void Build(BuildTarget target,string path)
         {
             if(!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone,target)) throw new Exception("Instale o módulo "+target+" no Unity Hub para este editor.");
-            PlayerSettings.bundleVersion="0.2.1";
+            PlayerSettings.bundleVersion="0.2.2";
             PlayerSettings.runInBackground=true;
             PlayerSettings.fullScreenMode=FullScreenMode.FullScreenWindow;
             PlayerSettings.resizableWindow=true;
