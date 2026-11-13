@@ -18,6 +18,6 @@
 | Efeitos de espada, flecha, escudo e magia | Sim | Os quatro estados confirmados em rede e o mesmo renderizador inspecionado na build Mac |
 | Som e opções de vídeo | Sim | Controle de som na interface e início dos quatro sons verificados; audição humana pendente. Modo, resolução, confirmação e reversão automática testados no Mac |
 | Equilíbrio para 1–2 jogadores | Parcial | 270 simulações com sementes fixas; falta playtest humano e ajuste após feedback |
-| Builds e distribuição Windows/Mac | Parcial | Ambas compiladas; publicação em preparação. Mac executado, Windows pendente |
+| Builds e distribuição Windows/Mac | Sim | Ambas compiladas e publicadas; Mac executado, Windows pendente |
 
-São **13/15 critérios implementados e exercitados (87%)** e **13/15 verificados neste Mac (87%)**, pela definição da tabela. A validação externa completa permanece **0/15**, pois depende dos cenários em Windows, redes distintas e participantes reais; não é uma porcentagem de linhas de código nem prova de segurança ou equilíbrio. A simulação de equilíbrio e suas limitações estão em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md).
+São **14/15 critérios implementados e exercitados (93%)** e **13/15 verificados neste Mac (87%)**, pela definição da tabela. A validação externa completa permanece **0/15**, pois depende dos cenários em Windows, redes distintas e participantes reais; não é uma porcentagem de linhas de código nem prova de segurança ou equilíbrio. A simulação de equilíbrio e suas limitações estão em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md).
