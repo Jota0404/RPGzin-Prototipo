@@ -4,7 +4,7 @@ Mesa virtual 2D para um Mestre e até dois jogadores. A prévia 0.2 adiciona uma
 
 ## Jogar
 
-1. Use os ZIPs de prévia gerados localmente; a publicação da versão 0.2.0-preview no repositório privado está pendente. No Windows extraia tudo e execute `RPGzin.exe`; não é necessário instalar Unity. No Mac execute `RPGzin.app`; a build de teste não é notarizada pela Apple.
+1. Baixe o ZIP Windows ou Mac na [release privada 0.2.0-preview](https://github.com/Jota0404/RPGzin-Prototipo/releases/tag/v0.2.0-preview), conectado ao GitHub com acesso ao repositório. No Windows extraia tudo e execute `RPGzin.exe`; não é necessário instalar Unity. No Mac execute `RPGzin.app`; a build de teste não é notarizada pela Apple.
 2. Todos selecionam **Masmorra**. O Mestre escolhe **Hospedar sala**, compartilha o código e mantém o jogo aberto. Jogadores usam **Entrar na sala**. Para testar sozinho, escolha **Jogar localmente**. Os botões de teste local conectam instâncias no mesmo computador.
 3. Antes de iniciar, o Mestre pinta piso, parede e portas, posiciona goblins e lobos e escolhe para cada um o encontro 1, 2 ou 3. Deixe livre a área 3 × 3 no canto superior esquerdo para a entrada. É possível marcar surpresa e alternar o controle automático de um monstro.
 4. Cada jogador escolhe classe e espécie e cria sua ficha. No modo local, o Mestre também pode colocar uma ficha clicando no tabuleiro. O Mestre inicia a aventura depois que as fichas estiverem prontas. O mapa não pode mais ser editado.

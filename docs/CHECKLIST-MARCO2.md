@@ -17,6 +17,6 @@ Implementado significa conectado ao jogo e exercitado por teste de domínio, red
 | Goblins/lobos, controle manual e automático, prioridades | Sim | Pendente: todos os comportamentos em sessão |
 | Animações de espada, flecha, escudo e magia | Não: efeitos simples integrados; apenas alguns observados | Pendente |
 | Equilíbrio para um e dois jogadores | Não: números provisórios sem playtest | Pendente |
-| Builds e distribuição Windows/Mac | Não: builds geradas, publicação e execução Windows pendentes | Pendente |
+| Builds e distribuição Windows/Mac | Não: builds publicadas, execução Windows pendente | Pendente |
 
 No estado acima, **11/14 critérios (79%)** estão implementados e exercitados. **0/14 (0%)** têm validação completa conforme a coluna mais exigente. Os números medem os itens desta lista, não a quantidade de linhas ou de testes. Após publicação ou testes adicionais, atualizar o checklist com evidências concretas.
