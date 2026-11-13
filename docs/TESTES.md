@@ -1,4 +1,26 @@
-# Verificação da prova online
+# Testes da masmorra — prévia 0.2.1
+
+1. Em dois ou três computadores, use a mesma build. Mestre hospeda em Masmorra, convidados entram com o código e criam fichas diferentes. Na preparação, deixe a entrada 3 × 3 livre; coloque paredes, uma porta normal, uma trancada e monstros separados nos grupos 1, 2 e 3. Marque um monstro como manual e outro como automático.
+2. Antes de criar a ficha, confira que o convidado não recebe nem enxerga o mapa do Mestre. Depois, confirme que paredes e portas fechadas ocultam o outro lado e que abrir a porta altera a visão. Compare humano com elfo ou anão. Confira também que cada pessoa controla somente sua ficha.
+3. Inicie a aventura; confirme que edição e novos monstros foram bloqueados. Abra a porta comum. Na trancada, tente Destreza e Força; verifique que falhar mantém fechada e, em combate, consome a ação.
+4. Inicie cada combate na ordem. Confira iniciativa com e sem surpresa, movimento, ataques, 20 e 1 naturais, CA, ataque de oportunidade, desengajar, PV e as três opções de cada classe. Teste uma Bola de Fogo atingindo vários alvos e confirme dados únicos de dano e salvamentos separados no histórico; confira dano em aliados.
+5. Verifique que o automático anda até um alvo alcançável e dá preferência a caminhos sem oportunidade. Controle outro monstro manualmente. Ajuste PV como Mestre e confira o registro. Termine até três encontros.
+6. Compare os estados autorizados, registre latência e faça uma sessão prolongada. Valide instalação e execução no Windows, configuração de vídeo e conexão entre redes domésticas distintas. Uma passagem entre processos no mesmo Mac não substitui estes testes. Não há salvamento ou recuperação se o host fechar.
+
+## Verificações reproduzíveis em três processos Mac
+
+`dotnet run --project Tests/Rules/Rules.csproj` executa as regras. `dotnet run --project Tests/Playtest/Playtest.csproj` executa a simulação descrita em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md).
+
+Após gerar a build Mac, execute `python3 Tests/Integration/NetworkScenario.py "$(pwd)/Builds/Mac/RPGzin.app/Contents/MacOS/RPGzin-Prototipo" LOCAL /caminho/para/pasta-vazia`. Troque LOCAL por RELAY para usar o serviço Unity. `NetworkMagic.py` usa a mesma assinatura e cobre dois magos, Escudo, Mísseis e Bola de Fogo. Os roteiros usam exclusivamente fichas e mapa fictícios e os comandos normais da sessão; o Mestre ajusta PV em pontos específicos para testar fluxos, portanto não são teste de equilíbrio. Mantenha o código de sala fora de relatórios públicos. As pastas de saída contêm logs e códigos temporários; não as publique integralmente.
+
+Nesta revisão passaram 96 verificações de regras, simulação de 270 partidas, cenários automatizados local e Relay com três processos Mac e inspeção dos quatro desenhos do mesmo renderizador usado no jogo. A campanha em rede cobriu propriedade, sigilo, paredes e portas, surpresa, oportunidade, habilidades, controle manual/automático e três encontros. A simulação não substitui participantes humanos. Windows e redes domiciliares distintas não foram executados.
+
+
+---
+
+> As instruções abaixo descrevem exclusivamente a demo histórica do Marco 1. Os números 2d6 e o mago compartilhado não se aplicam à masmorra.
+
+# Histórico: prova online do Marco 1 (demo do mago)
 
 ## Testes de regras
 
@@ -45,12 +67,3 @@ Um mago compartilhado, dois goblins imóveis, regras numéricas provisórias da 
 - Testes em Windows, redes distintas, latência/perda simulada e duas horas de sessão: **não executados neste ambiente**.
 
 - Build final: host Mac aberto pelo menu **Hospedar sala** e dois convidados simultâneos pelo Relay. Estados dos dois convidados idênticos: revisão 9, dados 2 e 5, PV 6 e 5 após ajuste, turno 2. Evidências `evidence/two-guests-controller.json` e `evidence/two-guests-observer.json`. Saída pelo botão **Sair da mesa** voltou ao menu sem erro. Teste manual local também confirmou movimento, início e magia (1+4, ambos com 7 PV).
-
-## Prévia 0.2 — roteiro de masmorra
-
-1. Em dois ou três computadores, use a mesma build. Mestre hospeda em Masmorra, convidados entram com o código e criam fichas diferentes. Na preparação, deixe a entrada 3 × 3 livre; coloque paredes, uma porta normal, uma trancada e monstros separados nos grupos 1, 2 e 3. Marque um monstro como manual e outro como automático.
-2. Antes de criar a ficha, confira que o convidado não recebe nem enxerga o mapa do Mestre. Depois, confirme que paredes e portas fechadas ocultam o outro lado e que abrir a porta altera a visão. Compare humano com elfo ou anão. Confira também que cada pessoa controla somente sua ficha.
-3. Inicie a aventura; confirme que edição e novos monstros foram bloqueados. Abra a porta comum. Na trancada, tente Destreza e Força; verifique que falhar mantém fechada e, em combate, consome a ação.
-4. Inicie cada combate na ordem. Confira iniciativa com e sem surpresa, movimento, ataques, 20 e 1 naturais, CA, ataque de oportunidade, desengajar, PV e as três opções de cada classe. Teste uma Bola de Fogo atingindo vários alvos e confirme dados únicos de dano e salvamentos separados no histórico; confira dano em aliados.
-5. Verifique que o automático anda até um alvo alcançável e dá preferência a caminhos sem oportunidade. Controle outro monstro manualmente. Ajuste PV como Mestre e confira o registro. Termine até três encontros.
-6. Compare os estados autorizados, registre latência e faça uma sessão prolongada. Valide instalação e execução no Windows, configuração de vídeo e conexão entre redes domésticas distintas. Uma passagem entre processos no mesmo Mac não substitui estes testes. Não há salvamento ou recuperação se o host fechar.

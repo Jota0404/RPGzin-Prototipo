@@ -47,9 +47,7 @@ namespace RPGzin.Online
             {
                 float p=1-animationTime/.5f;
                 var from=new Vector2(43+animFromX*49,67+animFromY*49); var to=new Vector2(43+animToX*49,67+animToY*49);
-                var point=Vector2.Lerp(from,to,p); var oldColor=GUI.color;
-                GUI.color=animationEffect=="escudo"?Color.cyan:animationEffect=="magia"?new Color(1,.4f,.1f):Color.yellow;
-                float size=animationEffect=="escudo"?30:12; GUI.DrawTexture(new Rect(point.x-size/2,point.y-size/2,size,size),Texture2D.whiteTexture); GUI.color=oldColor;
+                DungeonEffects.Draw(animationEffect,from,to,p);
             }
             GUILayout.BeginArea(new Rect(630,20,470,700),GUI.skin.box);
             scroll=GUILayout.BeginScrollView(scroll);

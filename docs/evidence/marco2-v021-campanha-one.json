@@ -1,0 +1,450 @@
+{
+  "revision": 66,
+  "round": 1,
+  "turnId": 0,
+  "animation": 0,
+  "fromX": 0,
+  "fromY": 0,
+  "toX": 0,
+  "toY": 0,
+  "encounters": 3,
+  "phase": "exploração",
+  "effect": "",
+  "tiles": [
+    {
+      "x": 1,
+      "y": 0,
+      "kind": "Wall"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "kind": "Wall"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "kind": "Wall"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "kind": "Wall"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "kind": "OpenDoor"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "kind": "Wall"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "kind": "Floor"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "kind": "Wall"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "kind": "OpenDoor"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "kind": "OpenDoor"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "kind": "Floor"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "kind": "OpenDoor"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "kind": "Floor"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "kind": "Floor"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "kind": "Floor"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "kind": "Floor"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "kind": "Wall"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "kind": "Floor"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "kind": "Floor"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "kind": "Wall"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "kind": "Floor"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "kind": "Floor"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "kind": "Floor"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "kind": "Floor"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "kind": "Wall"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "kind": "Floor"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "kind": "Floor"
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "kind": "Floor"
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "kind": "Floor"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "kind": "Floor"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "kind": "Floor"
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "kind": "Wall"
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "kind": "Wall"
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "kind": "Wall"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "kind": "Wall"
+    }
+  ],
+  "actors": [
+    {
+      "id": 1,
+      "x": 2,
+      "y": 3,
+      "hp": 49,
+      "maxHp": 49,
+      "armor": 19,
+      "dex": 1,
+      "strength": 3,
+      "initiative": 21,
+      "movement": 6,
+      "attacks": 2,
+      "fireballs": 2,
+      "healing": 2,
+      "surge": 0,
+      "marks": 2,
+      "markTarget": 0,
+      "shieldSlots": 4,
+      "cureSlots": 4,
+      "encounter": 1,
+      "owner": 1,
+      "name": "guerreiro anão",
+      "kind": "guerreiro",
+      "species": "anão",
+      "monster": false,
+      "automatic": false,
+      "surprised": false,
+      "reaction": true,
+      "action": true,
+      "bonus": true,
+      "shieldReady": false,
+      "shieldActive": false,
+      "disengaged": false,
+      "prone": false,
+      "attackCommitted": false
+    },
+    {
+      "id": 3,
+      "x": 1,
+      "y": 2,
+      "hp": 0,
+      "maxHp": 0,
+      "armor": 0,
+      "dex": 0,
+      "strength": 0,
+      "initiative": 0,
+      "movement": 0,
+      "attacks": 0,
+      "fireballs": 2,
+      "healing": 3,
+      "surge": 1,
+      "marks": 2,
+      "markTarget": 0,
+      "shieldSlots": 4,
+      "cureSlots": 4,
+      "encounter": 1,
+      "owner": 0,
+      "name": "goblin 4",
+      "kind": "goblin",
+      "species": "",
+      "monster": true,
+      "automatic": false,
+      "surprised": false,
+      "reaction": true,
+      "action": false,
+      "bonus": false,
+      "shieldReady": false,
+      "shieldActive": false,
+      "disengaged": false,
+      "prone": false,
+      "attackCommitted": false
+    },
+    {
+      "id": 4,
+      "x": 5,
+      "y": 2,
+      "hp": 0,
+      "maxHp": 0,
+      "armor": 0,
+      "dex": 0,
+      "strength": 0,
+      "initiative": 0,
+      "movement": 0,
+      "attacks": 0,
+      "fireballs": 2,
+      "healing": 3,
+      "surge": 1,
+      "marks": 2,
+      "markTarget": 0,
+      "shieldSlots": 4,
+      "cureSlots": 4,
+      "encounter": 1,
+      "owner": 0,
+      "name": "lobo 5",
+      "kind": "lobo",
+      "species": "",
+      "monster": true,
+      "automatic": false,
+      "surprised": false,
+      "reaction": true,
+      "action": false,
+      "bonus": false,
+      "shieldReady": false,
+      "shieldActive": false,
+      "disengaged": false,
+      "prone": false,
+      "attackCommitted": false
+    }
+  ],
+  "history": [
+    "ranger elfo abriu uma porta.",
+    "ranger elfo tenta destreza: 4 + 3 = 7, CD 12.",
+    "ranger elfo tenta destreza: 15 + 3 = 18, CD 12.",
+    "ranger elfo tenta força: 10 + 0 = 10, CD 15.",
+    "ranger elfo tenta força: 9 + 0 = 9, CD 15.",
+    "ranger elfo tenta força: 19 + 0 = 19, CD 15.",
+    "guerreiro anão iniciativa 1 + 1 = 2",
+    "ranger elfo iniciativa 18 + 3 = 21",
+    "goblin 4 iniciativa [8, 19] usa 8 + 2 = 10",
+    "Rodada 1: turno de ranger elfo.",
+    "Rodada 1: turno de goblin 4.",
+    "Rodada 1: turno de guerreiro anão.",
+    "goblin 4 ataca guerreiro anão: 9 + 4 = 13, errou",
+    "guerreiro anão ataca goblin 4: 9 + 6 = 15, dano 8 + 3 = 11",
+    "guerreiro anão ataca goblin 4: 16 + 6 = 22, dano 2 + 3 = 5",
+    "guerreiro anão usa Surto de Ação.",
+    "Mestre ajustou PV de guerreiro anão: 49 → 39.",
+    "guerreiro anão Segundo Fôlego: 6 + 5 = 11",
+    "Mestre ajustou PV de goblin 4: 2 → 0.",
+    "ranger elfo abriu uma porta.",
+    "ranger elfo iniciativa 16 + 3 = 19",
+    "guerreiro anão iniciativa 1 + 1 = 2",
+    "lobo 5 iniciativa [4, 10] usa 4 + 2 = 6",
+    "Rodada 1: turno de ranger elfo.",
+    "Mestre ajustou PV de ranger elfo: 44 → 34.",
+    "ranger elfo marca lobo 5.",
+    "ranger elfo cura ranger elfo: 8 + 4 + 3 = 15",
+    "Rodada 1: turno de lobo 5.",
+    "lobo 5 ataca ranger elfo: 4 + 4 = 8, errou",
+    "Rodada 1: turno de guerreiro anão.",
+    "Mestre ajustou PV de lobo 5: 20 → 0.",
+    "guerreiro anão iniciativa 20 + 1 = 21",
+    "Rodada 1: turno de guerreiro anão."
+  ]
+}

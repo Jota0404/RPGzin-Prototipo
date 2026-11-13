@@ -59,6 +59,10 @@ class Program
   var units=new System.Collections.Generic.List<TacticalUnit>{monster,high,low};
   var plan=MonsterPlanning.FindMeleePlan(arena,units,monster,3);
   Check(plan!=null && plan.targetId==2,"IA escolhe alvo de menor PV entre caminhos equivalentes");
+  var equalArena=new DungeonMap(7,7); var lead=new TacticalUnit{id=10,x=1,y=3,monster=true};
+  var left=new TacticalUnit{id=1,x=4,y=2,hp=8}; var right=new TacticalUnit{id=2,x=4,y=4,hp=8}; var ally=new TacticalUnit{id=11,x=5,y=4,monster=true};
+  var equalPlan=MonsterPlanning.FindMeleePlan(equalArena,new System.Collections.Generic.List<TacticalUnit>{lead,left,right,ally},lead,5);
+  Check(equalPlan!=null && equalPlan.targetId==2,"IA desempata pelo número de aliados adjacentes");
   var inaccessible=new DungeonMap(7,5); for(int y=0;y<5;y++) inaccessible.Set(3,y,Terrain.Wall);
   Check(MonsterPlanning.FindMeleePlan(inaccessible,units,monster,6)==null,"IA não escolhe alvo inalcançável");
   var dungeon=new DungeonGame(new FixedDice()); var seqs=new System.Collections.Generic.Dictionary<ulong,int>();
@@ -146,6 +150,24 @@ class Program
       Check(Three("hp",actor:unit.id,value:-100) && Three("turn",actor:h3) && three.View(0,true).phase=="exploração","encerra encontro "+group);
   }
   Check(!Three("combat"),"impede quarto encontro");
+  var actions=new DungeonGame(new SequenceDice(20,1,2,1)); int acseq=0;
+  bool Action(string act,int actor=0,int x=0,int y=0,int target=0,int value=0,string choice="",string species="") => actions.Apply(0,true,new DungeonCommand{sequence=++acseq,revision=actions.Revision,action=act,actor=actor,x=x,y=y,target=target,value=value,choice=choice,species=species},out _);
+  Check(Action("hero",x:1,y:1,choice:"ranger",species:"humano") && Action("tile",x:2,y:1,choice:"LockedDoor") && Action("monster",x:2,y:2,choice:"goblin"),"prepara porta em combate");
+  var ac=actions.View(0,true); int ar=ac.actors.Find(z=>!z.monster).id, am=ac.actors.Find(z=>z.monster).id;
+  Check(Action("surprise",actor:am) && Action("begin") && Action("combat") && Action("door",actor:ar,x:2,y:1,choice:"destreza"),"falha ao destrancar gasta ação");
+  Check(!Action("attack",actor:ar,target:am),"não pode atacar após usar ação na porta");
+  var partial=new DungeonGame(new SequenceDice(20,1,2,2,2)); int partseq=0;
+  bool Part(string act,int actor=0,int x=0,int y=0,int target=0,string choice="",string species="") => partial.Apply(0,true,new DungeonCommand{sequence=++partseq,revision=partial.Revision,action=act,actor=actor,x=x,y=y,target=target,choice=choice,species=species},out _);
+  Check(Part("hero",x:1,y:1,choice:"guerreiro",species:"humano") && Part("monster",x:2,y:1,choice:"goblin"),"prepara ataque extra");
+  var pt=partial.View(0,true); int ph=pt.actors.Find(z=>!z.monster).id, pm=pt.actors.Find(z=>z.monster).id;
+  Check(Part("surprise",actor:pm) && Part("begin") && Part("combat") && Part("attack",actor:ph,target:pm),"primeiro ataque compromete ação");
+  Check(!Part("disengage",actor:ph) && Part("attack",actor:ph,target:pm),"não troca metade do ataque por outra ação");
+  var skip=new DungeonGame(new FixedDice()); int skseq=0;
+  bool Skip(string act,int actor=0,int x=0,int y=0,int value=0,string choice="",string species="") => skip.Apply(0,true,new DungeonCommand{sequence=++skseq,revision=skip.Revision,action=act,actor=actor,x=x,y=y,value=value,choice=choice,species=species},out _);
+  Check(Skip("hero",x:1,y:1,choice:"ranger",species:"humano") && Skip("monster",x:3,y:1,value:1,choice:"goblin") && Skip("monster",x:6,y:1,value:3,choice:"lobo"),"prepara grupos com segundo vazio");
+  var sp=skip.View(0,true); int sph=sp.actors.Find(z=>!z.monster).id, spm=sp.actors.Find(z=>z.monster && z.encounter==1).id;
+  Check(Skip("surprise",actor:spm) && Skip("begin") && Skip("combat") && Skip("hp",actor:spm,value:-100) && Skip("turn",actor:sph),"primeiro encontro concluído");
+  Check(Skip("combat") && skip.View(0,true).encounters==3,"grupo vazio não bloqueia o terceiro encontro");
   var secure=new SecureDice(); for(int i=0;i<10000;i++) {int r=secure.Roll(6); if(r<1 || r>6) throw new Exception("dado fora do intervalo");}
   Check(true,"10 mil dados dentro do intervalo");
   Console.WriteLine($"{checks} verificações aprovadas.");

@@ -1,22 +1,22 @@
-# Checklist verificável da prévia 0.2
+# Checklist verificável da prévia 0.2.1
 
-Implementado significa conectado ao jogo e exercitado por teste de domínio, rede ou interface; validado significa que o fluxo inteiro foi confirmado, incluindo as combinações e ambientes descritos no item. Código isolado não conta como implementação jogável. A marcação é conservadora: uma verificação automatizada não substitui playtest nem teste no Windows.
+“Implementado e exercitado” exige recurso integrado e observado em teste de regras, rede ou interface. “Validado no Mac” indica a cobertura listada abaixo, não certificação de todas as combinações. Windows real, redes domésticas diferentes e playtest humano exigem acesso externo ao ambiente atual.
 
-| Critério | Implementado e exercitado | Validação completa |
+| Critério | Implementado e exercitado | Verificação neste Mac / pendência |
 |---|---|---|
-| Três classes, três espécies e controle individual | Sim | Pendente: combinações e computadores reais |
-| Habilidades das três classes e Bola de Fogo | Sim | Pendente: todas pela interface e em rede |
-| Preparação de mapa e três encontros | Sim | Pendente: sequência completa pela interface em rede |
-| Movimento e portas comuns/trancadas | Sim | Pendente: portas trancadas pela interface em rede |
-| Iniciativa, turnos e surpresa | Sim | Pendente: surpresa com convidados em rede |
-| CA, ataques, críticos e PV | Sim | Pendente: cenários completos em rede |
-| Salvamentos e dano compartilhado da Bola de Fogo | Sim | Pendente: múltiplos alvos em rede |
-| Ataques de oportunidade e reações | Sim | Pendente: todos os casos em rede |
-| Dados no host, histórico e ajustes do Mestre | Sim | Pendente: conferência completa entre jogadores |
-| Visão individual e filtragem de segredos | Sim | Pendente: revisão de segurança e redes distintas |
-| Goblins/lobos, controle manual e automático, prioridades | Sim | Pendente: todos os comportamentos em sessão |
-| Animações de espada, flecha, escudo e magia | Não: efeitos simples integrados; apenas alguns observados | Pendente |
-| Equilíbrio para um e dois jogadores | Não: números provisórios sem playtest | Pendente |
-| Builds e distribuição Windows/Mac | Não: builds publicadas, execução Windows pendente | Pendente |
+| Classes, espécies e controle individual | Sim | Guerreiro/anão, ranger/elfo e dois magos em rede; tentativa de controlar ficha alheia recusada |
+| Habilidades das três classes e Bola de Fogo | Sim | Ataque extra, Surto, Segundo Fôlego, Marca, Cura, Mísseis, Escudo e Bola de Fogo em rede |
+| Preparação de mapa e três encontros | Sim | Campanha de três grupos executada pela sessão de rede; falta percorrer todos os controles manualmente |
+| Movimento e portas | Sim | Porta comum e trancadas por Destreza e Força em rede; falha consome ação em teste determinístico |
+| Iniciativa, turnos e surpresa | Sim | Desvantagem da surpresa e turnos em rede |
+| CA, ataques, críticos e PV | Sim | Combate em rede; críticos e PV verificados com dados controlados |
+| Salvamentos e dano compartilhado | Sim | Bola de Fogo com uma rolagem e salvamentos individuais em rede |
+| Oportunidades e reações | Sim | Oportunidade, Escudo e gasto de reação verificados |
+| Dados no host, histórico e ajustes | Sim | Histórico e ajustes observados em cenários de rede; gerador seguro usado na build |
+| Visão individual e segredos | Sim | Cliente sem ficha, parede/porta, revelação e comando forjado verificados; não substitui auditoria de segurança |
+| Goblins/lobos, manual e automático, prioridades | Sim | Monstro manual e lobo automático em rede; desempates exercitados em testes de regras |
+| Efeitos de espada, flecha, escudo e magia | Sim | Os quatro estados confirmados em rede e o mesmo renderizador inspecionado na build Mac |
+| Equilíbrio para 1–2 jogadores | Parcial | 270 simulações com sementes fixas; falta playtest humano e ajuste após feedback |
+| Builds e distribuição Windows/Mac | Parcial | Ambas compiladas; prévia atualizada ainda aguarda publicação e execução no Windows |
 
-No estado acima, **11/14 critérios (79%)** estão implementados e exercitados. **0/14 (0%)** têm validação completa conforme a coluna mais exigente. Os números medem os itens desta lista, não a quantidade de linhas ou de testes. Após publicação ou testes adicionais, atualizar o checklist com evidências concretas.
+São **12/14 critérios implementados e exercitados (86%)** e **12/14 verificados neste Mac (86%)**, pela definição da tabela. A validação externa completa permanece **0/14**, pois depende dos cenários em Windows, redes distintas e participantes reais; não é uma porcentagem de linhas de código nem prova de segurança ou equilíbrio. A simulação de equilíbrio e suas limitações estão em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md).

@@ -32,7 +32,9 @@ namespace RPGzin.Online
                     {
                         File.WriteAllText(output+".code",session.Code);
                         for(int y=1;y<9;y++) session.SendDungeon("tile",x:5,y:y,choice:y==2?"ClosedDoor":"Wall");
-                        session.SendDungeon("monster",x:9,y:2,choice:"goblin",value:1); stage=1;
+                        session.SendDungeon("monster",x:9,y:2,choice:"goblin",value:1);
+                        var fixture=session.DungeonState.actors.Find(a=>a.monster);
+                        session.SendDungeon("hp",actor:fixture.id,value:-17); stage=1;
                     }
                     if(stage==1 && s.actors.FindAll(a=>!a.monster).Count==2) { session.SendDungeon("begin"); stage=2; }
                     if(stage==2 && s.tiles.Exists(t=>t.x==5 && t.y==2 && t.kind=="OpenDoor")) { session.SendDungeon("combat"); stage=3; }
