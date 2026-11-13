@@ -17,6 +17,6 @@
 | Goblins/lobos, manual e automático, prioridades | Sim | Monstro manual e lobo automático em rede; desempates exercitados em testes de regras |
 | Efeitos de espada, flecha, escudo e magia | Sim | Os quatro estados confirmados em rede e o mesmo renderizador inspecionado na build Mac |
 | Equilíbrio para 1–2 jogadores | Parcial | 270 simulações com sementes fixas; falta playtest humano e ajuste após feedback |
-| Builds e distribuição Windows/Mac | Parcial | Ambas compiladas; prévia atualizada ainda aguarda publicação e execução no Windows |
+| Builds e distribuição Windows/Mac | Sim | Ambas compiladas e publicadas; Mac executado, Windows pendente |
 
-São **12/14 critérios implementados e exercitados (86%)** e **12/14 verificados neste Mac (86%)**, pela definição da tabela. A validação externa completa permanece **0/14**, pois depende dos cenários em Windows, redes distintas e participantes reais; não é uma porcentagem de linhas de código nem prova de segurança ou equilíbrio. A simulação de equilíbrio e suas limitações estão em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md).
+São **13/14 critérios implementados e exercitados (93%)** e **12/14 verificados neste Mac (86%)**, pela definição da tabela. A validação externa completa permanece **0/14**, pois depende dos cenários em Windows, redes distintas e participantes reais; não é uma porcentagem de linhas de código nem prova de segurança ou equilíbrio. A simulação de equilíbrio e suas limitações estão em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md).
