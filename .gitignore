@@ -15,3 +15,10 @@
 *.user
 *.log
 .DS_Store
+
+# Builds e testes locais
+/Builds/
+**/bin/
+**/obj/
+
+!Tests/Rules/Rules.csproj

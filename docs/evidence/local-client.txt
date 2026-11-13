@@ -1,0 +1,1 @@
+PASS: movimento, rolagem única, dano, ajuste de PV e turno no cliente

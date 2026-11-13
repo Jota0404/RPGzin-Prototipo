@@ -1,0 +1,32 @@
+{
+    "revision": 8,
+    "x": 3,
+    "y": 4,
+    "turn": 2,
+    "steps": 2,
+    "spell": 1,
+    "combat": true,
+    "cast": false,
+    "hp": [
+        9,
+        8
+    ],
+    "targetX": 5,
+    "targetY": 3,
+    "fromX": 4,
+    "fromY": 4,
+    "dieA": 3,
+    "dieB": 1,
+    "result": "Bola de Fogo · 3 + 1 = 4 de dano\nGoblin A e Goblin B",
+    "adjustment": "Mestre · Goblin A: 8 → 9 PV",
+    "history": [
+        "Mestre abriu a sala.",
+        "Jogador entrou na sala.",
+        "Mago moveu para (5, 5).",
+        "Mestre iniciou o encontro.",
+        "Bola de Fogo · 3 + 1 = 4 de dano\nGoblin A e Goblin B",
+        "Mestre · Goblin A: 8 → 9 PV",
+        "Turno 2.",
+        "Mago moveu para (4, 5)."
+    ]
+}

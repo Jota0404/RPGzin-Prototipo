@@ -1,0 +1,47 @@
+# Verificação da prova online
+
+## Testes de regras
+
+`dotnet run --project Tests/Rules/Rules.csproj` (SDK .NET 11; Unity não depende desse SDK).
+
+O executável de testes usa o mesmo `Assets/RPGzin/Core/Encounter.cs` do jogo. Verifica permissões, movimento, alcance, custo por turno, rolagem compartilhada, prevenção de comandos repetidos e antigos, ajustes do Mestre e reinício. Dados fixos nos cenários permitem afirmar o dano esperado. Também verifica os limites do gerador em 10.000 lançamentos; isso não é prova estatística de uniformidade. A uniformidade vem de `RandomNumberGenerator.GetInt32`.
+
+## Duas instâncias no mesmo computador
+
+1. Abra duas cópias do executável da mesma versão.
+2. Na primeira, **Hospedar sala**. Na segunda, digite o código e clique em **Entrar na sala**.
+3. O primeiro convidado recebe o controle do mago. O Mestre pode passar o controle pela barra superior. O segundo convidado acompanha até receber o controle.
+4. No convidado, selecione o mago e mova para a casa (5,5), contando da esquerda para a direita e de cima para baixo, a partir de 1.
+5. No Mestre, **Iniciar encontro**. No convidado, **Bola de Fogo**, mirando a casa (6,4).
+6. Compare a posição, o turno, os dois dados e os PV. Ambos os goblins devem receber a mesma soma de 2d6. Cada dado deve ser de 1 a 6. O botão da magia fica indisponível até o próximo turno.
+7. No Mestre, acrescente 1 PV ao Goblin A. O convidado deve ver o ajuste e não pode usar os botões de PV.
+8. Passe o turno no convidado. Ambos devem exibir turno 2 e três casas de movimento. Ande uma casa; ambos devem exibir duas restantes.
+9. Abra o histórico nas duas telas e compare os eventos. Passe o controle ao outro convidado e confira que o anterior deixa de mover o mago.
+10. Feche o host. O convidado deve receber aviso de encerramento. Abra outra sala: novo código, encontro reiniciado, sem retomada.
+
+**Teste sem internet:** marque o teste no mesmo computador e use **Hospedar teste local** / **Entrar no teste local**. A conexão usa exclusivamente `127.0.0.1:7777`, sem abrir uma sala para outras redes. Esse teste valida Netcode e os comandos, mas não valida Relay.
+
+## Teste entre casas (pendente até execução em redes distintas)
+
+Mestre no Mac ou Windows, convidado em Windows x64, com o ZIP totalmente extraído. Execute os passos acima por Relay. Repita com dois convidados. Registre versão, sistemas, redes, horário, resultados e erros. Não publique códigos de salas ainda abertas. Não é necessário redirecionar portas.
+
+Verifique também: código inexistente, terceira conexão recusada, entrada depois de uma magia (estado atual sem repetir dano), saída do controlador e controle reassumido pelo Mestre, tentativa de lançar fora de alcance, dois cliques rápidos, duas horas de sessão e minimização de uma das janelas. A atualização deve continuar com a janela sem foco.
+
+## Integração automatizada
+
+O modo optativo `-rpgProbe host <prefixo-de-saída> LOCAL` inicia um host de teste. `-rpgProbe client <prefixo-de-saída> LOCAL` inicia o cliente. Para Relay, substitua `LOCAL` por `RELAY` no host e pelo código gerado em `<prefixo>.code` no cliente. O modo usa os mesmos comandos e permissões do menu, sem acesso especial no protocolo. Gera `.state`, `.pass` ou `.fail`. O cenário cobre movimento do convidado, início pelo Mestre, magia, dano compartilhado, ajuste de PV, avanço de turno e outro movimento. Compare os dois arquivos `.state` finais. Encerre os processos após o teste.
+
+## Limites desta prova
+
+Um mago compartilhado, dois goblins imóveis, regras numéricas provisórias da demo. Todo o encontro é público neste marco; ainda não há dados secretos ou visão individual. O segundo marco precisa produzir estados filtrados por jogador no host antes de adicionar segredos. Não há salvamento, migração de host nem retomada. O host pode controlar o mago a qualquer momento como Mestre. O protocolo possui versão fixa e rejeita builds incompatíveis.
+
+## Execuções registradas em 13/11/2026
+
+- 19 verificações das regras aprovadas com .NET 11.
+- Unity 6000.3.28f1 compilou a camada de regras e a rede para Mono.
+- Dois executáveis Mac, conexão 127.0.0.1: cenário de integração aprovado nos dois processos.
+- Dois executáveis Mac, Relay real com DTLS e autenticação anônima distinta: cenário aprovado. Estados finais comparados e idênticos (`evidence/relay-host.json` e `evidence/relay-client.json`): revisão 8, dados 3 e 1, PV 9 e 8 após ajuste do Mestre, turno 2, posição (4,5) em coordenadas da interface, duas casas restantes.
+- Módulo Windows Mono oficial instalado. O Hub o extraiu em `6000.3.28f1/PlaybackEngines`; foi necessário copiá-lo para `Unity.app/Contents/PlaybackEngines` e reiniciar o editor. A build seguinte gerou `RPGzin.exe`, `UnityPlayer.dll`, `MonoBleedingEdge` e `RPGzin_Data`.
+- Testes em Windows, redes distintas, latência/perda simulada e duas horas de sessão: **não executados neste ambiente**.
+
+- Build final: host Mac aberto pelo menu **Hospedar sala** e dois convidados simultâneos pelo Relay. Estados dos dois convidados idênticos: revisão 9, dados 2 e 5, PV 6 e 5 após ajuste, turno 2. Evidências `evidence/two-guests-controller.json` e `evidence/two-guests-observer.json`. Saída pelo botão **Sair da mesa** voltou ao menu sem erro. Teste manual local também confirmou movimento, início e magia (1+4, ambos com 7 PV).
