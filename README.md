@@ -12,13 +12,40 @@ Tabuleiro virtual de RPG para jogar com amigos. O Mestre conduz o encontro e pod
 - Barras de vida e botões para o Mestre ajustar os pontos de vida. A interface mostra a última rolagem e o ajuste mais recente.
 - Testado no Unity com os dois goblins atingidos pela mesma rolagem e ajuste de vida de um deles.
 
-## Como testar
+## Como testar a demo no Unity
 
 1. Abra a pasta `RPGzin-Prototipo` pelo Unity Hub com o Unity 6.3 LTS (`6000.3.28f1`).
 2. Abra `Assets/Scenes/SampleScene.unity`, aperte **Play** e use a aba **Game**.
 3. Selecione o mago, aproxime-o dos goblins e clique em **Iniciar encontro**.
 4. Escolha **Bola de Fogo**. Passe o cursor por uma casa azul próxima aos goblins até ver os dois destacados. Clique para lançar e confira a rolagem e as barras de vida.
 5. Ajuste a vida com **−** ou **+** e use **Reiniciar demo** para repetir.
+
+## Baixar e jogar no Windows
+
+**Disponibilidade atual.** A demo roda no Unity. O pacote jogável para Windows e a conexão por código ainda estão planejados. Os passos abaixo valem quando o pacote for publicado.
+
+1. No computador Windows, abra a [página de Releases do RPGzin](https://github.com/Jota0404/RPGzin-Prototipo/releases).
+2. Entre no GitHub com uma conta que tenha acesso ao repositório privado. Se aparecer **404**, confira se entrou com a conta certa. Um amigo precisa aceitar o convite para o repositório antes de baixar por esse link.
+3. Abra a release de teste indicada pelo Mestre. Expanda **Assets** e baixe o arquivo do jogo para Windows, previsto como `RPGzin-Windows.zip`. Os arquivos **Source code** contêm o projeto para desenvolvimento. Se só eles aparecerem, o pacote jogável ainda não está disponível naquela release.
+4. No Explorador de Arquivos, abra **Downloads**, clique com o botão direito no ZIP e escolha **Extrair Tudo**. Escolha uma pasta, como `Documentos/RPGzin`, e clique em **Extrair**.
+5. Abra a pasta extraída e dê dois cliques em `RPGzin.exe`. Mantenha o executável e as pastas que vieram com ele juntos. A versão jogável dispensa Unity e VS Code.
+
+### Testar sozinho no Windows
+
+1. Abra `RPGzin.exe` e escolha **Jogar localmente** no menu planejado.
+2. Use os controles do Mestre para iniciar o encontro, mover a peça, lançar Bola de Fogo e conferir a rolagem e os pontos de vida.
+3. Para testar os dois papéis no mesmo Windows quando o modo online estiver disponível, abra duas instâncias do jogo. Hospede em uma e entre com o código na outra. Esse teste confere os dois papéis. Para validar redes diferentes, repita com outro computador fora da sua rede.
+
+### Conectar pela internet · fluxo previsto
+
+1. O Mestre e os jogadores abrem a **mesma versão do jogo**. O Mestre pode hospedar no Windows ou no Mac. Para hospedar no Mac, use o editor Unity ou uma versão para macOS que tenha a mesma implementação de rede.
+2. O Mestre escolhe **Hospedar sala** e compartilha o código exibido com até dois jogadores. Mantenha a janela do Mestre aberta durante a partida.
+3. Cada jogador escolhe **Entrar na sala**, digita o código atual e aguarda a confirmação. O código identifica a sala do jogo. A conta do GitHub serve para baixar o pacote.
+4. O serviço de conexão planejado, **Unity Relay**, encaminha os dados entre os computadores pela internet. Com esse fluxo, os participantes precisam de internet e podem jogar de casas diferentes sem configurar o roteador.
+5. O computador do Mestre valida as ações, gera os resultados dos dados e envia as atualizações. Para conferir a sincronização, movam uma peça e lancem Bola de Fogo. Comparem a posição, o turno, a rolagem e os PV nas duas telas.
+6. Se alguém não conseguir entrar, confira primeiro a versão do jogo, o código e se a sala continua aberta. Se o Mestre fechar a sala, será preciso hospedar outra e usar o novo código. O primeiro teste está planejado sem retomada da partida anterior.
+
+[Como os códigos de entrada funcionam no Unity Relay](https://docs.unity.com/en-us/mps-sdk/advanced-config/connection-flow)
 
 ## MVP 2D · primeiro teste
 
