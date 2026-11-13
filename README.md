@@ -20,23 +20,17 @@ Tabuleiro virtual de RPG para jogar com amigos. O Mestre conduz o encontro e pod
 4. Escolha **Bola de Fogo**. Passe o cursor por uma casa azul próxima aos goblins até ver os dois destacados. Clique para lançar e confira a rolagem e as barras de vida.
 5. Ajuste a vida com **−** ou **+** e use **Reiniciar demo** para repetir.
 
-## MVP 2D · escopo proposto
+## MVP 2D · primeiro teste
 
-A primeira versão será uma mesa virtual 2D para jogar uma dungeon curta com amigos. O M1 do documento de design começa aqui com um Mestre e um jogador online, sincronização do encontro e salvamento simples.
+Dungeon curta com até três encontros. O Mestre joga no Mac e recebe um ou dois jogadores no Windows, de casas diferentes. O primeiro marco é testar o encontro existente entre dois computadores, com posição, turno, rolagem e PV sincronizados. O salvamento fica para depois desse primeiro teste.
 
-- [ ] Sala online. O Mestre hospeda, valida ações e sincroniza posições, turnos, rolagens e pontos de vida. Salvar e reabrir o encontro.
-- [ ] Personagens. Guerreiro, mago e arqueiro, combináveis com humano, elfo e anão. Cores de cabelo, roupa e pele são opcionais.
-- [ ] Combate. Movimento por casas, iniciativa, turnos, CA, ataques, dano e PV. Fechar o tratamento de surpresa e ataques de oportunidade com o grupo.
-- [ ] Mestre. Criar salas com paredes e portas, posicionar monstros e controlar o encontro. Goblins e lobos têm ações próprias. O Mestre pode agir manualmente ou delegar as ações.
-- [ ] Visão. Alcance por personagem, com elfos e anões enxergando mais longe. Paredes e portas fechadas bloqueiam a linha de visão. Definir como a visão se compartilha e o que fica registrado no mapa.
-- [ ] Apresentação. Animações simples de espada, flecha, escudo e magia, com efeitos sonoros conforme a disponibilidade de assets.
-
-## Decisões em aberto
-
-- Quantos jogadores na primeira sessão e como entram na sala.
-- Base de regras SRD 5.1 ou SRD 5.2.1, nível inicial e se arqueiro é uma classe própria ou um estilo de guerreiro.
-- Visão individual ou compartilhada, mapa já explorado e ordem de prioridades dos monstros automáticos.
-- Ferramentas necessárias ao Mestre durante a sessão e critérios de retomada.
+- [ ] **Sessão online.** O Mestre hospeda, valida as ações e distribui os resultados. Testar a entrada pela internet com um jogador antes de incluir o segundo.
+- [ ] **Personagens.** Fichas prontas de guerreiro, mago e ranger com arco, combináveis com humano, elfo e anão. Cada personagem tem duas ou três opções de habilidades. O mago começa com Bola de Fogo. Cores de cabelo, roupa e pele ficam para depois do primeiro teste.
+- [ ] **Combate.** Subconjunto de D&D 2024, com SRD 5.2.1 como referência. Movimento por casas, iniciativa, turnos, CA, ataques, críticos, testes de resistência, surpresa, ataques de oportunidade e PV. Registrar os dados individuais, modificadores e total da rolagem.
+- [ ] **Dungeon.** O Mestre prepara paredes, portas e monstros antes da sessão. Os jogadores podem abrir portas comuns e, diante de uma porta trancada, tentar destrancar com Destreza ou arrombar com Força. A porta continua fechada se o teste falhar. A edição do mapa e os reforços durante a sessão ficam para uma etapa posterior.
+- [ ] **Visão.** Cada jogador vê a partir do próprio personagem. Elfos e anões enxergam mais longe. Paredes e portas fechadas bloqueiam a visão. Abrir uma porta atualiza a linha de visão. O Mestre enxerga o mapa inteiro.
+- [ ] **Monstros.** Goblins e lobos têm ações próprias. O Mestre pode controlá-los ou delegar as ações por monstro. No automático, considerar alvos alcançáveis e evitar ataques de oportunidade quando houver alternativa. Entre opções equivalentes, priorizar menor PV atual e, em caso de empate, o maior número de aliados do monstro adjacentes ao alvo.
+- [ ] **Apresentação.** Animações simples de espada, flecha, escudo e magia, com sons conforme os recursos disponíveis.
 
 ## Como manter este registro
 
