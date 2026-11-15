@@ -7,46 +7,71 @@ namespace RPGzin.Core
     {
         public int id, x, y, hp, maxHp, armor, dex, strength, initiative, movement, attacks, fireballs=2, healing=3, surge=1, marks=2, markTarget, shieldSlots=4, cureSlots=4, encounter=1;
         public ulong owner;
-        public string name, kind, species;
+        public string name, kind, species, health;
         public bool monster, automatic, surprised, reaction=true, action, bonus, shieldReady, shieldActive, disengaged, prone, attackCommitted;
     }
     [Serializable] public sealed class DungeonTile { public int x,y; public string kind; }
+    [Serializable] public sealed class DungeonDamage { public int x,y,amount; }
     [Serializable] public sealed class DungeonState
     {
         public int revision, round, turnId, animation, fromX, fromY, toX, toY, encounters;
+        public int width=12, height=10; public bool editorSession;
+        public List<DungeonTile> spawns=new List<DungeonTile>();
         public string phase="preparação", effect="";
         public List<DungeonTile> tiles=new List<DungeonTile>();
         public List<DungeonActor> actors=new List<DungeonActor>();
         public List<string> history=new List<string>();
+        public List<DungeonDamage> damageEvents=new List<DungeonDamage>();
     }
     [Serializable] public sealed class DungeonCommand
     {
-        public int sequence, revision, actor, x, y, target, value;
+        public int sequence, revision, actor, x, y, target, value, endX, endY, stroke;
         public string action, choice, species;
     }
     public sealed class DungeonGame
     {
         public const int Width=12, Height=10;
-        readonly DungeonMap map=new DungeonMap(Width,Height);
+        readonly DungeonMap map;
+        readonly bool editorSession;
+        readonly List<DungeonTile> spawns=new List<DungeonTile>();
         readonly List<DungeonActor> actors=new List<DungeonActor>();
         readonly List<string> history=new List<string>();
         readonly Dictionary<ulong,List<string>> playerHistory=new Dictionary<ulong,List<string>>();
         readonly HashSet<ulong> animationViewers=new HashSet<ulong>();
+        readonly List<(DungeonDamage damage,HashSet<ulong> viewers)> damageEvents=new List<(DungeonDamage,HashSet<ulong>)>();
         readonly Dictionary<ulong,int> sequences=new Dictionary<ulong,int>();
         readonly IDice dice;
+        sealed class EditSnapshot { public Terrain[,] tiles; public List<DungeonActor> monsters; public List<DungeonTile> spawns; }
+        readonly List<EditSnapshot> edits=new List<EditSnapshot>();
+        int lastStroke;
+        void SaveEdit(int stroke=0)
+        {
+            if(stroke>0 && stroke==lastStroke) return;
+            lastStroke=stroke;
+            var snapshot=new EditSnapshot {tiles=new Terrain[map.Width,map.Height], monsters=new List<DungeonActor>(), spawns=new List<DungeonTile>()};
+            for(int y=0;y<map.Height;y++) for(int x=0;x<map.Width;x++) snapshot.tiles[x,y]=map.Get(x,y);
+            foreach(var a in actors) if(a.monster) snapshot.monsters.Add(Copy(a));
+            foreach(var p in spawns) snapshot.spawns.Add(new DungeonTile{x=p.x,y=p.y});
+            edits.Add(snapshot); if(edits.Count>50) edits.RemoveAt(0);
+        }
+        static bool IsDoor(Terrain t) => t==Terrain.ClosedDoor || t==Terrain.LockedDoor || t==Terrain.OpenDoor;
+        bool IsSpawn(int x,int y) => spawns.Exists(p=>p.x==x && p.y==y);
         int revision, nextId=1, round, turnId, animation, fromX, fromY, toX, toY, encounters;
         string phase="preparação", effect="";
         public int Revision => revision;
-        public DungeonGame(IDice dice=null)
+        public DungeonGame(IDice dice=null,bool editorSession=false)
         {
-            this.dice=dice??new SecureDice();
-            for(int y=0;y<Height;y++) for(int x=0;x<Width;x++) if(x==0 || y==0 || x==Width-1 || y==Height-1) map.Set(x,y,Terrain.Wall);
+            this.dice=dice??new SecureDice(); this.editorSession=editorSession;
+            map=new DungeonMap(editorSession?32:Width,editorSession?24:Height);
+            for(int y=0;y<map.Height;y++) for(int x=0;x<map.Width;x++)
+                if(editorSession) map.Set(x,y,Terrain.Empty);
+                else if(x==0 || y==0 || x==map.Width-1 || y==map.Height-1) map.Set(x,y,Terrain.Wall);
         }
         DungeonActor Find(int id) => actors.Find(a=>a.id==id);
         bool Open(int x,int y) => map.Inside(x,y) && (map.Get(x,y)==Terrain.Floor || map.Get(x,y)==Terrain.OpenDoor);
         bool Occupied(int x,int y) => actors.Exists(a=>a.hp>0 && a.x==x && a.y==y);
         static int Distance(int x,int y,int xx,int yy) => Math.Max(Math.Abs(x-xx),Math.Abs(y-yy));
-        void Log(string s) { history.Add(s); if(history.Count>60) history.RemoveAt(0); }
+        void Log(string s) { if(phase=="preparação") return; history.Add(s); if(history.Count>60) history.RemoveAt(0); }
         void LogVisible(string text,params DungeonActor[] involved)
         {
             Log(text); UpdateVision();
@@ -67,7 +92,7 @@ namespace RPGzin.Core
         bool Reject(out string error,string message="Ação indisponível.") { error=message; return false; }
         void Animate(string kind,int x,int y,int xx,int yy)
         {
-            effect=kind; fromX=x; fromY=y; toX=xx; toY=yy; animation++; animationViewers.Clear(); UpdateVision();
+            effect=kind; fromX=x; fromY=y; toX=xx; toY=yy; animation++; animationViewers.Clear(); damageEvents.Clear(); UpdateVision();
             foreach(var viewer in actors)
             {
                 if(viewer.monster || viewer.hp<=0) continue;
@@ -83,25 +108,31 @@ namespace RPGzin.Core
         public DungeonState View(ulong viewer,bool master)
         {
             UpdateVision(); var visibility=map.ViewFor(viewer,master);
-            var state=new DungeonState{revision=revision,phase=phase,round=round,turnId=turnId,encounters=encounters};
+            var state=new DungeonState{revision=revision,phase=phase,round=round,turnId=turnId,encounters=encounters,width=map.Width,height=map.Height,editorSession=editorSession};
+            if(master) foreach(var p in spawns) state.spawns.Add(new DungeonTile{x=p.x,y=p.y});
+            if(editorSession && phase=="preparação" && !master) {
+                foreach(var own in actors) if(!own.monster && own.owner==viewer) { var draft=Copy(own); draft.x=draft.y=-1; state.actors.Add(draft); }
+                return state;
+            }
             foreach(var c in visibility.cells) state.tiles.Add(new DungeonTile{x=c.x,y=c.y,kind=c.terrain});
             foreach(var a in actors)
             {
                 if(!master && !(a.owner==viewer && !a.monster) && !visibility.cells.Exists(c=>c.x==a.x && c.y==a.y)) continue;
                 // Enemy statistics and ownership remain on the host.
                 if(master || (!a.monster && a.owner==viewer)) state.actors.Add(Copy(a));
-                else state.actors.Add(new DungeonActor{id=a.id,x=a.x,y=a.y,name=a.name,kind=a.kind,monster=a.monster,hp=a.hp>0?1:0});
+                else state.actors.Add(new DungeonActor{id=a.id,x=a.x,y=a.y,name=a.name,kind=a.kind,species=a.species,monster=a.monster,hp=a.hp>0?1:0,health=a.monster?HealthLabel(a):null});
             }
-            if(master) { state.history.AddRange(history); state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
+            if(master) { foreach(var e in damageEvents) state.damageEvents.Add(e.damage); state.history.AddRange(history); state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
             else
             {
                 if(playerHistory.TryGetValue(viewer,out var log)) state.history.AddRange(log);
                 if(animationViewers.Contains(viewer) && visibility.cells.Exists(c=>c.x==fromX && c.y==fromY) && visibility.cells.Exists(c=>c.x==toX && c.y==toY))
-                { state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
+                { state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; foreach(var e in damageEvents) if(e.viewers.Contains(viewer) && visibility.cells.Exists(c=>c.x==e.damage.x && c.y==e.damage.y)) state.damageEvents.Add(e.damage); }
                 if(!state.actors.Exists(a=>a.id==turnId)) state.turnId=0;
             }
             return state;
         }
+        static string HealthLabel(DungeonActor a) => a.hp<=0?"caído":a.hp*3<=a.maxHp?"muito ferido":a.hp*3<=a.maxHp*2?"ferido":"saudável";
         static DungeonActor Copy(DungeonActor a) => new DungeonActor{id=a.id,x=a.x,y=a.y,hp=a.hp,maxHp=a.maxHp,armor=a.armor,dex=a.dex,strength=a.strength,initiative=a.initiative,movement=a.movement,attacks=a.attacks,fireballs=a.fireballs,healing=a.healing,surge=a.surge,marks=a.marks,markTarget=a.markTarget,shieldSlots=a.shieldSlots,cureSlots=a.cureSlots,encounter=a.encounter,shieldReady=a.shieldReady,attackCommitted=a.attackCommitted,shieldActive=a.shieldActive,disengaged=a.disengaged,prone=a.prone,owner=a.owner,name=a.name,kind=a.kind,species=a.species,monster=a.monster,automatic=a.automatic,surprised=a.surprised,reaction=a.reaction,action=a.action,bonus=a.bonus};
         public bool Apply(ulong sender,bool master,DungeonCommand c,out string error)
         {
@@ -112,29 +143,76 @@ namespace RPGzin.Core
             if(c.revision!=revision) return Reject(out error,"A mesa mudou; tente novamente.");
             var a=Find(c.actor);
             bool preparation=phase=="preparação", combat=phase=="combate";
+            if(editorSession && preparation && !master && c.action!="hero") return Reject(out error,"Aguarde no lobby até o Mestre iniciar a aventura.");
             switch(c.action)
             {
                 case "tile":
-                    if(!master || !preparation || !map.Inside(c.x,c.y) || Occupied(c.x,c.y) || !Enum.TryParse(c.choice,out Terrain t)) return Reject(out error);
-                    map.Set(c.x,c.y,t); Log($"Mestre preparou {TerrainLabel(t)} em {c.x+1},{c.y+1}."); break;
+                    if(!master || !preparation || !map.Inside(c.x,c.y) || Occupied(c.x,c.y) || !Enum.TryParse(c.choice,out Terrain t) || !Enum.IsDefined(typeof(Terrain),t)) return Reject(out error);
+                    if(IsSpawn(c.x,c.y) && t!=Terrain.Floor) return Reject(out error,"Mova ou apague a entrada antes de alterar o piso.");
+                    if(editorSession && IsDoor(t) && map.Get(c.x,c.y)!=Terrain.Wall && !IsDoor(map.Get(c.x,c.y))) return Reject(out error,"Coloque a porta sobre uma parede existente.");
+                    if(map.Get(c.x,c.y)==t) return Reject(out error,"Essa casa já tem esse terreno.");
+                    SaveEdit(c.stroke); map.Set(c.x,c.y,t); break;
+                case "floorarea":
+                    if(!master || !preparation || !map.Inside(c.x,c.y) || !map.Inside(c.endX,c.endY)) return Reject(out error);
+                    int left=Math.Min(c.x,c.endX), right=Math.Max(c.x,c.endX), top=Math.Min(c.y,c.endY), bottom=Math.Max(c.y,c.endY);
+                    SaveEdit();
+                    for(int yy=top;yy<=bottom;yy++) for(int xx=left;xx<=right;xx++)
+                        if(map.Get(xx,yy)==Terrain.Empty) map.Set(xx,yy,Terrain.Floor);
+                    break;
+                case "erase":
+                    if(!master || !preparation || !map.Inside(c.x,c.y)) return Reject(out error);
+                    var erased=actors.Find(z=>z.x==c.x && z.y==c.y);
+                    if(erased!=null && !erased.monster) return Reject(out error,"Não é possível apagar a ficha de um jogador.");
+                    SaveEdit(c.stroke);
+                    if(erased!=null) actors.Remove(erased);
+                    else if(IsSpawn(c.x,c.y)) spawns.RemoveAll(p=>p.x==c.x && p.y==c.y);
+                    else if(IsDoor(map.Get(c.x,c.y))) map.Set(c.x,c.y,Terrain.Wall);
+                    else if(map.Get(c.x,c.y)==Terrain.Wall) map.Set(c.x,c.y,Terrain.Floor);
+                    else map.Set(c.x,c.y,Terrain.Empty);
+                    break;
+                case "spawn":
+                    if(!master || !preparation || c.value<0 || c.value>1 || !Open(c.x,c.y) || Occupied(c.x,c.y)) return Reject(out error,"Escolha um piso livre para a entrada.");
+                    if(spawns.Exists(p=>p.x==c.x && p.y==c.y)) return Reject(out error,"As entradas devem ocupar casas diferentes.");
+                    if(c.value>spawns.Count) return Reject(out error,"Defina a entrada 1 primeiro.");
+                    SaveEdit(); var spawn=new DungeonTile{x=c.x,y=c.y};
+                    if(c.value==spawns.Count) spawns.Add(spawn); else spawns[c.value]=spawn;
+                    break;
+                case "undo":
+                    if(!master || !preparation || edits.Count==0) return Reject(out error,"Nada para desfazer.");
+                    var edit=edits[edits.Count-1];
+                    foreach(var player in actors) if(!player.monster && map.Inside(player.x,player.y) && (edit.tiles[player.x,player.y]!=Terrain.Floor || edit.monsters.Exists(m=>m.x==player.x && m.y==player.y))) return Reject(out error,"Essa alteração afetaria um jogador.");
+                    edits.RemoveAt(edits.Count-1); lastStroke=0;
+                    for(int yy=0;yy<map.Height;yy++) for(int xx=0;xx<map.Width;xx++) map.Set(xx,yy,edit.tiles[xx,yy]);
+                    actors.RemoveAll(z=>z.monster); actors.AddRange(edit.monsters); spawns.Clear(); spawns.AddRange(edit.spawns); break;
                 case "hero":
                     if(!preparation || (c.choice!="guerreiro" && c.choice!="mago" && c.choice!="ranger") || (c.species!="humano" && c.species!="elfo" && c.species!="anão") || actors.Exists(z=>!z.monster && z.owner==sender) || actors.FindAll(z=>!z.monster).Count>=2) return Reject(out error);
+                    if(editorSession && master) return Reject(out error,"Crie a ficha na visão de jogador.");
                     int hx=c.x, hy=c.y;
-                    if(!master)
+                    if(editorSession) { hx=hy=-1; }
+                    else if(!master)
                     {
                         hx=-1; hy=-1;
                         for(int yy=1;yy<=3 && hx<0;yy++) for(int xx=1;xx<=3;xx++) if(Open(xx,yy) && !Occupied(xx,yy)) { hx=xx; hy=yy; break; }
                     }
-                    if(!Open(hx,hy) || Occupied(hx,hy)) return Reject(out error,"Sem espaço de entrada livre; o Mestre deve liberar uma casa no canto superior esquerdo.");
+                    if(!editorSession && (!Open(hx,hy) || Occupied(hx,hy))) return Reject(out error,"Sem espaço de entrada livre; o Mestre deve liberar uma casa no canto superior esquerdo.");
                     a=new DungeonActor{id=nextId++,x=hx,y=hy,owner=sender,name=c.choice+" "+c.species,kind=c.choice,species=c.species,maxHp=c.choice=="mago"?32:44,armor=c.choice=="guerreiro"?19:c.choice=="mago"?12:15,dex=c.choice=="guerreiro"?1:c.choice=="mago"?2:3,strength=c.choice=="guerreiro"?3:c.choice=="ranger"?0:-1};
                     if(c.species=="anão") a.maxHp+=5; a.hp=a.maxHp; actors.Add(a); Log(a.name+" chegou."); break;
                 case "monster":
-                    if(!master || !preparation || (c.choice!="goblin" && c.choice!="lobo") || !Open(c.x,c.y) || Occupied(c.x,c.y)) return Reject(out error);
+                    if(!master || !preparation || (c.choice!="goblin" && c.choice!="lobo") || !Open(c.x,c.y) || Occupied(c.x,c.y) || IsSpawn(c.x,c.y)) return Reject(out error);
+                    SaveEdit();
                     a=new DungeonActor{id=nextId++,x=c.x,y=c.y,name=c.choice+" "+nextId,kind=c.choice,monster=true,automatic=true,encounter=Math.Max(1,Math.Min(3,c.value)),maxHp=c.choice=="goblin"?18:20,armor=c.choice=="goblin"?13:12,dex=2,strength=1}; a.hp=a.maxHp; actors.Add(a); Log("Mestre preparou "+a.name+"."); break;
-                case "remove": if(!master || !preparation || a==null) return Reject(out error); actors.Remove(a); Log("Mestre removeu "+a.name+"."); break;
+                case "remove": if(!master || !preparation || a==null) return Reject(out error); SaveEdit(); actors.Remove(a); Log("Mestre removeu "+a.name+"."); break;
                 case "auto": if(!master || a==null || !a.monster) return Reject(out error); a.automatic=!a.automatic; Log(a.name+(a.automatic?" automático.":" manual.")); break;
                 case "surprise": if(!master || !preparation || a==null) return Reject(out error); a.surprised=!a.surprised; Log("Mestre ajustou surpresa de "+a.name+"."); break;
-                case "begin": if(!master || !preparation || !actors.Exists(z=>!z.monster)) return Reject(out error); phase="exploração"; Log("Mestre iniciou a aventura."); break;
+                case "begin":
+                    if(!master || !preparation || !actors.Exists(z=>!z.monster)) return Reject(out error,"Aguarde pelo menos um jogador escolher sua ficha no lobby.");
+                    if(editorSession) {
+                        var heroes=actors.FindAll(z=>!z.monster);
+                        if(spawns.Count<heroes.Count) return Reject(out error,"Defina uma entrada livre para cada jogador.");
+                        for(int i=0;i<heroes.Count;i++) if(!Open(spawns[i].x,spawns[i].y) || Occupied(spawns[i].x,spawns[i].y)) return Reject(out error,"A entrada precisa estar livre.");
+                        for(int i=0;i<heroes.Count;i++) { heroes[i].x=spawns[i].x; heroes[i].y=spawns[i].y; }
+                    }
+                    history.Clear(); playerHistory.Clear(); edits.Clear(); phase="exploração"; Log("Mestre iniciou a aventura."); break;
                 case "combat":
                     if(!master || combat || preparation || encounters>=3) return Reject(out error);
                     while(encounters<3 && !actors.Exists(z=>z.monster && z.hp>0 && z.encounter==encounters+1)) { encounters++; Log("Encontro "+encounters+" já está vazio."); }
@@ -145,13 +223,27 @@ namespace RPGzin.Core
                 case "endcombat": if(!master || !combat) return Reject(out error); phase="exploração"; turnId=0; Log("Mestre encerrou combate."); break;
                 case "hp":
                     if(!master || a==null || c.value==0 || Math.Abs(c.value)>100) return Reject(out error);
-                    int before=a.hp; a.hp=Math.Max(0,Math.Min(a.maxHp,a.hp+c.value)); LogVisible($"Mestre ajustou PV de {a.name}: {before} → {a.hp}.",a); break;
+                    int before=a.hp; a.hp=Math.Max(0,Math.Min(a.maxHp,a.hp+c.value)); if(a.monster) Log($"Mestre ajustou PV de {a.name}: {before} → {a.hp}."); else LogVisible($"Mestre ajustou PV de {a.name}: {before} → {a.hp}.",a); break;
                 case "move":
                     if(!CanAct(sender,master,a,combat) || !Open(c.x,c.y) || Occupied(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)!=1 || (combat && a.movement<1)) return Reject(out error);
                     if(c.x!=a.x && c.y!=a.y && (!Open(c.x,a.y) || !Open(a.x,c.y))) return Reject(out error);
                     int cost=a.prone?2:1; if(combat && a.movement<cost) return Reject(out error);
                     if(combat) { Opportunity(a,c.x,c.y); a.movement-=cost; }
                     if(a.hp>0) { a.x=c.x; a.y=c.y; } Log(a.name+" moveu."); break;
+                case "path":
+                    if(!CanAct(sender,master,a,combat) || string.IsNullOrEmpty(c.choice) || c.choice.Length>100) return Reject(out error);
+                    var pathParts=c.choice.Split(';'); int stepCost=a.prone?2:1;
+                    if(pathParts.Length<1 || pathParts.Length>6 || (combat && pathParts.Length*stepCost>a.movement)) return Reject(out error);
+                    var route=new List<(int x,int y)>(); int px=a.x,py=a.y; UpdateVision(); var known=master?null:map.ViewFor(sender,false);
+                    foreach(string part in pathParts) {
+                        var xy=part.Split(',');
+                        if(xy.Length!=2 || !int.TryParse(xy[0],out int nx) || !int.TryParse(xy[1],out int ny) || !Open(nx,ny) || Distance(px,py,nx,ny)!=1 || actors.Exists(z=>z.id!=a.id && z.hp>0 && z.x==nx && z.y==ny) || (!master && !known.cells.Exists(z=>z.x==nx && z.y==ny))) return Reject(out error);
+                        if(nx!=px && ny!=py && ((!master && (!known.cells.Exists(z=>z.x==nx && z.y==py) || !known.cells.Exists(z=>z.x==px && z.y==ny))) || !Open(nx,py) || !Open(px,ny))) return Reject(out error);
+                        route.Add((nx,ny)); px=nx; py=ny;
+                    }
+                    if(px!=c.x || py!=c.y) return Reject(out error);
+                    foreach(var step in route) { if(combat) { Opportunity(a,step.x,step.y); a.movement-=stepCost; } if(a.hp<=0) break; a.x=step.x; a.y=step.y; }
+                    Log(a.name+" moveu."); break;
                 case "door":
                     if(!CanAct(sender,master,a,combat) || Distance(a.x,a.y,c.x,c.y)!=1 || !map.Inside(c.x,c.y)) return Reject(out error);
                     var door=map.Get(c.x,c.y);
@@ -168,12 +260,12 @@ namespace RPGzin.Core
                     a.attackCommitted=true; Strike(a,target); a.attacks--; if(a.attacks==0) a.action=false; break;
                 case "fireball":
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.attackCommitted || a.fireballs<1 || !map.Inside(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)>30 || !CanSeeCell(a,c.x,c.y)) return Reject(out error);
-                    var damage=CombatMath.Roll(dice,8,6); a.fireballs--; a.action=false; a.attacks=0; Animate("magia",a.x,a.y,c.x,c.y); LogVisible(a.name+" Bola de Fogo: "+damage,a);
+                    var damage=CombatMath.Roll(dice,8,6); a.fireballs--; a.action=false; a.attacks=0; Animate("fogo",a.x,a.y,c.x,c.y); LogVisible(a.name+" Bola de Fogo: "+damage,a);
                     foreach(var victim in actors) if(victim.hp>0 && (c.x-victim.x)*(c.x-victim.x)+(c.y-victim.y)*(c.y-victim.y)<=16 && map.HasLineOfSight(c.x,c.y,victim.x,victim.y)) { var save=CombatMath.Save(dice,victim.dex,14,damage.total); Damage(victim,save.damage); LogVisible(victim.name+" resistência "+save.roll+", dano "+save.damage+".",a,victim); } break;
                 case "missiles":
                     var missileTarget=Find(c.target);
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.attackCommitted || a.shieldSlots<1 || missileTarget==null || missileTarget.hp<=0 || missileTarget.monster==a.monster || !CanSee(a,missileTarget) || Distance(a.x,a.y,missileTarget.x,missileTarget.y)>12) return Reject(out error);
-                    var missiles=CombatMath.Roll(dice,3,4,3); a.shieldSlots--; a.action=false; a.attacks=0; Damage(missileTarget,missiles.total); Animate("magia",a.x,a.y,missileTarget.x,missileTarget.y); LogVisible(a.name+" Mísseis Mágicos: "+missiles,a,missileTarget); break;
+                    var missiles=CombatMath.Roll(dice,3,4,3); a.shieldSlots--; a.action=false; a.attacks=0; Animate("misseis",a.x,a.y,missileTarget.x,missileTarget.y); Damage(missileTarget,missiles.total); LogVisible(a.name+" Mísseis Mágicos: "+missiles,a,missileTarget); break;
                 case "shield":
                     if(a==null || a.hp<=0 || a.kind!="mago" || (!master && a.owner!=sender)) return Reject(out error);
                     a.shieldReady=!a.shieldReady; LogVisible(a.name+(a.shieldReady?" prepara Escudo.":" deixa de preparar Escudo."),a); break;
@@ -187,7 +279,7 @@ namespace RPGzin.Core
                 case "cure":
                     var patient=Find(c.target);
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="ranger" || !a.action || a.attackCommitted || a.cureSlots<=0 || patient==null || patient.monster || patient.hp>=patient.maxHp || Distance(a.x,a.y,patient.x,patient.y)>1 || !CanSee(a,patient)) return Reject(out error);
-                    var cure=CombatMath.Roll(dice,2,8,3); a.cureSlots--; a.action=false; a.attacks=0; patient.hp=Math.Min(patient.maxHp,patient.hp+cure.total); Animate("magia",a.x,a.y,patient.x,patient.y); LogVisible(a.name+" cura "+patient.name+": "+cure,a,patient); break;
+                    var cure=CombatMath.Roll(dice,2,8,3); a.cureSlots--; a.action=false; a.attacks=0; patient.hp=Math.Min(patient.maxHp,patient.hp+cure.total); Animate("cura",a.x,a.y,patient.x,patient.y); LogVisible(a.name+" cura "+patient.name+": "+cure,a,patient); break;
                 case "disengage":
                     if(!CanAct(sender,master,a,true) || !combat || !a.action || a.attackCommitted) return Reject(out error);
                     a.action=false; a.attacks=0; a.disengaged=true; LogVisible(a.name+" desengaja.",a); break;
@@ -196,15 +288,15 @@ namespace RPGzin.Core
                     a.prone=false; if(combat) a.movement-=3; LogVisible(a.name+" levantou.",a); break;
                 case "heal":
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="guerreiro" || !a.bonus || a.healing<=0 || a.hp>=a.maxHp) return Reject(out error);
-                    var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=Math.Min(a.maxHp,a.hp+heal.total); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
+                    var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=Math.Min(a.maxHp,a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;
                     foreach(var unit in actors) { var u=new TacticalUnit{id=unit.id,x=unit.x,y=unit.y,hp=unit.hp,alive=unit.hp>0,monster=unit.monster,reaction=unit.reaction,active=!unit.monster || unit.encounter==encounters}; units.Add(u); if(unit.id==a.id) active=u; }
-                    var plan=MonsterPlanning.FindMeleePlan(map,units,active,Math.Min(128,Width*Height));
+                    var plan=MonsterPlanning.FindMeleePlan(map,units,active,Math.Min(768,map.Width*map.Height));
                     if(plan!=null)
                     {
-                        foreach(int step in plan.path) { if(a.movement<=0) break; int nx=step%Width,ny=step/Width; Opportunity(a,nx,ny); a.movement--; if(a.hp==0) break; a.x=nx; a.y=ny; }
+                        foreach(int step in plan.path) { if(a.movement<=0) break; int nx=step%map.Width,ny=step/map.Width; Opportunity(a,nx,ny); a.movement--; if(a.hp==0) break; a.x=nx; a.y=ny; }
                         var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && Distance(a.x,a.y,prey.x,prey.y)==1 && CanSee(a,prey)) Strike(a,prey);
                     }
                     NextTurn(); break;
@@ -214,7 +306,7 @@ namespace RPGzin.Core
             if(phase=="combate" && Find(turnId)!=null && Find(turnId).hp<=0) NextTurn();
             revision++; return true;
         }
-        bool CanAct(ulong sender,bool master,DungeonActor a,bool combat) => a!=null && a.hp>0 && (master || (!a.monster && a.owner==sender)) && (!combat || (phase=="combate" && turnId==a.id));
+        bool CanAct(ulong sender,bool master,DungeonActor a,bool combat) => (!editorSession || phase!="preparação") && a!=null && a.hp>0 && (master || (!a.monster && a.owner==sender)) && (!combat || (phase=="combate" && turnId==a.id));
         bool CanSee(DungeonActor a,DungeonActor b) => CanSeeCell(a,b.x,b.y);
         bool CanSeeCell(DungeonActor a,int x,int y)
         {
@@ -232,6 +324,7 @@ namespace RPGzin.Core
             bool blocked=false;
             if(hit && b.kind=="mago" && b.shieldReady && b.reaction && b.shieldSlots>0 && !critical && attack.total<b.armor+5)
             { b.reaction=false; b.shieldSlots--; b.shieldActive=true; hit=false; blocked=true; Animate("escudo",b.x,b.y,b.x,b.y); LogVisible(b.name+" usa Escudo (+5 CA).",b); }
+            if(!blocked) Animate(a.kind=="ranger" && !opportunity?"flecha":"espada",a.x,a.y,b.x,b.y);
             string result=a.name+" ataca "+b.name+": "+attack;
             if(hit)
             {
@@ -242,10 +335,15 @@ namespace RPGzin.Core
             }
             else result+=", errou";
             if(critical) result+=" crítico";
-            if(!blocked) Animate(a.kind=="ranger" && !opportunity?"flecha":"espada",a.x,a.y,b.x,b.y); LogVisible(result,a,b);
+            LogVisible(result,a,b);
         }
         void Damage(DungeonActor target,int amount)
         {
+            if(amount>0) {
+                UpdateVision(); var viewers=new HashSet<ulong>();
+                foreach(ulong viewer in animationViewers) if(map.ViewFor(viewer,false).cells.Exists(c=>c.x==target.x && c.y==target.y)) viewers.Add(viewer);
+                damageEvents.Add((new DungeonDamage{x=target.x,y=target.y,amount=amount},viewers));
+            }
             target.hp=Math.Max(0,target.hp-amount);
             if(amount>0 && target.markTarget!=0)
             {

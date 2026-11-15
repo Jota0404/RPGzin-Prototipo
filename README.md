@@ -2,17 +2,21 @@
 
 Mesa virtual 2D para um Mestre e até dois jogadores. A prévia 0.2.2 adiciona uma masmorra preparada pelo Mestre, fichas individuais e combate em um recorte adaptado do SRD 5.2.1. A prova online anterior e a demo original continuam disponíveis no menu. **Esta é uma prévia para testes, não uma versão final.**
 
-## Jogar
+## Jogar — editor e lobby atualizados
 
-1. Baixe o ZIP Windows ou Mac na [release privada 0.2.2-preview](https://github.com/Jota0404/RPGzin-Prototipo/releases/tag/v0.2.2-preview), conectado ao GitHub com acesso ao repositório. No Windows extraia tudo e execute `RPGzin.exe`; não é necessário instalar Unity. No Mac execute `RPGzin.app`; a build de teste não é notarizada pela Apple.
-2. Todos selecionam **Masmorra**. O Mestre escolhe **Hospedar sala**, compartilha o código e mantém o jogo aberto. Jogadores usam **Entrar na sala**. Para testar sozinho, escolha **Jogar localmente**. Os botões de teste local conectam instâncias no mesmo computador.
-3. Antes de iniciar, o Mestre pinta piso, parede e portas, posiciona goblins e lobos e escolhe para cada um o encontro 1, 2 ou 3. Deixe livre a área 3 × 3 no canto superior esquerdo para a entrada. É possível marcar surpresa e alternar o controle automático de um monstro.
-4. Cada jogador escolhe classe e espécie e cria sua ficha. No modo local, o Mestre também pode colocar uma ficha clicando no tabuleiro. O Mestre inicia a aventura depois que as fichas estiverem prontas. O mapa não pode mais ser editado.
-5. Selecione a peça e escolha **Mover**, **Atacar**, **Abrir / destrancar porta** ou uma habilidade; clique no destino ou alvo. O deslocamento é casa por casa. Na exploração, abrir porta comum é uma interação; a trancada exige teste de Destreza ou Força. Em combate, o teste usa uma ação, inclusive se falhar.
-6. O Mestre inicia cada combate com **Rolar iniciativa**. Use **Encerrar meu turno** ao terminar. Monstros automáticos agem pelo host; o Mestre controla os demais e pode ajustar PV. O histórico lista rolagens e decisões visíveis a cada participante. O Mestre pode encerrar o combate e iniciar o próximo grupo.
-7. A sessão termina quando o host fecha. Não há salvamento ou retomada nesta prévia.
+A versão corrigida está nas builds locais `Builds/Visual-Interna/Mac/RPGzin.app` e `Builds/Visual-Interna/Windows/RPGzin.exe`. A release 0.2.2 é anterior a esta interface. Use a mesma build em todos os computadores; o protocolo mudou para impedir conexão de versões incompatíveis. No Windows mantenha toda a pasta da build junto do executável.
 
-[Regras, adaptações e licença](docs/REGRAS-MARCO2.md) · [Roteiro de testes](docs/TESTES.md) · [Teste com jogadores](docs/TESTE-FINAL.md)
+1. Selecione **Masmorra**. No mesmo computador, escolha **Jogar como Mestre** ou **Jogar como jogador**. A barra superior permite alternar as duas visões para testar sozinho. Em rede, o Mestre usa **Hospedar sala** e os convidados usam **Entrar na sala**.
+2. O jogador escolhe classe e raça no **lobby** e confirma sua ficha. Não recebe mapa, monstros, entradas ou histórico de preparação. Aguarda o Mestre iniciar.
+3. O Mestre recebe uma área vazia de **32 × 24 casas**. Em **Estruturas**, escolha **Piso por área** e arraste um retângulo para criar uma sala; repita para salas e corredores de tamanhos diferentes. A área só preenche vazio, preservando estruturas existentes. Piso e parede também têm pincel por casa. Roda ajusta zoom; arraste com botão do meio move a câmera.
+4. Portas fechadas, trancadas ou abertas só podem ser colocadas sobre uma parede existente. Elas mantêm a alvenaria e exibem a folha/abertura e batentes. Em **Entidades**, escolha goblin/lobo e o grupo de encontro. A prévia se encaixa na casa destacada; não aceita parede, vazio, entrada reservada ou outra peça.
+5. **Borracha (E, Delete ou Backspace)** permanece ativa até trocar de pincel. Remove primeiro entidade/entrada, depois porta (retorna parede), parede (retorna piso) e piso (retorna vazio). Arraste para várias casas. **Desfazer** restaura a última edição, incluindo o arraste inteiro. Esc cancela área e volta à seleção.
+6. Em **Sessão**, defina uma entrada livre e distinta por jogador. **Masmorra pronta · iniciar aventura** libera os jogadores nos pontos escolhidos. Não é mais necessário reservar o canto superior esquerdo. A criação não usa turnos/dados e não enche o histórico da aventura. A edição é bloqueada após iniciar.
+7. Durante o jogo, selecione uma peça e uma ação. O primeiro clique mostra caminho/alvo/custo; o segundo no mesmo destino confirma; Esc ou botão direito cancela. O Mestre rola iniciativa e controla os monstros manuais. No teste local, os monstros automáticos continuam funcionando na visão do jogador.
+
+Não há salvamento nem retomada ao fechar a sessão. Windows real, sessões prolongadas e redes domésticas diferentes continuam pendentes de validação.
+
+[Regras e licença](REGRAS-MARCO2.md) · [Checklist visual](CHECKLIST-VISUAL.md) · [Testes](TESTES.md)
 
 ## Limites e validação
 

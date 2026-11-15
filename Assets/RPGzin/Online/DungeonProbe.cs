@@ -22,7 +22,7 @@ namespace RPGzin.Online
             var session=TableSession.Current; if(session==null) return;
             try
             {
-                if(!connecting) { connecting=true; session.Connect(role=="host",code,code=="LOCAL",true); }
+                if(!connecting) { connecting=true; session.Connect(role=="host",code,code=="LOCAL",true,false); }
                 var s=session.DungeonState;
                 if(s==null) { Timeout(session.Status); return; }
                 if(s.revision!=written) { File.WriteAllText(output+".state",JsonUtility.ToJson(s,true)); written=s.revision; }
@@ -52,7 +52,7 @@ namespace RPGzin.Online
                     string otherDone=Path.Combine(Path.GetDirectoryName(output),"two.pass");
                     if(mine!=null && s.phase=="exploração" && Time.realtimeSinceStartup>=nextTry)
                     {
-                        if(role=="two" && mine.y<3) session.SendDungeon("move",actor:mine.id,x:mine.y==2?1:mine.x,y:mine.y+1);
+                        if(role=="two" && mine.y<3) { var route=RPGzin.Core.PathPreview.Path(s,mine,6,1,3); if(route!=null) session.SendDungeon("path",actor:mine.id,x:1,y:3,choice:RPGzin.Core.PathPreview.Encode(route)); }
                         if(role=="one" && File.Exists(otherDone))
                         {
                             if(mine.y==1) session.SendDungeon("move",actor:mine.id,x:mine.x,y:2);
