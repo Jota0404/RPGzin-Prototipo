@@ -26,8 +26,8 @@ namespace RPGzin.Online
         void Update()
         {
             BlocksBoard = history || options;
-            if(session.Active && session.DungeonMode && dungeonView==null) dungeonView=gameObject.AddComponent<DungeonView>();
-            if((!session.Active || !session.DungeonMode) && dungeonView!=null) { Destroy(dungeonView); dungeonView=null; }
+            if(session.Active && session.DungeonMode && !AmostraVisual.Ativa && dungeonView==null) dungeonView=gameObject.AddComponent<DungeonView>();
+            if((!session.Active || !session.DungeonMode || AmostraVisual.Ativa) && dungeonView!=null) { Destroy(dungeonView); dungeonView=null; }
             if(session.Active && !session.DungeonMode && view==null) view=gameObject.AddComponent<EncounterView>();
             if((!session.Active || session.DungeonMode) && view!=null) { Destroy(view); view=null; }
         }
@@ -47,11 +47,13 @@ namespace RPGzin.Online
                 if(GUI.Button(new Rect(5,5,140,25),"Voltar ao menu")) { legacy.enabled=false; legacyMode=false; }
                 return;
             }
+            if(AmostraVisual.Ativa) return;
             if(session.Active)
             {
                 GUILayout.BeginArea(new Rect(10,3,ScreenLayout.Width-20,65));
                 GUILayout.BeginHorizontal("box");
                 GUILayout.Label(session.Status+(session.Code.Length>0?" · Código: "+session.Code:""));
+                if(session.Local && session.DungeonMode && GUILayout.Button(session.Master?"Ver como jogador":"Ver como Mestre",GUILayout.Width(145))) session.SwitchLocalRole();
                 if(session.Code.Length>0 && GUILayout.Button("Copiar código",GUILayout.Width(110))) GUIUtility.systemCopyBuffer=session.Code;
                 if(GUILayout.Button("Opções",GUILayout.Width(80))) { display.Sync(); options=true; history=false; }
                 if(!session.DungeonMode && GUILayout.Button("Histórico",GUILayout.Width(90))) history=!history;
@@ -87,7 +89,14 @@ namespace RPGzin.Online
             GUILayout.Label("Um Mestre e até dois jogadores. Todos escolhem o mesmo modo.");
             dungeonMode=GUILayout.Toolbar(dungeonMode?0:1,new[]{"Masmorra (em desenvolvimento)","Demo do mago"})==0;
             GUILayout.Space(20); GUI.enabled=!session.Busy && session.Network==null;
-            if(GUILayout.Button("Jogar localmente",GUILayout.Height(42))) session.StartLocal(dungeonMode);
+            if(dungeonMode) {
+                GUILayout.Label("Jogo local · um computador, duas visões");
+                GUILayout.BeginHorizontal();
+                if(GUILayout.Button("Jogar como Mestre",GUILayout.Height(42))) session.StartLocal(true);
+                if(GUILayout.Button("Jogar como jogador",GUILayout.Height(42))) session.StartLocal(true,true);
+                GUILayout.EndHorizontal();
+                GUILayout.Label("Alterne a visão pela barra superior. O jogador espera no lobby enquanto o Mestre prepara a masmorra.");
+            } else if(GUILayout.Button("Jogar localmente",GUILayout.Height(42))) session.StartLocal();
             if(GUILayout.Button("Hospedar sala",GUILayout.Height(42))) session.Connect(true,"",false,dungeonMode);
             GUILayout.Space(12); GUILayout.Label("Código da sala"); code=GUILayout.TextField(code,12);
             if(GUILayout.Button("Entrar na sala",GUILayout.Height(42)) && !string.IsNullOrWhiteSpace(code)) session.Connect(false,code,false,dungeonMode);

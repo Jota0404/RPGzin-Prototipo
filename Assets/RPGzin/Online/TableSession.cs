@@ -23,7 +23,7 @@ namespace RPGzin.Online
     public sealed class TableSession : MonoBehaviour
     {
         const string Request="rpg-request-v1", StateMessage="rpg-state-v1";
-        const string Protocol="RPGzin-proof-1";
+        const string Protocol="RPGzin-editor-2";
         public static TableSession Current { get; private set; }
         public EncounterState State { get; private set; }
         public string Status { get; private set; }="Escolha como jogar.";
@@ -31,12 +31,13 @@ namespace RPGzin.Online
         public bool Active => DungeonMode ? DungeonState!=null : State!=null;
         public bool DungeonMode { get; private set; }
         public DungeonState DungeonState { get; private set; }
-        public ulong LocalId => Local ? 0 : network.LocalClientId;
+        public ulong LocalId => Local ? (localPlayer?1UL:0UL) : network.LocalClientId;
+        bool localPlayer;
         DungeonGame dungeon;
         const string DungeonRequest="rpg-dungeon-request-v1", DungeonMessage="rpg-dungeon-state-v1";
         public bool Busy { get; private set; }
         public bool Local { get; private set; }
-        public bool Master => Local || (network!=null && network.IsHost);
+        public bool Master => Local ? !localPlayer : (network!=null && network.IsHost);
         public bool ControlsHero => Master || (network!=null && controller==network.LocalClientId);
         public ulong Controller => controller;
         public NetworkManager Network => network;
@@ -55,12 +56,18 @@ namespace RPGzin.Online
             var go=new GameObject("RPGzin · Sessão"); go.AddComponent<TableSession>(); go.AddComponent<SessionMenu>();
         }
         void Awake() { Current=this; Application.runInBackground=true; }
-        public void StartLocal(bool dungeonMode=false)
+        public void StartLocal(bool dungeonMode=false,bool asPlayer=false,bool editorSession=true)
         {
-            DungeonMode=dungeonMode;
-            if(DungeonMode) { Local=true; sequence=0; dungeon=new DungeonGame(); Status="Local · Mestre"; PublishDungeon(); return; }
+            DungeonMode=dungeonMode; localPlayer=asPlayer && dungeonMode;
+            if(DungeonMode) { Local=true; sequence=0; dungeon=new DungeonGame(editorSession:editorSession); Status=localPlayer?"Local · Jogador":"Local · Mestre"; PublishDungeon(); return; }
             Local=true; encounter=new Encounter(); sequence=0; controller=0;
             Status="Local · Mestre"; Publish();
+        }
+        public void SwitchLocalRole()
+        {
+            if(!Local || !DungeonMode) return;
+            localPlayer=!localPlayer;
+            Status=localPlayer?"Local · Jogador":"Local · Mestre"; PublishDungeon();
         }
         void SetupNetwork()
         {
@@ -102,13 +109,13 @@ namespace RPGzin.Online
                 await UnityServices.InitializeAsync(new InitializationOptions().SetProfile("p"+Guid.NewGuid().ToString("N").Substring(0, 20)));
             if(!AuthenticationService.Instance.IsSignedIn) await AuthenticationService.Instance.SignInAnonymouslyAsync();
         }
-        public async void Connect(bool host,string code,bool loopback=false,bool dungeonMode=false)
+        public async void Connect(bool host,string code,bool loopback=false,bool dungeonMode=false,bool editorSession=true)
         {
             if(Busy || network!=null) return;
             Busy=true; Status=host?"Abrindo sala…":"Conectando…";
             try
             {
-                Local=false; DungeonMode=dungeonMode; sequence=0; controller=0; wasConnected=false; encounter=host && !DungeonMode?new Encounter():null; dungeon=host && DungeonMode?new DungeonGame():null;
+                Local=false; DungeonMode=dungeonMode; sequence=0; controller=0; wasConnected=false; encounter=host && !DungeonMode?new Encounter():null; dungeon=host && DungeonMode?new DungeonGame(editorSession:editorSession):null;
                 SetupNetwork();
                 if(loopback) { transport.SetConnectionData("127.0.0.1",7777,"127.0.0.1"); Code="LOCAL"; }
                 else
@@ -140,6 +147,12 @@ namespace RPGzin.Online
         }
         void Update()
         {
+            // A simulação local continua sendo host mesmo quando a interface mostra o jogador.
+            if(Local && localPlayer && dungeon!=null && DungeonState?.phase=="combate") {
+                var full=dungeon.View(0,true); var current=full.actors.Find(a=>a.id==full.turnId);
+                if(current!=null && current.monster && current.automatic)
+                    ExecuteDungeon(0,new DungeonCommand{sequence=++sequence,revision=full.revision,action="runauto",actor=current.id});
+            }
             if(network!=null && !network.IsServer && network.IsClient && !wasConnected && Time.realtimeSinceStartup-connectedAt>25)
             { Leave(); Status="Tempo de conexão esgotado. Confira o código e tente novamente."; }
         }
@@ -189,16 +202,16 @@ namespace RPGzin.Online
                 foreach(ulong id in network.ConnectedClientsIds) if(id!=0) SendJson(StateMessage,id,json);
             }
         }
-        public void SendDungeon(string action,int actor=0,int x=0,int y=0,int target=0,int value=0,string choice="",string species="")
+        public void SendDungeon(string action,int actor=0,int x=0,int y=0,int target=0,int value=0,string choice="",string species="",int endX=0,int endY=0,int stroke=0)
         {
             if(DungeonState==null) return;
-            var c=new DungeonCommand {sequence=++sequence,revision=DungeonState.revision,action=action,actor=actor,x=x,y=y,target=target,value=value,choice=choice,species=species};
-            if(Master) ExecuteDungeon(0,c); else SendJson(DungeonRequest,NetworkManager.ServerClientId,JsonUtility.ToJson(c));
+            var c=new DungeonCommand {sequence=++sequence,revision=DungeonState.revision,action=action,actor=actor,x=x,y=y,target=target,value=value,choice=choice,species=species,endX=endX,endY=endY,stroke=stroke};
+            if(Local || Master) ExecuteDungeon(LocalId,c); else SendJson(DungeonRequest,NetworkManager.ServerClientId,JsonUtility.ToJson(c));
         }
         void ExecuteDungeon(ulong sender,DungeonCommand command)
         {
-            if(dungeon.Apply(sender,sender==0,command,out string error)) { Status=Local?"Local · Mestre":"Online · Mestre"; PublishDungeon(); }
-            else if(sender==0) Status=error;
+            if(dungeon.Apply(sender,sender==0,command,out string error)) { Status=Local?(Master?"Local · Mestre":"Local · Jogador"):"Online · Mestre"; PublishDungeon(); }
+            else if(Local || sender==0) Status=error;
             else SendJson(DungeonMessage,sender,JsonUtility.ToJson(new DungeonSnapshot {state=dungeon.View(sender,false),error=error}));
         }
         void ReceiveDungeonRequest(ulong sender,FastBufferReader reader)
@@ -216,7 +229,7 @@ namespace RPGzin.Online
         void PublishDungeon()
         {
             if(dungeon==null) return;
-            DungeonState=dungeon.View(0,true);
+            DungeonState=dungeon.View(Local?LocalId:0,Master);
             if(!Local && network!=null && network.IsServer && network.CustomMessagingManager!=null)
                 foreach(ulong id in network.ConnectedClientsIds) if(id!=0) SendJson(DungeonMessage,id,JsonUtility.ToJson(new DungeonSnapshot {state=dungeon.View(id,false)}));
         }
