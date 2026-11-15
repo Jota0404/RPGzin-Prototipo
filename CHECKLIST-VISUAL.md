@@ -1,6 +1,10 @@
-# Checklist visual — trabalho em andamento
+# Checklist visual — situação em 14/11/2026
 
-Esta lista mede recursos visuais e sua validação, separadamente do checklist funcional da prévia 0.2.2. Não é uma declaração de versão final.
+A [matriz atual de requisitos e evidências](docs/SITUACAO.md#requisitos-implementação-e-evidência) consolida as rodadas abaixo. O checkout auditado tem editor e lobby, câmera de acompanhamento, terreno lembrado, alcance/impacto com legenda e barra redesenhada. A última rodada visual ainda precisa conferir a mira antes do clique, arraste manual, parede em mais geometrias, tooltip/legenda após a correção e várias resoluções. A build do editor passou em loopback no Mac; Windows real e Relay da versão integrada seguem pendentes.
+
+## Histórico das rodadas
+
+Os estados abaixo descrevem a cobertura ou as pendências no momento de cada rodada. A seção de rota antecede a implementação de câmera e HUD registrada na seção seguinte.
 
 | Item | Estado e evidência |
 |---|---|
@@ -48,3 +52,20 @@ Reprodução do cenário novo: `python3 Tests/Integration/NetworkScenario.py Bui
 - Movimento usa preenchimento verde e contorno, alcance azul e impacto vermelho; símbolos e legenda distinguem os três. A Bola de Fogo mostra a área ao apontar antes de confirmar, incluindo aliados. A barra recebeu molduras e botões redesenhados; requer avaliação visual humana frente à referência.
 - Na build Mac em janela foram observados seleção, realce verde, primeiro clique com rota/custo, segundo clique, acompanhamento após deslocamento e terreno escurecido fora da visão. A inspeção revelou sobreposição de tooltip e legenda, corrigida depois dessa observação; esta última correção precisa de nova inspeção. Uma parede foi observada antes e depois de aproximar o personagem: permaneceu representada, com transparência quando sobreposta à peça. Não foram salvas capturas dessa comparação; foram vistos alcance azul e impacto vermelho no primeiro clique, sem gasto de Bola de Fogo; a indicação sobre a casa selecionada foi corrigida depois dessa inspeção. A mira antes do clique, o arraste manual e diferentes resoluções ainda não foram validados visualmente.
 - Windows real e redes externas permanecem não verificados.
+
+## Rotação de câmera — verificação inicial
+
+- Durante a aventura, Q/E alternam quatro direções da grade; Espaço e o botão Seguir retomam a câmera do jogador. No editor, E continua sendo a borracha.
+- As 164 verificações de regras passaram, incluindo transformação e inversa nas quatro direções. Na build Mac foram observados giros em ambos os sentidos, profundidade de parede, personagem frontal e prévia/confirmação de movimento após girar. O retorno por Espaço após deslocamento manual e diferentes resoluções ainda precisam de verificação interativa.
+- A geometria visual usa as mesmas artes 2D de cenário; não são novas vistas tridimensionais das paredes. Windows real não foi executado.
+
+- A troca entre direções recebeu transição deslizante. Na build Mac foram observados quadros intermediários em Q e E e o recorte ao limite do tabuleiro; os marcadores da grade retornam ao fim da transição.
+
+- O arraste manual também aceita Shift + clique e arraste, além do botão do meio. A compilação foi solicitada; o gesto em trackpad físico ainda precisa ser verificado. A substituição da transição deslizante por rotação ao redor da cena está aguardando confirmação da proposta.
+
+## Câmera orbital em passos de 45°
+
+- A projeção do piso gira continuamente; Q/E param em oito direções. Peças continuam com os sprites frontais e a seleção das casas acompanha a projeção. Shift + arrastar e Espaço continuam disponíveis para navegação e foco.
+- 169 verificações de regras aprovadas, incluindo projeção e inversa nas oito direções e num ângulo intermediário. Na build Mac foram observados giro de 45°, personagem frontal, seleção e confirmação de movimento após girar. A arte 2D das paredes continua voltada para a tela e pode parecer empilhada em alguns ângulos; ainda requer ajuste visual. O gesto em trackpad físico segue pendente.
+
+- O giro deslizante anterior foi substituído por interpolação contínua da projeção; a arte do piso foi ajustada para usar sua face superior. As builds Mac e Windows compilaram; Windows real não foi executado.

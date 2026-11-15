@@ -1,4 +1,6 @@
-# Roteiro curto para o teste com jogadores
+# Roteiro para teste com jogadores — prévia publicada 0.2.2
+
+Para testar a versão interna com editor e lobby, use o [fluxo atual](README.md) e os [critérios da próxima rodada](docs/RETOMADA.md#roadmap-e-critérios-de-aceite). O roteiro abaixo se aplica à prévia privada 0.2.2.
 
 1. Todos baixam a mesma prévia privada. No Windows, clique em **Extrair Tudo** e execute `RPGzin.exe` dentro da pasta extraída; Unity não é necessário. O Mac de teste não é notarizado.
 2. Em casas ou redes diferentes, o Mestre escolhe **Masmorra → Hospedar sala** e envia o código aos convidados. Cada convidado entra e cria sua ficha. Faça uma sessão com um jogador e outra com dois, se possível com classes diferentes.

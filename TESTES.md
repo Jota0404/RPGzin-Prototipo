@@ -1,8 +1,8 @@
 # Preparação e lobby — revisão 14/11/2026
 
-O fluxo atual está no README e em CHECKLIST-VISUAL.md. O roteiro anterior abaixo é histórico da prévia 0.2.2: não pressupor entrada fixa no canto nem criação de ficha pelo Mestre na versão atual.
+O fluxo atual está no [README](README.md). A [situação do projeto](docs/SITUACAO.md) relaciona evidências e seus respectivos commits. As seções após a primeira linha divisória são históricas. No editor atual, cada jogador cria a própria ficha no lobby e o Mestre define as entradas.
 
-- Regras: `dotnet run --project Tests/Rules/Rules.csproj` — 155 verificações aprovadas.
+- Regras: `dotnet run --project Tests/Rules/Rules.csproj` — 158 verificações aprovadas após a revisão de rotas, ante 155 na rodada do editor. Contagens registradas em execuções anteriores.
 - Integração do editor: acrescentar `editor` ao fim do comando de `Tests/Integration/NetworkScenario.py`. Cobre lobby de dois convidados, permissões, tamanho 32 × 24, área de piso, porta na parede, apagar/desfazer, spawn e liberação. Executado em LOCAL no Mac.
 - Verificação manual: seguir o README; checar que o jogador vê apenas o lobby enquanto o Mestre edita, que nenhum evento de pincelada surge no histórico e que o ponto de entrada corresponde ao escolhido. Capturas em EVIDENCIAS-VISUAL.
 
