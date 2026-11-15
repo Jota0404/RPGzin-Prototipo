@@ -1,3 +1,13 @@
+# Preparação e lobby — revisão 14/11/2026
+
+O fluxo atual está no README e em CHECKLIST-VISUAL.md. O roteiro anterior abaixo é histórico da prévia 0.2.2: não pressupor entrada fixa no canto nem criação de ficha pelo Mestre na versão atual.
+
+- Regras: `dotnet run --project Tests/Rules/Rules.csproj` — 155 verificações aprovadas.
+- Integração do editor: acrescentar `editor` ao fim do comando de `Tests/Integration/NetworkScenario.py`. Cobre lobby de dois convidados, permissões, tamanho 32 × 24, área de piso, porta na parede, apagar/desfazer, spawn e liberação. Executado em LOCAL no Mac.
+- Verificação manual: seguir o README; checar que o jogador vê apenas o lobby enquanto o Mestre edita, que nenhum evento de pincelada surge no histórico e que o ponto de entrada corresponde ao escolhido. Capturas em EVIDENCIAS-VISUAL.
+
+---
+
 # Testes da masmorra — prévia 0.2.2
 
 1. Em dois ou três computadores, use a mesma build. Mestre hospeda em Masmorra, convidados entram com o código e criam fichas diferentes. Na preparação, deixe a entrada 3 × 3 livre; coloque paredes, uma porta normal, uma trancada e monstros separados nos grupos 1, 2 e 3. Marque um monstro como manual e outro como automático.
