@@ -15,10 +15,13 @@ namespace RPGzin.Online
         Vector2 scroll;
         bool history, options;
         DisplayOptions display;
-        Vector2 resolutionsScroll;
+        Vector2 resolutionsScroll, menuScroll;
+        AdventureSkin theme;
+        Texture2D adventureMap;
         void Start()
         {
             session=GetComponent<TableSession>();
+            adventureMap=Resources.Load<Texture2D>("Visual/interface/mapa-menu");
             display=gameObject.AddComponent<DisplayOptions>();
             var demos=FindObjectsByType<MoverHeroi>(FindObjectsSortMode.None);
             foreach(var demo in demos) { demo.enabled=false; if(demo.GetComponent<SpriteRenderer>()!=null) demo.GetComponent<SpriteRenderer>().enabled=false; if(legacy==null || demo.GetComponent<SpriteRenderer>()!=null) legacy=demo; }
@@ -31,11 +34,16 @@ namespace RPGzin.Online
             if(session.Active && !session.DungeonMode && view==null) view=gameObject.AddComponent<EncounterView>();
             if((!session.Active || session.DungeonMode) && view!=null) { Destroy(view); view=null; }
         }
+        void OnDestroy() => theme?.Dispose();
+
         void OnGUI()
         {
             var previous=GUI.matrix;
             GUI.matrix=Matrix4x4.Scale(Vector3.one*ScreenLayout.Scale);
-            try { DrawMenu(); } finally { GUI.matrix=previous; }
+            var previousSkin=GUI.skin;
+            if(theme==null) theme=new AdventureSkin(previousSkin);
+            GUI.skin=theme.Skin;
+            try { DrawMenu(); } finally { GUI.skin=previousSkin; GUI.matrix=previous; }
         }
         void DrawMenu()
         {
@@ -81,12 +89,14 @@ namespace RPGzin.Online
                 }
                 return;
             }
-            var tint=GUI.color; GUI.color=new Color(0.06f,0.075f,0.10f);
-            GUI.DrawTexture(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height),Texture2D.whiteTexture); GUI.color=tint;
-            float width=Mathf.Min(560,ScreenLayout.Width-30);
-            GUILayout.BeginArea(new Rect((ScreenLayout.Width-width)/2,Mathf.Max(20,(ScreenLayout.Height-600)/2),width,600),GUI.skin.box);
-            GUILayout.Label("RPGzin pros crias",new GUIStyle(GUI.skin.label){fontSize=30,fontStyle=FontStyle.Bold});
-            GUILayout.Label("Um Mestre e até dois jogadores. Todos escolhem o mesmo modo.");
+            theme.Backdrop(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height));
+            float left=(ScreenLayout.Width-1000)/2, top=(ScreenLayout.Height-650)/2;
+            GUI.Box(new Rect(left,top,1000,650),GUIContent.none);
+            if(adventureMap!=null) GUI.DrawTexture(new Rect(left+515,top+24,465,602),adventureMap,ScaleMode.ScaleToFit);
+            theme.Title(new Rect(left+30,top+16,455,60),"RPGzin pros crias");
+            GUILayout.BeginArea(new Rect(left+30,top+90,455,530));
+            menuScroll=GUILayout.BeginScrollView(menuScroll);
+            GUILayout.Label("Um Mestre e até dois jogadores.");
             dungeonMode=GUILayout.Toolbar(dungeonMode?0:1,new[]{"Masmorra (em desenvolvimento)","Demo do mago"})==0;
             GUILayout.Space(20); GUI.enabled=!session.Busy && session.Network==null;
             if(dungeonMode) {
@@ -114,14 +124,16 @@ namespace RPGzin.Online
             if(GUILayout.Button("Opções de vídeo",GUILayout.Height(36))) { display.Sync(); options=true; }
             GUILayout.Space(15); GUILayout.Label(session.Status,new GUIStyle(GUI.skin.label){wordWrap=true});
             if(!session.Busy && session.Network!=null && GUILayout.Button("Voltar e tentar novamente")) { history=false; session.Leave(); }
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
         void DrawOptions()
         {
-            var tint=GUI.color; GUI.color=new Color(0.06f,0.075f,0.10f);
-            GUI.DrawTexture(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height),Texture2D.whiteTexture); GUI.color=tint;
-            GUILayout.BeginArea(new Rect((ScreenLayout.Width-600)/2,(ScreenLayout.Height-600)/2,600,600),GUI.skin.box);
-            GUILayout.Label("Opções de vídeo",new GUIStyle(GUI.skin.label){fontSize=28,fontStyle=FontStyle.Bold});
+            theme.Backdrop(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height));
+            var panel=new Rect((ScreenLayout.Width-630)/2,(ScreenLayout.Height-620)/2,630,620);
+            GUI.Box(panel,GUIContent.none);
+            theme.Title(new Rect(panel.x,panel.y+10,panel.width,50),"Opções de vídeo");
+            GUILayout.BeginArea(new Rect(panel.x+26,panel.y+70,panel.width-52,panel.height-90));
             GUILayout.Label("O menu e os controles acompanham automaticamente o tamanho da tela.",new GUIStyle(GUI.skin.label){wordWrap=true});
             GUILayout.Space(16);
             GUILayout.Label($"Em uso: {Screen.width} × {Screen.height} · {(Screen.fullScreen?"Tela cheia":"Janela")}");

@@ -8,6 +8,15 @@ class Program
  static void Check(bool value,string name) { if(!value) throw new Exception(name); checks++; Console.WriteLine("PASS "+name); }
  static void Main()
  {
+  for(int rotation=0;rotation<8;rotation++) {
+   float angle=(float)(rotation*Math.PI/4); CameraGrid.Rotate(3,7,angle,out float x,out float y); CameraGrid.Unrotate(x,y,angle,out float xx,out float yy);
+   Check(Math.Abs(xx-3)<.0001f && Math.Abs(yy-7)<.0001f,"rotação e seleção inversa da grade "+rotation);
+  }
+  CameraGrid.Rotate(1,0,(float)(Math.PI/4),out float rightX,out float rightY); CameraGrid.Rotate(1,0,(float)(-Math.PI/4),out float leftX,out float leftY);
+  Check(rightX>0 && rightY>0 && leftX>0 && leftY<0,"atalhos giram 45 graus em sentidos opostos");
+  CameraGrid.Rotate(3,7,(float)(2*Math.PI),out float fullX,out float fullY); Check(Math.Abs(fullX-3)<.0001f && Math.Abs(fullY-7)<.0001f,"oito giros retornam à orientação inicial");
+  CameraGrid.Rotate(3,7,(float)(Math.PI/8),out float midX,out float midY); CameraGrid.Unrotate(midX,midY,(float)(Math.PI/8),out float midGridX,out float midGridY);
+  Check(Math.Abs(midGridX-3)<.0001f && Math.Abs(midGridY-7)<.0001f,"projeção intermediária mantém inversa coerente");
   var dice=new FixedDice(); var e=new Encounter(dice); int seq=0;
   bool Act(string action,bool master=true,bool control=true,int x=0,int y=0,int index=0,int delta=0) => e.Apply(0,master,control,new Command {sequence=++seq, revision=e.State.revision,action=action,x=x,y=y,index=index,delta=delta},out _);
   Check(!Act("start",false),"cliente não inicia encontro");

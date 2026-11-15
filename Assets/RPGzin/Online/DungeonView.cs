@@ -12,59 +12,64 @@ namespace RPGzin.Online
         int editorTab, spawnSlot, strokeId, areaX=-1, areaY=-1; bool areaDragging;
         string editorHint="Escolha Piso por área e arraste para desenhar uma sala.";
         float animationTime;
-        float zoom=1f, panX,panY, originX=300, originY=90; bool showSheet,showHistory;
-        string cameraPhase; bool following=true, knownRole, lastMaster;
+        float zoom=1f, panX,panY, originX=300, originY=90; bool showSheet,showHistory,shiftCameraDrag;
+        string cameraPhase; bool following=true, knownRole, lastMaster; int cameraRotation, cameraTurn; float cameraTurnStarted, cameraAngle, cameraStartAngle; Vector2 cameraAnchor; const float CameraTurnSeconds=.32f;
         readonly System.Collections.Generic.Dictionary<ulong,System.Collections.Generic.Dictionary<int,DungeonTile>> remembered = new System.Collections.Generic.Dictionary<ulong,System.Collections.Generic.Dictionary<int,DungeonTile>>();
         string animationEffect;
         int animFromX,animFromY,animToX,animToY;
         Vector2 scroll,sideScroll;
         DungeonAudio audio;
         readonly ActionPreview preview=new ActionPreview(); System.Collections.Generic.List<int> previewPath;
-        Texture2D diamond; GUISkin fantasySkin; readonly System.Collections.Generic.List<Texture2D> skinTextures=new System.Collections.Generic.List<Texture2D>();
+        Texture2D diamond;
+        AdventureSkin theme;
+        DungeonScenery scenery;
+        bool choosingClass;
         sealed class Motion { public Vector2 from; public float started; public System.Collections.Generic.List<int> route; }
         readonly System.Collections.Generic.Dictionary<int,Vector2> positions=new System.Collections.Generic.Dictionary<int,Vector2>();
         readonly System.Collections.Generic.Dictionary<int,Motion> motions=new System.Collections.Generic.Dictionary<int,Motion>();
         readonly System.Collections.Generic.Dictionary<string,Texture2D> sprites=new System.Collections.Generic.Dictionary<string,Texture2D>();
-        void OnEnable() { audio=gameObject.AddComponent<DungeonAudio>();
+        void OnEnable() { audio=gameObject.AddComponent<DungeonAudio>(); scenery=new DungeonScenery();
             diamond=new Texture2D(64,32,TextureFormat.RGBA32,false); diamond.filterMode=FilterMode.Point;
             for(int y=0;y<32;y++) for(int x=0;x<64;x++) diamond.SetPixel(x,y,Mathf.Abs(x-31.5f)/32f+Mathf.Abs(y-15.5f)/16f<=1?Color.white:Color.clear); diamond.Apply();
-            foreach(string kind in HeroNames) foreach(string race in Species) LoadSprite(kind+"_"+(race=="anão"?"anao":race)); LoadSprite("goblin"); LoadSprite("lobo"); foreach(string key in new[]{"piso","parede","porta","porta_aberta"}) LoadSprite(key);
+            foreach(string kind in HeroNames) foreach(string race in Species) LoadSprite(kind+"_"+(race=="anão"?"anao":race)); LoadSprite("goblin"); LoadSprite("lobo");
         }
-        Texture2D PanelTexture(Color edge,Color fill)
+        void LoadSprite(string key)
         {
-            var t=new Texture2D(16,16,TextureFormat.RGBA32,false); t.filterMode=FilterMode.Point;
-            for(int y=0;y<16;y++) for(int x=0;x<16;x++) {
-                int d=Math.Min(Math.Min(x,15-x),Math.Min(y,15-y));
-                Color c=d==0?new Color(.06f,.045f,.035f):d==1?edge:d==2?new Color(.28f,.20f,.11f):fill;
-                if((x==3 || x==12) && (y==3 || y==12)) c=new Color(1,.77f,.34f);
-                t.SetPixel(x,y,c);
-            }
-            t.Apply(); skinTextures.Add(t); return t;
+            var art=Resources.Load<Texture2D>("Visual/sprites/"+key);
+            if(art!=null) { art.filterMode=FilterMode.Point; sprites[key]=art; }
         }
-        void PrepareSkin()
-        {
-            if(fantasySkin!=null) return;
-            fantasySkin=Instantiate(GUI.skin); var normal=PanelTexture(new Color(.58f,.43f,.23f),new Color(.015f,.02f,.045f)); var hover=PanelTexture(new Color(1,.8f,.35f),new Color(.04f,.09f,.14f)); var active=PanelTexture(new Color(.4f,.86f,1),new Color(.1f,.34f,.42f));
-            fantasySkin.button.normal.background=normal; fantasySkin.button.hover.background=hover; fantasySkin.button.active.background=active; fantasySkin.button.focused.background=hover; fantasySkin.button.border=new RectOffset(4,4,4,4); fantasySkin.button.fontSize=14; fantasySkin.button.fontStyle=FontStyle.Bold;
-            foreach(var state in new[]{fantasySkin.button.normal,fantasySkin.button.hover,fantasySkin.button.active,fantasySkin.button.focused}) state.textColor=new Color(1,.93f,.76f);
-            fantasySkin.label.fontSize=14; fantasySkin.label.wordWrap=true;
-            fantasySkin.box.normal.background=normal; fantasySkin.box.border=new RectOffset(4,4,4,4); fantasySkin.box.normal.textColor=new Color(1,.93f,.76f); fantasySkin.label.normal.textColor=new Color(1,.95f,.84f);
-        }
-        void LoadSprite(string key) { var t=Resources.Load<Texture2D>("Visual/sprites/"+key); if(t==null) t=Resources.Load<Texture2D>("Visual/cenario/"+key); if(t!=null) { t.filterMode=FilterMode.Point; sprites[key]=t; } }
         Texture2D Art(string kind,string race) { string key=kind=="goblin" || kind=="lobo"?kind:kind+"_"+(race=="anão"?"anao":race); return sprites.TryGetValue(key,out var t)?t:null; }
-        Vector2 Pos(float x,float y) => new Vector2(originX+panX+(x-y)*26*zoom,originY+panY+(x+y)*13*zoom);
-        void Tile(int x,int y,Color color,float inset=0) { var p=Pos(x,y); var old=GUI.color; GUI.color=color; GUI.DrawTexture(new Rect(p.x-26*zoom+inset,p.y-13*zoom+inset,52*zoom-2*inset,26*zoom-2*inset),diamond); GUI.color=old; }
-        void LockIcon(Vector2 p)
-        {
-            var c=GUI.color; GUI.color=new Color(.16f,.1f,.05f); GUI.DrawTexture(new Rect(p.x-6*zoom,p.y-6*zoom,12*zoom,12*zoom),Texture2D.whiteTexture);
-            GUI.color=new Color(1,.78f,.2f); GUI.DrawTexture(new Rect(p.x-4*zoom,p.y-2*zoom,8*zoom,6*zoom),Texture2D.whiteTexture); GUI.DrawTexture(new Rect(p.x-3*zoom,p.y-6*zoom,6*zoom,2*zoom),Texture2D.whiteTexture); GUI.DrawTexture(new Rect(p.x-4*zoom,p.y-5*zoom,2*zoom,4*zoom),Texture2D.whiteTexture); GUI.DrawTexture(new Rect(p.x+2*zoom,p.y-5*zoom,2*zoom,4*zoom),Texture2D.whiteTexture); GUI.color=c;
+        Vector2 Pos(float x,float y) { CameraGrid.Rotate(x,y,cameraAngle,out float vx,out float vy); return new Vector2(originX+panX+(vx-vy)*26*zoom,originY+panY+(vx+vy)*13*zoom); }
+        Vector2 GridAt(float screenX,float screenY) {
+            float a=(screenX-originX-panX)/(26f*zoom), b=(screenY-originY-panY)/(13f*zoom);
+            CameraGrid.Unrotate((a+b)/2,(b-a)/2,cameraAngle,out float x,out float y); return new Vector2(x,y);
         }
+        void TurnCamera(int direction,float centerX,float centerY) {
+            if(cameraTurn!=0) return;
+            cameraAnchor=GridAt(centerX,centerY); cameraStartAngle=cameraAngle;
+            cameraTurn=direction; cameraTurnStarted=Time.unscaledTime;
+        }
+        void AdvanceCameraTurn(float centerX,float centerY) {
+            if(cameraTurn==0) return;
+            float t=Mathf.Clamp01((Time.unscaledTime-cameraTurnStarted)/CameraTurnSeconds);
+            float eased=t*t*(3-2*t);
+            cameraAngle=cameraStartAngle+cameraTurn*(Mathf.PI/4)*eased;
+            var p=Pos(cameraAnchor.x,cameraAnchor.y); panX+=centerX-p.x; panY+=centerY-p.y;
+            if(t>=1f) { cameraRotation=(cameraRotation+cameraTurn+8)%8; cameraAngle=cameraRotation*(Mathf.PI/4); cameraTurn=0; }
+        }
+        void GroundTexture(Texture2D texture,Rect rect,Vector2 center) {
+            var old=GUI.matrix; float c=Mathf.Cos(cameraAngle), sin=Mathf.Sin(cameraAngle);
+            var rotation=Matrix4x4.identity; rotation.m00=c; rotation.m01=-2*sin; rotation.m10=.5f*sin; rotation.m11=c;
+            GUI.matrix=old*Matrix4x4.Translate(center)*rotation*Matrix4x4.Translate(-center);
+            GUI.DrawTexture(rect,texture,ScaleMode.StretchToFill,true); GUI.matrix=old;
+        }
+        void Tile(int x,int y,Color color,float inset=0) { var p=Pos(x,y); var old=GUI.color; GUI.color=color; GroundTexture(diamond,new Rect(p.x-26*zoom+inset,p.y-13*zoom+inset,52*zoom-2*inset,26*zoom-2*inset),p); GUI.color=old; }
         void GridLine(Vector2 a,Vector2 b) { var m=GUI.matrix; var c=GUI.color; var d=b-a; GUI.matrix=m*Matrix4x4.TRS(new Vector3(a.x,a.y,0),Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg),Vector3.one); GUI.color=new Color(.45f,.68f,.8f,.65f); GUI.DrawTexture(new Rect(0,0,d.magnitude,1.2f*zoom),Texture2D.whiteTexture); GUI.color=c; GUI.matrix=m; }
-        void Grid(int x,int y) { var p=Pos(x,y); var top=p+new Vector2(0,-13*zoom); var right=p+new Vector2(26*zoom,0); var bottom=p+new Vector2(0,13*zoom); var left=p+new Vector2(-26*zoom,0); GridLine(top,right); GridLine(right,bottom); GridLine(bottom,left); GridLine(left,top); }
+        void Grid(int x,int y) { var top=Pos(x-.5f,y-.5f); var right=Pos(x+.5f,y-.5f); var bottom=Pos(x+.5f,y+.5f); var left=Pos(x-.5f,y+.5f); GridLine(top,right); GridLine(right,bottom); GridLine(bottom,left); GridLine(left,top); }
         void Highlight(int x,int y,Color fill,Color edge,string symbol)
         {
             Tile(x,y,fill); var p=Pos(x,y); var old=GUI.color; var matrix=GUI.matrix;
-            var points=new[]{p+new Vector2(0,-13*zoom),p+new Vector2(26*zoom,0),p+new Vector2(0,13*zoom),p+new Vector2(-26*zoom,0)};
+            var points=new[]{Pos(x-.5f,y-.5f),Pos(x+.5f,y-.5f),Pos(x+.5f,y+.5f),Pos(x-.5f,y+.5f)};
             for(int i=0;i<4;i++) { var a=points[i]; var d=points[(i+1)%4]-a; GUI.matrix=matrix*Matrix4x4.TRS(a,Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg),Vector3.one); GUI.color=edge; GUI.DrawTexture(new Rect(0,0,d.magnitude,Mathf.Max(1.5f,2*zoom)),Texture2D.whiteTexture); }
             GUI.color=old; GUI.matrix=matrix;
             var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Max(9,Mathf.RoundToInt(10*zoom)),alignment=TextAnchor.MiddleCenter,fontStyle=FontStyle.Bold,normal={textColor=Color.white}};
@@ -87,13 +92,13 @@ namespace RPGzin.Online
         static string PreviewCost(string action) { switch(action) { case "move": return "1 casa de movimento"; case "attack": return "1 ataque"; case "fireball": return "1 ação e 1 Bola de Fogo · raio 4"; case "missiles": return "1 ação e 1 espaço de magia"; case "cure": return "1 ação e 1 espaço de cura"; case "mark": return "ação bônus e 1 marca"; case "door": return "interação ou ação para destrancar"; case "heal": return "ação bônus e 1 uso"; case "surge": return "1 uso de Surto"; case "stand": return "3 casas de movimento"; case "disengage": return "1 ação"; case "shield": return "alternar reação"; default: return "confirme a ação"; } }
         bool Confirm(string action,int x=0,int y=0,int target=0) => preview.Confirm(action,selected,x,y,target,Session.DungeonState.revision);
         void Immediate(string action) { if(Confirm(action)) Session.SendDungeon(action,actor:selected); }
-        void OnDisable() { if(audio!=null) Destroy(audio); if(diamond!=null) Destroy(diamond); if(fantasySkin!=null) Destroy(fantasySkin); foreach(var texture in skinTextures) Destroy(texture); }
-        static readonly string[] HeroNames={"guerreiro","mago","ranger"}, Species={"humano","elfo","anão"};
+        void OnDisable() { if(audio!=null) Destroy(audio); if(diamond!=null) Destroy(diamond); theme?.Dispose(); theme=null; scenery?.Dispose(); scenery=null; }
+        static readonly string[] HeroNames={"guerreiro","mago","ranger"}, Species={"humano","anão","elfo"};
         static readonly string[] Terrains={"Floor","Wall","ClosedDoor","LockedDoor","OpenDoor"};
         void Update()
         {
             var s=Session.DungeonState;
-            if(s==null) { remembered.Clear(); positions.Clear(); motions.Clear(); knownRole=false; cameraPhase=null; return; }
+            if(s==null) { remembered.Clear(); positions.Clear(); motions.Clear(); knownRole=false; shiftCameraDrag=false; cameraPhase=null; cameraRotation=0; cameraAngle=0; cameraTurn=0; return; }
             if(s.phase=="preparação") remembered.Clear();
             if(!knownRole || lastMaster!=Session.Master) { positions.Clear(); motions.Clear(); lastMaster=Session.Master; knownRole=true; }
             preview.Invalidate(s.revision);
@@ -121,7 +126,7 @@ namespace RPGzin.Online
         {
             var s=Session.DungeonState; if(s==null || SessionMenu.BlocksBoard) return;
             if(knownRole && lastMaster!=Session.Master) { positions.Clear(); motions.Clear(); lastMaster=Session.Master; }
-            PrepareSkin(); var previousSkin=GUI.skin; GUI.skin=fantasySkin;
+            var previousSkin=GUI.skin; if(theme==null) theme=new AdventureSkin(previousSkin); GUI.skin=theme.Skin;
             string previousTool=tool;
             var previous=GUI.matrix; float scale=Mathf.Min(Screen.width/1120f,(Screen.height-70*ScreenLayout.Scale)/740f);
             float offsetX=(Screen.width-1120*scale)/2, offsetY=70*ScreenLayout.Scale;
@@ -131,7 +136,7 @@ namespace RPGzin.Online
                 DrawLobby(s); GUI.skin=previousSkin; GUI.matrix=previous; return;
             }
             bool editing=s.phase=="preparação";
-            GUI.Label(new Rect(20,8,650,30),editing?"PREPARAÇÃO DA MASMORRA · sem turnos": "MASMORRA · "+s.phase+" · rodada "+s.round);
+            if(editing) theme.Title(new Rect(20,3,750,40),"Preparação da masmorra");
             string cameraKey=s.phase+"/"+Session.Master;
             if(cameraPhase!=cameraKey) {
                 if(cameraPhase==null || cameraPhase.StartsWith("preparação")!=editing || !cameraPhase.EndsWith("/"+Session.Master)) {
@@ -148,16 +153,25 @@ namespace RPGzin.Online
                 if(!remembered.TryGetValue(Session.LocalId,out var memory)) { memory=new System.Collections.Generic.Dictionary<int,DungeonTile>(); remembered[Session.LocalId]=memory; }
                 foreach(var t in s.tiles) memory[t.y*s.width+t.x]=new DungeonTile{x=t.x,y=t.y,kind=t.kind};
             }
-            bool overMap=evt.mousePosition.x>=0 && evt.mousePosition.x<mapRight && evt.mousePosition.y>=40 && evt.mousePosition.y<560 && !(!editing && (showSheet || showHistory) && evt.mousePosition.x>=815 && evt.mousePosition.y>=150);
+            AdvanceCameraTurn(mapRight*.5f,300);
+            bool overMap=cameraTurn==0 && evt.mousePosition.x>=0 && evt.mousePosition.x<mapRight && evt.mousePosition.y>=40 && evt.mousePosition.y<560 && !(!editing && (showSheet || showHistory) && evt.mousePosition.x>=815 && evt.mousePosition.y>=150);
+            if(!editing && evt.type==EventType.KeyDown && GUIUtility.keyboardControl==0) {
+                if(evt.keyCode==KeyCode.Q || evt.keyCode==KeyCode.E) { TurnCamera(evt.keyCode==KeyCode.Q?-1:1,mapRight*.5f,300); evt.Use(); }
+                else if(!Session.Master && (evt.keyCode==KeyCode.Space || evt.keyCode==KeyCode.F)) { following=true; evt.Use(); }
+            }
             if(overMap && evt.type==EventType.ScrollWheel) {
                 float oldZoom=zoom; zoom=Mathf.Clamp(zoom-evt.delta.y*.05f,.3f,2f);
                 panX=evt.mousePosition.x-originX-(evt.mousePosition.x-originX-panX)*zoom/oldZoom;
                 panY=evt.mousePosition.y-originY-(evt.mousePosition.y-originY-panY)*zoom/oldZoom;
                 preview.Cancel(); evt.Use();
             }
-            if(evt.type==EventType.MouseDrag && evt.button==2 && overMap) { following=false; panX+=evt.delta.x; panY+=evt.delta.y; evt.Use(); }
-            if(!editing && !Session.Master && evt.type==EventType.KeyDown && evt.keyCode==KeyCode.F && GUIUtility.keyboardControl==0) { following=true; evt.Use(); }
-            if(focusActor!=null && following) { panX=mapRight*.5f-originX-(focusActor.x-focusActor.y)*26*zoom; panY=300-originY-(focusActor.x+focusActor.y)*13*zoom; }
+            if(evt.type==EventType.MouseDown && evt.button==0 && evt.shift && overMap) { shiftCameraDrag=true; areaDragging=false; evt.Use(); }
+            else if(evt.type==EventType.MouseDrag && ((evt.button==0 && shiftCameraDrag) || (evt.button==2 && overMap))) {
+                if(overMap) { following=false; panX+=evt.delta.x; panY+=evt.delta.y; }
+                evt.Use();
+            }
+            else if(evt.type==EventType.MouseUp && evt.button==0 && shiftCameraDrag) { shiftCameraDrag=false; evt.Use(); }
+            if(focusActor!=null && following) { var focus=Pos(focusActor.x,focusActor.y); panX+=mapRight*.5f-focus.x; panY+=300-focus.y; }
             else if(!editing && !Session.Master && remembered.TryGetValue(Session.LocalId,out var explored) && explored.Count>0) {
                 float best=float.MaxValue; DungeonTile closest=null;
                 foreach(var t in explored.Values) { var pos=Pos(t.x,t.y); float dist=(pos-new Vector2(mapRight*.5f,300)).sqrMagnitude; if(dist<best) { best=dist; closest=t; } }
@@ -165,8 +179,7 @@ namespace RPGzin.Online
             }
             if(editing && evt.type==EventType.KeyDown && GUIUtility.keyboardControl==0 && (evt.keyCode==KeyCode.Delete || evt.keyCode==KeyCode.Backspace || evt.keyCode==KeyCode.E)) { tool="erase"; areaDragging=false; evt.Use(); }
             if((evt.type==EventType.KeyDown && evt.keyCode==KeyCode.Escape) || (evt.type==EventType.MouseDown && evt.button==1)) { preview.Cancel(); areaDragging=false; if(editing) tool="select"; evt.Use(); }
-            float gx=((evt.mousePosition.x-originX-panX)/(26f*zoom)+(evt.mousePosition.y-originY-panY)/(13f*zoom))/2;
-            float gy=((evt.mousePosition.y-originY-panY)/(13f*zoom)-(evt.mousePosition.x-originX-panX)/(26f*zoom))/2;
+            var gridPoint=GridAt(evt.mousePosition.x,evt.mousePosition.y); float gx=gridPoint.x, gy=gridPoint.y;
             // A base da peça é um losango de uma casa: o maior recobrimento escolhe a casa mais próxima.
             int hoverX=(int)Math.Floor(gx+.5f),hoverY=(int)Math.Floor(gy+.5f);
             bool inGrid=hoverX>=0 && hoverY>=0 && hoverX<s.width && hoverY<s.height;
@@ -181,19 +194,23 @@ namespace RPGzin.Online
                 if(preview.Pending && preview.Action=="fireball") { impactX=preview.X; impactY=preview.Y; }
                 else if(overMap && inGrid && s.tiles.Exists(t=>t.x==hoverX && t.y==hoverY) && PreviewSight(sightMap,moveActor,hoverX,hoverY)) { impactX=hoverX; impactY=hoverY; }
             }
+            // A profundidade e a seleção seguem a grade já rotacionada.
+            var drawOrder=new System.Collections.Generic.List<int>();
+            for(int y=0;y<s.height;y++) for(int x=0;x<s.width;x++) drawOrder.Add(y*s.width+x);
+            drawOrder.Sort((left,right)=> { CameraGrid.Rotate(left%s.width,left/s.width,cameraAngle,out float lx,out float ly); CameraGrid.Rotate(right%s.width,right/s.width,cameraAngle,out float rx,out float ry); int depth=(lx+ly).CompareTo(rx+ry); return depth!=0?depth:ly.CompareTo(ry); });
             GUI.BeginGroup(new Rect(0,0,mapRight,560));
             // Primeiro o chão e os marcadores; depois peças e paredes em ordem de profundidade.
-            for(int sum=0;sum<s.width+s.height-1;sum++) for(int y=0;y<s.height;y++)
+            foreach(int cellIndex in drawOrder)
             {
-                int x=sum-y; if(x<0 || x>=s.width) continue;
+                int x=cellIndex%s.width, y=cellIndex/s.width;
                 var cell=cells[x,y]; if(cell==null) continue;
-                var unit=s.actors.Find(a=>a.x==x && a.y==y); var p0=Pos(x,y);
+                var unit=s.actors.Find(a=>a.x==x && a.y==y);
                 if(cell.kind=="Empty") { if(editing) { Tile(x,y,new Color(.08f,.12f,.17f)); Grid(x,y); } continue; }
-                Tile(x,y,new Color(.1f,.1f,.14f));
-                if(sprites.TryGetValue("piso",out var floorArt)) GUI.DrawTexture(new Rect(p0.x-26*zoom,p0.y-14*zoom,52*zoom,32*zoom),floorArt,ScaleMode.StretchToFill,true); else Tile(x,y,new Color(.35f,.33f,.38f),1);
+                scenery.Floor(x,y,Pos);
                 Grid(x,y);
                 bool currentlyVisible=Session.Master || s.tiles.Exists(t=>t.x==x && t.y==y);
                 if(!currentlyVisible) { Tile(x,y,new Color(.02f,.025f,.04f,.62f)); continue; }
+                if(cameraTurn!=0) continue;
                 var selectedUnit=s.actors.Find(a=>a.id==selected);
                 if(selectedUnit!=null && (tool=="attack" || tool=="missiles" || tool=="fireball" || tool=="cure" || tool=="mark")) {
                     int range=tool=="attack"?(selectedUnit.kind=="ranger"?10:1):tool=="missiles"?12:tool=="cure"?1:30;
@@ -205,24 +222,26 @@ namespace RPGzin.Online
                 if(impactX>=0 && (x-impactX)*(x-impactX)+(y-impactY)*(y-impactY)<=16 && sightMap!=null && sightMap.HasLineOfSight(impactX,impactY,x,y)) Highlight(x,y,new Color(1,.06f,.06f,.65f),new Color(1,.7f,.62f,1),"×");
                 if(preview.Pending && preview.X==x && preview.Y==y && (tool=="move" || tool=="attack" || tool=="fireball" || tool=="missiles" || tool=="mark" || tool=="cure" || tool=="door")) Tile(x,y,new Color(1,.75f,.15f,.55f));
             }
-            for(int sum=0;sum<s.width+s.height-1;sum++) for(int y=0;y<s.height;y++)
+            foreach(int cellIndex in drawOrder)
             {
-                int x=sum-y; if(x<0 || x>=s.width) continue;
+                int x=cellIndex%s.width, y=cellIndex/s.width;
                 var cell=cells[x,y]; if(cell==null) continue;
-                var unit=s.actors.Find(a=>a.x==x && a.y==y); var p0=Pos(x,y); var color=new Color(.28f,.27f,.34f);
-                if(cell.kind!="Floor" && cell.kind!="Empty")
-                {
-                    string key=cell.kind=="Wall"?"parede":cell.kind=="OpenDoor"?"porta_aberta":"porta";
-                    if(sprites.TryGetValue(key,out var fixture)) {
-                        Rect fixtureRect=new Rect(p0.x-26*zoom,p0.y-50*zoom,52*zoom,64*zoom); bool blocks=false;
-                        foreach(var visibleActor in s.actors) { var other=Pos(visibleActor.x,visibleActor.y); if(other.y<p0.y && fixtureRect.Overlaps(new Rect(other.x-22*zoom,other.y-45*zoom,44*zoom,45*zoom))) { blocks=true; break; } }
-                        var oldColor=GUI.color; if(!Session.Master && !s.tiles.Exists(t=>t.x==x && t.y==y)) GUI.color=new Color(.48f,.48f,.52f,1); if(blocks) GUI.color=new Color(1,1,1,.55f); if(cell.kind!="Wall" && sprites.TryGetValue("parede",out var frame)) {
-                            GUI.DrawTexture(fixtureRect,frame,ScaleMode.StretchToFill,true);
-                            // Recobre a face da parede com a folha e os batentes, preservando o contorno de alvenaria.
-                            DrawDoor(p0,cell.kind);
-                        } else GUI.DrawTexture(fixtureRect,fixture,ScaleMode.StretchToFill,true); GUI.color=oldColor;
-                        if(cell.kind=="LockedDoor") LockIcon(p0+new Vector2(0,-22*zoom));
-                    } else Tile(x,y,color,1);
+                var unit=s.actors.Find(a=>a.x==x && a.y==y);
+                if(cell.kind!="Floor" && cell.kind!="Empty" && Event.current.type==EventType.Repaint) {
+                    var center=Pos(x,y);
+                    var bounds=scenery.WallBounds(center,zoom);
+                    bool occludes=false;
+                    foreach(var visibleActor in s.actors) {
+                        var actorPos=Pos(visibleActor.x,visibleActor.y);
+                        if(actorPos.y<center.y && bounds.Overlaps(new Rect(actorPos.x-20*zoom,actorPos.y-42*zoom,40*zoom,42*zoom))) {
+                            occludes=true;
+                            break;
+                        }
+                    }
+                    Color tint=Session.Master || s.tiles.Exists(t=>t.x==x && t.y==y)
+                        ? Color.white : new Color(.48f,.48f,.54f);
+                    if(occludes) tint.a=.55f;
+                    scenery.Wall(cells,x,y,zoom,tint,Pos);
                 }
                 if(unit!=null) { var p=Pos(x,y);
                     if(motions.TryGetValue(unit.id,out var motion)) { float step=(Time.time-motion.started)/.16f; int index=Mathf.FloorToInt(step); if(index<motion.route.Count) { int routeCell=motion.route[index]; Vector2 destination=new Vector2(routeCell%s.width,routeCell/s.width); Vector2 origin=motion.from; if(index>0) { int before=motion.route[index-1]; origin=new Vector2(before%s.width,before/s.width); } float phase=step-index; var q=Vector2.Lerp(origin,destination,phase); p=Pos(q.x,q.y); p.y-=Mathf.Abs(Mathf.Sin(phase*Mathf.PI))*2*zoom; } else motions.Remove(unit.id); }
@@ -255,7 +274,7 @@ namespace RPGzin.Online
                 if(evt.type==EventType.MouseDown) { strokeId++; lastPaintX=lastPaintY=-1; }
                 if(tool=="select" || tool=="attack" || tool=="missiles" || tool=="mark" || tool=="cure")
                 {
-                    for(int sum=s.width+s.height-2;sum>=0;sum--) { bool found=false; for(int yy=s.height-1;yy>=0;yy--) { int xx=sum-yy; var unit=s.actors.Find(a=>a.x==xx && a.y==yy); if(unit==null) continue; var pt=Pos(xx,yy); if(new Rect(pt.x-27*zoom,pt.y-50*zoom,54*zoom,54*zoom).Contains(evt.mousePosition)) { x=xx; y=yy; found=true; break; } } if(found) break; }
+                    for(int i=drawOrder.Count-1;i>=0;i--) { int xx=drawOrder[i]%s.width,yy=drawOrder[i]/s.width; var unit=s.actors.Find(a=>a.x==xx && a.y==yy); if(unit==null) continue; var pt=Pos(xx,yy); if(new Rect(pt.x-27*zoom,pt.y-50*zoom,54*zoom,54*zoom).Contains(evt.mousePosition)) { x=xx; y=yy; break; } }
                 }
                 bool paint=tool=="tile" || tool=="erase";
                 var cell=s.tiles.Find(t=>t.x==x && t.y==y);
@@ -266,47 +285,83 @@ namespace RPGzin.Online
                 lastPaintX=x; lastPaintY=y; evt.Use();
             }
             if(evt.type==EventType.MouseUp && evt.button==0) lastPaintX=lastPaintY=-1;
-            if(animationTime>0) {
+            if(animationTime>0 && cameraTurn==0) {
+                GUI.BeginGroup(new Rect(0,0,mapRight,560));
                 float progress=1-animationTime/.5f; DungeonEffects.Draw(animationEffect,Pos(animFromX,animFromY),Pos(animToX,animToY),progress);
                 foreach(var damage in s.damageEvents) { var point=Pos(damage.x,damage.y); var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.RoundToInt(20*zoom),fontStyle=FontStyle.Bold,normal={textColor=new Color(1,.3f,.12f)}}; GUI.Label(new Rect(point.x-16*zoom,point.y-(55+progress*30)*zoom,100*zoom,30*zoom),"−"+damage.amount,style); }
+                GUI.EndGroup();
+            }
+            if(!editing) {
+                if(GUI.Button(new Rect(20,565,85,28),"↶ Q")) TurnCamera(-1,mapRight*.5f,300);
+                if(GUI.Button(new Rect(110,565,85,28),"E ↷")) TurnCamera(1,mapRight*.5f,300);
+                GUI.Label(new Rect(205,565,500,28),"Girar câmera · Espaço: seguir personagem");
             }
             if(s.phase!="preparação") { DrawActiveUI(s); if(previousTool!=tool) preview.Cancel(); GUI.skin=previousSkin; GUI.matrix=previous; return; }
             DrawEditor(s,overMap && inGrid?"Casa "+(hoverX+1)+", "+(hoverY+1):"");
             if(previousTool!=tool) { preview.Cancel(); areaDragging=false; }
             GUI.skin=previousSkin; GUI.matrix=previous;
         }
-        void DrawDoor(Vector2 p,string kind)
-        {
-            // Porta embutida na face esquerda do bloco isométrico, com batentes de pedra.
-            var matrix=GUI.matrix; var color=GUI.color;
-            var shear=Matrix4x4.identity; shear.m10=.5f;
-            GUI.matrix=matrix*Matrix4x4.Translate(new Vector3(p.x-24*zoom,p.y-38*zoom,0))*shear*Matrix4x4.Scale(new Vector3(zoom,zoom,1));
-            GUI.color=color*new Color(.68f,.65f,.57f); GUI.DrawTexture(new Rect(0,-2,23,36),Texture2D.whiteTexture);
-            GUI.color=color*(kind=="OpenDoor"?new Color(.06f,.08f,.1f):new Color(.48f,.25f,.1f)); GUI.DrawTexture(new Rect(3,2,17,32),Texture2D.whiteTexture);
-            if(kind!="OpenDoor") { GUI.color=color*new Color(.85f,.59f,.25f); GUI.DrawTexture(new Rect(4,9,15,2),Texture2D.whiteTexture); GUI.DrawTexture(new Rect(4,25,15,2),Texture2D.whiteTexture); GUI.DrawTexture(new Rect(15,17,2,3),Texture2D.whiteTexture); }
-            else { GUI.color=color*new Color(.48f,.25f,.1f); GUI.DrawTexture(new Rect(3,3,4,31),Texture2D.whiteTexture); }
-            GUI.color=color; GUI.matrix=matrix;
-        }
+        static readonly string[] RaceTitles={"Humano","Anão","Elfo"};
+        static readonly string[] ClassTitles={"Guerreiro","Mago","Arqueiro"};
+        static readonly string[] RaceStories={
+            "Nas estradas entre pequenos reinos, humanos aprenderam a negociar, viajar e recomeçar.",
+            "Sob antigas montanhas, anões guardam os caminhos abertos por gerações de artesãos.",
+            "Elfos crescem entre ruínas e florestas, atentos às mudanças que passam despercebidas."
+        };
+        static readonly string[] RaceTraits={
+            "Em jogo: visão de 5 casas, com iluminação presumida.",
+            "Em jogo: +5 PV e visão de 24 casas.",
+            "Em jogo: visão de 12 casas."
+        };
+        static readonly string[] ClassStories={
+            "Da guarda de uma vila às ruínas, jurou manter os companheiros de pé.",
+            "Carrega as anotações de seu primeiro mestre, ainda cheias de marcas de fumaça.",
+            "Aprendeu a seguir rastros e a trazer de volta quem se perde nas trilhas."
+        };
+        static readonly string[] ClassRoles={
+            "Linha de frente. Dois ataques de espada por ação, Segundo Fôlego e Surto de Ação.",
+            "Dano à distância. Mísseis Mágicos e Bola de Fogo, que também atinge aliados. Escudo como reação.",
+            "Ataca duas vezes com arco por ação. Marca do Caçador reforça o dano. Curar Ferimentos alcança aliados próximos."
+        };
+
         void DrawLobby(DungeonState s)
         {
-            GUILayout.BeginArea(new Rect(280,70,560,580),GUI.skin.box);
-            GUILayout.Label("LOBBY · JOGADOR",new GUIStyle(GUI.skin.label){fontSize=24,fontStyle=FontStyle.Bold});
-            GUILayout.Label("O Mestre está preparando a masmorra. O mapa só será revelado quando ele iniciar a aventura.");
+            theme.Backdrop(new Rect(0,0,1120,740));
+            GUI.Box(new Rect(82,24,956,690),GUIContent.none);
             var own=s.actors.Find(a=>!a.monster && a.owner==Session.LocalId);
-            if(own==null) {
-                GUILayout.Space(20); GUILayout.Label("Escolha sua classe");
-                hero=HeroNames[GUILayout.SelectionGrid(Array.IndexOf(HeroNames,hero),new[]{"Guerreiro","Mago","Arqueiro"},3)];
-                GUILayout.Label("Escolha sua raça"); species=Species[GUILayout.SelectionGrid(Array.IndexOf(Species,species),Species,3)];
-                var art=Art(hero,species); if(art!=null) GUI.DrawTexture(GUILayoutUtility.GetRect(150,150),art,ScaleMode.ScaleToFit);
-                if(GUILayout.Button("Confirmar personagem · ficar pronto",GUILayout.Height(44))) Session.SendDungeon("hero",choice:hero,species:species);
+            if(own!=null) {
+                theme.Title(new Rect(120,75,880,45),"Personagem pronto");
+                var art=Art(own.kind,own.species);
+                if(art!=null) GUI.DrawTexture(new Rect(474,175,172,172),art,ScaleMode.ScaleToFit);
+                string name=ClassTitles[Array.IndexOf(HeroNames,own.kind)]+" · "+RaceTitles[Array.IndexOf(Species,own.species)];
+                theme.Title(new Rect(120,365,880,42),name);
+                GUI.Label(new Rect(395,438,390,34),"Aguardando o Mestre iniciar a aventura…");
             } else {
-                GUILayout.Space(24); GUILayout.Label("Pronto: "+own.name);
-                var art=Art(own.kind,own.species); if(art!=null) GUI.DrawTexture(GUILayoutUtility.GetRect(160,160),art,ScaleMode.ScaleToFit);
-                GUILayout.Label("Aguardando o Mestre liberar a entrada…");
+                theme.Title(new Rect(120,56,880,45),choosingClass?"Selecione a classe":"Selecione a raça");
+                int race=Array.IndexOf(Species,species);
+                GUI.Label(new Rect(132,113,860,28),choosingClass?"Raça escolhida: "+RaceTitles[race]:"Escolha a origem do seu personagem.");
+                for(int i=0;i<3;i++) {
+                    var rect=new Rect(132+i*292,160,272,334);
+                    string kind=choosingClass?HeroNames[i]:"guerreiro";
+                    string shownRace=choosingClass?species:Species[i];
+                    string title=choosingClass?ClassTitles[i]:RaceTitles[i];
+                    string story=choosingClass?ClassStories[i]:RaceStories[i];
+                    string role=choosingClass?ClassRoles[i]:RaceTraits[i];
+                    bool selectedCard=choosingClass?hero==kind:species==shownRace;
+                    if(theme.Card(rect,title,Art(kind,shownRace),story,role,selectedCard)) {
+                        if(choosingClass) hero=kind;
+                        else species=shownRace;
+                    }
+                }
+                if(choosingClass && GUI.Button(new Rect(132,520,180,42),"Voltar")) choosingClass=false;
+                if(GUI.Button(new Rect(808,520,180,42),choosingClass?"Confirmar ficha":"Continuar")) {
+                    if(choosingClass) Session.SendDungeon("hero",choice:hero,species:species);
+                    else choosingClass=true;
+                }
             }
-            if(Session.Local) GUILayout.Label("Teste no mesmo computador: use ‘Ver como Mestre’ na barra superior para preparar o mapa e iniciar.");
-            GUILayout.EndArea();
+            if(Session.Local) GUI.Label(new Rect(132,651,856,26),"Use “Ver como Mestre” para preparar o mapa e iniciar.");
         }
+
         void Brush(string name,string nextTool,string nextTerrain=null)
         {
             bool active=tool==nextTool && (nextTerrain==null || terrain==nextTerrain);
@@ -317,7 +372,7 @@ namespace RPGzin.Online
             GUILayout.BeginArea(new Rect(790,48,310,670),GUI.skin.box); scroll=GUILayout.BeginScrollView(scroll);
             GUILayout.Label("EDITOR DO MESTRE",new GUIStyle(GUI.skin.label){fontSize=20,fontStyle=FontStyle.Bold});
             GUILayout.Label(s.width+" × "+s.height+" casas · "+hover);
-            GUILayout.Label("Roda: zoom · arraste com botão do meio: câmera");
+            GUILayout.Label("Roda: zoom · Shift + arrastar: câmera");
             editorTab=GUILayout.Toolbar(editorTab,new[]{"Estruturas","Entidades","Sessão"});
             GUILayout.Space(10);
             if(editorTab==0) {
@@ -370,10 +425,10 @@ namespace RPGzin.Online
             bool mine=actor!=null && (Session.Master || (!actor.monster && actor.owner==Session.LocalId)); bool canAct=mine && actor.hp>0 && (s.phase!="combate" || s.turnId==actor.id);
             GUI.Box(new Rect(10,5,1100,38),GUIContent.none); GUI.Box(new Rect(10,598,1100,132),GUIContent.none);
             GUI.Label(new Rect(20,10,90,28),"INICIATIVA"); float ix=110;
-            if(s.phase=="combate") foreach(var a in s.actors) { if(ix>800) break; bool active=a.id==s.turnId; var tint=GUI.backgroundColor; if(active) GUI.backgroundColor=new Color(.25f,.85f,1); GUI.Box(new Rect(ix,7,120,30),(active?"▶  ":"")+a.name); GUI.backgroundColor=tint; ix+=124; }
+            if(s.phase=="combate") foreach(var a in s.actors) { if(ix>800) break; bool active=a.id==s.turnId; var tint=GUI.backgroundColor; if(active) GUI.backgroundColor=new Color(1f,.82f,.48f); GUI.Box(new Rect(ix,7,120,30),(active?"▶  ":"")+a.name); GUI.backgroundColor=tint; ix+=124; }
             bool myTurn=current!=null && ((!current.monster && current.owner==Session.LocalId) || (Session.Master && current.monster && current.id==selected));
             GUI.Label(new Rect(20,610,230,25),s.phase=="combate" && myTurn?"✦ SUA VEZ":s.phase=="combate"?"Turno: "+(current?.name??"—"):"EXPLORAÇÃO");
-            GUI.Label(new Rect(20,638,275,60),preview.Pending?("Prévia de "+ToolName(preview.Action)+" · "+(preview.Action=="move" && actor!=null && previewPath!=null?(previewPath.Count*(actor.prone?2:1))+" de movimento":PreviewCost(preview.Action))+". Clique novamente para confirmar; Esc cancela."):"Selecione uma peça, depois escolha uma ação. Roda: zoom · botão do meio: câmera.");
+            GUI.Label(new Rect(20,638,275,60),preview.Pending?("Prévia de "+ToolName(preview.Action)+" · "+(preview.Action=="move" && actor!=null && previewPath!=null?(previewPath.Count*(actor.prone?2:1))+" de movimento":PreviewCost(preview.Action))+". Clique novamente para confirmar; Esc cancela."):"Selecione uma peça, depois escolha uma ação. Roda: zoom · Shift + arrastar: câmera.");
             GUI.Label(new Rect(300,675,790,45),"+ Verde: movimento  ·  · Azul: alcance  ·  × Vermelho: impacto (atinge aliados)  ·  Clique duas vezes para confirmar");
             GUI.enabled=true;
             if(GUI.Button(new Rect(300,615,100,42),new GUIContent("Selecionar","Escolher peça"))) { tool="select"; preview.Cancel(); }
@@ -395,11 +450,11 @@ namespace RPGzin.Online
             if(GUI.Button(new Rect(965,615,130,42),"Encerrar turno")) { preview.Cancel(); Session.SendDungeon("turn",actor:selected); }
             GUI.enabled=true;
             int selectedX=tool=="select"?300:tool=="move"?405:tool=="attack"?510:tool=="door"?615:(tool=="missiles" || tool=="mark")?720:(tool=="fireball" || tool=="cure")?840:0;
-            if(selectedX>0) { var tint=GUI.color; GUI.color=new Color(.2f,.9f,1); GUI.DrawTexture(new Rect(selectedX+3,616,94,3),Texture2D.whiteTexture); GUI.color=tint; }
+            if(selectedX>0) { var tint=GUI.color; GUI.color=new Color(1f,.79f,.35f); GUI.DrawTexture(new Rect(selectedX+6,619,88,3),Texture2D.whiteTexture); GUI.color=tint; }
             ActionIcon(new Rect(405,615,100,42),"flecha"); ActionIcon(new Rect(510,615,100,42),"espada"); ActionIcon(new Rect(615,615,100,42),"porta");
             if(actor!=null && actor.kind=="mago") { ActionIcon(new Rect(720,615,115,42),"misseis"); ActionIcon(new Rect(840,615,120,42),"fogo"); }
             if(actor!=null && actor.kind=="ranger") { ActionIcon(new Rect(720,615,115,42),"flecha"); ActionIcon(new Rect(840,615,120,42),"cura"); }
-            if(!Session.Master && GUI.Button(new Rect(960,6,135,34),following?"Seguindo · F":"Seguir · F")) following=true;
+            if(!Session.Master && GUI.Button(new Rect(960,6,135,34),following?"Seguindo":"Seguir")) following=true;
             if(GUI.Button(new Rect(960,55,135,40),"Ficha / ações")) showSheet=!showSheet;
             if(GUI.Button(new Rect(960,100,135,40),"Histórico")) showHistory=!showHistory;
             if(showSheet || showHistory) {
