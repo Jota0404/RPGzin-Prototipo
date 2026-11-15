@@ -13,7 +13,8 @@ namespace RPGzin.Online
         string editorHint="Escolha Piso por área e arraste para desenhar uma sala.";
         float animationTime;
         float zoom=1f, panX,panY, originX=300, originY=90; bool showSheet,showHistory;
-        string cameraPhase;
+        string cameraPhase; bool following=true, knownRole, lastMaster;
+        readonly System.Collections.Generic.Dictionary<ulong,System.Collections.Generic.Dictionary<int,DungeonTile>> remembered = new System.Collections.Generic.Dictionary<ulong,System.Collections.Generic.Dictionary<int,DungeonTile>>();
         string animationEffect;
         int animFromX,animFromY,animToX,animToY;
         Vector2 scroll,sideScroll;
@@ -29,15 +30,25 @@ namespace RPGzin.Online
             for(int y=0;y<32;y++) for(int x=0;x<64;x++) diamond.SetPixel(x,y,Mathf.Abs(x-31.5f)/32f+Mathf.Abs(y-15.5f)/16f<=1?Color.white:Color.clear); diamond.Apply();
             foreach(string kind in HeroNames) foreach(string race in Species) LoadSprite(kind+"_"+(race=="anão"?"anao":race)); LoadSprite("goblin"); LoadSprite("lobo"); foreach(string key in new[]{"piso","parede","porta","porta_aberta"}) LoadSprite(key);
         }
-        Texture2D PanelTexture(Color edge,Color fill) { var t=new Texture2D(8,8,TextureFormat.RGBA32,false); t.filterMode=FilterMode.Point; for(int y=0;y<8;y++) for(int x=0;x<8;x++) t.SetPixel(x,y,x<2 || x>5 || y<2 || y>5?edge:fill); t.Apply(); skinTextures.Add(t); return t; }
+        Texture2D PanelTexture(Color edge,Color fill)
+        {
+            var t=new Texture2D(16,16,TextureFormat.RGBA32,false); t.filterMode=FilterMode.Point;
+            for(int y=0;y<16;y++) for(int x=0;x<16;x++) {
+                int d=Math.Min(Math.Min(x,15-x),Math.Min(y,15-y));
+                Color c=d==0?new Color(.06f,.045f,.035f):d==1?edge:d==2?new Color(.28f,.20f,.11f):fill;
+                if((x==3 || x==12) && (y==3 || y==12)) c=new Color(1,.77f,.34f);
+                t.SetPixel(x,y,c);
+            }
+            t.Apply(); skinTextures.Add(t); return t;
+        }
         void PrepareSkin()
         {
             if(fantasySkin!=null) return;
-            fantasySkin=Instantiate(GUI.skin); var normal=PanelTexture(new Color(.58f,.43f,.23f),new Color(.08f,.10f,.17f)); var hover=PanelTexture(new Color(1,.8f,.35f),new Color(.16f,.25f,.32f)); var active=PanelTexture(new Color(.4f,.86f,1),new Color(.1f,.34f,.42f));
-            fantasySkin.button.normal.background=normal; fantasySkin.button.hover.background=hover; fantasySkin.button.active.background=active; fantasySkin.button.focused.background=hover; fantasySkin.button.border=new RectOffset(2,2,2,2); fantasySkin.button.fontSize=14; fantasySkin.button.fontStyle=FontStyle.Bold;
+            fantasySkin=Instantiate(GUI.skin); var normal=PanelTexture(new Color(.58f,.43f,.23f),new Color(.015f,.02f,.045f)); var hover=PanelTexture(new Color(1,.8f,.35f),new Color(.04f,.09f,.14f)); var active=PanelTexture(new Color(.4f,.86f,1),new Color(.1f,.34f,.42f));
+            fantasySkin.button.normal.background=normal; fantasySkin.button.hover.background=hover; fantasySkin.button.active.background=active; fantasySkin.button.focused.background=hover; fantasySkin.button.border=new RectOffset(4,4,4,4); fantasySkin.button.fontSize=14; fantasySkin.button.fontStyle=FontStyle.Bold;
             foreach(var state in new[]{fantasySkin.button.normal,fantasySkin.button.hover,fantasySkin.button.active,fantasySkin.button.focused}) state.textColor=new Color(1,.93f,.76f);
             fantasySkin.label.fontSize=14; fantasySkin.label.wordWrap=true;
-            fantasySkin.box.normal.background=normal; fantasySkin.box.border=new RectOffset(2,2,2,2); fantasySkin.box.normal.textColor=new Color(1,.93f,.76f); fantasySkin.label.normal.textColor=new Color(1,.95f,.84f);
+            fantasySkin.box.normal.background=normal; fantasySkin.box.border=new RectOffset(4,4,4,4); fantasySkin.box.normal.textColor=new Color(1,.93f,.76f); fantasySkin.label.normal.textColor=new Color(1,.95f,.84f);
         }
         void LoadSprite(string key) { var t=Resources.Load<Texture2D>("Visual/sprites/"+key); if(t==null) t=Resources.Load<Texture2D>("Visual/cenario/"+key); if(t!=null) { t.filterMode=FilterMode.Point; sprites[key]=t; } }
         Texture2D Art(string kind,string race) { string key=kind=="goblin" || kind=="lobo"?kind:kind+"_"+(race=="anão"?"anao":race); return sprites.TryGetValue(key,out var t)?t:null; }
@@ -50,6 +61,15 @@ namespace RPGzin.Online
         }
         void GridLine(Vector2 a,Vector2 b) { var m=GUI.matrix; var c=GUI.color; var d=b-a; GUI.matrix=m*Matrix4x4.TRS(new Vector3(a.x,a.y,0),Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg),Vector3.one); GUI.color=new Color(.45f,.68f,.8f,.65f); GUI.DrawTexture(new Rect(0,0,d.magnitude,1.2f*zoom),Texture2D.whiteTexture); GUI.color=c; GUI.matrix=m; }
         void Grid(int x,int y) { var p=Pos(x,y); var top=p+new Vector2(0,-13*zoom); var right=p+new Vector2(26*zoom,0); var bottom=p+new Vector2(0,13*zoom); var left=p+new Vector2(-26*zoom,0); GridLine(top,right); GridLine(right,bottom); GridLine(bottom,left); GridLine(left,top); }
+        void Highlight(int x,int y,Color fill,Color edge,string symbol)
+        {
+            Tile(x,y,fill); var p=Pos(x,y); var old=GUI.color; var matrix=GUI.matrix;
+            var points=new[]{p+new Vector2(0,-13*zoom),p+new Vector2(26*zoom,0),p+new Vector2(0,13*zoom),p+new Vector2(-26*zoom,0)};
+            for(int i=0;i<4;i++) { var a=points[i]; var d=points[(i+1)%4]-a; GUI.matrix=matrix*Matrix4x4.TRS(a,Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg),Vector3.one); GUI.color=edge; GUI.DrawTexture(new Rect(0,0,d.magnitude,Mathf.Max(1.5f,2*zoom)),Texture2D.whiteTexture); }
+            GUI.color=old; GUI.matrix=matrix;
+            var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Max(9,Mathf.RoundToInt(10*zoom)),alignment=TextAnchor.MiddleCenter,fontStyle=FontStyle.Bold,normal={textColor=Color.white}};
+            GUI.Label(new Rect(p.x-8*zoom,p.y-8*zoom,16*zoom,16*zoom),symbol,style);
+        }
         static DungeonMap KnownMap(DungeonState s)
         {
             var map=new DungeonMap(s.width,s.height);
@@ -73,9 +93,15 @@ namespace RPGzin.Online
         void Update()
         {
             var s=Session.DungeonState;
-            if(s==null) return;
+            if(s==null) { remembered.Clear(); positions.Clear(); motions.Clear(); knownRole=false; cameraPhase=null; return; }
+            if(s.phase=="preparação") remembered.Clear();
+            if(!knownRole || lastMaster!=Session.Master) { positions.Clear(); motions.Clear(); lastMaster=Session.Master; knownRole=true; }
             preview.Invalidate(s.revision);
             if(s.phase=="combate" && tool!="select" && selected!=s.turnId) { tool="select"; preview.Cancel(); }
+            // Peças fora do snapshot atual não permanecem na memória de animação.
+            var missing=new System.Collections.Generic.List<int>();
+            foreach(var id in positions.Keys) if(!s.actors.Exists(a=>a.id==id)) missing.Add(id);
+            foreach(var id in missing) { positions.Remove(id); motions.Remove(id); }
             foreach(var unit in s.actors) {
                 var next=new Vector2(unit.x,unit.y);
                 if(positions.TryGetValue(unit.id,out var oldPos) && oldPos!=next) {
@@ -94,6 +120,7 @@ namespace RPGzin.Online
         void OnGUI()
         {
             var s=Session.DungeonState; if(s==null || SessionMenu.BlocksBoard) return;
+            if(knownRole && lastMaster!=Session.Master) { positions.Clear(); motions.Clear(); lastMaster=Session.Master; }
             PrepareSkin(); var previousSkin=GUI.skin; GUI.skin=fantasySkin;
             string previousTool=tool;
             var previous=GUI.matrix; float scale=Mathf.Min(Screen.width/1120f,(Screen.height-70*ScreenLayout.Scale)/740f);
@@ -108,14 +135,19 @@ namespace RPGzin.Online
             string cameraKey=s.phase+"/"+Session.Master;
             if(cameraPhase!=cameraKey) {
                 if(cameraPhase==null || cameraPhase.StartsWith("preparação")!=editing || !cameraPhase.EndsWith("/"+Session.Master)) {
-                    zoom=editing?.55f:1.25f; panX=panY=0; selected=0; preview.Cancel();
+                    zoom=editing?.55f:1.25f; panX=panY=0; selected=0; following=!editing && !Session.Master; preview.Cancel();
                     if(!editing) { var focus=s.actors.Find(a=>!a.monster && (Session.Master || a.owner==Session.LocalId)); if(focus!=null) { panX=-(focus.x-focus.y)*26*zoom; panY=160-(focus.x+focus.y)*13*zoom; } }
                 }
                 cameraPhase=cameraKey;
             }
             originX=editing?330:455; originY=editing?80:125;
             var evt=Event.current;
-            float mapRight=editing?770:920;
+            float mapRight=editing?770:((showSheet || showHistory)?815:920);
+            var focusActor=!editing && !Session.Master?s.actors.Find(a=>!a.monster && a.owner==Session.LocalId):null;
+            if(!editing && !Session.Master) {
+                if(!remembered.TryGetValue(Session.LocalId,out var memory)) { memory=new System.Collections.Generic.Dictionary<int,DungeonTile>(); remembered[Session.LocalId]=memory; }
+                foreach(var t in s.tiles) memory[t.y*s.width+t.x]=new DungeonTile{x=t.x,y=t.y,kind=t.kind};
+            }
             bool overMap=evt.mousePosition.x>=0 && evt.mousePosition.x<mapRight && evt.mousePosition.y>=40 && evt.mousePosition.y<560 && !(!editing && (showSheet || showHistory) && evt.mousePosition.x>=815 && evt.mousePosition.y>=150);
             if(overMap && evt.type==EventType.ScrollWheel) {
                 float oldZoom=zoom; zoom=Mathf.Clamp(zoom-evt.delta.y*.05f,.3f,2f);
@@ -123,7 +155,14 @@ namespace RPGzin.Online
                 panY=evt.mousePosition.y-originY-(evt.mousePosition.y-originY-panY)*zoom/oldZoom;
                 preview.Cancel(); evt.Use();
             }
-            if(evt.type==EventType.MouseDrag && evt.button==2 && overMap) { panX+=evt.delta.x; panY+=evt.delta.y; evt.Use(); }
+            if(evt.type==EventType.MouseDrag && evt.button==2 && overMap) { following=false; panX+=evt.delta.x; panY+=evt.delta.y; evt.Use(); }
+            if(!editing && !Session.Master && evt.type==EventType.KeyDown && evt.keyCode==KeyCode.F && GUIUtility.keyboardControl==0) { following=true; evt.Use(); }
+            if(focusActor!=null && following) { panX=mapRight*.5f-originX-(focusActor.x-focusActor.y)*26*zoom; panY=300-originY-(focusActor.x+focusActor.y)*13*zoom; }
+            else if(!editing && !Session.Master && remembered.TryGetValue(Session.LocalId,out var explored) && explored.Count>0) {
+                float best=float.MaxValue; DungeonTile closest=null;
+                foreach(var t in explored.Values) { var pos=Pos(t.x,t.y); float dist=(pos-new Vector2(mapRight*.5f,300)).sqrMagnitude; if(dist<best) { best=dist; closest=t; } }
+                if(closest!=null && best>Mathf.Pow(20*zoom,2)) { var pos=Pos(closest.x,closest.y); var delta=new Vector2(mapRight*.5f,300)-pos; var correction=delta.normalized*(delta.magnitude-20*zoom); panX+=correction.x; panY+=correction.y; }
+            }
             if(editing && evt.type==EventType.KeyDown && GUIUtility.keyboardControl==0 && (evt.keyCode==KeyCode.Delete || evt.keyCode==KeyCode.Backspace || evt.keyCode==KeyCode.E)) { tool="erase"; areaDragging=false; evt.Use(); }
             if((evt.type==EventType.KeyDown && evt.keyCode==KeyCode.Escape) || (evt.type==EventType.MouseDown && evt.button==1)) { preview.Cancel(); areaDragging=false; if(editing) tool="select"; evt.Use(); }
             float gx=((evt.mousePosition.x-originX-panX)/(26f*zoom)+(evt.mousePosition.y-originY-panY)/(13f*zoom))/2;
@@ -131,10 +170,17 @@ namespace RPGzin.Online
             // A base da peça é um losango de uma casa: o maior recobrimento escolhe a casa mais próxima.
             int hoverX=(int)Math.Floor(gx+.5f),hoverY=(int)Math.Floor(gy+.5f);
             bool inGrid=hoverX>=0 && hoverY>=0 && hoverX<s.width && hoverY<s.height;
-            var cells=new DungeonTile[s.width,s.height]; foreach(var tile in s.tiles) if(tile.x>=0 && tile.y>=0 && tile.x<s.width && tile.y<s.height) cells[tile.x,tile.y]=tile;
+            var cells=new DungeonTile[s.width,s.height];
+            if(!editing && !Session.Master && remembered.TryGetValue(Session.LocalId,out var knownTiles)) foreach(var tile in knownTiles.Values) if(tile.x>=0 && tile.y>=0 && tile.x<s.width && tile.y<s.height) cells[tile.x,tile.y]=tile;
+            foreach(var tile in s.tiles) if(tile.x>=0 && tile.y>=0 && tile.x<s.width && tile.y<s.height) cells[tile.x,tile.y]=tile;
             var moveActor=s.actors.Find(a=>a.id==selected);
             var sightMap=(tool=="attack" || tool=="missiles" || tool=="fireball" || tool=="cure" || tool=="mark")?KnownMap(s):null;
-            var reachable=CanPreviewMove(s,moveActor) && (tool=="move" || tool=="select") ? PathPreview.Reachable(s,moveActor,PreviewSteps(s,moveActor)) : null;
+            var reachable=CanPreviewMove(s,moveActor) && tool=="move" ? PathPreview.Reachable(s,moveActor,PreviewSteps(s,moveActor)) : null;
+            int impactX=-1,impactY=-1;
+            if(tool=="fireball" && moveActor!=null) {
+                if(preview.Pending && preview.Action=="fireball") { impactX=preview.X; impactY=preview.Y; }
+                else if(overMap && inGrid && s.tiles.Exists(t=>t.x==hoverX && t.y==hoverY) && PreviewSight(sightMap,moveActor,hoverX,hoverY)) { impactX=hoverX; impactY=hoverY; }
+            }
             GUI.BeginGroup(new Rect(0,0,mapRight,560));
             // Primeiro o chão e os marcadores; depois peças e paredes em ordem de profundidade.
             for(int sum=0;sum<s.width+s.height-1;sum++) for(int y=0;y<s.height;y++)
@@ -146,16 +192,18 @@ namespace RPGzin.Online
                 Tile(x,y,new Color(.1f,.1f,.14f));
                 if(sprites.TryGetValue("piso",out var floorArt)) GUI.DrawTexture(new Rect(p0.x-26*zoom,p0.y-14*zoom,52*zoom,32*zoom),floorArt,ScaleMode.StretchToFill,true); else Tile(x,y,new Color(.35f,.33f,.38f),1);
                 Grid(x,y);
+                bool currentlyVisible=Session.Master || s.tiles.Exists(t=>t.x==x && t.y==y);
+                if(!currentlyVisible) { Tile(x,y,new Color(.02f,.025f,.04f,.62f)); continue; }
                 var selectedUnit=s.actors.Find(a=>a.id==selected);
                 if(selectedUnit!=null && (tool=="attack" || tool=="missiles" || tool=="fireball" || tool=="cure" || tool=="mark")) {
                     int range=tool=="attack"?(selectedUnit.kind=="ranger"?10:1):tool=="missiles"?12:tool=="cure"?1:30;
-                    if(Mathf.Max(Mathf.Abs(x-selectedUnit.x),Mathf.Abs(y-selectedUnit.y))<=range && PreviewSight(sightMap,selectedUnit,x,y)) Tile(x,y,new Color(.08f,.35f,1,.55f));
+                    if(Mathf.Max(Mathf.Abs(x-selectedUnit.x),Mathf.Abs(y-selectedUnit.y))<=range && PreviewSight(sightMap,selectedUnit,x,y)) Highlight(x,y,new Color(.08f,.35f,1,.55f),new Color(.55f,.8f,1,.95f),"·");
                 }
-                if(reachable!=null && reachable.ContainsKey(y*s.width+x)) Tile(x,y,new Color(.05f,1,.16f,.65f));
-                if(preview.Pending && preview.Action=="move" && previewPath!=null && previewPath.Contains(y*s.width+x)) Tile(x,y,new Color(.65f,1,.1f,.85f));
-                if(preview.Pending && preview.Action=="fireball" && (x-preview.X)*(x-preview.X)+(y-preview.Y)*(y-preview.Y)<=16 && sightMap!=null && sightMap.HasLineOfSight(preview.X,preview.Y,x,y)) Tile(x,y,new Color(1,.06f,.06f,.65f));
-                if(preview.Pending && preview.X==x && preview.Y==y && (tool=="move" || tool=="attack" || tool=="fireball" || tool=="missiles" || tool=="mark" || tool=="cure" || tool=="door")) Tile(x,y,new Color(1,.75f,.15f,.55f));
+                if(reachable!=null && reachable.ContainsKey(y*s.width+x)) Highlight(x,y,new Color(.05f,1,.16f,.65f),new Color(.65f,1,.55f,1),"+");
+                if(preview.Pending && preview.Action=="move" && previewPath!=null && previewPath.Contains(y*s.width+x)) Highlight(x,y,new Color(.65f,1,.1f,.85f),new Color(1,1,.7f,1),"•");
                 if(unit!=null && unit.id==selected) Tile(x,y,new Color(.1f,.9f,1,.65f));
+                if(impactX>=0 && (x-impactX)*(x-impactX)+(y-impactY)*(y-impactY)<=16 && sightMap!=null && sightMap.HasLineOfSight(impactX,impactY,x,y)) Highlight(x,y,new Color(1,.06f,.06f,.65f),new Color(1,.7f,.62f,1),"×");
+                if(preview.Pending && preview.X==x && preview.Y==y && (tool=="move" || tool=="attack" || tool=="fireball" || tool=="missiles" || tool=="mark" || tool=="cure" || tool=="door")) Tile(x,y,new Color(1,.75f,.15f,.55f));
             }
             for(int sum=0;sum<s.width+s.height-1;sum++) for(int y=0;y<s.height;y++)
             {
@@ -168,7 +216,7 @@ namespace RPGzin.Online
                     if(sprites.TryGetValue(key,out var fixture)) {
                         Rect fixtureRect=new Rect(p0.x-26*zoom,p0.y-50*zoom,52*zoom,64*zoom); bool blocks=false;
                         foreach(var visibleActor in s.actors) { var other=Pos(visibleActor.x,visibleActor.y); if(other.y<p0.y && fixtureRect.Overlaps(new Rect(other.x-22*zoom,other.y-45*zoom,44*zoom,45*zoom))) { blocks=true; break; } }
-                        var oldColor=GUI.color; if(blocks) GUI.color=new Color(1,1,1,.55f); if(cell.kind!="Wall" && sprites.TryGetValue("parede",out var frame)) {
+                        var oldColor=GUI.color; if(!Session.Master && !s.tiles.Exists(t=>t.x==x && t.y==y)) GUI.color=new Color(.48f,.48f,.52f,1); if(blocks) GUI.color=new Color(1,1,1,.55f); if(cell.kind!="Wall" && sprites.TryGetValue("parede",out var frame)) {
                             GUI.DrawTexture(fixtureRect,frame,ScaleMode.StretchToFill,true);
                             // Recobre a face da parede com a folha e os batentes, preservando o contorno de alvenaria.
                             DrawDoor(p0,cell.kind);
@@ -320,12 +368,13 @@ namespace RPGzin.Online
         {
             var current=s.actors.Find(a=>a.id==s.turnId); var actor=s.actors.Find(a=>a.id==selected);
             bool mine=actor!=null && (Session.Master || (!actor.monster && actor.owner==Session.LocalId)); bool canAct=mine && actor.hp>0 && (s.phase!="combate" || s.turnId==actor.id);
-            var old=GUI.color; GUI.color=new Color(.09f,.1f,.16f); GUI.DrawTexture(new Rect(10,5,1100,38),Texture2D.whiteTexture); GUI.DrawTexture(new Rect(10,600,1100,130),Texture2D.whiteTexture); GUI.color=old;
+            GUI.Box(new Rect(10,5,1100,38),GUIContent.none); GUI.Box(new Rect(10,598,1100,132),GUIContent.none);
             GUI.Label(new Rect(20,10,90,28),"INICIATIVA"); float ix=110;
             if(s.phase=="combate") foreach(var a in s.actors) { if(ix>800) break; bool active=a.id==s.turnId; var tint=GUI.backgroundColor; if(active) GUI.backgroundColor=new Color(.25f,.85f,1); GUI.Box(new Rect(ix,7,120,30),(active?"▶  ":"")+a.name); GUI.backgroundColor=tint; ix+=124; }
             bool myTurn=current!=null && ((!current.monster && current.owner==Session.LocalId) || (Session.Master && current.monster && current.id==selected));
             GUI.Label(new Rect(20,610,230,25),s.phase=="combate" && myTurn?"✦ SUA VEZ":s.phase=="combate"?"Turno: "+(current?.name??"—"):"EXPLORAÇÃO");
             GUI.Label(new Rect(20,638,275,60),preview.Pending?("Prévia de "+ToolName(preview.Action)+" · "+(preview.Action=="move" && actor!=null && previewPath!=null?(previewPath.Count*(actor.prone?2:1))+" de movimento":PreviewCost(preview.Action))+". Clique novamente para confirmar; Esc cancela."):"Selecione uma peça, depois escolha uma ação. Roda: zoom · botão do meio: câmera.");
+            GUI.Label(new Rect(300,675,790,45),"+ Verde: movimento  ·  · Azul: alcance  ·  × Vermelho: impacto (atinge aliados)  ·  Clique duas vezes para confirmar");
             GUI.enabled=true;
             if(GUI.Button(new Rect(300,615,100,42),new GUIContent("Selecionar","Escolher peça"))) { tool="select"; preview.Cancel(); }
             GUI.enabled=canAct && (s.phase!="combate" || actor.movement>0);
@@ -350,6 +399,7 @@ namespace RPGzin.Online
             ActionIcon(new Rect(405,615,100,42),"flecha"); ActionIcon(new Rect(510,615,100,42),"espada"); ActionIcon(new Rect(615,615,100,42),"porta");
             if(actor!=null && actor.kind=="mago") { ActionIcon(new Rect(720,615,115,42),"misseis"); ActionIcon(new Rect(840,615,120,42),"fogo"); }
             if(actor!=null && actor.kind=="ranger") { ActionIcon(new Rect(720,615,115,42),"flecha"); ActionIcon(new Rect(840,615,120,42),"cura"); }
+            if(!Session.Master && GUI.Button(new Rect(960,6,135,34),following?"Seguindo · F":"Seguir · F")) following=true;
             if(GUI.Button(new Rect(960,55,135,40),"Ficha / ações")) showSheet=!showSheet;
             if(GUI.Button(new Rect(960,100,135,40),"Histórico")) showHistory=!showHistory;
             if(showSheet || showHistory) {
@@ -372,7 +422,7 @@ namespace RPGzin.Online
                 if(showHistory) { GUILayout.Label("HISTÓRICO"); foreach(var line in s.history) GUILayout.Label(line); }
                 GUILayout.EndScrollView(); GUILayout.EndArea();
             }
-            if(!string.IsNullOrEmpty(GUI.tooltip)) GUI.Label(new Rect(305,670,600,45),GUI.tooltip);
+            if(!string.IsNullOrEmpty(GUI.tooltip)) GUI.Label(new Rect(305,704,600,22),GUI.tooltip);
         }
         static string ToolName(string value)
         {
