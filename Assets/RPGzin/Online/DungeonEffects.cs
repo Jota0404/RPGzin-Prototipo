@@ -35,7 +35,16 @@ namespace RPGzin.Online
                 Line(top,left,4,blue); Line(top,right,4,blue); Line(left,bottom,4,blue); Line(right,bottom,4,blue);
                 Line(to+new Vector2(-8,0),to+new Vector2(8,0),3,white); Line(to+new Vector2(0,-8),to+new Vector2(0,8),3,white);
             }
-            else if(effect=="magia")
+            else if(effect=="misseis")
+            {
+                for(int i=-1;i<=1;i++) { var q=p+side*i*8; Line(q-direction*12,q+direction*8,4,blue); Line(q-direction*7,q+direction*4,2,white); }
+            }
+            else if(effect=="cura")
+            {
+                Color green=new Color(.3f,1,.45f); float size=10+progress*12;
+                Line(to-new Vector2(size,0),to+new Vector2(size,0),4,green); Line(to-new Vector2(0,size),to+new Vector2(0,size),4,green);
+            }
+            else if(effect=="magia" || effect=="fogo")
             {
                 float size=progress>.7f?18+15*(progress-.7f)/.3f:10;
                 Line(p-new Vector2(size,0),p+new Vector2(size,0),5,fire); Line(p-new Vector2(0,size),p+new Vector2(0,size),5,gold);

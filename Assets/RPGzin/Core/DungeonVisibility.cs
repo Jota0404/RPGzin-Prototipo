@@ -21,7 +21,7 @@ namespace RPGzin.Core
         public List<VisibleCell> cells = new List<VisibleCell>();
         public List<VisibleCreature> creatures = new List<VisibleCreature>();
     }
-    public enum Terrain { Floor, Wall, ClosedDoor, LockedDoor, OpenDoor }
+    public enum Terrain { Floor, Wall, ClosedDoor, LockedDoor, OpenDoor, Empty }
     public sealed class DungeonCreature
     {
         public int id, x, y;
@@ -44,7 +44,7 @@ namespace RPGzin.Core
         public bool Inside(int x, int y) => x >= 0 && y >= 0 && x < Width && y < Height;
         public Terrain Get(int x, int y) { if (!Inside(x,y)) throw new ArgumentOutOfRangeException(); return cells[x,y]; }
         public void Set(int x, int y, Terrain terrain) { if (!Inside(x,y)) throw new ArgumentOutOfRangeException(); cells[x,y] = terrain; Revision++; }
-        bool Blocks(int x, int y) => !Inside(x,y) || cells[x,y] == Terrain.Wall || cells[x,y] == Terrain.ClosedDoor || cells[x,y] == Terrain.LockedDoor;
+        bool Blocks(int x, int y) => !Inside(x,y) || cells[x,y] == Terrain.Empty || cells[x,y] == Terrain.Wall || cells[x,y] == Terrain.ClosedDoor || cells[x,y] == Terrain.LockedDoor;
 
         // Supercover traversal: a ray touching a corner cannot slip between two opaque cells.
         public bool HasLineOfSight(int x0, int y0, int x1, int y1)

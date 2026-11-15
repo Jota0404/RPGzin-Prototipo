@@ -31,7 +31,7 @@ namespace RPGzin.Online
         public void Play(string effect)
         {
             if(!Enabled || source==null || clips==null) return;
-            int index=effect=="espada"?0:effect=="flecha"?1:effect=="escudo"?2:effect=="magia"?3:-1;
+            int index=effect=="espada"?0:effect=="flecha"?1:effect=="escudo"?2:(effect=="magia" || effect=="fogo" || effect=="misseis" || effect=="cura")?3:-1;
             if(index>=0) source.PlayOneShot(clips[index]);
         }
         void OnDestroy() { if(clips!=null) foreach(var clip in clips) if(clip!=null) Destroy(clip); if(source!=null) Destroy(source); }
