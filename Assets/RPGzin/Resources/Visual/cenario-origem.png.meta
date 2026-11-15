@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: aab563fee35f2470a824c6c62d9c6eb8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2909335778235452281
+    second: cenario-origem_0
+  - first:
+      213: 6832983371632126428
+    second: cenario-origem_1
+  - first:
+      213: -7172173890510847354
+    second: cenario-origem_2
+  - first:
+      213: -4142056805192489015
+    second: cenario-origem_3
+  - first:
+      213: -2929283940058598691
+    second: cenario-origem_4
+  - first:
+      213: 596061650325356830
+    second: cenario-origem_5
+  - first:
+      213: 7066307933057805554
+    second: cenario-origem_6
+  - first:
+      213: 4457713390348189113
+    second: cenario-origem_7
+  - first:
+      213: 6882661411538012942
+    second: cenario-origem_8
+  - first:
+      213: -695026257454541839
+    second: cenario-origem_9
+  - first:
+      213: -1840767260829713481
+    second: cenario-origem_10
+  - first:
+      213: 4700054393525463247
+    second: cenario-origem_11
+  - first:
+      213: -5992141876743940352
+    second: cenario-origem_12
+  - first:
+      213: 8822020257124726185
+    second: cenario-origem_13
+  - first:
+      213: 9115487482399801084
+    second: cenario-origem_14
+  - first:
+      213: 4882367820246870932
+    second: cenario-origem_15
+  - first:
+      213: -1920071367100540349
+    second: cenario-origem_16
+  - first:
+      213: -2730511278815381391
+    second: cenario-origem_17
+  - first:
+      213: 1731888790875281947
+    second: cenario-origem_18
+  - first:
+      213: -2099368464939167768
+    second: cenario-origem_19
+  - first:
+      213: -4663528615952871488
+    second: cenario-origem_20
+  - first:
+      213: 1068996853403315428
+    second: cenario-origem_21
+  - first:
+      213: -6043129080309789286
+    second: cenario-origem_22
+  - first:
+      213: 2880263492081449417
+    second: cenario-origem_23
+  - first:
+      213: 3452847070954513
+    second: cenario-origem_24
+  - first:
+      213: 7546860826476014213
+    second: cenario-origem_25
+  - first:
+      213: -1367572546658981207
+    second: cenario-origem_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cenario-origem_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 582
+        height: 702
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b0f0ad979006820800000000000000
+      internalID: 2909335778235452281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_1
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 47
+        width: 464
+        height: 649
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9a84e7c22a3de50800000000000000
+      internalID: 6832983371632126428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_2
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 677
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68205cca8d1577c90800000000000000
+      internalID: -7172173890510847354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_3
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 49
+        width: 566
+        height: 653
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7230ff7457486c0800000000000000
+      internalID: -4142056805192489015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_4
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 628
+        width: 102
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd2fc8ac6c71957d0800000000000000
+      internalID: -2929283940058598691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_5
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 663
+        width: 63
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1140e3b9e2a54800800000000000000
+      internalID: 596061650325356830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_6
+      rect:
+        serializedVersion: 2
+        x: 2098
+        y: 690
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc6f6f40a1901260800000000000000
+      internalID: 7066307933057805554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_7
+      rect:
+        serializedVersion: 2
+        x: 2114
+        y: 677
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bdb436e5bafcdd30800000000000000
+      internalID: 4457713390348189113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_8
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 659
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b03008610248f50800000000000000
+      internalID: 6882661411538012942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_9
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 665
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f35ade1d45ca56f0800000000000000
+      internalID: -695026257454541839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_10
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 35
+        width: 472
+        height: 639
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb7318dde74476e0800000000000000
+      internalID: -1840767260829713481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_11
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 630
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc86917a192f93140800000000000000
+      internalID: 4700054393525463247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_12
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 648
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0075fe8f5b2a7dca0800000000000000
+      internalID: -5992141876743940352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_13
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 643
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5383bceac1e6a70800000000000000
+      internalID: 8822020257124726185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_14
+      rect:
+        serializedVersion: 2
+        x: 2041
+        y: 641
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfeb5feb197b08e70800000000000000
+      internalID: 9115487482399801084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_15
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 638
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49bec942aa7a1c340800000000000000
+      internalID: 4882367820246870932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_16
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 636
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ad29cb3498a55e0800000000000000
+      internalID: -1920071367100540349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_17
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 618
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178f20375764b1ad0800000000000000
+      internalID: -2730511278815381391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_18
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 554
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a1a9aeda7e80810800000000000000
+      internalID: 1731888790875281947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_19
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 543
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efc4aa018b8dd2e0800000000000000
+      internalID: -2099368464939167768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_20
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 528
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf8246ae61d74fb0800000000000000
+      internalID: -4663528615952871488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_21
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 134
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec6d1179f6d5de00800000000000000
+      internalID: 1068996853403315428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_22
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 89
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d4d4c8e1e722ca0800000000000000
+      internalID: -6043129080309789286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_23
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 73
+        width: 45
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c97a01c260c8f720800000000000000
+      internalID: 2880263492081449417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_24
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 47
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114c02b98544c0000800000000000000
+      internalID: 3452847070954513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_25
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 18
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ae96bcfe5dbb860800000000000000
+      internalID: 7546860826476014213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cenario-origem_26
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 21
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aaa0d7b308650de0800000000000000
+      internalID: -1367572546658981207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cenario-origem_0: 2909335778235452281
+      cenario-origem_1: 6832983371632126428
+      cenario-origem_10: -1840767260829713481
+      cenario-origem_11: 4700054393525463247
+      cenario-origem_12: -5992141876743940352
+      cenario-origem_13: 8822020257124726185
+      cenario-origem_14: 9115487482399801084
+      cenario-origem_15: 4882367820246870932
+      cenario-origem_16: -1920071367100540349
+      cenario-origem_17: -2730511278815381391
+      cenario-origem_18: 1731888790875281947
+      cenario-origem_19: -2099368464939167768
+      cenario-origem_2: -7172173890510847354
+      cenario-origem_20: -4663528615952871488
+      cenario-origem_21: 1068996853403315428
+      cenario-origem_22: -6043129080309789286
+      cenario-origem_23: 2880263492081449417
+      cenario-origem_24: 3452847070954513
+      cenario-origem_25: 7546860826476014213
+      cenario-origem_26: -1367572546658981207
+      cenario-origem_3: -4142056805192489015
+      cenario-origem_4: -2929283940058598691
+      cenario-origem_5: 596061650325356830
+      cenario-origem_6: 7066307933057805554
+      cenario-origem_7: 4457713390348189113
+      cenario-origem_8: 6882661411538012942
+      cenario-origem_9: -695026257454541839
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

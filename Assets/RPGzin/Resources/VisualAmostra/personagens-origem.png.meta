@@ -1,0 +1,2015 @@
+fileFormatVersion: 2
+guid: a8b20f19d1d0e44b8b5736958c86275d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -232369929268526677
+    second: personagens-origem_0
+  - first:
+      213: -6538186445837247212
+    second: personagens-origem_1
+  - first:
+      213: -1612185153182525819
+    second: personagens-origem_2
+  - first:
+      213: 4271381452410671179
+    second: personagens-origem_3
+  - first:
+      213: 6485958230217820540
+    second: personagens-origem_4
+  - first:
+      213: -7271215166648378250
+    second: personagens-origem_5
+  - first:
+      213: 7021355386311279021
+    second: personagens-origem_6
+  - first:
+      213: 7025109842658145185
+    second: personagens-origem_7
+  - first:
+      213: 906939775826477929
+    second: personagens-origem_8
+  - first:
+      213: -4443978699832483365
+    second: personagens-origem_9
+  - first:
+      213: -2317544615089864698
+    second: personagens-origem_10
+  - first:
+      213: 6044547120994615516
+    second: personagens-origem_11
+  - first:
+      213: -6963260402577965093
+    second: personagens-origem_12
+  - first:
+      213: -4149522839252063945
+    second: personagens-origem_13
+  - first:
+      213: -3956974237148233689
+    second: personagens-origem_14
+  - first:
+      213: -831787524045366422
+    second: personagens-origem_15
+  - first:
+      213: 7145855564376211
+    second: personagens-origem_16
+  - first:
+      213: 2228917335137038788
+    second: personagens-origem_17
+  - first:
+      213: 3973159030733710371
+    second: personagens-origem_18
+  - first:
+      213: 3850478593764479367
+    second: personagens-origem_19
+  - first:
+      213: -8038346904101603619
+    second: personagens-origem_20
+  - first:
+      213: -3150332992505297630
+    second: personagens-origem_21
+  - first:
+      213: -4574613566728796714
+    second: personagens-origem_22
+  - first:
+      213: -7430156009938825494
+    second: personagens-origem_23
+  - first:
+      213: 2732942992082594796
+    second: personagens-origem_24
+  - first:
+      213: 9218526123584217105
+    second: personagens-origem_25
+  - first:
+      213: -5024653391995618740
+    second: personagens-origem_26
+  - first:
+      213: 4723150626013121171
+    second: personagens-origem_27
+  - first:
+      213: -6842768039837456131
+    second: personagens-origem_28
+  - first:
+      213: 231824840214290864
+    second: personagens-origem_29
+  - first:
+      213: 1238273797396818951
+    second: personagens-origem_30
+  - first:
+      213: -6832343094578669544
+    second: personagens-origem_31
+  - first:
+      213: -5190316961021552459
+    second: personagens-origem_32
+  - first:
+      213: 6348238541426085205
+    second: personagens-origem_33
+  - first:
+      213: 3594176728592154013
+    second: personagens-origem_34
+  - first:
+      213: 1644999046997137979
+    second: personagens-origem_35
+  - first:
+      213: -4810932298693034268
+    second: personagens-origem_36
+  - first:
+      213: 6609313214586749332
+    second: personagens-origem_37
+  - first:
+      213: -4615106569401337983
+    second: personagens-origem_38
+  - first:
+      213: -538788296671745379
+    second: personagens-origem_39
+  - first:
+      213: -7688375265362651120
+    second: personagens-origem_40
+  - first:
+      213: -7658815179406868433
+    second: personagens-origem_41
+  - first:
+      213: -6084466385934653784
+    second: personagens-origem_42
+  - first:
+      213: 5400895215832105065
+    second: personagens-origem_43
+  - first:
+      213: -51868513541377530
+    second: personagens-origem_44
+  - first:
+      213: 8703214267171262870
+    second: personagens-origem_45
+  - first:
+      213: -4527494011276304099
+    second: personagens-origem_46
+  - first:
+      213: -940372629127064026
+    second: personagens-origem_47
+  - first:
+      213: -7469044890654417499
+    second: personagens-origem_48
+  - first:
+      213: -6200679092467821959
+    second: personagens-origem_49
+  - first:
+      213: 8755258075174309333
+    second: personagens-origem_50
+  - first:
+      213: 6964758354745930157
+    second: personagens-origem_51
+  - first:
+      213: -3833414175259553777
+    second: personagens-origem_52
+  - first:
+      213: -7841954420943628593
+    second: personagens-origem_53
+  - first:
+      213: -2914448199909480404
+    second: personagens-origem_54
+  - first:
+      213: 993962454091449177
+    second: personagens-origem_55
+  - first:
+      213: 1271808233867866191
+    second: personagens-origem_56
+  - first:
+      213: -566120390086308420
+    second: personagens-origem_57
+  - first:
+      213: 3760790078454881653
+    second: personagens-origem_58
+  - first:
+      213: 4202975544122425176
+    second: personagens-origem_59
+  - first:
+      213: 5482511302428138599
+    second: personagens-origem_60
+  - first:
+      213: -6288896548788741302
+    second: personagens-origem_61
+  - first:
+      213: -2075441840708453387
+    second: personagens-origem_62
+  - first:
+      213: 2928861372350664523
+    second: personagens-origem_63
+  - first:
+      213: -485346426798573883
+    second: personagens-origem_64
+  - first:
+      213: -222371503799180283
+    second: personagens-origem_65
+  - first:
+      213: -1683964107831744529
+    second: personagens-origem_66
+  - first:
+      213: 3631291318639232267
+    second: personagens-origem_67
+  - first:
+      213: -8730241871724823884
+    second: personagens-origem_68
+  - first:
+      213: -4825029114981655993
+    second: personagens-origem_69
+  - first:
+      213: 6689028073373135682
+    second: personagens-origem_70
+  - first:
+      213: -1480461841244989553
+    second: personagens-origem_71
+  - first:
+      213: 2577383675700397728
+    second: personagens-origem_72
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: personagens-origem_0
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 17
+        width: 677
+        height: 687
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1877dc7c476ccf0800000000000000
+      internalID: -232369929268526677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_1
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 694
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41dd89c7112b345a0800000000000000
+      internalID: -6538186445837247212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_2
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 610
+        width: 118
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5869568152e50a9e0800000000000000
+      internalID: -1612185153182525819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_3
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 594
+        width: 102
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40512bdccef64b30800000000000000
+      internalID: 4271381452410671179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_4
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 576
+        width: 102
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79872475a0c20a50800000000000000
+      internalID: 6485958230217820540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_5
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 564
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c9d7a9454771b90800000000000000
+      internalID: -7271215166648378250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_6
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 584
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da10cdae58dd07160800000000000000
+      internalID: 7021355386311279021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_7
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 586
+        width: 47
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a33db76e243e7160800000000000000
+      internalID: 7025109842658145185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_8
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 562
+        width: 54
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9634fc2cbe8169c00800000000000000
+      internalID: 906939775826477929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_9
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 602
+        width: 42
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd1251feae0d352c0800000000000000
+      internalID: -4443978699832483365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_10
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 631
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6000372937d66dfd0800000000000000
+      internalID: -2317544615089864698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_11
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 606
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd08ef6c49b82e350800000000000000
+      internalID: 6044547120994615516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_12
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 628
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdffbc98e878d5f90800000000000000
+      internalID: -6963260402577965093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_13
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 580
+        width: 58
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739a20b76fee966c0800000000000000
+      internalID: -4149522839252063945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_14
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 596
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720486175e00619c0800000000000000
+      internalID: -3956974237148233689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_15
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 594
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b9ca467a5e474f0800000000000000
+      internalID: -831787524045366422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_16
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 606
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398e7862e13691000800000000000000
+      internalID: 7145855564376211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_17
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 602
+        width: 77
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1bd8ac184beee10800000000000000
+      internalID: 2228917335137038788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_18
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 610
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324a407761f732730800000000000000
+      internalID: 3973159030733710371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_19
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 614
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781d39c51e5af6530800000000000000
+      internalID: 3850478593764479367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_20
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 580
+        width: 30
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6b9a7641e027090800000000000000
+      internalID: -8038346904101603619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_21
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 47
+        width: 749
+        height: 556
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2254781a5d4c744d0800000000000000
+      internalID: -3150332992505297630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_22
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 562
+        width: 54
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5827ac235b380c0800000000000000
+      internalID: -4574613566728796714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_23
+      rect:
+        serializedVersion: 2
+        x: 1786
+        y: 601
+        width: 33
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeeccd1c978c2e890800000000000000
+      internalID: -7430156009938825494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_24
+      rect:
+        serializedVersion: 2
+        x: 1844
+        y: 613
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebe97aeb2d5de520800000000000000
+      internalID: 2732942992082594796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_25
+      rect:
+        serializedVersion: 2
+        x: 1870
+        y: 621
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11065e4eaa8ceef70800000000000000
+      internalID: 9218526123584217105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_26
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 643
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ab3aa9c58d44ab0800000000000000
+      internalID: -5024653391995618740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_27
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 610
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a0d2458700c8140800000000000000
+      internalID: 4723150626013121171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_28
+      rect:
+        serializedVersion: 2
+        x: 1929
+        y: 614
+        width: 73
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8a719e8ba9901a0800000000000000
+      internalID: -6842768039837456131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_29
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 532
+        width: 30
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1a513c67b973300800000000000000
+      internalID: 231824840214290864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_30
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 506
+        width: 74
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ce284457b3f2110800000000000000
+      internalID: 1238273797396818951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_31
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 590
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8189b00a724ae21a0800000000000000
+      internalID: -6832343094578669544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_32
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 586
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b810a2393a48f7b0800000000000000
+      internalID: -5190316961021552459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_33
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 593
+        height: 583
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d452ba159791850800000000000000
+      internalID: 6348238541426085205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_34
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 563
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9df5bf11b411e130800000000000000
+      internalID: 3594176728592154013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_35
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 558
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ade1ceae534d610800000000000000
+      internalID: 1644999046997137979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_36
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 570
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eeb2f150922c3db0800000000000000
+      internalID: -4810932298693034268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_37
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 540
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4910dbcd95ff8bb50800000000000000
+      internalID: 6609313214586749332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_38
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 548
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187f24ae609d3ffb0800000000000000
+      internalID: -4615106569401337983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_39
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 545
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a2eb716e6d588f0800000000000000
+      internalID: -538788296671745379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_40
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 522
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018d8205e676d4590800000000000000
+      internalID: -7688375265362651120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 391
+        width: 53
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2085172c2c66b590800000000000000
+      internalID: -7658815179406868433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_42
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 478
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a66f821f02af8ba0800000000000000
+      internalID: -6084466385934653784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_43
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 481
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96087c86595d3fa40800000000000000
+      internalID: 5400895215832105065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_44
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 488
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602b65b9cd9b74ff0800000000000000
+      internalID: -51868513541377530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_45
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 470
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691dadea34708c870800000000000000
+      internalID: 8703214267171262870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_46
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 464
+        width: 82
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d11ea273f2c1b21c0800000000000000
+      internalID: -4527494011276304099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_47
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 433
+        width: 28
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626916c731023f2f0800000000000000
+      internalID: -940372629127064026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_48
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 401
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5add811ae3f985890800000000000000
+      internalID: -7469044890654417499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_49
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 403
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972934fc733c2f9a0800000000000000
+      internalID: -6200679092467821959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_50
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 361
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd82aff4dce08970800000000000000
+      internalID: 8755258075174309333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_51
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 359
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1b011a2dac7a060800000000000000
+      internalID: 6964758354745930157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_52
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 335
+        width: 60
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0015be2e1afccac0800000000000000
+      internalID: -3833414175259553777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_53
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 297
+        width: 44
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6d9daa008cb2390800000000000000
+      internalID: -7841954420943628593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_54
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 313
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c286e18bdcccd87d0800000000000000
+      internalID: -2914448199909480404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_55
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 144
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9534234f5934bcd00800000000000000
+      internalID: 993962454091449177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_56
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 144
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f407c12b9de56a110800000000000000
+      internalID: 1271808233867866191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_57
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 119
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbdccc0318cb428f0800000000000000
+      internalID: -566120390086308420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_58
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 132
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ddd1d96a2013430800000000000000
+      internalID: 3760790078454881653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_59
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 112
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f32133df7f35a30800000000000000
+      internalID: 4202975544122425176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_60
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 112
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c1b426bfac51c40800000000000000
+      internalID: 5482511302428138599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_61
+      rect:
+        serializedVersion: 2
+        x: 2057
+        y: 112
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b544ca8e959b8a0800000000000000
+      internalID: -6288896548788741302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_62
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 118
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbf69c54ac8233e0800000000000000
+      internalID: -2075441840708453387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_63
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 65
+        width: 17
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f035f76e765a820800000000000000
+      internalID: 2928861372350664523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_64
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 89
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c67aad0ff3b349f0800000000000000
+      internalID: -485346426798573883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_65
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 97
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50461e3ab4af9ecf0800000000000000
+      internalID: -222371503799180283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_66
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe76e22e09b51a8e0800000000000000
+      internalID: -1683964107831744529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_67
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 63
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0583730730f46230800000000000000
+      internalID: 3631291318639232267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_68
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 83
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bab990c543f7d680800000000000000
+      internalID: -8730241871724823884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_69
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 33
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ad992859d0a0db0800000000000000
+      internalID: -4825029114981655993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_70
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 49
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243750eb79334dc50800000000000000
+      internalID: 6689028073373135682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_71
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 33
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8752199cc7547be0800000000000000
+      internalID: -1480461841244989553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: personagens-origem_72
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 33
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a643082cc4b4c320800000000000000
+      internalID: 2577383675700397728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      personagens-origem_0: -232369929268526677
+      personagens-origem_1: -6538186445837247212
+      personagens-origem_10: -2317544615089864698
+      personagens-origem_11: 6044547120994615516
+      personagens-origem_12: -6963260402577965093
+      personagens-origem_13: -4149522839252063945
+      personagens-origem_14: -3956974237148233689
+      personagens-origem_15: -831787524045366422
+      personagens-origem_16: 7145855564376211
+      personagens-origem_17: 2228917335137038788
+      personagens-origem_18: 3973159030733710371
+      personagens-origem_19: 3850478593764479367
+      personagens-origem_2: -1612185153182525819
+      personagens-origem_20: -8038346904101603619
+      personagens-origem_21: -3150332992505297630
+      personagens-origem_22: -4574613566728796714
+      personagens-origem_23: -7430156009938825494
+      personagens-origem_24: 2732942992082594796
+      personagens-origem_25: 9218526123584217105
+      personagens-origem_26: -5024653391995618740
+      personagens-origem_27: 4723150626013121171
+      personagens-origem_28: -6842768039837456131
+      personagens-origem_29: 231824840214290864
+      personagens-origem_3: 4271381452410671179
+      personagens-origem_30: 1238273797396818951
+      personagens-origem_31: -6832343094578669544
+      personagens-origem_32: -5190316961021552459
+      personagens-origem_33: 6348238541426085205
+      personagens-origem_34: 3594176728592154013
+      personagens-origem_35: 1644999046997137979
+      personagens-origem_36: -4810932298693034268
+      personagens-origem_37: 6609313214586749332
+      personagens-origem_38: -4615106569401337983
+      personagens-origem_39: -538788296671745379
+      personagens-origem_4: 6485958230217820540
+      personagens-origem_40: -7688375265362651120
+      personagens-origem_41: -7658815179406868433
+      personagens-origem_42: -6084466385934653784
+      personagens-origem_43: 5400895215832105065
+      personagens-origem_44: -51868513541377530
+      personagens-origem_45: 8703214267171262870
+      personagens-origem_46: -4527494011276304099
+      personagens-origem_47: -940372629127064026
+      personagens-origem_48: -7469044890654417499
+      personagens-origem_49: -6200679092467821959
+      personagens-origem_5: -7271215166648378250
+      personagens-origem_50: 8755258075174309333
+      personagens-origem_51: 6964758354745930157
+      personagens-origem_52: -3833414175259553777
+      personagens-origem_53: -7841954420943628593
+      personagens-origem_54: -2914448199909480404
+      personagens-origem_55: 993962454091449177
+      personagens-origem_56: 1271808233867866191
+      personagens-origem_57: -566120390086308420
+      personagens-origem_58: 3760790078454881653
+      personagens-origem_59: 4202975544122425176
+      personagens-origem_6: 7021355386311279021
+      personagens-origem_60: 5482511302428138599
+      personagens-origem_61: -6288896548788741302
+      personagens-origem_62: -2075441840708453387
+      personagens-origem_63: 2928861372350664523
+      personagens-origem_64: -485346426798573883
+      personagens-origem_65: -222371503799180283
+      personagens-origem_66: -1683964107831744529
+      personagens-origem_67: 3631291318639232267
+      personagens-origem_68: -8730241871724823884
+      personagens-origem_69: -4825029114981655993
+      personagens-origem_7: 7025109842658145185
+      personagens-origem_70: 6689028073373135682
+      personagens-origem_71: -1480461841244989553
+      personagens-origem_72: 2577383675700397728
+      personagens-origem_8: 906939775826477929
+      personagens-origem_9: -4443978699832483365
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

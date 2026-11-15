@@ -1,0 +1,5 @@
+# Origem do elenco
+
+Arte criada em 13/11/2026 pela ferramenta de geração de imagens da OpenAI, usando `personagens-origem.png` como referência visual do próprio projeto. A imagem original `elenco-origem.png` contém nove figuras. Os arquivos em `sprites/` foram recortados e convertidos em PNGs de 32 × 32 para uso no jogo; são uma primeira versão a avaliar em movimento e escala real.
+
+Pedido: “Create a single game sprite atlas, exact 3 by 3 grid of isolated full-body fantasy characters, all facing three-quarter isometric view, one figure per equal-sized cell, no text or borders. Columns: human, elf with visibly pointed ears, dwarf with visibly short stocky build. Rows: blue-robed wizard with staff; steel-armored warrior with sword and shield; green-clad ranger holding a bow. Exactly nine unique figures in those positions, centered with generous empty margins and no overlap across cells. Match the attached reference's friendly vivid fantasy pixel-art character style, chunky clear silhouettes and limited palette, game sprites designed for 32x32 legibility. Transparent background.”

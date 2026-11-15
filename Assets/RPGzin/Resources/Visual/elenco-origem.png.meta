@@ -1,0 +1,3055 @@
+fileFormatVersion: 2
+guid: b2fda90f0f4da4081855d64fb8a79f97
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2524801959096731812
+    second: elenco-origem_0
+  - first:
+      213: 8065119132035822697
+    second: elenco-origem_1
+  - first:
+      213: -7389573788501106746
+    second: elenco-origem_2
+  - first:
+      213: 1410012494344389098
+    second: elenco-origem_3
+  - first:
+      213: -3496570501510507543
+    second: elenco-origem_4
+  - first:
+      213: 3548308131117448287
+    second: elenco-origem_5
+  - first:
+      213: 5141459484163777938
+    second: elenco-origem_6
+  - first:
+      213: -8839898055980065366
+    second: elenco-origem_7
+  - first:
+      213: 1447799864030113927
+    second: elenco-origem_8
+  - first:
+      213: -4853096692897524693
+    second: elenco-origem_9
+  - first:
+      213: -5005425328372440433
+    second: elenco-origem_10
+  - first:
+      213: -3287821160733142337
+    second: elenco-origem_11
+  - first:
+      213: -1512915850687663538
+    second: elenco-origem_12
+  - first:
+      213: -1633145187530456130
+    second: elenco-origem_13
+  - first:
+      213: -1046171857127045723
+    second: elenco-origem_14
+  - first:
+      213: 394418954083658670
+    second: elenco-origem_15
+  - first:
+      213: -2524501681050606531
+    second: elenco-origem_16
+  - first:
+      213: 7349329778999925427
+    second: elenco-origem_17
+  - first:
+      213: 6503426681853925595
+    second: elenco-origem_18
+  - first:
+      213: 6116132661190324257
+    second: elenco-origem_19
+  - first:
+      213: 8672670135521143206
+    second: elenco-origem_20
+  - first:
+      213: 4228163190988997427
+    second: elenco-origem_21
+  - first:
+      213: -71750042513995807
+    second: elenco-origem_22
+  - first:
+      213: 6093064898823626608
+    second: elenco-origem_23
+  - first:
+      213: -6053057527207454651
+    second: elenco-origem_24
+  - first:
+      213: 8418257865142630315
+    second: elenco-origem_25
+  - first:
+      213: 6130417852412296793
+    second: elenco-origem_26
+  - first:
+      213: -3361332350143670930
+    second: elenco-origem_27
+  - first:
+      213: 5550743726169142502
+    second: elenco-origem_28
+  - first:
+      213: 6359380275214776672
+    second: elenco-origem_29
+  - first:
+      213: -7317118553667124704
+    second: elenco-origem_30
+  - first:
+      213: 5652784704741593989
+    second: elenco-origem_31
+  - first:
+      213: 2105628382266073661
+    second: elenco-origem_32
+  - first:
+      213: -950244948322825943
+    second: elenco-origem_33
+  - first:
+      213: 4765476538521141728
+    second: elenco-origem_34
+  - first:
+      213: -7725243857236514071
+    second: elenco-origem_35
+  - first:
+      213: -3504748733801918164
+    second: elenco-origem_36
+  - first:
+      213: 106401240305065420
+    second: elenco-origem_37
+  - first:
+      213: 8410683914045638795
+    second: elenco-origem_38
+  - first:
+      213: -7762789896028654791
+    second: elenco-origem_39
+  - first:
+      213: -2826093584324134994
+    second: elenco-origem_40
+  - first:
+      213: -5058825532822670171
+    second: elenco-origem_41
+  - first:
+      213: 8193747642026980361
+    second: elenco-origem_42
+  - first:
+      213: 3015524527438860041
+    second: elenco-origem_43
+  - first:
+      213: -481181656506732113
+    second: elenco-origem_44
+  - first:
+      213: -5459065553258266878
+    second: elenco-origem_45
+  - first:
+      213: 5922382507606167378
+    second: elenco-origem_46
+  - first:
+      213: 3187008408338313698
+    second: elenco-origem_47
+  - first:
+      213: -784439506259804983
+    second: elenco-origem_48
+  - first:
+      213: -1948818146356380306
+    second: elenco-origem_49
+  - first:
+      213: -2511878239067534474
+    second: elenco-origem_50
+  - first:
+      213: 8605000788970552088
+    second: elenco-origem_51
+  - first:
+      213: 4237035959477249251
+    second: elenco-origem_52
+  - first:
+      213: -2366204808846359227
+    second: elenco-origem_53
+  - first:
+      213: 4320229165454565883
+    second: elenco-origem_54
+  - first:
+      213: 9217535709572527614
+    second: elenco-origem_55
+  - first:
+      213: -9097789570221747670
+    second: elenco-origem_56
+  - first:
+      213: 5574232541236671918
+    second: elenco-origem_57
+  - first:
+      213: 5704426435296251526
+    second: elenco-origem_58
+  - first:
+      213: -1211945069872592804
+    second: elenco-origem_59
+  - first:
+      213: -1468106810834927201
+    second: elenco-origem_60
+  - first:
+      213: 2623675057906887614
+    second: elenco-origem_61
+  - first:
+      213: -1459166120002752700
+    second: elenco-origem_62
+  - first:
+      213: 7976734823225606113
+    second: elenco-origem_63
+  - first:
+      213: -1508580714599136682
+    second: elenco-origem_64
+  - first:
+      213: -1342284060357219660
+    second: elenco-origem_65
+  - first:
+      213: -778857763011011275
+    second: elenco-origem_66
+  - first:
+      213: 8720439745928848829
+    second: elenco-origem_67
+  - first:
+      213: 3986335506881631970
+    second: elenco-origem_68
+  - first:
+      213: -5650332687828232297
+    second: elenco-origem_69
+  - first:
+      213: -7082514240250473494
+    second: elenco-origem_70
+  - first:
+      213: 6725287696884693770
+    second: elenco-origem_71
+  - first:
+      213: -7731551290153455360
+    second: elenco-origem_72
+  - first:
+      213: 8248479487820443747
+    second: elenco-origem_73
+  - first:
+      213: 3132581466871602791
+    second: elenco-origem_74
+  - first:
+      213: -1436057340370678487
+    second: elenco-origem_75
+  - first:
+      213: 1395537817702314378
+    second: elenco-origem_76
+  - first:
+      213: 4912363453212734246
+    second: elenco-origem_77
+  - first:
+      213: 5768101809070309657
+    second: elenco-origem_78
+  - first:
+      213: 6588834265332237295
+    second: elenco-origem_79
+  - first:
+      213: 1463113535787108460
+    second: elenco-origem_80
+  - first:
+      213: -7349640260897091218
+    second: elenco-origem_81
+  - first:
+      213: 8953733481050162140
+    second: elenco-origem_82
+  - first:
+      213: 439591320665661167
+    second: elenco-origem_83
+  - first:
+      213: -7620220561097750270
+    second: elenco-origem_84
+  - first:
+      213: -6690743882024479519
+    second: elenco-origem_85
+  - first:
+      213: -4899930220388372969
+    second: elenco-origem_86
+  - first:
+      213: 4809522758500017816
+    second: elenco-origem_87
+  - first:
+      213: 6676972362522628592
+    second: elenco-origem_88
+  - first:
+      213: 6622788236714036827
+    second: elenco-origem_89
+  - first:
+      213: 1612811798623534004
+    second: elenco-origem_90
+  - first:
+      213: 7634833168579951615
+    second: elenco-origem_91
+  - first:
+      213: 8705823094429902930
+    second: elenco-origem_92
+  - first:
+      213: 338412038209619154
+    second: elenco-origem_93
+  - first:
+      213: 3007688437655297869
+    second: elenco-origem_94
+  - first:
+      213: 3916396334647177078
+    second: elenco-origem_95
+  - first:
+      213: -4870329775477399705
+    second: elenco-origem_96
+  - first:
+      213: 620759569799196906
+    second: elenco-origem_97
+  - first:
+      213: -7253760523331187002
+    second: elenco-origem_98
+  - first:
+      213: -6299555736906751210
+    second: elenco-origem_99
+  - first:
+      213: -6793049769344962266
+    second: elenco-origem_100
+  - first:
+      213: -5759205791901277369
+    second: elenco-origem_101
+  - first:
+      213: 6097877518800549885
+    second: elenco-origem_102
+  - first:
+      213: 339397471712654544
+    second: elenco-origem_103
+  - first:
+      213: -1713736956489869630
+    second: elenco-origem_104
+  - first:
+      213: -1154942147357905857
+    second: elenco-origem_105
+  - first:
+      213: -5430263307815589587
+    second: elenco-origem_106
+  - first:
+      213: 4383417344705592652
+    second: elenco-origem_107
+  - first:
+      213: -2486221996935630745
+    second: elenco-origem_108
+  - first:
+      213: -6306035930577483312
+    second: elenco-origem_109
+  - first:
+      213: -1491248992113358948
+    second: elenco-origem_110
+  - first:
+      213: 7969260888219402342
+    second: elenco-origem_111
+  - first:
+      213: 6224135079268382340
+    second: elenco-origem_112
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: elenco-origem_0
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 2034
+        width: 226
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8cb2c3106e90320800000000000000
+      internalID: 2524801959096731812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_1
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1881
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964b338ae1f0def60800000000000000
+      internalID: 8065119132035822697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 1873
+        width: 68
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf9ade7ac5f27990800000000000000
+      internalID: -7389573788501106746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_3
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 1730
+        width: 108
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1824e94ee519310800000000000000
+      internalID: 1410012494344389098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_4
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1861
+        width: 57
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e35b5d87afa97fc0800000000000000
+      internalID: -3496570501510507543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_5
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1877
+        width: 53
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5cb2ec027f1e3130800000000000000
+      internalID: 3548308131117448287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_6
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 1901
+        width: 62
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29525a409222a5740800000000000000
+      internalID: 5141459484163777938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_7
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 1883
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aad54aacd8f525580800000000000000
+      internalID: -8839898055980065366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_8
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 1867
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780bf593e4e971410800000000000000
+      internalID: 1447799864030113927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_9
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 1767
+        width: 126
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b245837454656acb0800000000000000
+      internalID: -4853096692897524693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_10
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 1857
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f822e980f28298ab0800000000000000
+      internalID: -5005425328372440433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_11
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1864
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb21d7de2105f52d0800000000000000
+      internalID: -3287821160733142337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_12
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1833
+        width: 13
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4234b0bc0b010be0800000000000000
+      internalID: -1512915850687663538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_13
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1777
+        width: 82
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3cb9eca17e559e0800000000000000
+      internalID: -1633145187530456130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_14
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1849
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a58ee12d304b71f0800000000000000
+      internalID: -1046171857127045723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_15
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1718
+        width: 136
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab66d2f2f1497500800000000000000
+      internalID: 394418954083658670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_16
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1785
+        width: 48
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d342a12b81b27fcd0800000000000000
+      internalID: -2524501681050606531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_17
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 1801
+        width: 66
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba9d7ede701ef560800000000000000
+      internalID: 7349329778999925427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_18
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 1850
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd853ba4c10d04a50800000000000000
+      internalID: 6503426681853925595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_19
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 1848
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120f96d204ed0e450800000000000000
+      internalID: 6116132661190324257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_20
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 1833
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a960e9d9838b5870800000000000000
+      internalID: 8672670135521143206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_21
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 1817
+        width: 22
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333084b35047daa30800000000000000
+      internalID: 4228163190988997427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_22
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 1801
+        width: 72
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7855b67b7110ff0800000000000000
+      internalID: -71750042513995807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_23
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1789
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f98c73e3aee8450800000000000000
+      internalID: 6093064898823626608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_24
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 1831
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5489bcddf383ffba0800000000000000
+      internalID: -6053057527207454651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_25
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1819
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7f67f2de8a3d470800000000000000
+      internalID: 8418257865142630315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_26
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 1767
+        width: 50
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e7fb17e8e931550800000000000000
+      internalID: 6130417852412296793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_27
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 1812
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6558a169062a51d0800000000000000
+      internalID: -3361332350143670930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_28
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1767
+        width: 31
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e43a858204380d40800000000000000
+      internalID: 5550743726169142502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_29
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 1815
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0697dc7baae014850800000000000000
+      internalID: 6359380275214776672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_30
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 1801
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0224045717f547a90800000000000000
+      internalID: -7317118553667124704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_31
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 1773
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58352ed3db9b27e40800000000000000
+      internalID: 5652784704741593989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_32
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1769
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3223f98bd1b83d10800000000000000
+      internalID: 2105628382266073661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_33
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1789
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929cb9d014d00d2f0800000000000000
+      internalID: -950244948322825943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_34
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1795
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1c208c9af522240800000000000000
+      internalID: 4765476538521141728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_35
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 1799
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea262654ab6ac490800000000000000
+      internalID: -7725243857236514071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1226
+        width: 724
+        height: 550
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c219cb67891ac5fc0800000000000000
+      internalID: -3504748733801918164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_37
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1769
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd5b044d530a7100800000000000000
+      internalID: 106401240305065420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_38
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 1752
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8848c64570c8b470800000000000000
+      internalID: 8410683914045638795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_39
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 1775
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9337835f7b7054490800000000000000
+      internalID: -7762789896028654791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_40
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1761
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7795cbbd2b7c8d0800000000000000
+      internalID: -2826093584324134994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_41
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1769
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4bd6f0bf07bc9b0800000000000000
+      internalID: -5058825532822670171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_42
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1769
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904763e611a06b170800000000000000
+      internalID: 8193747642026980361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_43
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 1765
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f887da49b49d920800000000000000
+      internalID: 3015524527438860041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_44
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 1769
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa17b7335df7259f0800000000000000
+      internalID: -481181656506732113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_45
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 1752
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f387c7dc08d34b0800000000000000
+      internalID: -5459065553258266878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_46
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1737
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f4ad53387803250800000000000000
+      internalID: 5922382507606167378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_47
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 1763
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1303b03478a3c20800000000000000
+      internalID: 3187008408338313698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_48
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1759
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ccf999dc6c1d15f0800000000000000
+      internalID: -784439506259804983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_49
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1366
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6db79e983864f4e0800000000000000
+      internalID: -1948818146356380306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_50
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1350
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b8851dc04042dd0800000000000000
+      internalID: -2511878239067534474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_51
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 1244
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81bbb8650aa1b6770800000000000000
+      internalID: 8605000788970552088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_52
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 1246
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4a231a1c9fcca30800000000000000
+      internalID: 4237035959477249251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_53
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 1214
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54544e6534d892fd0800000000000000
+      internalID: -2366204808846359227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_54
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 1246
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1a333598984fb30800000000000000
+      internalID: 4320229165454565883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_55
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1246
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef57c8924e34bef70800000000000000
+      internalID: 9217535709572527614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 872
+        width: 232
+        height: 356
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22dda986982eb180800000000000000
+      internalID: -9097789570221747670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_57
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 603
+        width: 571
+        height: 624
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5b5d376f6ab5d40800000000000000
+      internalID: 5574232541236671918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_58
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1224
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e4e2b9e913a2f40800000000000000
+      internalID: 5704426435296251526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_59
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1226
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5845fe416e4e2fe0800000000000000
+      internalID: -1211945069872592804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_60
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 822
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f914ad742ac30abe0800000000000000
+      internalID: -1468106810834927201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_61
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 667
+        width: 153
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebba798709a296420800000000000000
+      internalID: 2623675057906887614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_62
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 769
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f63f4152000cbe0800000000000000
+      internalID: -1459166120002752700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_63
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 791
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1efb9d52f0e03be60800000000000000
+      internalID: 7976734823225606113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_64
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 773
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652405735d1701be0800000000000000
+      internalID: -1508580714599136682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_65
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 765
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba2db242cf3f5de0800000000000000
+      internalID: -1342284060357219660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_66
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 739
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d5c29bdf0f035f0800000000000000
+      internalID: -778857763011011275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_67
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 738
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db5694dfeb9350970800000000000000
+      internalID: 8720439745928848829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_68
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 749
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6d433e50f425730800000000000000
+      internalID: 3986335506881631970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_69
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 731
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797583f6b5cf591b0800000000000000
+      internalID: -5650332687828232297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_70
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 707
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae39931c2dad5bd90800000000000000
+      internalID: -7082514240250473494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_71
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 699
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0bfd193785055d50800000000000000
+      internalID: 6725287696884693770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_72
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 693
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001b0bba01304b490800000000000000
+      internalID: -7731551290153455360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_73
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 707
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36032a0546c787270800000000000000
+      internalID: 8248479487820443747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_74
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 669
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e9ada3f3a297b20800000000000000
+      internalID: 3132581466871602791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_75
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 675
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d0d1e1579121ce0800000000000000
+      internalID: -1436057340370678487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_76
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 641
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8135c65042fd5310800000000000000
+      internalID: 1395537817702314378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_77
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 671
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6233b5ca8883c2440800000000000000
+      internalID: 4912363453212734246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_78
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 691
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9118cedd80a6c0050800000000000000
+      internalID: 5768101809070309657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_79
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 630
+        width: 48
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe3cc0deadd307b50800000000000000
+      internalID: 6588834265332237295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_80
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 683
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6808a642060e4410800000000000000
+      internalID: 1463113535787108460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_81
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 663
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61d15e6f15d00a90800000000000000
+      internalID: -7349640260897091218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_82
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 677
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3448f792d024c70800000000000000
+      internalID: 8953733481050162140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_83
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 669
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee1f922afdb91600800000000000000
+      internalID: 439591320665661167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_84
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 677
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20904a9f5c98f3690800000000000000
+      internalID: -7620220561097750270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_85
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 679
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e410dc63e3b523a0800000000000000
+      internalID: -6690743882024479519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_86
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 176
+        width: 234
+        height: 493
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71eac8dec63fffbb0800000000000000
+      internalID: -4899930220388372969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_87
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 661
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896ec87877bdeb240800000000000000
+      internalID: 4809522758500017816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_88
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 654
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f11343dcfe59ac50800000000000000
+      internalID: 6676972362522628592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_89
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 659
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ec9ffefced8eb50800000000000000
+      internalID: 6622788236714036827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_90
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 667
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbb38a29cbd16610800000000000000
+      internalID: 1612811798623534004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_91
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 663
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffbf394d05064f960800000000000000
+      internalID: 7634833168579951615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_92
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 642
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258e2ec9afb41d870800000000000000
+      internalID: 8705823094429902930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_93
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 27
+        width: 309
+        height: 630
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4433da4f742b400800000000000000
+      internalID: 338412038209619154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_94
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 651
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f5e79d2b47db920800000000000000
+      internalID: 3007688437655297869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_95
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 624
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f694667b5d95630800000000000000
+      internalID: 3916396334647177078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_96
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 628
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f59a19fdc196cb0800000000000000
+      internalID: -4870329775477399705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_97
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 608
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae03ec03a816d9800800000000000000
+      internalID: 620759569799196906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_98
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 610
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cec7117c37755b90800000000000000
+      internalID: -7253760523331187002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_99
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61326ea0f6b7398a0800000000000000
+      internalID: -6299555736906751210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_100
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 178
+        width: 264
+        height: 438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621f4a4d93d3ab1a0800000000000000
+      internalID: -6793049769344962266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_101
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 603
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7432a5988d03310b0800000000000000
+      internalID: -5759205791901277369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_102
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 339
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df772ff9b4300a450800000000000000
+      internalID: 6097877518800549885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_103
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 250
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4391bc338c5b400800000000000000
+      internalID: 339397471712654544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_104
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 192
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c656fd51559738e0800000000000000
+      internalID: -1713736956489869630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_105
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 184
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cea927c32d8ffe0800000000000000
+      internalID: -1154942147357905857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_106
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 196
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2960d4da44d3a4b0800000000000000
+      internalID: -5430263307815589587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_107
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 187
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d7675c9d605dc30800000000000000
+      internalID: 4383417344705592652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_108
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 192
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 760b3ef244a2f7dd0800000000000000
+      internalID: -2486221996935630745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_109
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 178
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d944116bb57c78a0800000000000000
+      internalID: -6306035930577483312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_110
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 178
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c978c6151f40e4be0800000000000000
+      internalID: -1491248992113358948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_111
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 178
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6604bbc0e80889e60800000000000000
+      internalID: 7969260888219402342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elenco-origem_112
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 176
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486f6d1b0e1906650800000000000000
+      internalID: 6224135079268382340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      elenco-origem_0: 2524801959096731812
+      elenco-origem_1: 8065119132035822697
+      elenco-origem_10: -5005425328372440433
+      elenco-origem_100: -6793049769344962266
+      elenco-origem_101: -5759205791901277369
+      elenco-origem_102: 6097877518800549885
+      elenco-origem_103: 339397471712654544
+      elenco-origem_104: -1713736956489869630
+      elenco-origem_105: -1154942147357905857
+      elenco-origem_106: -5430263307815589587
+      elenco-origem_107: 4383417344705592652
+      elenco-origem_108: -2486221996935630745
+      elenco-origem_109: -6306035930577483312
+      elenco-origem_11: -3287821160733142337
+      elenco-origem_110: -1491248992113358948
+      elenco-origem_111: 7969260888219402342
+      elenco-origem_112: 6224135079268382340
+      elenco-origem_12: -1512915850687663538
+      elenco-origem_13: -1633145187530456130
+      elenco-origem_14: -1046171857127045723
+      elenco-origem_15: 394418954083658670
+      elenco-origem_16: -2524501681050606531
+      elenco-origem_17: 7349329778999925427
+      elenco-origem_18: 6503426681853925595
+      elenco-origem_19: 6116132661190324257
+      elenco-origem_2: -7389573788501106746
+      elenco-origem_20: 8672670135521143206
+      elenco-origem_21: 4228163190988997427
+      elenco-origem_22: -71750042513995807
+      elenco-origem_23: 6093064898823626608
+      elenco-origem_24: -6053057527207454651
+      elenco-origem_25: 8418257865142630315
+      elenco-origem_26: 6130417852412296793
+      elenco-origem_27: -3361332350143670930
+      elenco-origem_28: 5550743726169142502
+      elenco-origem_29: 6359380275214776672
+      elenco-origem_3: 1410012494344389098
+      elenco-origem_30: -7317118553667124704
+      elenco-origem_31: 5652784704741593989
+      elenco-origem_32: 2105628382266073661
+      elenco-origem_33: -950244948322825943
+      elenco-origem_34: 4765476538521141728
+      elenco-origem_35: -7725243857236514071
+      elenco-origem_36: -3504748733801918164
+      elenco-origem_37: 106401240305065420
+      elenco-origem_38: 8410683914045638795
+      elenco-origem_39: -7762789896028654791
+      elenco-origem_4: -3496570501510507543
+      elenco-origem_40: -2826093584324134994
+      elenco-origem_41: -5058825532822670171
+      elenco-origem_42: 8193747642026980361
+      elenco-origem_43: 3015524527438860041
+      elenco-origem_44: -481181656506732113
+      elenco-origem_45: -5459065553258266878
+      elenco-origem_46: 5922382507606167378
+      elenco-origem_47: 3187008408338313698
+      elenco-origem_48: -784439506259804983
+      elenco-origem_49: -1948818146356380306
+      elenco-origem_5: 3548308131117448287
+      elenco-origem_50: -2511878239067534474
+      elenco-origem_51: 8605000788970552088
+      elenco-origem_52: 4237035959477249251
+      elenco-origem_53: -2366204808846359227
+      elenco-origem_54: 4320229165454565883
+      elenco-origem_55: 9217535709572527614
+      elenco-origem_56: -9097789570221747670
+      elenco-origem_57: 5574232541236671918
+      elenco-origem_58: 5704426435296251526
+      elenco-origem_59: -1211945069872592804
+      elenco-origem_6: 5141459484163777938
+      elenco-origem_60: -1468106810834927201
+      elenco-origem_61: 2623675057906887614
+      elenco-origem_62: -1459166120002752700
+      elenco-origem_63: 7976734823225606113
+      elenco-origem_64: -1508580714599136682
+      elenco-origem_65: -1342284060357219660
+      elenco-origem_66: -778857763011011275
+      elenco-origem_67: 8720439745928848829
+      elenco-origem_68: 3986335506881631970
+      elenco-origem_69: -5650332687828232297
+      elenco-origem_7: -8839898055980065366
+      elenco-origem_70: -7082514240250473494
+      elenco-origem_71: 6725287696884693770
+      elenco-origem_72: -7731551290153455360
+      elenco-origem_73: 8248479487820443747
+      elenco-origem_74: 3132581466871602791
+      elenco-origem_75: -1436057340370678487
+      elenco-origem_76: 1395537817702314378
+      elenco-origem_77: 4912363453212734246
+      elenco-origem_78: 5768101809070309657
+      elenco-origem_79: 6588834265332237295
+      elenco-origem_8: 1447799864030113927
+      elenco-origem_80: 1463113535787108460
+      elenco-origem_81: -7349640260897091218
+      elenco-origem_82: 8953733481050162140
+      elenco-origem_83: 439591320665661167
+      elenco-origem_84: -7620220561097750270
+      elenco-origem_85: -6690743882024479519
+      elenco-origem_86: -4899930220388372969
+      elenco-origem_87: 4809522758500017816
+      elenco-origem_88: 6676972362522628592
+      elenco-origem_89: 6622788236714036827
+      elenco-origem_9: -4853096692897524693
+      elenco-origem_90: 1612811798623534004
+      elenco-origem_91: 7634833168579951615
+      elenco-origem_92: 8705823094429902930
+      elenco-origem_93: 338412038209619154
+      elenco-origem_94: 3007688437655297869
+      elenco-origem_95: 3916396334647177078
+      elenco-origem_96: -4870329775477399705
+      elenco-origem_97: 620759569799196906
+      elenco-origem_98: -7253760523331187002
+      elenco-origem_99: -6299555736906751210
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
