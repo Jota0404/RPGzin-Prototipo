@@ -93,7 +93,7 @@ namespace RPGzin.Online
             float left=(ScreenLayout.Width-1000)/2, top=(ScreenLayout.Height-650)/2;
             GUI.Box(new Rect(left,top,1000,650),GUIContent.none);
             if(adventureMap!=null) GUI.DrawTexture(new Rect(left+515,top+24,465,602),adventureMap,ScaleMode.ScaleToFit);
-            theme.Title(new Rect(left+30,top+16,455,60),"RPGzin pros crias");
+            theme.LogoTitle(new Rect(left+30,top+16,455,60),"RPGzin pros crias");
             GUILayout.BeginArea(new Rect(left+30,top+90,455,530));
             menuScroll=GUILayout.BeginScrollView(menuScroll);
             GUILayout.Label("Um Mestre e até dois jogadores.");
