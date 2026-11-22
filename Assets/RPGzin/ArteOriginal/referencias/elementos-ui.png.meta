@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 5a65b6ff8fa1b470ab8ae3e31923cfb7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 316060774960295364
+    second: elementos-ui_0
+  - first:
+      213: -6547006416947007900
+    second: elementos-ui_1
+  - first:
+      213: 1707356845425237999
+    second: elementos-ui_2
+  - first:
+      213: 7900417092772772806
+    second: elementos-ui_3
+  - first:
+      213: -6655999533133314975
+    second: elementos-ui_4
+  - first:
+      213: -3496837162013979425
+    second: elementos-ui_5
+  - first:
+      213: -7919010099132488459
+    second: elementos-ui_6
+  - first:
+      213: -4107625055987808150
+    second: elementos-ui_7
+  - first:
+      213: 2456946907395825032
+    second: elementos-ui_8
+  - first:
+      213: -2560615122323993715
+    second: elementos-ui_9
+  - first:
+      213: 2141746721943139445
+    second: elementos-ui_10
+  - first:
+      213: -3733475669300880503
+    second: elementos-ui_11
+  - first:
+      213: 1715692658646240448
+    second: elementos-ui_12
+  - first:
+      213: 3714842000281144529
+    second: elementos-ui_13
+  - first:
+      213: -89972689542490303
+    second: elementos-ui_14
+  - first:
+      213: -3202397518280870580
+    second: elementos-ui_15
+  - first:
+      213: 7614076351651233850
+    second: elementos-ui_16
+  - first:
+      213: 2567351743009033458
+    second: elementos-ui_17
+  - first:
+      213: -5489630083178593976
+    second: elementos-ui_18
+  - first:
+      213: 2878700859979693657
+    second: elementos-ui_19
+  - first:
+      213: -8113239829755026629
+    second: elementos-ui_20
+  - first:
+      213: 5601151536448144307
+    second: elementos-ui_21
+  - first:
+      213: 2682646505805437593
+    second: elementos-ui_22
+  - first:
+      213: 2981373748978790190
+    second: elementos-ui_23
+  - first:
+      213: -4305315789911496350
+    second: elementos-ui_24
+  - first:
+      213: -365485279749380410
+    second: elementos-ui_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: elementos-ui_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 325
+        width: 810
+        height: 679
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd61faa99fd26400800000000000000
+      internalID: 316060774960295364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_1
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 320
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46eabafe95c5425a0800000000000000
+      internalID: -6547006416947007900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_2
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 333
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef17644100c1b710800000000000000
+      internalID: 1707356845425237999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_3
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 325
+        width: 710
+        height: 675
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb3528dc7be3ad60800000000000000
+      internalID: 7900417092772772806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_4
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 222
+        width: 120
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1644c6a80b321a3a0800000000000000
+      internalID: -6655999533133314975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_5
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 157
+        width: 434
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc85c0d02db87fc0800000000000000
+      internalID: -3496837162013979425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_6
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 0
+        width: 771
+        height: 318
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f42a7485460a1290800000000000000
+      internalID: -7919010099132488459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_7
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 223
+        width: 116
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a684a5356c8cef6c0800000000000000
+      internalID: -4107625055987808150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_8
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 107
+        width: 113
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d925fd134d81220800000000000000
+      internalID: 2456946907395825032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_9
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 107
+        width: 116
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b826bec1ed67cd0800000000000000
+      internalID: -2560615122323993715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 79
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5743740db4309bd10800000000000000
+      internalID: 2141746721943139445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_11
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 17
+        width: 134
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bd1c9d8a7003cc0800000000000000
+      internalID: -3733475669300880503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_12
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 31
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccca56026d5fc710800000000000000
+      internalID: 1715692658646240448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_13
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 0
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc857ffd15cd8330800000000000000
+      internalID: 3714842000281144529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_14
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 47
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1475558c05a50cef0800000000000000
+      internalID: -89972689542490303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_15
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 37
+        width: 9
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45b6459c6cce83d0800000000000000
+      internalID: -3202397518280870580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_16
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 23
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30cfd8c912aaa960800000000000000
+      internalID: 7614076351651233850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_17
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 18
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc888fcec011a320800000000000000
+      internalID: 2567351743009033458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_18
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 49
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84187df468ae0d3b0800000000000000
+      internalID: -5489630083178593976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_19
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 53
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e73bd1e2333f720800000000000000
+      internalID: 2878700859979693657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_20
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 39
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33a6e15c5bf76f80800000000000000
+      internalID: -8113239829755026629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_21
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 30
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3002f65a94bbd40800000000000000
+      internalID: 5601151536448144307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_22
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ad974a8ccaa3520800000000000000
+      internalID: 2682646505805437593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_23
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 20
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f2e82f0a7ff5920800000000000000
+      internalID: 2981373748978790190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_24
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 25
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269e17089127044c0800000000000000
+      internalID: -4305315789911496350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos-ui_25
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 31
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c667e113198deaf0800000000000000
+      internalID: -365485279749380410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      elementos-ui_0: 316060774960295364
+      elementos-ui_1: -6547006416947007900
+      elementos-ui_10: 2141746721943139445
+      elementos-ui_11: -3733475669300880503
+      elementos-ui_12: 1715692658646240448
+      elementos-ui_13: 3714842000281144529
+      elementos-ui_14: -89972689542490303
+      elementos-ui_15: -3202397518280870580
+      elementos-ui_16: 7614076351651233850
+      elementos-ui_17: 2567351743009033458
+      elementos-ui_18: -5489630083178593976
+      elementos-ui_19: 2878700859979693657
+      elementos-ui_2: 1707356845425237999
+      elementos-ui_20: -8113239829755026629
+      elementos-ui_21: 5601151536448144307
+      elementos-ui_22: 2682646505805437593
+      elementos-ui_23: 2981373748978790190
+      elementos-ui_24: -4305315789911496350
+      elementos-ui_25: -365485279749380410
+      elementos-ui_3: 7900417092772772806
+      elementos-ui_4: -6655999533133314975
+      elementos-ui_5: -3496837162013979425
+      elementos-ui_6: -7919010099132488459
+      elementos-ui_7: -4107625055987808150
+      elementos-ui_8: 2456946907395825032
+      elementos-ui_9: -2560615122323993715
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

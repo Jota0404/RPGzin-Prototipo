@@ -1,0 +1,2171 @@
+fileFormatVersion: 2
+guid: 5a6cded69259b4a9d8e1448052ab8cdc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2343890275179973853
+    second: icones-rpg_0
+  - first:
+      213: -250563844252015572
+    second: icones-rpg_1
+  - first:
+      213: -8817931958362619477
+    second: icones-rpg_2
+  - first:
+      213: 1297887019952083149
+    second: icones-rpg_3
+  - first:
+      213: -7797401535801786544
+    second: icones-rpg_4
+  - first:
+      213: 5360704072786540758
+    second: icones-rpg_5
+  - first:
+      213: -7809419651210916154
+    second: icones-rpg_6
+  - first:
+      213: 2976362453976854409
+    second: icones-rpg_7
+  - first:
+      213: -1334501948370984549
+    second: icones-rpg_8
+  - first:
+      213: 1918098016844491191
+    second: icones-rpg_9
+  - first:
+      213: -5255629866129765174
+    second: icones-rpg_10
+  - first:
+      213: -287508846038460707
+    second: icones-rpg_11
+  - first:
+      213: -5461651373944431550
+    second: icones-rpg_12
+  - first:
+      213: 5962223683334515770
+    second: icones-rpg_13
+  - first:
+      213: 1097991779257976764
+    second: icones-rpg_14
+  - first:
+      213: 7473583581295724400
+    second: icones-rpg_15
+  - first:
+      213: 4907004297914637746
+    second: icones-rpg_16
+  - first:
+      213: -9036911081647891023
+    second: icones-rpg_17
+  - first:
+      213: 7207359855678016686
+    second: icones-rpg_18
+  - first:
+      213: -8924430556409109568
+    second: icones-rpg_19
+  - first:
+      213: -5584779023171858610
+    second: icones-rpg_20
+  - first:
+      213: -4992138898098934255
+    second: icones-rpg_21
+  - first:
+      213: -6007411776153594109
+    second: icones-rpg_22
+  - first:
+      213: 7299085453448916567
+    second: icones-rpg_23
+  - first:
+      213: -2471583810904699965
+    second: icones-rpg_24
+  - first:
+      213: 8378558929979882931
+    second: icones-rpg_25
+  - first:
+      213: -487221620105188592
+    second: icones-rpg_26
+  - first:
+      213: 6428304361059616397
+    second: icones-rpg_27
+  - first:
+      213: -7398751723607734516
+    second: icones-rpg_28
+  - first:
+      213: -5298011334722604618
+    second: icones-rpg_29
+  - first:
+      213: 5379940196764175842
+    second: icones-rpg_30
+  - first:
+      213: -943409260051568894
+    second: icones-rpg_31
+  - first:
+      213: 7834200291859706164
+    second: icones-rpg_32
+  - first:
+      213: 8445790647876201976
+    second: icones-rpg_33
+  - first:
+      213: -7169191085271541076
+    second: icones-rpg_34
+  - first:
+      213: -3525431735021686891
+    second: icones-rpg_35
+  - first:
+      213: 3155055625047364457
+    second: icones-rpg_36
+  - first:
+      213: -6948949465721553591
+    second: icones-rpg_37
+  - first:
+      213: 4234997249782062107
+    second: icones-rpg_38
+  - first:
+      213: -6460640307100598243
+    second: icones-rpg_39
+  - first:
+      213: 1613536052255773312
+    second: icones-rpg_40
+  - first:
+      213: -2297311954339503058
+    second: icones-rpg_41
+  - first:
+      213: -3654840602763280373
+    second: icones-rpg_42
+  - first:
+      213: -1602363099982578274
+    second: icones-rpg_43
+  - first:
+      213: -4052432512675988298
+    second: icones-rpg_44
+  - first:
+      213: 1621873522326619373
+    second: icones-rpg_45
+  - first:
+      213: 6629940204957782431
+    second: icones-rpg_46
+  - first:
+      213: -3481140547841376370
+    second: icones-rpg_47
+  - first:
+      213: -8831321370770865044
+    second: icones-rpg_48
+  - first:
+      213: 6385091114765039148
+    second: icones-rpg_49
+  - first:
+      213: -1180188031570824205
+    second: icones-rpg_50
+  - first:
+      213: -6303318761080388770
+    second: icones-rpg_51
+  - first:
+      213: 2796228154816409392
+    second: icones-rpg_52
+  - first:
+      213: 6008369375347172948
+    second: icones-rpg_53
+  - first:
+      213: -5379147433748289389
+    second: icones-rpg_54
+  - first:
+      213: -6906687398442815957
+    second: icones-rpg_55
+  - first:
+      213: -7167513443056123899
+    second: icones-rpg_56
+  - first:
+      213: 3983867371124153346
+    second: icones-rpg_57
+  - first:
+      213: 8812993698052214131
+    second: icones-rpg_58
+  - first:
+      213: -3263013667624467558
+    second: icones-rpg_59
+  - first:
+      213: -705133881018358956
+    second: icones-rpg_60
+  - first:
+      213: -3833429372111971842
+    second: icones-rpg_61
+  - first:
+      213: 6670380380800372407
+    second: icones-rpg_62
+  - first:
+      213: 3134687111432717193
+    second: icones-rpg_63
+  - first:
+      213: -1606947484006034601
+    second: icones-rpg_64
+  - first:
+      213: -5090370413626037513
+    second: icones-rpg_65
+  - first:
+      213: -3971447805415333647
+    second: icones-rpg_66
+  - first:
+      213: -3643695171378306954
+    second: icones-rpg_67
+  - first:
+      213: -5102874167462972640
+    second: icones-rpg_68
+  - first:
+      213: 6252041932893278106
+    second: icones-rpg_69
+  - first:
+      213: -5013547789351892520
+    second: icones-rpg_70
+  - first:
+      213: 874001411983805677
+    second: icones-rpg_71
+  - first:
+      213: 7164365712717738707
+    second: icones-rpg_72
+  - first:
+      213: -9018239486779779881
+    second: icones-rpg_73
+  - first:
+      213: 3516668214140405135
+    second: icones-rpg_74
+  - first:
+      213: -2951017685221134623
+    second: icones-rpg_75
+  - first:
+      213: 4680245597974135482
+    second: icones-rpg_76
+  - first:
+      213: 2117593319358126870
+    second: icones-rpg_77
+  - first:
+      213: 5335029725061417178
+    second: icones-rpg_78
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: icones-rpg_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 685
+        width: 137
+        height: 339
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323b7639634d87fd0800000000000000
+      internalID: -2343890275179973853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 753
+        width: 327
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c246dcdd281d58cf0800000000000000
+      internalID: -250563844252015572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_2
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 1012
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba14b307a9960a580800000000000000
+      internalID: -8817931958362619477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1013
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc095de3e55030210800000000000000
+      internalID: 1297887019952083149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_4
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 1010
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ff2779d901ac390800000000000000
+      internalID: -7797401535801786544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_5
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 751
+        width: 213
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d87e64b3fb056a40800000000000000
+      internalID: 5360704072786540758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_6
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 962
+        width: 41
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce4e9b043e5f9390800000000000000
+      internalID: -7809419651210916154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_7
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 0
+        width: 407
+        height: 1016
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98fa918e1e92e4920800000000000000
+      internalID: 2976362453976854409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_8
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 1005
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91e7476c85ea7de0800000000000000
+      internalID: -1334501948370984549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_9
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 692
+        width: 287
+        height: 328
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9a56adbf37e9a10800000000000000
+      internalID: 1918098016844491191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_10
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 991
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: accc6667b704017b0800000000000000
+      internalID: -5255629866129765174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_11
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 999
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd658125a30920cf0800000000000000
+      internalID: -287508846038460707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_12
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 1012
+        width: 45
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c940133015434b0800000000000000
+      internalID: -5461651373944431550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_13
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 899
+        width: 106
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c239cc9d21eb250800000000000000
+      internalID: 5962223683334515770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_14
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 963
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb788f0b4b9dc3f00800000000000000
+      internalID: 1097991779257976764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_15
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 947
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077c252aba087b760800000000000000
+      internalID: 7473583581295724400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_16
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 988
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd5488196e291440800000000000000
+      internalID: 4907004297914637746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_17
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 993
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd16973041769280800000000000000
+      internalID: -9036911081647891023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_18
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 969
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac491e3a9fa50460800000000000000
+      internalID: 7207359855678016686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_19
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 977
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3e79e41bd062480800000000000000
+      internalID: -8924430556409109568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_20
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 943
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fc9ce5111ee72b0800000000000000
+      internalID: -5584779023171858610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_21
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 895
+        width: 47
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e27652f1c58bab0800000000000000
+      internalID: -4992138898098934255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_22
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 935
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 307ddd671d261aca0800000000000000
+      internalID: -6007411776153594109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_23
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 941
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e2b063c8f8b4560800000000000000
+      internalID: 7299085453448916567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_24
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 903
+        width: 39
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb4b667e9b23bdd0800000000000000
+      internalID: -2471583810904699965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_25
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 931
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bdb02f84fe964470800000000000000
+      internalID: 8378558929979882931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_26
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 943
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b6db6948a0d39f0800000000000000
+      internalID: -487221620105188592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_27
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 885
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d868d0df1cce53950800000000000000
+      internalID: 6428304361059616397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_28
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 837
+        width: 68
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c074d05f18a525990800000000000000
+      internalID: -7398751723607734516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_29
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 887
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1bdd9d2cea976b0800000000000000
+      internalID: -5298011334722604618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 813
+        width: 5
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed49f4da1369aa40800000000000000
+      internalID: 5379940196764175842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_31
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 847
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207efc0c64658e2f0800000000000000
+      internalID: -943409260051568894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_32
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 803
+        width: 33
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4313f8778aba8bc60800000000000000
+      internalID: 7834200291859706164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_33
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 683
+        width: 49
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd2af5b8d9753570800000000000000
+      internalID: 8445790647876201976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_34
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 245
+        width: 327
+        height: 524
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa1e7321bae18c90800000000000000
+      internalID: -7169191085271541076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_35
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 489
+        width: 321
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59fa42af386231fc0800000000000000
+      internalID: -3525431735021686891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_36
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 605
+        width: 93
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963db81ff5209cb20800000000000000
+      internalID: 3155055625047364457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_37
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 737
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94db68d274f509f90800000000000000
+      internalID: -6948949465721553591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_38
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 699
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c140a8f8bb5ca30800000000000000
+      internalID: 4234997249782062107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_39
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 439
+        width: 333
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10c2b1eed13756a0800000000000000
+      internalID: -6460640307100598243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_40
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 690
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082ddfa9d7e646610800000000000000
+      internalID: 1613536052255773312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 593
+        width: 5
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24e55ff2fe4e10e0800000000000000
+      internalID: -2297311954339503058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_42
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 671
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00ce9106d5674dc0800000000000000
+      internalID: -3654840602763280373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_43
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 663
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d3850104343c9e0800000000000000
+      internalID: -1602363099982578274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_44
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 627
+        width: 75
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc34b5b91ed2c7c0800000000000000
+      internalID: -4052432512675988298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_45
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 656
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4c3e0206d028610800000000000000
+      internalID: 1621873522326619373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_46
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 661
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f91d69e4d77420c50800000000000000
+      internalID: 6629940204957782431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_47
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 615
+        width: 47
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fb4b89d1180bfc0800000000000000
+      internalID: -3481140547841376370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_48
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 621
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6403ede008d07580800000000000000
+      internalID: -8831321370770865044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_49
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 589
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c26b21a0a866c9850800000000000000
+      internalID: 6385091114765039148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_50
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 591
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3bd0afc312f9fe0800000000000000
+      internalID: -1180188031570824205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 497
+        width: 27
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e538fb3bbfc1688a0800000000000000
+      internalID: -6303318761080388770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_52
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 534
+        width: 10
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f27c611b23ec620800000000000000
+      internalID: 2796228154816409392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_53
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 550
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45667e8fc14026350800000000000000
+      internalID: 6008369375347172948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_54
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 565
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398aaf0b8ed6955b0800000000000000
+      internalID: -5379147433748289389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 329
+        width: 143
+        height: 223
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e262187648620a0800000000000000
+      internalID: -6906687398442815957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_56
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 245
+        width: 279
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5008dc7af70e78c90800000000000000
+      internalID: -7167513443056123899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_57
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 493
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20cdf10444a894730800000000000000
+      internalID: 3983867371124153346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_58
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 0
+        width: 371
+        height: 506
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d882c331b0e4a70800000000000000
+      internalID: 8812993698052214131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_59
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 480
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93cff38b5277b2d0800000000000000
+      internalID: -3263013667624467558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 179
+        height: 353
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453eece987cd636f0800000000000000
+      internalID: -705133881018358956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_61
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 263
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef997b3eb4ceccac0800000000000000
+      internalID: -3833429372111971842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_62
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 0
+        width: 282
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be475a7d93f19c50800000000000000
+      internalID: 6670380380800372407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_63
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 0
+        width: 329
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98341fec155a08b20800000000000000
+      internalID: 3134687111432717193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_64
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 128
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753dc1bf6c9f2b9e0800000000000000
+      internalID: -1606947484006034601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_65
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 69
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa69a8241f5b59b0800000000000000
+      internalID: -5090370413626037513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_66
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 65
+        width: 65
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0e63a334592e8c0800000000000000
+      internalID: -3971447805415333647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_67
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 63
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670a038fb8efe6dc0800000000000000
+      internalID: -3643695171378306954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_68
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 63
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0233ada1bf2fe29b0800000000000000
+      internalID: -5102874167462972640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_69
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 33
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f43f26307b3c650800000000000000
+      internalID: 6252041932893278106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_70
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 23
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d94c3739dc4c6ab0800000000000000
+      internalID: -5013547789351892520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_71
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 7
+        width: 59
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec0c7e47a3112c00800000000000000
+      internalID: 874001411983805677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_72
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 35
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2778348a0fc6360800000000000000
+      internalID: 7164365712717738707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_73
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 35
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4171ba7f6c8d280800000000000000
+      internalID: -9018239486779779881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_74
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 31
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f850fb0db17bdc030800000000000000
+      internalID: 3516668214140405135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_75
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 0
+        width: 73
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eeaf7aec01eb07d0800000000000000
+      internalID: -2951017685221134623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_76
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 7
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab285d8039293f040800000000000000
+      internalID: 4680245597974135482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_77
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 0
+        width: 35
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bd41b87e3336d10800000000000000
+      internalID: 2117593319358126870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icones-rpg_78
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 0
+        width: 71
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad88f6cc445d90a40800000000000000
+      internalID: 5335029725061417178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      icones-rpg_0: -2343890275179973853
+      icones-rpg_1: -250563844252015572
+      icones-rpg_10: -5255629866129765174
+      icones-rpg_11: -287508846038460707
+      icones-rpg_12: -5461651373944431550
+      icones-rpg_13: 5962223683334515770
+      icones-rpg_14: 1097991779257976764
+      icones-rpg_15: 7473583581295724400
+      icones-rpg_16: 4907004297914637746
+      icones-rpg_17: -9036911081647891023
+      icones-rpg_18: 7207359855678016686
+      icones-rpg_19: -8924430556409109568
+      icones-rpg_2: -8817931958362619477
+      icones-rpg_20: -5584779023171858610
+      icones-rpg_21: -4992138898098934255
+      icones-rpg_22: -6007411776153594109
+      icones-rpg_23: 7299085453448916567
+      icones-rpg_24: -2471583810904699965
+      icones-rpg_25: 8378558929979882931
+      icones-rpg_26: -487221620105188592
+      icones-rpg_27: 6428304361059616397
+      icones-rpg_28: -7398751723607734516
+      icones-rpg_29: -5298011334722604618
+      icones-rpg_3: 1297887019952083149
+      icones-rpg_30: 5379940196764175842
+      icones-rpg_31: -943409260051568894
+      icones-rpg_32: 7834200291859706164
+      icones-rpg_33: 8445790647876201976
+      icones-rpg_34: -7169191085271541076
+      icones-rpg_35: -3525431735021686891
+      icones-rpg_36: 3155055625047364457
+      icones-rpg_37: -6948949465721553591
+      icones-rpg_38: 4234997249782062107
+      icones-rpg_39: -6460640307100598243
+      icones-rpg_4: -7797401535801786544
+      icones-rpg_40: 1613536052255773312
+      icones-rpg_41: -2297311954339503058
+      icones-rpg_42: -3654840602763280373
+      icones-rpg_43: -1602363099982578274
+      icones-rpg_44: -4052432512675988298
+      icones-rpg_45: 1621873522326619373
+      icones-rpg_46: 6629940204957782431
+      icones-rpg_47: -3481140547841376370
+      icones-rpg_48: -8831321370770865044
+      icones-rpg_49: 6385091114765039148
+      icones-rpg_5: 5360704072786540758
+      icones-rpg_50: -1180188031570824205
+      icones-rpg_51: -6303318761080388770
+      icones-rpg_52: 2796228154816409392
+      icones-rpg_53: 6008369375347172948
+      icones-rpg_54: -5379147433748289389
+      icones-rpg_55: -6906687398442815957
+      icones-rpg_56: -7167513443056123899
+      icones-rpg_57: 3983867371124153346
+      icones-rpg_58: 8812993698052214131
+      icones-rpg_59: -3263013667624467558
+      icones-rpg_6: -7809419651210916154
+      icones-rpg_60: -705133881018358956
+      icones-rpg_61: -3833429372111971842
+      icones-rpg_62: 6670380380800372407
+      icones-rpg_63: 3134687111432717193
+      icones-rpg_64: -1606947484006034601
+      icones-rpg_65: -5090370413626037513
+      icones-rpg_66: -3971447805415333647
+      icones-rpg_67: -3643695171378306954
+      icones-rpg_68: -5102874167462972640
+      icones-rpg_69: 6252041932893278106
+      icones-rpg_7: 2976362453976854409
+      icones-rpg_70: -5013547789351892520
+      icones-rpg_71: 874001411983805677
+      icones-rpg_72: 7164365712717738707
+      icones-rpg_73: -9018239486779779881
+      icones-rpg_74: 3516668214140405135
+      icones-rpg_75: -2951017685221134623
+      icones-rpg_76: 4680245597974135482
+      icones-rpg_77: 2117593319358126870
+      icones-rpg_78: 5335029725061417178
+      icones-rpg_8: -1334501948370984549
+      icones-rpg_9: 1918098016844491191
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
