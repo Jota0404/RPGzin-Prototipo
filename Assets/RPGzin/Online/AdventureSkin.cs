@@ -8,13 +8,26 @@ namespace RPGzin.Online
     {
         static readonly Color Ink = new Color32(54, 30, 22, 255);
         static readonly Color Ivory = new Color32(255, 239, 207, 255);
+        static readonly Color Cream = new Color32(246, 231, 193, 255);
         static readonly Color Gold = new Color32(255, 205, 111, 255);
+
+        // Corpo sólido (em pixels da textura) de cada recorte do kit, usado para encaixar o desenho no retângulo pedido.
+        static readonly Rect BodyCard = new Rect(4, 2, 304, 515);
+        static readonly Rect BodyCardSelected = new Rect(32, 33, 321, 531);
+        static readonly Rect BodyButton = new Rect(4, 2, 853, 241);
+        static readonly Rect BodyButtonGlow = new Rect(19, 15, 853, 256);
+        static readonly Rect BodyButtonDark = new Rect(4, 15, 854, 240);
+
         readonly List<Texture2D> textures = new List<Texture2D>();
-        readonly Texture2D wood, parchment, selectedParchment, portraitAtlas;
+        readonly Dictionary<string, Texture2D> icons = new Dictionary<string, Texture2D>();
+        readonly Dictionary<string, Texture2D> portraits = new Dictionary<string, Texture2D>();
+        readonly Texture2D wood, parchment, selectedParchment;
+        readonly Texture2D kitWood, kitFrame, kitBanner, kitCard, kitCardSelected, kitRibbon, kitPanel, kitButton, kitButtonGlow, kitButtonDark;
         readonly Font bodyFont, boldFont, italicFont, logoFont;
         readonly FontStyle boldStyle, italicStyle;
         readonly GUIStyle heading, logoHeading, cardTitle, cardBody;
         readonly GUIStyle lobbyHeading, lobbySubtitle, lobbyCardTitle, lobbyStory, lobbyStats, lobbyHint, lobbyButton;
+        readonly GUIStyle lobbyBannerText, lobbyPanelTitle, lobbyButtonText;
         readonly GUIStyle lobbyCardNormal, lobbyCardSelected, lobbyPanel;
         public GUISkin Skin { get; }
 
@@ -24,6 +37,15 @@ namespace RPGzin.Online
             if (font == null)
                 Debug.LogWarning("[RPGzin] Fonte não encontrada: Assets/RPGzin/Resources/" + path + ".ttf. Usando a fonte padrão.");
             return font;
+        }
+
+        // Textura do kit de UI (Assets/RPGzin/Resources/UI/kit/<nome>.png). Null se faltar: o lobby cai no desenho procedural.
+        static Texture2D Kit(string name)
+        {
+            var texture = Resources.Load<Texture2D>("UI/kit/" + name);
+            if (texture == null)
+                Debug.LogWarning("[RPGzin] Kit de UI: faltou Assets/RPGzin/Resources/UI/kit/" + name + ".png");
+            return texture;
         }
 
         public AdventureSkin(GUISkin source)
@@ -43,14 +65,17 @@ namespace RPGzin.Online
             boldStyle = bold != null ? FontStyle.Normal : FontStyle.Bold;
             italicStyle = italic != null ? FontStyle.Normal : FontStyle.Italic;
 
-            // Atlas 3x3 com os retratos em alta resolução (linhas: mago, guerreiro, arqueiro; colunas: humano, elfo, anão).
-            portraitAtlas = Resources.Load<Texture2D>("Visual/elenco-origem");
-            if (portraitAtlas == null)
-                Debug.LogError("[RPGzin] Atlas Visual/elenco-origem não encontrado em Resources. Os cartões usarão o sprite pequeno.");
-            else
-                Debug.Log("[RPGzin] Atlas de retratos: " + portraitAtlas.width + "x" + portraitAtlas.height
-                    + " | Célula: " + (portraitAtlas.width / 3f).ToString("F2") + "x" + (portraitAtlas.height / 3f).ToString("F2")
-                    + " | Proporção: " + ((portraitAtlas.width / 3f) / (portraitAtlas.height / 3f)).ToString("F4") + ":1");
+            // Kit de UI do lobby.
+            kitWood = Kit("fundo-madeira");
+            kitFrame = Kit("moldura-lobby");
+            kitBanner = Kit("placa-lobby");
+            kitCard = Kit("cartao");
+            kitCardSelected = Kit("cartao-selecionado");
+            kitRibbon = Kit("fita-nome");
+            kitPanel = Kit("painel-descricao");
+            kitButton = Kit("botao-normal");
+            kitButtonGlow = Kit("botao-hover");
+            kitButtonDark = Kit("botao-pressionado");
 
             wood = MakeTexture(192, 112, (x, y) => Wood(x, y, new Color32(75, 36, 24, 255)));
             var frame = Frame(new Color32(89, 43, 28, 255), new Color32(177, 117, 55, 255), true);
@@ -89,16 +114,34 @@ namespace RPGzin.Online
             cardTitle = new GUIStyle(Skin.label) { font = boldFont, fontSize = 22, fontStyle = boldStyle, alignment = TextAnchor.MiddleCenter, normal = { textColor = Ink } };
             cardBody = new GUIStyle(Skin.label) { font = bodyFont, fontSize = 16, normal = { textColor = Ink } };
 
-            // Estilos exclusivos do lobby (tela de seleção de raça e classe).
+            // Estilos do lobby (referência de 1920x1080, como no mockup).
             lobbyHeading = new GUIStyle(Skin.label) { font = boldFont, fontSize = 36, fontStyle = boldStyle, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Ivory } };
-            lobbySubtitle = new GUIStyle(Skin.label) { font = bodyFont, fontSize = 25, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Ivory } };
-            lobbyCardTitle = new GUIStyle(Skin.label) { font = boldFont, fontSize = 25, fontStyle = boldStyle, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Ink } };
-            lobbyStory = new GUIStyle(Skin.label) { font = italicFont, fontSize = 21, fontStyle = italicStyle, wordWrap = true, normal = { textColor = Ink } };
-            lobbyStats = new GUIStyle(Skin.label) { font = bodyFont, fontSize = 20, wordWrap = true, alignment = TextAnchor.MiddleLeft, normal = { textColor = Ink } };
+            lobbySubtitle = new GUIStyle(Skin.label) { font = bodyFont, fontSize = 28, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Cream } };
+            lobbyBannerText = new GUIStyle(Skin.label) { font = boldFont, fontSize = 48, fontStyle = boldStyle, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Cream } };
+            lobbyCardTitle = new GUIStyle(Skin.label) { font = boldFont, fontSize = 28, fontStyle = boldStyle, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Ink } };
+            lobbyPanelTitle = new GUIStyle(Skin.label) { font = boldFont, fontSize = 32, fontStyle = boldStyle, alignment = TextAnchor.MiddleLeft, wordWrap = false, normal = { textColor = Ink } };
+            lobbyStory = new GUIStyle(Skin.label) { font = italicFont, fontSize = 23, fontStyle = italicStyle, wordWrap = true, normal = { textColor = Ink } };
+            lobbyStats = new GUIStyle(Skin.label) { font = bodyFont, fontSize = 24, wordWrap = false, alignment = TextAnchor.MiddleLeft, normal = { textColor = Ink } };
             lobbyHint = new GUIStyle(Skin.label) { font = bodyFont, fontSize = 20, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Ivory } };
-            lobbyButton = new GUIStyle(Skin.button) { fontSize = 24 };
+            lobbyButton = new GUIStyle(Skin.button) { fontSize = 28 };
+            lobbyButtonText = new GUIStyle(Skin.label) { font = boldFont, fontSize = 28, fontStyle = boldStyle, alignment = TextAnchor.MiddleCenter, wordWrap = false, normal = { textColor = Ivory } };
 
-            // Molduras do lobby: borda de 8 px (Apply) para o 9-slice não esticar os cantos.
+            Tint(Skin.label, Ivory);
+            Tint(heading, Gold);
+            Tint(logoHeading, Gold);
+            Tint(cardTitle, Ink);
+            Tint(cardBody, Ink);
+            Tint(lobbyHeading, Ivory);
+            Tint(lobbySubtitle, Cream);
+            Tint(lobbyBannerText, Cream);
+            Tint(lobbyCardTitle, Ink);
+            Tint(lobbyPanelTitle, Ink);
+            Tint(lobbyStory, Ink);
+            Tint(lobbyStats, Ink);
+            Tint(lobbyHint, Ivory);
+            Tint(lobbyButtonText, Ivory);
+
+            // Molduras procedurais do lobby (usadas só se o kit não estiver no projeto).
             lobbyCardNormal = new GUIStyle(Skin.box);
             Apply(lobbyCardNormal, parchment, selectedParchment, selectedParchment, Ink);
             lobbyCardSelected = new GUIStyle(Skin.box);
@@ -120,6 +163,19 @@ namespace RPGzin.Online
             Set(style.onActive, active, text);
         }
 
+        // O IMGUI usa o estado "hover" quando o mouse passa sobre um label; sem isto o texto herda a cor clara do skin original.
+        static void Tint(GUIStyle style, Color color)
+        {
+            style.normal.textColor = color;
+            style.hover.textColor = color;
+            style.active.textColor = color;
+            style.focused.textColor = color;
+            style.onNormal.textColor = color;
+            style.onHover.textColor = color;
+            style.onActive.textColor = color;
+            style.onFocused.textColor = color;
+        }
+
         static void Set(GUIStyleState state, Texture2D texture, Color text)
         {
             state.background = texture;
@@ -128,7 +184,16 @@ namespace RPGzin.Online
 
         public void Backdrop(Rect rect)
         {
-            GUI.DrawTexture(rect, wood, ScaleMode.StretchToFill);
+            // Tábuas do kit; o recorte lateral deixa de fora os pregos das pontas. Sem o kit, usa a madeira procedural.
+            if (kitWood != null)
+            {
+                var tint = GUI.color;
+                GUI.color = new Color(.78f, .68f, .66f, 1f);
+                GUI.DrawTextureWithTexCoords(rect, kitWood, new Rect(0.05f, 0f, 0.9f, 1f), false);
+                GUI.color = tint;
+            }
+            else
+                GUI.DrawTexture(rect, wood, ScaleMode.StretchToFill);
         }
 
         // Títulos gerais da interface (Alegreya Bold).
@@ -146,13 +211,83 @@ namespace RPGzin.Online
             GUI.Label(rect, value, style);
         }
 
+        static void ShadowLabel(Rect rect, string value, GUIStyle style, float offset)
+        {
+            var tint = GUI.color;
+            GUI.color = new Color(.1f, .04f, .02f, .8f);
+            GUI.Label(new Rect(rect.x + offset * .6f, rect.y + offset, rect.width, rect.height), value, style);
+            GUI.color = tint;
+            GUI.Label(rect, value, style);
+        }
+
+        // Encaixa o corpo sólido de uma textura do kit (body, em pixels) no retângulo target; brilho e sombra ficam para fora.
+        static void DrawBody(Texture2D texture, Rect body, Rect target)
+        {
+            float kx = target.width / body.width, ky = target.height / body.height;
+            GUI.DrawTexture(new Rect(target.x - body.x * kx, target.y - body.y * ky, texture.width * kx, texture.height * ky), texture, ScaleMode.StretchToFill, true);
+        }
+
+        Texture2D Icon(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            Texture2D texture;
+            if (!icons.TryGetValue(name, out texture))
+            {
+                texture = Resources.Load<Texture2D>("UI/kit/icone-" + name);
+                icons[name] = texture;
+            }
+            return texture;
+        }
+
         public void LobbyTitle(Rect rect, string value) => GUI.Label(rect, value, lobbyHeading);
 
         public void LobbySubtitle(Rect rect, string value) => GUI.Label(rect, value, lobbySubtitle);
 
         public void LobbyHint(Rect rect, string value) => GUI.Label(rect, value, lobbyHint);
 
-        public bool LobbyButton(Rect rect, string label) => GUI.Button(rect, label, lobbyButton);
+        public void LobbyFrame(Rect rect)
+        {
+            if (kitFrame != null) GUI.DrawTexture(rect, kitFrame, ScaleMode.StretchToFill, true);
+            else GUI.Box(rect, GUIContent.none);
+        }
+
+        // Placa azul do título, sobre a borda de cima da moldura.
+        public void LobbyBanner(Rect rect, string value)
+        {
+            if (kitBanner == null) { GUI.Label(rect, value, lobbyHeading); return; }
+            GUI.DrawTexture(rect, kitBanner, ScaleMode.StretchToFill, true);
+            ShadowLabel(new Rect(rect.x + 70, rect.y + 4, rect.width - 140, rect.height - 10), value, lobbyBannerText, 3f);
+        }
+
+        public bool LobbyButton(Rect rect, string label, string iconName = null, bool primary = false)
+        {
+            if (kitButton == null || kitButtonGlow == null || kitButtonDark == null)
+                return GUI.Button(rect, label, lobbyButton);
+
+            bool pressed = GUI.Button(rect, GUIContent.none, GUIStyle.none);
+            if (Event.current.type != EventType.Repaint) return pressed;
+
+            bool hover = rect.Contains(Event.current.mousePosition);
+            if (primary) DrawBody(kitButtonGlow, BodyButtonGlow, rect);          // botão principal: brilho dourado
+            else if (hover) DrawBody(kitButton, BodyButton, rect);
+            else DrawBody(kitButtonDark, BodyButtonDark, rect);
+
+            float textLeft = rect.x + 18;
+            var icon = Icon(iconName);
+            if (icon != null)
+            {
+                float size = rect.height * 0.56f;
+                GUI.DrawTexture(new Rect(rect.x + 26, rect.center.y - size / 2f, size, size), icon, ScaleMode.ScaleToFit, true);
+                textLeft = rect.x + 26 + size + 6;
+            }
+            var labelRect = new Rect(textLeft, rect.y + 2, rect.xMax - 22 - textLeft, rect.height - 6);
+            var labelStyle = new GUIStyle(lobbyButtonText);
+            labelStyle.fontSize = Mathf.RoundToInt(labelStyle.fontSize * Mathf.Max(1f, rect.height / 67f));
+            while (labelStyle.CalcSize(new GUIContent(label)).x > labelRect.width && labelStyle.fontSize > 16)
+                labelStyle.fontSize--;
+            ShadowLabel(labelRect, label, labelStyle, 2f);
+            return pressed;
+        }
 
         public bool Card(Rect rect, string title, Texture2D art, string story, string role, bool selected)
         {
@@ -166,104 +301,98 @@ namespace RPGzin.Online
             return pressed;
         }
 
-        // classIndex: 0 = Guerreiro, 1 = Mago, 2 = Arqueiro.
-        // raceIndex (coluna do atlas): 0 = Humano, 1 = Elfo, 2 = Anão.
-        // fallbackArt: sprite pequeno usado se o atlas não carregar.
-        public bool LobbyCard(Rect rect, string title, int classIndex, int raceIndex, bool selected, Texture2D fallbackArt = null)
+        // Retratos em alta resolução (256x344, fundo transparente, pés na mesma linha):
+        // Assets/RPGzin/Resources/UI/retratos/retrato_<classe>_<raça>.png (classe: guerreiro, mago, ranger; raça: humano, elfo, anao).
+        Texture2D Portrait(string classKey, string raceKey)
+        {
+            string key = "retrato_" + classKey + "_" + raceKey.Replace('ã', 'a');
+            Texture2D texture;
+            if (!portraits.TryGetValue(key, out texture))
+            {
+                texture = Resources.Load<Texture2D>("UI/retratos/" + key);
+                if (texture == null)
+                    Debug.LogWarning("[RPGzin] Retrato não encontrado: Assets/RPGzin/Resources/UI/retratos/" + key + ".png");
+                portraits[key] = texture;
+            }
+            return texture;
+        }
+
+        // classKey: guerreiro, mago ou ranger. raceKey: humano, elfo ou anão.
+        // fallbackArt: sprite pequeno usado se o retrato não carregar.
+        public bool LobbyCard(Rect rect, string title, string classKey, string raceKey, bool selected, Texture2D fallbackArt = null)
         {
             bool pressed = GUI.Button(rect, new GUIContent("", title), GUIStyle.none);
             if (Event.current.type != EventType.Repaint) return pressed;
 
-            // Moldura via GUIStyle com border: os cantos não esticam.
-            GUI.Box(rect, GUIContent.none, selected ? lobbyCardSelected : lobbyCardNormal);
-
-            var portraitBounds = new Rect(rect.x + 25, rect.y + 20, rect.width - 50, 225);
-            if (portraitAtlas != null)
+            bool kit = kitCard != null && kitCardSelected != null;
+            if (kit)
             {
-                int row = PortraitRow(classIndex);
-                int column = Mathf.Clamp(raceIndex, 0, 2);
-                float aspect = (portraitAtlas.width / 3f) / (portraitAtlas.height / 3f);
-                var portraitRect = FitAspect(portraitBounds, aspect);
+                if (selected) DrawBody(kitCardSelected, BodyCardSelected, rect);   // moldura com brilho dourado
+                else DrawBody(kitCard, BodyCard, rect);
+            }
+            else GUI.Box(rect, GUIContent.none, selected ? lobbyCardSelected : lobbyCardNormal);
 
-                // Recuo de meio texel em cada borda para não puxar pixels da célula vizinha.
-                float halfX = 0.5f / portraitAtlas.width, halfY = 0.5f / portraitAtlas.height;
-                int rowFromBottom = 2 - row; // UV do Unity começa embaixo
-                var uv = new Rect(column / 3f + halfX, rowFromBottom / 3f + halfY, 1f / 3f - 2f * halfX, 1f / 3f - 2f * halfY);
-                GUI.DrawTextureWithTexCoords(portraitRect, portraitAtlas, uv, true);
+            // Retrato: mesma escala para todos (anões ficam mais baixos que elfos) e base apoiada na fita do nome.
+            float unit = rect.height / 368f;
+            var portrait = Portrait(classKey, raceKey);
+            if (portrait != null)
+            {
+                float k = 0.8f * unit, w = portrait.width * k, h = portrait.height * k;
+                GUI.DrawTexture(new Rect(rect.center.x - w / 2f, rect.y + 300f * unit - h, w, h), portrait, ScaleMode.StretchToFill, true);
             }
             else if (fallbackArt != null)
             {
-                GUI.DrawTexture(portraitBounds, fallbackArt, ScaleMode.ScaleToFit);
+                GUI.DrawTexture(new Rect(rect.x + 24, rect.y + 22, rect.width - 48, 270f * unit), fallbackArt, ScaleMode.ScaleToFit);
             }
 
-            GUI.Label(new Rect(rect.x + 8, rect.y + 258, rect.width - 16, 42), title, lobbyCardTitle);
+            // Fita de pergaminho com o nome.
+            var ribbon = new Rect(rect.center.x - 115f, rect.y + 290f, 230f, 64f);
+            if (kitRibbon != null) GUI.DrawTexture(ribbon, kitRibbon, ScaleMode.StretchToFill, true);
+            GUI.Label(new Rect(ribbon.x + 24, ribbon.y + 6, ribbon.width - 48, ribbon.height - 14), title, lobbyCardTitle);
             return pressed;
         }
 
-        // Linhas do atlas: 0 = mago, 1 = guerreiro, 2 = arqueiro.
-        static int PortraitRow(int classIndex)
+        // rect: painel de 1078x245 (vigas + pergaminho). Coordenadas internas relativas a ele, como no mockup.
+        public void LobbyDescription(Rect rect, string title, string story, string[] stats, string[] iconNames = null)
         {
-            switch (classIndex)
-            {
-                case 0: return 1; // Guerreiro
-                case 1: return 0; // Mago
-                case 2: return 2; // Arqueiro
-                default: return 1;
-            }
-        }
+            if (kitPanel != null) GUI.DrawTexture(rect, kitPanel, ScaleMode.StretchToFill, true);
+            else GUI.Box(rect, GUIContent.none, lobbyPanel);
 
-        static Rect FitAspect(Rect bounds, float aspect)
-        {
-            if (aspect <= 0f) return bounds;
-            float width, height;
-            if (bounds.width / bounds.height > aspect) { height = bounds.height; width = height * aspect; }
-            else { width = bounds.width; height = width / aspect; }
-            return new Rect(bounds.center.x - width / 2f, bounds.center.y - height / 2f, width, height);
-        }
+            GUI.Label(new Rect(rect.x + 86, rect.y + 52, 440, 46), title, lobbyPanelTitle);
 
-        public void LobbyDescription(Rect rect, string title, string story, string[] stats)
-        {
-            GUI.Box(rect, GUIContent.none, lobbyPanel);
-
-            // Coluna da narrativa.
-            GUI.Label(new Rect(rect.x + 32, rect.y + 16, 370, 38), title, cardTitle);
-            var storyRect = new Rect(rect.x + 32, rect.y + 57, 370, rect.height - 72);
+            // Narrativa em itálico: reduz a fonte só se não couber.
+            var storyRect = new Rect(rect.x + 86, rect.y + 100, 436, 100);
             var storyStyle = new GUIStyle(lobbyStory);
             while (storyStyle.CalcHeight(new GUIContent(story), storyRect.width) > storyRect.height && storyStyle.fontSize > 15)
                 storyStyle.fontSize--;
             GUI.Label(storyRect, story, storyStyle);
 
-            // Separador marrom entre as colunas.
+            // Divisor marrom entre as colunas.
             var tint = GUI.color;
-            GUI.color = new Color32(54, 30, 22, 235);
-            GUI.DrawTexture(new Rect(rect.x + 425, rect.y + 22, 2, rect.height - 44), Texture2D.whiteTexture);
+            GUI.color = new Color32(54, 30, 22, 200);
+            GUI.DrawTexture(new Rect(rect.x + 541, rect.y + 60, 2, 122), Texture2D.whiteTexture);
             GUI.color = tint;
 
-            if (stats == null || stats.Length == 0) return;
+            if (stats == null) return;
 
-            // Coluna das características: altura real de cada linha (sem altura fixa).
-            float x = rect.x + 460, width = rect.width - 488;
-            float top = rect.y + 15, available = rect.height - 30;
-            const float gap = 3f;
-            var statsStyle = new GUIStyle(lobbyStats);
-            var heights = new float[stats.Length];
-            float total;
-            while (true)
-            {
-                total = 0f;
-                for (int i = 0; i < stats.Length; i++)
-                {
-                    heights[i] = statsStyle.CalcHeight(new GUIContent(stats[i]), width);
-                    total += heights[i] + (i < stats.Length - 1 ? gap : 0f);
-                }
-                if (total <= available || statsStyle.fontSize <= 12) break;
-                statsStyle.fontSize--;
-            }
-            float y = top + Mathf.Max(0f, (available - total) / 2f);
+            // Características: uma linha por item, com ícone; a fonte diminui para o texto caber em uma linha.
+            const float iconSize = 36f, rowHeight = 44f, textX = 632f, textWidth = 372f;
+            float firstRowCenter = rect.y + 73f + (stats.Length < 3 ? (3 - stats.Length) * rowHeight / 2f : 0f);
             for (int i = 0; i < stats.Length; i++)
             {
-                GUI.Label(new Rect(x, y, width, heights[i]), stats[i], statsStyle);
-                y += heights[i] + gap;
+                float centerY = firstRowCenter + i * rowHeight;
+                var icon = iconNames != null && i < iconNames.Length ? Icon(iconNames[i]) : null;
+                if (icon != null)
+                    GUI.DrawTexture(new Rect(rect.x + 582, centerY - iconSize / 2f, iconSize, iconSize), icon, ScaleMode.ScaleToFit, true);
+
+                var statsStyle = new GUIStyle(lobbyStats);
+                var statsContent = new GUIContent(stats[i]);
+                while (statsStyle.CalcSize(statsContent).x > textWidth && statsStyle.fontSize > 20)
+                    statsStyle.fontSize--;
+                bool wrap = statsStyle.CalcSize(statsContent).x > textWidth;   // ainda não cabe: quebra em duas linhas
+                statsStyle.wordWrap = wrap;
+                float labelHeight = wrap ? Mathf.Max(rowHeight, statsStyle.CalcHeight(statsContent, textWidth)) : rowHeight;
+                GUI.Label(new Rect(rect.x + textX, centerY - labelHeight / 2f, textWidth, labelHeight), stats[i], statsStyle);
             }
         }
 

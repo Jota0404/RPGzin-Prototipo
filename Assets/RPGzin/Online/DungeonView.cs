@@ -326,12 +326,16 @@ namespace RPGzin.Online
 
         // Valores iguais aos de DungeonGame.cs (PV, CA e bônus de +5 PV do anão). Se a regra mudar lá, atualize aqui.
         static readonly string[][] ClassDetails={
-            new[]{"PV: 44","CA: 19","Habilidades: Ataque Extra, Segundo Fôlego e Surto de Ação"},
-            new[]{"PV: 32","CA: 12","Habilidades: Mísseis Mágicos, Bola de Fogo e Escudo"},
-            new[]{"PV: 44","CA: 15","Habilidades: Ataque Extra, Marca do Caçador e Curar Ferimentos"}
+            new[]{"PV: 44","CA: 19","Ataque Extra, Segundo Fôlego e Surto de Ação"},
+            new[]{"PV: 32","CA: 12","Mísseis Mágicos, Bola de Fogo e Escudo"},
+            new[]{"PV: 44","CA: 15","Ataque Extra, Marca do Caçador e Curar Ferimentos"}
         };
-        // Coluna da raça no atlas de retratos: humano, elfo, anão (diferente da ordem de Species).
-        static int PortraitRaceIndex(string race) { switch(race) { case "humano": return 0; case "elfo": return 1; case "anão": return 2; default: return 0; } }
+        // Ícones do kit (UI/kit/icone-<nome>) de cada linha do painel: vida, armadura e habilidade da classe.
+        static readonly string[][] ClassIcons={
+            new[]{"coracao","escudo","espadas"},
+            new[]{"coracao","escudo","chama"},
+            new[]{"coracao","escudo","arco"}
+        };
         static string[] ClassDetailsFor(int classIndex,string race)
         {
             classIndex=Mathf.Clamp(classIndex,0,2);
@@ -344,9 +348,9 @@ namespace RPGzin.Online
 
         void DrawLobby(DungeonState s)
         {
-            // O lobby tem referência própria de 1648x927, com escala uniforme (sem distorcer) e centralizada
+            // O lobby usa a referência do mockup (1920x1080), com escala uniforme (sem distorcer) e centralizada
             // na área abaixo da barra superior da sessão.
-            const float designWidth=1648f, designHeight=927f;
+            const float designWidth=1920f, designHeight=1080f;
             var previousMatrix=GUI.matrix;
             GUI.matrix=Matrix4x4.identity;
             theme.Backdrop(new Rect(0,0,Screen.width,Screen.height));
@@ -356,49 +360,50 @@ namespace RPGzin.Online
             float offsetX=(Screen.width-designWidth*scale)/2f;
             float offsetY=topBar+(availableHeight-designHeight*scale)/2f;
             GUI.matrix=Matrix4x4.TRS(new Vector3(offsetX,offsetY,0),Quaternion.identity,new Vector3(scale,scale,1));
-            GUI.Box(new Rect(100,56,1448,815),GUIContent.none);
+            theme.LobbyFrame(new Rect(118,64,1685,952));
             var own=s.actors.Find(a=>!a.monster && a.owner==Session.LocalId);
             if(own!=null) {
-                theme.LobbyTitle(new Rect(400,45,848,60),"Personagem pronto");
+                theme.LobbyBanner(new Rect(645,25,630,93),"Personagem pronto");
                 var art=Art(own.kind,own.species);
                 if(art!=null) {
                     // Sprite 32x32 ampliado 7x (inteiro) para manter o pixel art nítido.
                     float spriteWidth=art.width*7, spriteHeight=art.height*7;
-                    GUI.DrawTexture(new Rect((designWidth-spriteWidth)/2f,180,spriteWidth,spriteHeight),art,ScaleMode.StretchToFill,true);
+                    GUI.DrawTexture(new Rect((designWidth-spriteWidth)/2f,230,spriteWidth,spriteHeight),art,ScaleMode.StretchToFill,true);
                 }
                 string name=ClassTitles[Array.IndexOf(HeroNames,own.kind)]+" · "+RaceTitles[Array.IndexOf(Species,own.species)];
-                theme.LobbyTitle(new Rect(400,445,848,55),name);
-                theme.LobbySubtitle(new Rect(400,515,848,45),"Aguardando o Mestre iniciar a aventura…");
+                theme.LobbyTitle(new Rect(460,490,1000,55),name);
+                theme.LobbySubtitle(new Rect(460,560,1000,45),"Aguardando o Mestre iniciar a aventura…");
             } else {
-                theme.LobbyTitle(new Rect(500,24,648,68),choosingClass?"Selecione a classe":"Selecione a raça");
+                theme.LobbyBanner(new Rect(645,25,630,93),choosingClass?"Selecione a classe":"Selecione a raça");
                 int race=Array.IndexOf(Species,species); if(race<0) race=0;
-                theme.LobbySubtitle(new Rect(500,108,648,48),choosingClass?"Raça escolhida: "+RaceTitles[race]:"Escolha a origem do seu personagem.");
-                const float cardWidth=230f, cardHeight=315f, cardGap=78f;
-                float startX=(designWidth-(cardWidth*3+cardGap*2))/2f;
+                theme.LobbySubtitle(new Rect(560,128,800,44),choosingClass?"Raça escolhida: "+RaceTitles[race]:"Escolha a origem do seu personagem.");
+                const float cardWidth=268f, cardHeight=368f;
+                float[] centers={600f,960f,1320f};
                 int currentClass=Array.IndexOf(HeroNames,hero); if(currentClass<0) currentClass=0;
                 for(int i=0;i<3;i++) {
-                    var rect=new Rect(startX+i*(cardWidth+cardGap),178,cardWidth,cardHeight);
+                    var rect=new Rect(centers[i]-cardWidth/2f,207,cardWidth,cardHeight);
                     // Seleção de classe: cada cartão é uma classe, com a raça já escolhida.
                     // Seleção de raça: cada cartão é uma raça, com a classe atual.
                     string kind=choosingClass?HeroNames[i]:hero;
                     string shownRace=choosingClass?species:Species[i];
                     string title=choosingClass?ClassTitles[i]:RaceTitles[i];
                     bool selectedCard=choosingClass?hero==kind:species==shownRace;
-                    int portraitClass=choosingClass?i:currentClass;
-                    if(theme.LobbyCard(rect,title,portraitClass,PortraitRaceIndex(shownRace),selectedCard,Art(kind,shownRace))) {
+                    if(theme.LobbyCard(rect,title,kind,shownRace,selectedCard,Art(kind,shownRace))) {
                         if(choosingClass) hero=kind;
                         else species=shownRace;
                     }
                 }
-                if(choosingClass) theme.LobbyDescription(new Rect(400,520,848,180),ClassTitles[currentClass],ClassStories[currentClass],ClassDetailsFor(currentClass,species));
-                else theme.LobbyDescription(new Rect(400,520,848,180),RaceTitles[race],RaceStories[race],new[]{RaceTraits[race]});
-                if(choosingClass && theme.LobbyButton(new Rect(402,765,200,58),"Voltar")) choosingClass=false;
-                if(theme.LobbyButton(new Rect(980,765,265,58),choosingClass?"Confirmar ficha":"Continuar")) {
+                var panel=new Rect(420,605,1078,245);
+                if(choosingClass) theme.LobbyDescription(panel,ClassTitles[currentClass],ClassStories[currentClass],ClassDetailsFor(currentClass,species),ClassIcons[currentClass]);
+                else theme.LobbyDescription(panel,RaceTitles[race],RaceStories[race],new[]{RaceTraits[race]},new[]{"olho"});
+                if(choosingClass && theme.LobbyButton(new Rect(472,893,226,62),"Voltar","voltar")) choosingClass=false;
+                var confirmRect=choosingClass?new Rect(1140,890,310,67):new Rect(780,886,360,78);   // raça: botão único, centralizado e maior
+                if(theme.LobbyButton(confirmRect,choosingClass?"Confirmar ficha":"Continuar",choosingClass?"check":"play",true)) {
                     if(choosingClass) Session.SendDungeon("hero",choice:hero,species:species);
                     else choosingClass=true;
                 }
             }
-            if(Session.Local) theme.LobbyHint(new Rect(400,834,848,28),"Use “Ver como Mestre” para preparar o mapa e iniciar.");
+            if(Session.Local) theme.LobbyHint(new Rect(460,1030,1000,30),"Use “Ver como Mestre” para preparar o mapa e iniciar.");
             GUI.matrix=previousMatrix;
         }
 
