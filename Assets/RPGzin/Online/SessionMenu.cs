@@ -8,20 +8,18 @@ namespace RPGzin.Online
         TableSession session;
         EncounterView view;
         DungeonView dungeonView;
-        bool dungeonMode=true;
         MoverHeroi legacy;
-        bool legacyMode, diagnostic;
-        string code="";
+        bool legacyMode;
         Vector2 scroll;
         bool history, options;
         DisplayOptions display;
-        Vector2 resolutionsScroll, menuScroll;
+        Vector2 resolutionsScroll;
         AdventureSkin theme;
-        Texture2D adventureMap;
+        GrimoireMenu grimoire;
         void Start()
         {
             session=GetComponent<TableSession>();
-            adventureMap=Resources.Load<Texture2D>("Visual/interface/mapa-menu");
+            grimoire=new GrimoireMenu();
             display=gameObject.AddComponent<DisplayOptions>();
             var demos=FindObjectsByType<MoverHeroi>(FindObjectsSortMode.None);
             foreach(var demo in demos) { demo.enabled=false; if(demo.GetComponent<SpriteRenderer>()!=null) demo.GetComponent<SpriteRenderer>().enabled=false; if(legacy==null || demo.GetComponent<SpriteRenderer>()!=null) legacy=demo; }
@@ -89,44 +87,9 @@ namespace RPGzin.Online
                 }
                 return;
             }
-            theme.Backdrop(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height));
-            float left=(ScreenLayout.Width-1000)/2, top=(ScreenLayout.Height-650)/2;
-            GUI.Box(new Rect(left,top,1000,650),GUIContent.none);
-            if(adventureMap!=null) GUI.DrawTexture(new Rect(left+515,top+24,465,602),adventureMap,ScaleMode.ScaleToFit);
-            theme.LogoTitle(new Rect(left+30,top+16,455,60),"RPGzin pros crias");
-            GUILayout.BeginArea(new Rect(left+30,top+90,455,530));
-            menuScroll=GUILayout.BeginScrollView(menuScroll);
-            GUILayout.Label("Um Mestre e até dois jogadores.");
-            dungeonMode=GUILayout.Toolbar(dungeonMode?0:1,new[]{"Masmorra (em desenvolvimento)","Demo do mago"})==0;
-            GUILayout.Space(20); GUI.enabled=!session.Busy && session.Network==null;
-            if(dungeonMode) {
-                GUILayout.Label("Jogo local · um computador, duas visões");
-                GUILayout.BeginHorizontal();
-                if(GUILayout.Button("Jogar como Mestre",GUILayout.Height(42))) session.StartLocal(true);
-                if(GUILayout.Button("Jogar como jogador",GUILayout.Height(42))) session.StartLocal(true,true);
-                GUILayout.EndHorizontal();
-                GUILayout.Label("Alterne a visão pela barra superior. O jogador espera no lobby enquanto o Mestre prepara a masmorra.");
-            } else if(GUILayout.Button("Jogar localmente",GUILayout.Height(42))) session.StartLocal();
-            if(GUILayout.Button("Hospedar sala",GUILayout.Height(42))) session.Connect(true,"",false,dungeonMode);
-            GUILayout.Space(12); GUILayout.Label("Código da sala"); code=GUILayout.TextField(code,12);
-            if(GUILayout.Button("Entrar na sala",GUILayout.Height(42)) && !string.IsNullOrWhiteSpace(code)) session.Connect(false,code,false,dungeonMode);
-            GUILayout.Space(10);
-            if(legacy!=null && GUILayout.Button("Abrir demo original (local)")) { legacyMode=true; legacy.enabled=true; }
-            diagnostic=GUILayout.Toggle(diagnostic,"Teste de conexão no mesmo computador (sem internet)");
-            if(diagnostic)
-            {
-                GUILayout.BeginHorizontal();
-                if(GUILayout.Button("Hospedar teste local")) session.Connect(true,"",true,dungeonMode);
-                if(GUILayout.Button("Entrar no teste local")) session.Connect(false,"",true,dungeonMode);
-                GUILayout.EndHorizontal();
-            }
-            GUI.enabled=true;
-            if(GUILayout.Button("Opções de vídeo",GUILayout.Height(36))) { display.Sync(); options=true; }
-            GUILayout.Space(15); GUILayout.Label(session.Status,new GUIStyle(GUI.skin.label){wordWrap=true});
-            if(!session.Busy && session.Network!=null && GUILayout.Button("Voltar e tentar novamente")) { history=false; session.Leave(); }
-            GUILayout.EndScrollView();
-            GUILayout.EndArea();
+            grimoire.Draw(theme, session, display, ref options, ref legacyMode, legacy);
         }
+
         void DrawOptions()
         {
             theme.Backdrop(new Rect(0,0,ScreenLayout.Width,ScreenLayout.Height));
