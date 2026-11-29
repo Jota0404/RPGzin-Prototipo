@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace RPGzin.Online
 {
-    // Navegação independente da sessão; a moldura provisória será substituída pela arte original.
     sealed class GrimoireMenu
     {
         enum Page { Home, Play, Host, Join, Local, Options, Audio, Controls, Tutorial, Rules, Bestiary, Information, Notes, Diagnostics }
@@ -11,41 +10,71 @@ namespace RPGzin.Online
         bool dungeonMode = true;
         Vector2 scroll;
 
+        static Texture2D Art(string name) => Resources.Load<Texture2D>("Visual/Grimorio/" + name);
+        readonly Texture2D book = Art("livro"), wood = Art("madeira");
+        readonly Texture2D[] frames = { Art("botao0"), Art("botao1"), Art("botao2") };
+        readonly Texture2D[] seals = { Art("tutorial"), Art("regras"), Art("bestiario"), Art("info"), Art("notas") };
+        static readonly string[] entries = { "Tutorial", "Guia de regras", "Bestiário", "Informações", "Notas de atualização" };
+        static readonly Page[] destinations = { Page.Tutorial, Page.Rules, Page.Bestiary, Page.Information, Page.Notes };
+        GUIStyle ink, gold;
+
+        void HomeLink(Rect bounds, string label, Page next, Texture2D seal = null)
+        {
+            bool pressed = GUI.Button(bounds, new GUIContent("", label), GUIStyle.none);
+            bool hover = bounds.Contains(Event.current.mousePosition);
+            if (seal == null)
+            {
+                GUI.DrawTexture(bounds, frames[hover ? (GUIUtility.hotControl != 0 ? 2 : 1) : 0], ScaleMode.ScaleToFit);
+                GUI.Label(bounds, label, gold);
+            }
+            else
+            {
+                GUI.DrawTexture(new Rect(bounds.x, bounds.y, bounds.height, bounds.height), seal, ScaleMode.ScaleToFit);
+                var caption = new Rect(bounds.x + bounds.height + 12, bounds.y, bounds.width - bounds.height - 12, bounds.height);
+                GUI.Label(caption, label, ink);
+                if (hover) GUI.DrawTexture(new Rect(caption.x, caption.yMax - 8, 120, 2), Texture2D.whiteTexture);
+            }
+            if (pressed) Go(next);
+        }
+
         void Go(Page next) { page = next; scroll = Vector2.zero; GUI.FocusControl(null); }
         void Button(string label, Page next) { if (GUILayout.Button(label, GUILayout.Height(43))) Go(next); }
 
         public void Draw(AdventureSkin theme, TableSession session, DisplayOptions display, ref bool options, ref bool legacyMode, MoverHeroi legacy)
         {
-            theme.Backdrop(new Rect(0, 0, ScreenLayout.Width, ScreenLayout.Height));
-            float x = (ScreenLayout.Width - 1000) / 2, y = (ScreenLayout.Height - 650) / 2;
-            GUI.Box(new Rect(x, y, 1000, 650), GUIContent.none);
-            GUI.Box(new Rect(x + 20, y + 20, 470, 610), GUIContent.none);
-            GUI.Box(new Rect(x + 510, y + 20, 470, 610), GUIContent.none);
-            theme.LogoTitle(new Rect(x + 30, y + 40, 450, 60), "RPGzin pros crias");
-            GUILayout.BeginArea(new Rect(x + 52, y + 125, 405, 470));
+            var screen = new Rect(0, 0, ScreenLayout.Width, ScreenLayout.Height);
+            GUI.DrawTexture(screen, wood, ScaleMode.ScaleAndCrop);
+            float width = Mathf.Min(screen.width - 32, (screen.height - 16) * book.width / book.height);
+            float height = width * book.height / book.width;
+            var spread = new Rect((screen.width-width)/2, (screen.height-height)/2, width, height);
+            GUI.DrawTexture(spread, book, ScaleMode.ScaleToFit);
+            Rect OnBook(float x, float y, float w, float h) => new Rect(spread.x+x*width, spread.y+y*height, w*width, h*height);
+            if (ink == null)
+            {
+                ink = new GUIStyle(GUI.skin.label) { fontSize = 24, alignment = TextAnchor.MiddleLeft };
+                ink.normal.textColor = new Color32(65, 34, 20, 255);
+                ink.hover.textColor = ink.normal.textColor;
+                gold = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 26, alignment = TextAnchor.MiddleCenter };
+                gold.normal.textColor = new Color32(255, 245, 211, 255);
+            }
+            GUI.Box(OnBook(.095f,.19f,.36f,.11f), GUIContent.none);
+            theme.LogoTitle(OnBook(.095f,.19f,.36f,.11f), "RPGzin pros crias");
             if (page == Page.Home)
             {
-                GUILayout.Space(50);
-                Button("Jogar", Page.Play);
-                GUILayout.Space(18);
-                Button("Opções", Page.Options);
+                HomeLink(OnBook(.13f,.37f,.29f,.115f), "Jogar", Page.Play);
+                HomeLink(OnBook(.13f,.52f,.29f,.115f), "Opções", Page.Options);
+                for (int i = 0; i < entries.Length; i++)
+                    HomeLink(OnBook(.55f,.18f+i*.12f,.36f,.095f), entries[i], destinations[i], seals[i]);
+                return;
             }
-            else
-            {
-                if (GUILayout.Button("‹ Voltar", GUILayout.Height(38))) Back();
-                GUILayout.Space(24);
-                GUILayout.Label(Title(page), new GUIStyle(GUI.skin.label) { fontSize = 25, alignment = TextAnchor.MiddleCenter });
-                GUILayout.Space(12);
-                GUILayout.Label("Escolha uma opção na página ao lado.");
-            }
-            GUILayout.EndArea();
-            GUILayout.BeginArea(new Rect(x + 542, y + 55, 405, 535));
+            GUI.Label(OnBook(.14f,.36f,.30f,.09f), Title(page), ink);
+            if (GUI.Button(OnBook(.16f,.56f,.22f,.07f), "‹ Voltar")) { Back(); return; }
+            GUILayout.BeginArea(OnBook(.55f,.16f,.365f,.60f));
             scroll = GUILayout.BeginScrollView(scroll);
+            var previousInk = GUI.skin.label.normal.textColor;
+            GUI.skin.label.normal.textColor = ink.normal.textColor;
             switch (page)
             {
-                case Page.Home:
-                    Button("Tutorial", Page.Tutorial); Button("Guia de regras", Page.Rules); Button("Bestiário", Page.Bestiary);
-                    Button("Informações do jogo", Page.Information); Button("Notas de atualização", Page.Notes); break;
                 case Page.Play:
                     Button("Hospedar jogo", Page.Host); Button("Entrar em sala", Page.Join); Button("Jogo local", Page.Local); break;
                 case Page.Host:
@@ -94,6 +123,7 @@ namespace RPGzin.Online
                     if (GUILayout.Button("Entrar no teste local")) session.Connect(false, "", true, dungeonMode);
                     GUI.enabled = true; Status(session); break;
             }
+            GUI.skin.label.normal.textColor = previousInk;
             GUILayout.EndScrollView();
             GUILayout.EndArea();
         }

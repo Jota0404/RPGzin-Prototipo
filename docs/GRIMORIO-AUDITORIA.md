@@ -9,3 +9,7 @@ O checkout foi criado limpo em feature/grimoire-menu-lobby. Os seis arquivos cit
 O primeiro incremento separa a navegação em GrimoireMenu, preserva IMGUI e a escala existente, conecta o fluxo de jogo atual e mantém as demos na área de diagnóstico. A moldura é temporária, gerada com o tema existente: não representa a arte aprovada. O salão novo, animação, runas, conteúdo completo do bestiário e integração dos assets permanecem pendentes. O fluxo online ainda leva à sessão existente, com host como Mestre. As opções de vídeo existentes continuam disponíveis; áudio informa seus limites reais.
 
 Próximos passos: receber os seis originais, inspecionar seus canais e limites, integrar o livro e ícones em escala proporcional, revisar visualmente em resoluções diferentes, completar conteúdo e validar os fluxos. Antes de alterar o multiplayer, apresentar proposta de papéis autorizados pelo servidor, filtragem por destinatário, desconexão e compatibilidade para revisão.
+
+## Integração das artes fornecidas em rpgzin-retratos
+
+A tela inicial usa o livro 1536 × 1024 centralizado, a textura de madeira, três estados do botão e cinco recortes do atlas de medalhões. Os textos são controles IMGUI. O canal alfa decodificado do livro, do atlas e do kit de botões varia de 0 a 254. A página solta varia de 0 a 255 e as runas de 0 a 253. Essas duas peças destinam-se à fase de animação. A pasta contém os kits separados em PNG, mas não inclui o conceito composto nem o JPG listado na conversa de origem.
