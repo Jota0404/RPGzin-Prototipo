@@ -11,12 +11,12 @@ namespace RPGzin.Online
         Vector2 scroll;
 
         static Texture2D Art(string name) => Resources.Load<Texture2D>("Visual/Grimorio/" + name);
-        readonly Texture2D book = Art("livro"), wood = Art("madeira");
+        readonly Texture2D book = Art("livro"), wood = Art("madeira"), ribbon = Art("faixa");
         readonly Texture2D[] frames = { Art("botao0"), Art("botao1"), Art("botao2") };
         readonly Texture2D[] seals = { Art("tutorial"), Art("regras"), Art("bestiario"), Art("info"), Art("notas") };
         static readonly string[] entries = { "Tutorial", "Guia de regras", "Bestiário", "Informações", "Notas de atualização" };
         static readonly Page[] destinations = { Page.Tutorial, Page.Rules, Page.Bestiary, Page.Information, Page.Notes };
-        GUIStyle ink, gold;
+        GUIStyle ink, gold, wordmark, motto;
 
         void HomeLink(Rect bounds, string label, Page next, Texture2D seal = null)
         {
@@ -57,8 +57,18 @@ namespace RPGzin.Online
                 gold = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 26, alignment = TextAnchor.MiddleCenter };
                 gold.normal.textColor = new Color32(255, 245, 211, 255);
             }
-            GUI.Box(OnBook(.095f,.19f,.36f,.11f), GUIContent.none);
-            theme.LogoTitle(OnBook(.095f,.19f,.36f,.11f), "RPGzin pros crias");
+            if (wordmark == null)
+            {
+                wordmark = new GUIStyle(ink) {
+                    font = Resources.Load<Font>("Visual/interface/Titulo"), fontSize = 36,
+                    alignment = TextAnchor.MiddleCenter, wordWrap = false
+                };
+                motto = new GUIStyle(gold) { fontSize = 20 };
+            }
+            GUI.Label(OnBook(.10f,.135f,.35f,.093f), "RPGzin", wordmark);
+            var ribbonBounds = OnBook(.166f,.218f,.218f,.106f);
+            GUI.DrawTexture(ribbonBounds, ribbon, ScaleMode.ScaleToFit);
+            GUI.Label(ribbonBounds, "pros crias", motto);
             if (page == Page.Home)
             {
                 HomeLink(OnBook(.13f,.37f,.29f,.115f), "Jogar", Page.Play);
