@@ -1,10 +1,10 @@
 # RPGzin | Roadmap e rastreabilidade
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Leitura e governança
 
-**[DECIDIDO]** Os pilares DEC-01 a DEC-08 estão no GDD. **[PROPOSTA]** Sequenciamento, arquitetura e todos os critérios de implementação abaixo aguardam aceite de planejamento. Requisito decidido não significa implementação concluída. Nenhum requisito novo tem evidência de execução aceita.
+**[DECIDIDO]** Os pilares DEC-01 a DEC-12 estão no GDD. Turnos, fidelidade estrutural, fatia integrada e direção hierárquica estão definidos. **[PROPOSTA]** Detalhes técnicos e critérios de implementação abaixo continuam sujeitos à especificação e validação. Requisito decidido não significa implementação concluída. Nenhum requisito novo tem evidência de execução aceita.
 
 O roadmap não contém status vivo. O estado por item fica exclusivamente no [TRACKER-MODELO.md](TRACKER-MODELO.md) ou na ferramenta escolhida que o substitua. Na matriz, a coluna de estado é um apontador ao tracker, não um estado adicional.
 
@@ -29,7 +29,7 @@ P/M/G/GG são estimativas iniciais para discussão, sem conversão em dias. Divi
 
 **[PROPOSTA]** E1 verifica elegibilidade e efeitos por dados no núcleo. E2 verifica gravação/carregamento e interface; usa REG-01 como dependência, não o contabiliza outra vez. E3 verifica transporte, papel, capacidade e reconexão. VS verifica composição desses módulos com IA simples. E4 aceita a fundação de decisão e condução no laboratório sem dependência da rede completa. E5 verifica autoria real e integração aprofundada IA/rede. E6 verifica a jornada final, não soma novamente os testes unitários como novas funcionalidades.
 
-A exigência de VS antes do aprofundamento E4 introduz dependência do adaptador mínimo E3-A, não da conclusão de E3. A fundação do núcleo pode ser construída em paralelo à rede; o marco impede aprofundar toda a IA sem provar integração mínima. Essa distinção evita tanto acoplamento ao SDK quanto uma integração tardia.
+[DECIDIDO; DEC-11] A manutenção de VS antes do aprofundamento E4 introduz dependência do adaptador mínimo E3-A, não da conclusão de E3. A fundação do núcleo pode ser construída em paralelo à rede; o marco impede aprofundar toda a IA sem provar integração mínima. Essa distinção evita tanto acoplamento ao SDK quanto uma integração tardia.
 
 ### Pré-requisitos de repositório em E0 [PROPOSTA; E0-02, ARQ-14, CI-01]
 
@@ -113,6 +113,14 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 **Método:** Revisão de configuração + execução futura. **Estágio de aceite:** E0.
 
 **Medição, limite e responsável:** Ferramentas, runners, licenças e artefatos [A DEFINIR]; logs e execução real registrados antes de alegar CI operacional.
+
+#### CON-06 [PROPOSTA]
+
+**Enunciado verificável:** Fixar a masmorra e a versão/patch de referência, com fontes para topologia, população e chefes.
+
+**Método:** Revisão de referência e inventário. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Idealizador escolhe masmorra/versão; conteúdo e regras registram manifesto. Referências faltantes ficam [A VERIFICAR]; E0 não encerra com a escolha em branco.
 
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
@@ -514,13 +522,21 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **Medição, limite e responsável:** Benchmark headless com sementes e mapas de referência; medir distribuição, percentil escolhido e pior caso no equipamento especificado. Limite e equipamento PARAM-02: [definir em E0] por engenharia e idealizador.
 
+#### ARQ-16 [PROPOSTA]
+
+**Enunciado verificável:** Implementar responsabilidades distintas de diretor, encontro, chefe e ator sobre um executor autoritativo comum.
+
+**Método:** Teste unitário + simulação headless + integração. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Injetar observação, eventos e comandos em cada módulo; política não altera HP/posição/objetivos diretamente, percepção não vaza segredos e execução não depende da UI. Oráculos IA-01/04/05/06/08 e orçamento PARAM-02/03.
+
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
 ### E5 — Primeira masmorra pronta e integração
 
 **[PROPOSTA] Objetivo:** Criar mapa, objetivos, inimigos, chefes, recompensas e checkpoints; integrar IA/rede em SES-06; revalidar contratos no conteúdo real e medir equilíbrio.
 
-**[PROPOSTA]** Minas Mortas é candidata, não seleção confirmada. O recorte original sugere dois chefes; referência, extensão e duração são decisões de E0. Sinais, ameaça, ritmo, visão e recursos são reavaliados com conteúdo real em CON-03/IA-09.
+**[DECIDIDO; DEC-10]** E5 visa a masmorra completa, com estrutura, mobs e chefes da referência escolhida. **[PROPOSTA]** Minas Mortas continua apenas candidata; escolha/versão/fontes são CON-06 em E0. A entrega pode ser incremental, mas dois chefes não limitam o aceite final. Fidelidade e condução fixa são CON-07/08; sinais e equilíbrio, CON-03/IA-09.
 
 #### IA-09 [PROPOSTA]
 
@@ -544,7 +560,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **Método:** Integração + teste manual. **Estágio de aceite:** E5.
 
-**Medição, limite e responsável:** Roteiros completos sem edição corretiva de estado; número de chefes proposto: dois, pendente de E0. IA de laboratório não substitui este teste.
+**Medição, limite e responsável:** Roteiros completos nos dois modos, sem edição corretiva e com todos os chefes, mobs e caminhos da referência definida em CON-06/07. IA de laboratório ou trecho parcial não substitui este teste.
 
 #### CON-03 [PROPOSTA]
 
@@ -561,6 +577,22 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 **Método:** Integração/rede. **Estágio de aceite:** E5.
 
 **Medição, limite e responsável:** Depende de E3 e fundação E4; clientes não executam simulações autoritativas concorrentes, modo automático progride sem UI de mestre. Não compõe aceite headless E4.
+
+#### CON-07 [PROPOSTA]
+
+**Enunciado verificável:** Cobrir a estrutura, mobs e chefes da referência completa, com cada adaptação de representação/combate documentada.
+
+**Método:** Comparação de grafo/manifesto + teste manual e integração. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Confrontar elementos esperados/implementados por ID e conexão; nenhuma sala, grupo ou chefe previsto pode ser omitido/substituído sem decisão registrada. Medir cobertura contra manifesto CON-06; não inventar quantidades.
+
+#### CON-08 [PROPOSTA]
+
+**Enunciado verificável:** Preservar população, chefes e estrutura da referência durante a condução automática.
+
+**Método:** Simulação + auditoria de eventos. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Executar sequências diversas de jogadores com manifesto fixo; nenhum spawn/substituição/alteração de layout novo fora de regra documentada. Variação original documentada não é variação adaptativa nova; amostra PARAM-01 definida em E0.
 
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
@@ -764,6 +796,10 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | REQ-NF-04 | E6 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
 | REQ-NF-05 | E6 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
 | SES-06 | E5 | Integração/rede | [tracker](TRACKER-MODELO.md) |
+| CON-06 | E0 | Revisão de referência e inventário | [tracker](TRACKER-MODELO.md) |
+| CON-07 | E5 | Comparação de grafo/manifesto + teste manual e integração | [tracker](TRACKER-MODELO.md) |
+| CON-08 | E5 | Simulação + auditoria de eventos | [tracker](TRACKER-MODELO.md) |
+| ARQ-16 | E4 | Teste unitário + simulação headless + integração | [tracker](TRACKER-MODELO.md) |
 
 ### Vínculo dos pilares [DECIDIDO]
 
@@ -777,6 +813,10 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | DEC-06 | IA-01 a IA-11; ARQ-05; E4 |
 | DEC-07 | PER-01; ARQ-09/11; MVP-02 |
 | DEC-08 | BASE-01 |
+| DEC-09 | REG-02/03; ADR-0001 |
+| DEC-10 | CON-06/07/08; CON-02; ADR-0018 |
+| DEC-11 | VS-01/02/03 |
+| DEC-12 | ARQ-16; IA-01/04/05/06/08; ADR-0019 |
 
 ## RACI por etapa [PROPOSTA]
 

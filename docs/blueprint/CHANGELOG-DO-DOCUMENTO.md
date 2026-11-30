@@ -1,6 +1,12 @@
 # RPGzin | Changelog da documentação
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Versão 2.1 — data da revisão: 30/11/2026
+
+Registradas as confirmações do idealizador: turnos/isometria, fidelidade estrutural e de mobs/chefes completos, manutenção da fatia integrada e direção hierárquica. Acrescentados documento 08, ADR-0018/0019 e requisitos ARQ-16/CON-06/07/08. ADR-0001 aceito; ADR-0006 permanece proposta de detalhamento. Corrigidas referências atuais a masmorra curta/dois chefes; consolidado sincronizado. Nenhuma implementação nova foi aceita por esta atualização.
+
+Arquivos de planejamento são preparados para revisão documental em branch própria, preservando as alterações locais do jogo. O PR anterior da blueprint foi mesclado; a direção nova não implica que E0 ou qualquer implementação esteja concluída.
 
 ## Versão 2.0 — data da revisão: 30/11/2026
 

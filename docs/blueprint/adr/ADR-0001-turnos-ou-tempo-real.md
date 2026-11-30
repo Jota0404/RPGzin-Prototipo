@@ -1,14 +1,14 @@
 # ADR-0001 | Turnos ou tempo real
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Status
 
-Proposto
+Aceito
 
 ## Contexto
 
-Modo de combate ainda é recomendação. A base possui turnos, mas a nova direção não aprovou escolha definitiva.
+O idealizador confirmou a adaptação da masmorra para visão isométrica e combate por turnos do RPGzin. A base anterior possui turnos; a tradução de mecânicas WoW continua exigindo contrato explícito.
 
 ## Opções consideradas
 
@@ -19,13 +19,13 @@ Modo de combate ainda é recomendação. A base possui turnos, mas a nova direç
 
 ## Decisão
 
-[PROPOSTA] Recomendar turnos para o primeiro ciclo, com estudo específico se o idealizador preferir tempo real.
+[DECIDIDO; DEC-09] Manter combate por turnos e apresentação isométrica no primeiro ciclo.
 
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+Direção aceita pelo idealizador em 30/11/2026. Semântica de ações, recargas, ameaça e conversão de habilidades permanece proposta a detalhar em E1; não há aceite de implementação.
 
 ## Consequências
 
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+[DECIDIDO] Mecânicas em tempo real precisam de adaptação para o formato tático. [PROPOSTA] Critérios REG-02/03 verificarão ordem de turno, recargas e efeitos; UI funcional e testes acompanham a integração.
 
 ## Critério de aceite e estágio
 
@@ -33,6 +33,6 @@ Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e funda
 
 ## Critério de revisão
 
-Antes de E1; rever se o formato impedir a experiência desejada ou exceder o custo de adaptação.
+Rever por decisão explícita do idealizador se evidências de teste indicarem que o formato impede a experiência desejada ou torna a adaptação inviável.
 
 Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.

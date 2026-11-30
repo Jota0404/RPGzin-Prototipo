@@ -1,10 +1,10 @@
 # RPGzin | Documento de design técnico
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Convenções e limites
 
-Toda solução nova abaixo é **[PROPOSTA]** até seu ADR ser aceito. Pilares DEC-01 a DEC-08 continuam [DECIDIDO] conforme o GDD. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
+Soluções técnicas novas são **[PROPOSTA]** salvo decisões explicitamente aceitas. Pilares DEC-01 a DEC-12 seguem o GDD; ARQ-05 mantém técnica detalhada proposta apesar da hierarquia aceita em ADR-0019. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
 
 ## Base descrita pelo documento de origem
 
@@ -50,10 +50,13 @@ SessionConfig separa capacidade de conexões, jogadores, atores por jogador, mes
 | ARQ-13 / E3 | Investigar em E0/E3 suporte real de Multiplayer Services/Netcode usados: [A VERIFICAR na documentação da versão usada]. Mapear identidade estável ao GUID local e avaliar sessão/token secreto emitido pelo host ou mecanismo autenticado do SDK; não confiar no GUID enviado livremente. **Aceite:** Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio. | [Reconexão e prova de propriedade](adr/ADR-0014-reconexao-e-prova-de-propriedade.md) |
 | ARQ-14 / E0 | Propor referência limpa com tag após preservar alterações do grimório em commit/branch próprios; branches curtas, integração frequente e revisão por pares. Inspecionar Assets/_Recovery, preservar conteúdo útil, removê-lo do versionamento se aplicável e ignorar artefatos recuperáveis. Criar THIRD_PARTY_NOTICES com licenças verificadas. **Aceite:** Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem. | [Linha de base e higiene do repositório](adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md) |
 | ARQ-15 / E1 | Propor separar motor de nomes, arte, narrativa, mapas e definições por pacotes de dados. Catalogar origem/licença e permitir pacote original. Essa separação facilita substituição; não concede direito de distribuir conteúdo de terceiros. **Aceite:** Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador. | [Conteúdo desacoplado e substituível](adr/ADR-0016-conteudo-desacoplado-e-substituivel.md) |
+| ARQ-16 / E4 | [DECIDIDO; DEC-12] Hierarquia de responsabilidades. [PROPOSTA] Validar diretor/encontro/chefe/ator com executor comum e percepção restrita; mesma suíte headless e integração sem mutação de regras pela política. | [Hierarquia da IA](adr/ADR-0019-hierarquia-de-responsabilidades-da-ia.md) |
 
 As propostas de UI e baseline são decisões de E0; a migração/implementação se desdobra em E2 e em trabalhos de repositório explicitamente autorizados. Não se afirma UI Toolkit como padrão universal ou como única opção adequada do Unity 6; suporte específico precisa ser verificado no spike ARQ-04.
 
 ## Dados e autoria [PROPOSTA; ARQ-03/08/11/15]
+
+[PROPOSTA; CON-06/07] DungeonReferenceManifest fixa masmorra/versão e mapeia salas, conexões, mobs e chefes aos IDs de conteúdo. Conversões para grade/turnos têm justificativa e fonte; a topologia do original não é reduzida para caber no mapa atual.
 
 | Modelo | Conteúdo mínimo e separação |
 | --- | --- |
@@ -84,9 +87,11 @@ Checkpoint é o estado serializado em uma sequência confirmada, com versão/che
 
 Intenção de recompensa durável precede exposição ao jogador. Marcar ID como concluído antes de atualizar inventário em outro arquivo pode perder a recompensa; usar registro transacional único ou journal com estado Pending/Committed recuperável. Uma repetição do mesmo rewardId retorna o mesmo resultado. Um novo replay/reinício não gera novo encounterInstanceId premiável sem regra explícita. Estados internos do journal não são estados de tarefas do tracker.
 
-## IA de masmorra [DECIDIDO; DEC-06; desenho técnico PROPOSTA]
+## IA de masmorra [DECIDIDO; DEC-06/12; detalhamento técnico PROPOSTA]
 
-IA significa decisão programada, verificável e executável sem rede no laboratório. Não requer modelo de linguagem, serviço pago por jogada ou aprendizado de máquina. Não implementar pipelines concorrentes antes de provar um encontro.
+Hierarquia e contratos: [08-ARQUITETURA-IA.md](08-ARQUITETURA-IA.md). Diretor, encontro, mecânica de chefe e comportamento individual têm responsabilidades distintas; apenas o núcleo aplica efeitos. Fidelidade fixa por DEC-10 impede gerar população/layout diferentes para adaptar a partida.
+
+IA significa decisão programada, verificável e executável sem rede no laboratório. Não requer modelo de linguagem, serviço pago por jogada ou aprendizado de máquina. Não implementar pipelines concorrentes antes de provar um encontro. A fatia integrada anterior ao aprofundamento está mantida por DEC-11.
 
 | Camada [PROPOSTA] | Responsabilidade | Limite/critério |
 | --- | --- | --- |
