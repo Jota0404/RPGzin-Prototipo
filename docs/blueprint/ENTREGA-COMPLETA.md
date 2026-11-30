@@ -1,0 +1,2382 @@
+# RPGzin | Blueprint v2 — entrega integral
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Resumo das mudanças
+
+1. **1.1:** Narração de autoria concentrada no changelog; corpo dedicado a produto/contratos.
+2. **1.2:** Seis estados de trabalho definidos no guia e aplicados ao tracker; ADR tem ciclo próprio.
+3. **1.3:** IDs por área, critérios verificáveis e matriz canônica no roadmap, incluindo VS, ARQ, NF, localização e observabilidade.
+4. **1.4:** Cada critério tem método, medição/responsável e estágio; PARAM-01 a PARAM-10 fixam como fechar valores em E0.
+5. **1.5:** Regra de configuração em E1; persistência/UI em E2; integração VS/E5/E6 como critérios distintos sem recontagem.
+6. **1.6:** RISCO-02 e ADR-0017 com opções de múltiplos personagens, escala e IA aliada, sem escolha unilateral.
+7. **1.7:** Bloco de decisões preservado literalmente e mapeado em DEC-01 a DEC-08; novas normas etiquetadas PROPOSTA.
+8. **1.8:** Glossário de design/código/UI com padrão de nomes e árvores inglesas provisórias até tradução aprovada.
+9. **1.9:** DEC-08 como situação canônica da base; BASE-01 como proposta de avaliação após lobby funcional.
+10. **1.10:** Datas somente em cabeçalho/changelog; roadmap sem status vivo, tracker externo como fonte de estado.
+11. **1.11:** Fundação E4 desacoplada de E3 completo, VS mínimo antes de aprofundar e integração SES-06 em E5; equilíbrio em E5/E6.
+12. **2.1:** ARQ-01/ADR-0002 separa autoridade, Role e IController e testa permissões/propriedade.
+13. **2.2:** ARQ-02/ADR-0003 centraliza capacidade e distingue atores de conexões.
+14. **2.3:** ARQ-03/ADR-0004 define conteúdo por dados e executor extensível por primitivas.
+15. **2.4:** ARQ-04/ADR-0005 propõe spike UI Toolkit/uGUI/IMGUI antes de E2, sem tecnologia aceita por presunção.
+16. **2.5:** ARQ-05/ADR-0006 nomeia hierarquia de estados e utility AI, com provocação como restrição quando aplicável.
+17. **2.6:** ARQ-06/ADR-0007 injeta IRandom, versiona algoritmo e exige reprodução Mac/Windows.
+18. **2.7:** ARQ-07/ADR-0008 torna isolamento do núcleo verificável por CLI/CI.
+19. **2.8:** ARQ-08/ADR-0009 unifica comandos/eventos, checkpoint, diagnóstico e replay sem exigir histórico ilimitado.
+20. **2.9:** ARQ-09/ADR-0010 define recompensa idempotente com transação/journal recuperável, sem janela de perda entre arquivos.
+21. **2.10:** ARQ-10/ADR-0011 especifica schema estrito e validação semântica, sem confundir com anti-cheat.
+22. **2.11:** ARQ-11/ADR-0012 detalha temporário, validação, troca, .bak, checksum e migração.
+23. **2.12:** ARQ-12/ADR-0013 define GUID persistente e limitações de perfil local.
+24. **2.13:** ARQ-13/ADR-0014 exige investigar SDK e provar propriedade para reconectar; GUID sozinho não autentica.
+25. **2.14:** ARQ-14/ADR-0015 documenta baseline limpa/tag, higiene e licenças como tarefas futuras sem alterar o Git.
+26. **3.1:** GDD, TDD, roadmap, testes, riscos, contribuição, glossário, changelog, tracker e ADRs em arquivos separados.
+27. **3.2:** Dezessete ADRs com contexto, opções/prós/contras, decisão proposta, consequências e revisão; nenhum Aceito indevidamente.
+28. **3.3:** VS-01 a VS-03 validam encontro mínimo com três personagens, perfil, IA simples, UI, rede e dois modos.
+29. **3.4:** Plano de testes define pirâmide, cobertura por ID, responsável, frequência e registro de resultado.
+30. **3.5:** CI-01, DoR e DoD especificam automação/revisão/evidências; ferramentas e recursos não presumidos.
+31. **3.6:** Registro de riscos inclui jurídico e grupo incompleto; ARQ-15/ADR-0016 desacopla conteúdo desde E1.
+32. **3.7:** REQ-NF-01 a 05 definem medição e parâmetro pendente sem inventar metas.
+33. **3.8:** MoSCoW explicita escopo proposto e Won’t deste ciclo, com justificativas e ressalva de decisão.
+34. **3.9:** RACI por etapa com nomes a definir e P/M/G/GG como estimativas iniciais sem datas.
+35. **3.10:** OBS-01 a 03 definem logs, correlação, fontes de métricas e playtest sem expor informação oculta.
+36. **3.11:** LOC-01/02 e ACC-01/02 incluem localização e acessibilidade desde E2 com Must/Could propostos.
+
+
+---
+
+## Arquivo: 01-GDD.md
+
+# RPGzin | Documento de design do jogo
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Autoridade das decisões
+
+Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** identifica escolha já estabelecida pelo idealizador; **[PROPOSTA]** identifica recomendação sem aprovação. Prioridade MoSCoW não é aprovação. Descrições do protótipo são fatos históricos do documento-base, não requisitos aceitos da nova versão.
+
+### [DECIDIDO] Decisões já estabelecidas pelo idealizador
+
+- Raças, classes e especializações devem partir do Classic; conteúdo de expansões fica para depois.
+- Existirão masmorras pré-prontas baseadas nas originais de WoW.
+- Existirão modo com mestre e modo cooperativo conduzido pela máquina.
+- O personagem ficará salvo no perfil, preservando sua identidade visual e evolução.
+- Antes da aventura, será possível escolher uma função compatível com a classe e ajustar habilidades, barra de ações e equipamentos.
+- A IA de masmorra deve ser central, equilibrada e agradável, com estágio dedicado de desenvolvimento.
+- Haverá progressão entre sessões.
+- Uma base explorável entre aventuras permanece em avaliação; não é requisito confirmado.
+
+| ID | Decisão canônica |
+| --- | --- |
+| DEC-01 | Primeiro item do bloco acima: referência Classic e expansões posteriores |
+| DEC-02 | Segundo item: masmorras pré-prontas baseadas nas originais |
+| DEC-03 | Terceiro item: dois modos de condução |
+| DEC-04 | Quarto item: identidade visual e evolução no perfil |
+| DEC-05 | Quinto item: preparação de função e configuração |
+| DEC-06 | Sexto item: IA central com estágio dedicado |
+| DEC-07 | Sétimo item: progressão entre sessões |
+| DEC-08 | Oitavo item: base explorável em avaliação |
+
+**[DECIDIDO] DEC-08 é a única definição de situação da base explorável. [PROPOSTA] BASE-01:** decidir somente depois de testar o lobby funcional; avaliar utilidade, custo e impacto no MVP. Os demais documentos referenciam esses IDs, sem criar outra decisão.
+
+## Visão e fronteiras
+
+**[DECIDIDO; DEC-01/03/06]** RPG tático cooperativo de masmorras inspirado em WoW Classic/Vanilla; modo sem mestre como pilar. Projeto entre amigos, sem finalidade comercial por enquanto. A experiência busca coordenação de personagens, encontros com identidade e continuidade entre sessões.
+
+**[PROPOSTA; ADR-0001]** Manter combate por turnos, grade e projeção isométrica da base Unity/C#. Regras do protótipo derivadas de SRD serão adaptadas gradualmente; trocar nomes não constitui migração de regras. Não se propõe trocar de motor.
+
+**[DECIDIDO; DEC-01]** Classic/Vanilla significa o jogo original. Não incorpora automaticamente Burning Crusade, expansões seguintes, Season of Discovery ou recursos do WoW moderno. A cobertura do catálogo é incremental.
+
+## Ciclo principal [DECIDIDO; DEC-02 a DEC-07]
+
+1. Abrir o grimório e selecionar ou criar personagem salvo.
+2. Hospedar ou entrar em sala e escolher a forma de condução.
+3. Selecionar masmorra e preparar o grupo.
+4. Escolher função compatível, habilidades, equipamentos e barra.
+5. Confirmar preparação, explorar, enfrentar encontros e chefes.
+6. Obter progressão entre sessões e reutilizar personagens.
+
+**[PROPOSTA]** A escolha de dificuldade ocorre antes do encontro; prontidão, checkpoints, saque pessoal e parâmetros de recuperação seguem os critérios abaixo. O ciclo não depende de uma base explorável (DEC-08).
+
+## Identidade, função e configuração
+
+| Camada | Exemplo | Natureza e contrato |
+| --- | --- | --- |
+| Identidade | Orc guerreiro com nome/aparência | [DECIDIDO; DEC-04] Preservada entre sessões |
+| Evolução | Experiência, itens e desbloqueios | [DECIDIDO; DEC-07] Trocar função não reinicia evolução |
+| Função | Tanque ou causador de dano | [DECIDIDO; DEC-05] Compatível com a classe |
+| Configuração | Proteção, espada/escudo e habilidades defensivas | [PROPOSTA; PER-02] Salvar/carregar por função |
+| Barra | Ordem de botões e atalhos | [DECIDIDO; DEC-05] Configurável; [PROPOSTA] não executar rotação automaticamente |
+| Estado da aventura | PV, recursos, posição e chefes derrotados | [PROPOSTA; ARQ-08/11] Separado da identidade e do conteúdo estático |
+
+**[DECIDIDO; DEC-04/05]** O mesmo orc guerreiro usado como DPS pode entrar como tanque em outra sessão sem perder aparência ou evolução. **[PROPOSTA; REG-01, PER-02/04]** Carregar configuração de Proteção, revisar espada/escudo e habilidades, reorganizar a barra e apontar requisitos ausentes. Selecionar função não concede equipamento nem torna qualquer classe elegível.
+
+### Preparação [PROPOSTA; PER-02 a PER-04, REG-05]
+
+- Trocas de função, talentos e equipamento antes do início; troca durante a masmorra, pontos seguros e custo de reespecialização ficam pendentes.
+- Tempo livre até todos confirmarem; temporizador opcional configurável/visível somente se escolhido.
+- Mudança após prontidão invalida confirmação. Host revalida propriedade e requisitos e inicia com configuração imutável validada.
+- Conjuntos básicos para funções liberadas são recomendação sujeita ao recorte; itens superiores continuam vinculados à evolução.
+- Possível normalização de poder é exibida antes de entrar, sem apagar conquistas permanentes.
+
+## Recorte do MVP e priorização
+
+Todas as linhas abaixo são **[PROPOSTA]**, exceto os pilares identificados como [DECIDIDO]. Must/Should/Could/Won't descrevem prioridade sugerida deste ciclo; o idealizador confirma o recorte em E0.
+
+| Item | Recorte sugerido | Prioridade | Justificativa |
+| --- | --- | --- | --- |
+| Dois modos | [DECIDIDO; DEC-03] Mesmas regras/conteúdo, com mestre ou automático | Must | Pilar da experiência |
+| Personagem e preparação | [DECIDIDO; DEC-04/05/07] Identidade, função e progressão persistentes | Must | Continuidade entre sessões |
+| IA de masmorra | [DECIDIDO; DEC-06] Etapa exclusiva e aventura sem intervenção de mestre | Must | Centro do produto |
+| Grupo-alvo | Cinco personagens, tanque/cura/três DPS; mestre adicional opcional no modo humano | Should | Referência de composição, ainda depende da decisão sobre grupos incompletos |
+| Fatia vertical | Três personagens, um encontro, UI mínima, rede, um personagem salvo e dois modos | Must | Descobrir incompatibilidades cedo |
+| Classes | Guerreiro, sacerdote e mago | Should | Cobrir funções com escopo pequeno |
+| Especializações | Guerreiro Arms/Protection; sacerdote Holy; mago Frost | Should | Duas funções do guerreiro; quatro árvores no recorte |
+| Raças | Humano, orc, morto-vivo | Should | Identidade inicial limitada |
+| Combinações | Guerreiro humano/orc/morto-vivo; sacerdote humano/morto-vivo; mago humano/morto-vivo | Should | Recorte da referência Vanilla; não aprova todas as combinações possíveis |
+| Personalização | Nome, retrato e opções visuais limitadas | Must | Identidade persistente com custo contido |
+| Masmorra | Uma adaptação curta Classic, exploração, inimigos comuns e dois chefes | Must | Ciclo completo; número e referência sujeitos a E0 |
+| Progressão | Faixa curta, equipamento e pelo menos uma escolha de melhoria | Must | Validar continuidade sem reproduzir níveis 1 a 60 |
+| Combate | Turnos, ameaça, provocação, dano, cura, recargas, controle e recursos | Must | Contratos necessários aos encontros |
+| Salvamento | Perfil local e checkpoint, sem conta/nuvem | Must | Reutilização e recuperação com infraestrutura limitada |
+| Localização | PT-BR e chaves externalizadas | Must | Evitar acoplamento de texto às regras/widgets |
+| Localização adicional | EN | Could | Alvo opcional sem bloquear recorte PT-BR |
+| Acessibilidade básica | Fonte ajustável, contraste/foco e sinais além da cor | Must | Legibilidade desde E2 |
+| Temporizador de preparação | Tempo configurável | Could | Conveniência; não necessário ao ciclo |
+| Saque pessoal | Recompensa pessoal; regra compartilhada posterior | Should | Reduz conflito no teste de progressão |
+| Grupo misto de facções | Aliança/Horda juntos; restrições raça/classe selecionadas | Could | Facilita reunir amigos; decisão em E0 |
+| Companheiros automáticos | Exclusão inicial sob revisão: RISCO-02 | Won't, provisório | Evitar custo de IA aliada até decidir grupo incompleto |
+| Outros sistemas | Mundo aberto, economia, leilão, PvP, raides, profissões completas, procedural, temporadas | Won't | Não necessários à primeira masmorra cooperativa |
+| Infraestrutura posterior | Contas, nuvem, migração automática de host | Won't | Custo e responsabilidade além do recorte |
+| Expansões | Conteúdo posterior ao Classic | Won't | [DECIDIDO; DEC-01] Primeiro ciclo Vanilla |
+| Base explorável | DEC-08 / BASE-01 | Could, sem compromisso | Avaliação de produto depois do lobby funcional |
+
+**[PROPOSTA]** Repetir classes para compor o grupo é permitido no recorte. Caçador é próxima adição candidata, não escolha aprovada: ajudante exige IA, comandos e balanceamento específicos. O ranger atual não equivale a Caçador Classic implementado.
+
+### Grupo incompleto: decisão pendente [PROPOSTA; RISCO-02]
+
+Cinco personagens com um por pessoa e sem aliados automáticos exigem cinco pessoas presentes. Dispensar mestre não resolve ausência de participantes. Não há opção escolhida:
+
+| Opção | Benefício | Custo/risco |
+| --- | --- | --- |
+| Uma pessoa controla mais de um personagem | Preserva composição sem IA aliada | Mais carga cognitiva, múltipla propriedade/turnos e UI |
+| Grupos de três a cinco com escala | Menor dependência de agenda | Mais combinações, calibração e cuidado com mecânicas obrigatórias |
+| Companheiros controlados pela IA | Completa função ausente | Novo escopo de IA aliada, configuração e avaliação de justiça |
+
+Escolha pelo idealizador em E0, registrada em ADR-0017; isso pode alterar grupo-alvo e exclusões do MVP.
+
+## Catálogo Classic de referência [DECIDIDO; DEC-01]
+
+Raças: humanos, anões, gnomos, elfos noturnos, orcs, trolls, taurens e mortos-vivos. O elfo genérico existente não é uma entrega pronta de elfo noturno. Identidade, arte e regras continuam exigindo adaptação.
+
+| Classe | Árvores de referência |
+| --- | --- |
+| Guerreiro | Arms, Fury, Protection |
+| Mago | Arcane, Fire, Frost |
+| Sacerdote | Discipline, Holy, Shadow |
+| Ladino | Assassination, Combat, Subtlety |
+| Caçador | Beast Mastery, Marksmanship, Survival |
+| Bruxo | Affliction, Demonology, Destruction |
+| Druida | Balance, Feral, Restoration |
+| Paladino | Holy, Protection, Retribution |
+| Xamã | Elemental, Enhancement, Restoration |
+
+**[PROPOSTA]** Usar estes nomes ingleses como rótulos provisórios das árvores em todos os documentos até padronizar tradução PT-BR (07-GLOSSARIO). Árvores de talentos e função não são equivalentes; Feral pode sustentar configurações distintas. Não se promete reproduzir todos os talentos ou o equilíbrio original.
+
+## Regras de design [PROPOSTA; REG-01 a REG-05]
+
+Tanque administra ameaça/proteção; curador escolhe recuperação/prevenção; DPS combina dano, controle, interrupção e sobrevivência. Cada função precisa ter efeito verificável, sem exigir igualdade numérica de contribuição. Chefes devem exigir colaboração além de PV maior.
+
+Se turnos forem aprovados: recargas/efeitos por rodada, convenção única de aplicação/expiração e distâncias em casas. Mana/raiva entram primeiro; outros recursos acompanham suas classes. Cada habilidade informa custo, alcance, alvo, recarga, efeitos, ameaça e interação com visão. Provocação tem condições/duração explícitas. Controle/imunidades são legíveis e não produzem bloqueio permanente não anunciado.
+
+**[PROPOSTA; IA-02/05/06/09/10]** Selecionar dificuldade antes do encontro, sem ajuste oculto de dano/PV/probabilidades no MVP. IA não lê comandos não confirmados nem dados fora da percepção; exceções de chefe são declaradas e sinalizadas. Taxa de vitória e duração são definidas por método e amostra, não inventadas. Simulação não comprova diversão.
+
+## Progressão e modos
+
+**[DECIDIDO; DEC-07]** Evolução continua entre sessões. **[PROPOSTA; PER-01, MVP-02]** Salvar experiência, faixa/nível, desbloqueios, inventário e configurações; recompensas pessoais e faixa curta inicialmente. Regras de derrota, descanso/recursos, fuga e reinício são fechadas em E0 e não dependem de ajuste manual de PV pelo mestre.
+
+**[DECIDIDO; DEC-03]** Há condução humana e automática. **[PROPOSTA; SES-01]** Host pode ser jogador no automático; modo com mestre preserva editor/condução manual. Mestre remoto independente do host pode vir depois. Competição mestre x jogadores requer orçamento, restrições e vitória próprios: permissões administrativas ilimitadas não definem disputa equilibrada. Ser narrador ou adversário permanece decisão do idealizador.
+
+## Rastreabilidade e distribuição
+
+Critérios verificáveis estão em [03-ROADMAP.md](03-ROADMAP.md); arquitetura em [02-TDD.md](02-TDD.md). **[PROPOSTA; ARQ-15]** Separar conteúdo e motor desde E1 e avaliar pacote original no MVP. Essa opção não revoga DEC-02 silenciosamente: depende de decisão do idealizador sobre uso literal ou inspiração de design. Riscos e análise especializada estão em [05-REGISTRO-DE-RISCOS.md](05-REGISTRO-DE-RISCOS.md).
+
+---
+
+## Arquivo: 02-TDD.md
+
+# RPGzin | Documento de design técnico
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Convenções e limites
+
+Toda solução nova abaixo é **[PROPOSTA]** até seu ADR ser aceito. Pilares DEC-01 a DEC-08 continuam [DECIDIDO] conforme o GDD. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
+
+## Base descrita pelo documento de origem
+
+| Área | Informação disponível | Limite |
+| --- | --- | --- |
+| Plataforma | Unity 6.3 LTS 6000.3.28f1, C#, URP 2D | Nenhum mínimo de sistema operacional estabelecido |
+| Rede | Netcode for GameObjects 2.14.0; Multiplayer Services 2.4.1; Relay | Reconexão/limites reais do SDK [A VERIFICAR na documentação da versão usada] |
+| Regras | Core C# em Assets/RPGzin/Core, adaptação parcial SRD 5.2.1 | Assemblies e CI [A VERIFICAR] |
+| Estado | DungeonGame, DungeonActor, DungeonCommand; estado em memória | Sem persistência/retomada completa |
+| Conteúdo atual | Guerreiro/mago/ranger; humano/anão/elfo | Não equivale a elenco Classic |
+| Mesa | Editor 32 x 24, portas, entradas, visão, câmera e prévias | Importação/exportação de masmorra é proposta |
+| Autoridade | TableSession.Master associa mestre ao host | Separação por papel/controlador não implementada |
+| Capacidade | Duas fichas, três participantes e duas conexões convidadas Relay | Centralização é proposta |
+| IA atual | Planejamento corpo a corpo, caminhos, risco de oportunidade e desempate por alvo | Não constitui diretor de masmorra completo |
+| UI | IMGUI e grimório com navegação/animação | Tecnologia de UI do produto ainda não escolhida |
+| Identidade | Perfil anônimo com nome novo na inicialização | Não equivale a identidade permanente |
+| Validação | Testes/simulações documentados da base anterior | Não comprovam comportamento da nova direção |
+
+## Fronteiras de arquitetura [PROPOSTA; ARQ-01/07/08]
+
+Núcleo contém estado, validação, resolução de efeitos e decisões. Adaptadores contêm rede, autoria Unity, armazenamento, relógio e apresentação. Comandos de HumanController, RemoteController e AutomaticController passam pelo mesmo validador; eventos resolvidos atualizam estado e projeções filtradas. A apresentação observa uma projeção autorizada e nunca usa widgets como fonte autoritativa.
+
+A autoridade executa simulação; Role concede permissões; IController fornece intenções. O automático recebe capacidade interna explícita para condução e monstros. Role.Spectator não implica funcionalidade de espectador já incluída no MVP. Matriz de comandos enumera editar mapa, iniciar, comandar próprio ator, comandar monstro e ler visões; host-jogador usa as mesmas permissões de qualquer Player. Controle do computador host não é protegido contra inspeção local de memória.
+
+SessionConfig separa capacidade de conexões, jogadores, atores por jogador, mestres e espectadores conforme ADR-0017. Propriedade de ator usa identidade lógica, não somente ID da conexão.
+
+## Requisitos de arquitetura e ADRs [PROPOSTA]
+
+| ID / estágio | Requisito e critério de aceite | ADR |
+| --- | --- | --- |
+| ARQ-01 / E3 | Separar servidor autoritativo, Role = Master / Player / Spectator e IController com HumanController, RemoteController e AutomaticController. Propriedade e permissões validam DungeonCommand; ser host não concede comandos de mestre. A IA recebe capacidade explícita sobre monstros, sem fingir ser jogador. **Aceite:** SES-01 e SES-03 passam na matriz de papéis e propriedade. Spectator é modelo de permissões; habilitá-lo no MVP é proposta opcional. | [Autoridade, papel e controlador](adr/ADR-0002-autoridade-papel-e-controlador.md) |
+| ARQ-02 / E3 | Propor SessionConfig com maxPlayers, maxSpectators, maxMasters e capacidade total derivada. Validar uma vez, propagar para núcleo, lobby, entradas, aprovação e adaptador Relay. Capacidade de serviço é investigada, não presumida. **Aceite:** Alterar N sem editar outros pontos de código; SES-02 passa. Um jogador com múltiplos personagens exige limites distintos de conexões e atores. | [Capacidade centralizada](adr/ADR-0003-capacidade-centralizada.md) |
+| ARQ-03 / E1 | Propor AbilityDefinition, EffectDefinition, StatModifier, ItemDefinition e ClassDefinition, IDs estáveis e executor genérico de efeitos/modificadores. Núcleo não contém ramos específicos para nomes de classes; dados estáticos não se confundem com estado mutável. **Aceite:** Adicionar habilidade de teste composta por primitivas existentes somente por arquivo, sem recompilar o núcleo; habilidade com primitiva inédita pode exigir código e novo teste. | [Conteúdo orientado a dados](adr/ADR-0004-conteudo-orientado-a-dados.md) |
+| ARQ-04 / E0 | Avaliar UI Toolkit e uGUI para UI do produto e MVP/MVVM para separar apresentação. Planejar antes de E2; manter grimório IMGUI como protótipo é alternativa com dívida registrada. Nenhum framework é considerado escolhido. **Aceite:** Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2. | [Interface do produto](adr/ADR-0005-interface-do-produto.md) |
+| ARQ-05 / E4 | Propor máquina de estados hierárquica para diretor e fases de chefe; utility AI para pontuar ações comuns por ameaça, distância, risco e recursos. Provocação é restrição obrigatória quando aplicável, não um peso finito que outro termo possa vencer. Exceções de chefe constam de dados e sinais. **Aceite:** IA-02/04/06 passam; pesos versionados; alvo por menor PV deixa de ser regra geral. Um único pipeline é provado antes de avaliar outro sistema concorrente. | [Padrões de decisão da IA](adr/ADR-0006-padroes-de-decisao-da-ia.md) |
+| ARQ-06 / E1 | Propor IRandom injetada, SeededRandom para testes e ProductionRandom para produção. Nenhum acesso direto a System.Random ou UnityEngine.Random dentro do núcleo. Preferir inteiros/ponto fixo, ordem estável de coleções e regras de empate. Algoritmo e versão do gerador constam do registro. **Aceite:** Fixture determinística produz eventos idênticos Mac/Windows em E1; IA-08 usa depois o mesmo contrato com a IA aprofundada. Testes de produção não presumem previsibilidade ou segurança adicionais. | [Aleatoriedade injetável e determinismo](adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md) |
+| ARQ-07 / E1 | Propor Assembly Definition com No Engine References ou biblioteca .NET e projeto de testes próprio. Adaptadores Unity, rede, armazenamento e apresentação ficam fora do núcleo. **Aceite:** Compilar e executar testes sem abrir o editor, com bloqueio de dependência de UnityEngine/UnityEditor e resultado publicado no CI. Implementação atual de assemblies: [A VERIFICAR]. | [Núcleo independente de Unity](adr/ADR-0008-nucleo-independente-de-unity.md) |
+| ARQ-08 / E1 | Propor comandos validados que geram eventos imutáveis e um redutor que atualiza o estado. Log contém comandos aceitos e eventos resolvidos, semente, versões e ordem. Checkpoint contém estado serializado e posição do log; log sozinho não é checkpoint. **Aceite:** Reconstituir estado inicial + eventos e checkpoint + eventos posteriores com o mesmo hash. Entregue o contrato em E1; armazenamento resiliente é ARQ-11, orquestração de masmorra é E4. | [Comandos, eventos e estado](adr/ADR-0009-comandos-eventos-e-estado.md) |
+| ARQ-09 / E2 | Propor rewardId derivado de instanceId, encounterInstanceId, playerId e rewardDefinitionId. Registrar intenção durável antes de exibir entrega; deduplicação, atualização de inventário e marca de conclusão precisam de transação única ou journal recuperável. Não tratar marca isolada anterior como concessão final. **Aceite:** Desconectar, repetir evento e interromper entre cada gravação; recuperação entrega exatamente uma vez, sem duplicação e sem perda. Repetir derrota do mesmo encontro não cria nova instância premiável por acidente. | [Recompensas idempotentes](adr/ADR-0010-recompensas-idempotentes.md) |
+| ARQ-10 / E3 | Propor schema estrito antes de aceitar perfil/configuração/comando: campos obrigatórios, tipos, faixas, limites de listas/tamanho, IDs conhecidos, campos desconhecidos rejeitados na versão declarada. Verificar propriedade, revisão e permissões após validação estrutural. **Aceite:** Corpus de campos ausentes, inesperados, valores fora de faixa, excesso e IDs inválidos rejeitado sem mutação do estado; limites [definir em E0]. Validação não prova origem legítima do inventário. | [Validação de entradas](adr/ADR-0011-validacao-de-entradas.md) |
+| ARQ-11 / E2 | Propor armazenamento no adaptador Unity em Application.persistentDataPath. Escrever temporário no mesmo volume, validar schema/checksum, manter .bak e substituir pelo mecanismo atômico compatível com a plataforma. schemaVersion, checksum e migrações testadas fazem parte do formato. **Aceite:** Arquivo truncado, versão futura e checksum inválido não sobrescrevem original; oferecer recuperação explícita. Falhas entre operações e restauração de .bak verificadas em Mac/Windows; primitivas de troca/durabilidade [A VERIFICAR]. | [Persistência versionada e recuperável](adr/ADR-0012-persistencia-versionada-e-recuperavel.md) |
+| ARQ-12 / E2 | Propor GUID de perfil gerado uma vez e armazenado localmente; personagem tem GUID próprio. Mapear identidade lógica a conexão transitória. Perder arquivo/backup pode perder identidade; não há conta nem nuvem no recorte proposto. GUID é identificação, não segredo de autenticação. **Aceite:** Reinícios preservam GUID; personagens distintos não colidem na suíte; alterar connectionId não recria identidade. Restituição de controle exige ARQ-13. | [Identidade local persistente](adr/ADR-0013-identidade-local-persistente.md) |
+| ARQ-13 / E3 | Investigar em E0/E3 suporte real de Multiplayer Services/Netcode usados: [A VERIFICAR na documentação da versão usada]. Mapear identidade estável ao GUID local e avaliar sessão/token secreto emitido pelo host ou mecanismo autenticado do SDK; não confiar no GUID enviado livremente. **Aceite:** Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio. | [Reconexão e prova de propriedade](adr/ADR-0014-reconexao-e-prova-de-propriedade.md) |
+| ARQ-14 / E0 | Propor referência limpa com tag após preservar alterações do grimório em commit/branch próprios; branches curtas, integração frequente e revisão por pares. Inspecionar Assets/_Recovery, preservar conteúdo útil, removê-lo do versionamento se aplicável e ignorar artefatos recuperáveis. Criar THIRD_PARTY_NOTICES com licenças verificadas. **Aceite:** Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem. | [Linha de base e higiene do repositório](adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md) |
+| ARQ-15 / E1 | Propor separar motor de nomes, arte, narrativa, mapas e definições por pacotes de dados. Catalogar origem/licença e permitir pacote original. Essa separação facilita substituição; não concede direito de distribuir conteúdo de terceiros. **Aceite:** Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador. | [Conteúdo desacoplado e substituível](adr/ADR-0016-conteudo-desacoplado-e-substituivel.md) |
+
+As propostas de UI e baseline são decisões de E0; a migração/implementação se desdobra em E2 e em trabalhos de repositório explicitamente autorizados. Não se afirma UI Toolkit como padrão universal ou como única opção adequada do Unity 6; suporte específico precisa ser verificado no spike ARQ-04.
+
+## Dados e autoria [PROPOSTA; ARQ-03/08/11/15]
+
+| Modelo | Conteúdo mínimo e separação |
+| --- | --- |
+| PlayerProfile | profileId, schemaVersion, personagens e preferências |
+| CharacterProfile | characterId, identidade, aparência, classId, raceId e evolução |
+| LoadoutDefinition | Função, specializationId, habilidades, talentos, equipmentIds e barra |
+| AbilityDefinition / EffectDefinition | Primitivas e parâmetros de custo/alcance/recarga/efeito/ameaça |
+| StatModifier / ItemDefinition / ClassDefinition | Modificadores, requisitos, combinações e referências por ID |
+| DungeonDefinition | contentVersion, mapa, entradas, encounters, objetivos e recompensas |
+| EncounterDefinition | Área, inimigos, percepção/alerta, reinício e dependências |
+| BossDefinition | Estados/fases, transições, habilidades, sinais e exceções |
+| AdventureState | Atores, recursos, objetivos, recompensas e checkpoint da instância |
+| ReplayRecord | Semente/algoritmo, versões, configurações, comandos e eventos resolvidos |
+
+**[PROPOSTA]** Escolher formato serializado estrito e versionado em ADR-0004; JSON é candidato, não decisão. ScriptableObjects podem servir à autoria Unity e ser exportados para dados sem dependência de Unity. O editor existente pode evoluir para importar/exportar e validar conteúdo, não para manter mapa codificado na UI. Um pacote original de teste deve usar o mesmo contrato.
+
+### Comandos, eventos, checkpoint e log
+
+**[PROPOSTA; ARQ-08]** Cada envelope contém schemaVersion, buildVersion, contentVersion/hash, sessionId, instanceId, sequence, commandId, actorId, identidade do remetente validada pelo transporte, payload e revisão esperada. Ações aceitas geram eventos imutáveis com eventId, sequence e resultados resolvidos. Aleatoriedade relevante entra no evento resolvido; informação temporal de diagnóstico não participa de hash determinístico.
+
+O cabeçalho do registro inclui configuração, regra de ordenação, semente, algoritmo/versão de IRandom e estado inicial. Não registrar tokens de retorno. Reconstrução por eventos usa resultados gravados; ressimulação por comandos usa IRandom e versões idênticas. Esses dois modos são comparados, sem lançar dados de novo ao reaplicar evento.
+
+Checkpoint é o estado serializado em uma sequência confirmada, com versão/checksum e posição do log. Log é sequência ordenada de comandos/eventos; não substitui snapshot nem dispensa retenção das versões de conteúdo. A retomada carrega checkpoint e aplica somente eventos posteriores, deduplicados. Histórico completo desde sempre não é requisito proposto: compactação e retenção são PARAM-10.
+
+### Salvamento e recompensas
+
+**[PROPOSTA; ARQ-09/11]** Adaptador Unity resolve Application.persistentDataPath; núcleo recebe armazenamento por interface. Validar temporário antes da troca final, manter .bak e oferecer restauração quando leitura falha. Checksum detecta corrupção; não autentica inventário. Versão futura é recusada de forma não destrutiva. Migração é sequencial por schemaVersion e tem fixture própria.
+
+Intenção de recompensa durável precede exposição ao jogador. Marcar ID como concluído antes de atualizar inventário em outro arquivo pode perder a recompensa; usar registro transacional único ou journal com estado Pending/Committed recuperável. Uma repetição do mesmo rewardId retorna o mesmo resultado. Um novo replay/reinício não gera novo encounterInstanceId premiável sem regra explícita. Estados internos do journal não são estados de tarefas do tracker.
+
+## IA de masmorra [DECIDIDO; DEC-06; desenho técnico PROPOSTA]
+
+IA significa decisão programada, verificável e executável sem rede no laboratório. Não requer modelo de linguagem, serviço pago por jogada ou aprendizado de máquina. Não implementar pipelines concorrentes antes de provar um encontro.
+
+| Camada [PROPOSTA] | Responsabilidade | Limite/critério |
+| --- | --- | --- |
+| Núcleo de regras | Resolver recursos, efeitos, ações, visão e turnos | Mesmo executor para humano/remoto/automático; IA-04 |
+| Percepção e memória | Produzir observação autorizada e memória limitada | Sem onisciência; IA-05 |
+| Decisão individual | Utility AI sobre ações legais | Ameaça/provocação antes de desempate por PV; IA-02 |
+| Coordenação | Alertas, patrulhas, reserva de destinos e reforços previstos | Não ativar encontros indevidos; IA-03/07 |
+| Chefe | Máquina de estados hierárquica com sinais e fases | Resposta legal e exceções declaradas; IA-06 |
+| Diretor | Hierarquia de estados para objetivos, encontros, vitória/derrota/checkpoint | Ciclo completo sem mestre; IA-01/07 |
+| Diagnóstico | Motivos de decisão, replay e simulação | Não publicar segredos ao jogador; IA-08/11, OBS-01/02 |
+
+Fluxo: diretor ativa encontro válido; percepção restringe informação; política pontua alternativas legais; núcleo revalida e gera eventos; projeções/diretor atualizam. Pontuação considera ameaça, distância, risco e recursos com pesos de conteúdo versionados; provocação aplicável restringe o conjunto de alvos. Exceções de chefe são regras anunciadas, não efeitos escondidos de peso.
+
+**[PROPOSTA]** Cobrir inimigo corpo a corpo, à distância e conjurador; obstáculos e ausência de alvo; perda de percepção/retorno à área; efeitos periódicos, interrupção/controle; cooperação de destinos; sinais e fases; fuga, derrota e reinício. Turno sem ação legal encerra com motivo, não com repetição indefinida.
+
+### Fundação versus equilíbrio contínuo
+
+**[PROPOSTA]** E4 aceita IA-01 a IA-08 e IA-11 no laboratório sintético, com contratos e watchdogs. IA-09 pertence a E5 e IA-10 a E6: calibrar conteúdo e experiência humana não reabre automaticamente a fundação. CON-03 aplica os contratos de laboratório à masmorra real. Uma regressão concreta gera correção rastreada, não uma etapa eternamente aberta.
+
+A rede não é dependência da fundação headless. A fatia vertical valida integração mínima antes do aprofundamento E4; a integração completa IA/rede, SES-06, depende de E3 e E4 e pertence exclusivamente a E5.
+
+## Rede, identidade e desconexão [PROPOSTA; ARQ-01/02/10/12/13]
+
+Host executa simulação tanto no modo automático quanto humano; host e mestre não são sinônimos. Mestre remoto completo pode ser incrementado depois. GUID estável identifica, mas não prova propriedade. Investigar identidade/reconexão reais do SDK antes de escolher token próprio; compatibilidade com as versões informadas é [A VERIFICAR na documentação da versão usada].
+
+Perda de cliente pausa e abre janela conforme política de E0; retorno exige prova de propriedade. Perda do host encerra de maneira controlada; retomada parte do último checkpoint válido. Migração automática de host permanece proposta de exclusão do MVP. Validação de schema/permissão não constitui anti-cheat; perfis locais e host malicioso continuam limitações de confiança.
+
+## Requisitos não funcionais [PROPOSTA]
+
+| ID | Objeto | Método | Parâmetro/aceite |
+| --- | --- | --- | --- |
+| REQ-NF-01 | Tempo de decisão da IA | Benchmark headless com sementes e mapas de referência; medir distribuição, percentil escolhido e pior caso no equipamento especificado. | PARAM-02: [definir em E0]; aceite E4 |
+| REQ-NF-02 | Latência em rede doméstica | Medir RTT e tempo entre comando e confirmação visível; emular perda/jitter e confirmar em redes domésticas distintas. | PARAM-07: [definir em E0]; aceite E6 |
+| REQ-NF-03 | Plataformas e versões mínimas | Definir sistemas, arquiteturas e hardware; instalar e executar os roteiros em Mac/Windows mínimos selecionados. Não inferir mínimo pela versão do motor. | PARAM-08: [definir em E0]; aceite E6 |
+| REQ-NF-04 | Tamanho de build | Medir pacote comprimido e instalação descomprimida por plataforma, com conteúdo incluído e símbolos discriminados. | PARAM-08: [definir em E0]; aceite E6 |
+| REQ-NF-05 | Taxa de quadros e estabilidade visual | Capturar tempos de quadro e percentil escolhido em lobby e combate com cena representativa, resolução e escala definidas. | PARAM-08: [definir em E0]; aceite E6 |
+
+Nenhum sistema mínimo, tamanho, latência, FPS ou prazo de IA está fixado. Engenharia da área propõe valores por benchmark inicial, idealizador aprova o nível de experiência em E0 e o tracker registra evidência. Sem fixação, o critério fica bloqueado, não automaticamente aceito.
+
+## Observabilidade, localização e acessibilidade [PROPOSTA]
+
+- **OBS-01:** registros estruturados candidatos JSON Lines, níveis Debug/Info/Warning/Error, IDs de correlação e código de motivo, versões e sequência. Formato final e retenção definidos em E0. Evitar dados pessoais e credenciais.
+- **OBS-02:** métricas de início/conclusão, desconexão/reconexão e falhas de permissão; logs de desenvolvimento não aparecem na visão do jogador. Dados completos da simulação ficam restritos ao ambiente de diagnóstico.
+- **OBS-03:** formulário de playtest ligado a código/conteúdo, sessão, função e incidente. Coleta não pressupõe telemetria externa ou consentimento para enviar dados a terceiros.
+- **LOC-01/02:** textos novos externalizados, PT-BR Must, EN Could e [PROPOSTA]. IDs de código não são rótulos de UI. Testar fallback/pseudolocalização.
+- **ACC-01/02:** fonte ajustável, foco, contraste mensurável, sinais por forma/ícone/texto além da cor, Must [PROPOSTA]. Valores e critérios são PARAM-09 [definir em E0]; não inventar conformidade com padrão de acessibilidade.
+
+## Referências e implantação
+
+O modelo de habilidades considera padrões de sistemas de habilidades orientados a dados, inclusive Gameplay Ability System como referência de design, sem copiar API nem afirmar implementação compatível. Documentação técnica das versões, licenças, suporte de plataformas/SDK e práticas de UI específicas: [A VERIFICAR]. Nenhuma implementação de CI, assembly, migração, reconexão, eventos ou nova UI é declarada existente. ADRs trazem alternativas, consequências e condição de revisão.
+
+---
+
+## Arquivo: adr/ADR-0001-turnos-ou-tempo-real.md
+
+# ADR-0001 | Turnos ou tempo real
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+Modo de combate ainda é recomendação. A base possui turnos, mas a nova direção não aprovou escolha definitiva.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Turnos sobre a base atual | Reaproveita regras, favorece leitura tática e diagnóstico | Exige converter recargas/tempo real para rodadas |
+| Tempo real | Aproxima o ritmo do MMO de referência | Amplia sincronização, UX, IA e custo; precisa de investigação própria |
+
+## Decisão
+
+[PROPOSTA] Recomendar turnos para o primeiro ciclo, com estudo específico se o idealizador preferir tempo real.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] E0-01, REG-02. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Antes de E1; rever se o formato impedir a experiência desejada ou exceder o custo de adaptação.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0002-autoridade-papel-e-controlador.md
+
+# ADR-0002 | Autoridade, papel e controlador
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-01. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Autoridade = mestre | Modelo atual simples de explicar | Impede host-jogador sem privilégio e mistura permissões |
+| Autoridade, Role e IController separados | Suporta condução automática e host-jogador com validação comum | Mais contratos e testes; diferença entre transporte remoto e intenção humana deve ser explícita |
+
+## Decisão
+
+[PROPOSTA] Separar servidor autoritativo, Role = Master / Player / Spectator e IController com HumanController, RemoteController e AutomaticController. Propriedade e permissões validam DungeonCommand; ser host não concede comandos de mestre. A IA recebe capacidade explícita sobre monstros, sem fingir ser jogador.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-01; aceite em E3 por Integração de permissões. SES-01 e SES-03 passam na matriz de papéis e propriedade. Spectator é modelo de permissões; habilitá-lo no MVP é proposta opcional. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0003-capacidade-centralizada.md
+
+# ADR-0003 | Capacidade centralizada
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-02. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Limites distribuídos | Pouca mudança inicial | Deriva de capacidade entre núcleo/lobby/Relay |
+| SessionConfig central validada | Um contrato para limites e capacidades | Precisa mapear restrições do serviço e distinguir atores/conexões |
+
+## Decisão
+
+[PROPOSTA] Propor SessionConfig com maxPlayers, maxSpectators, maxMasters e capacidade total derivada. Validar uma vez, propagar para núcleo, lobby, entradas, aprovação e adaptador Relay. Capacidade de serviço é investigada, não presumida.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-02; aceite em E3 por Teste parametrizado + serviço real. Alterar N sem editar outros pontos de código; SES-02 passa. Um jogador com múltiplos personagens exige limites distintos de conexões e atores. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0004-conteudo-orientado-a-dados.md
+
+# ADR-0004 | Conteúdo orientado a dados
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-03. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Classes/habilidades em ramificações de código | Simples para catálogo muito pequeno | Toda expansão altera núcleo e testes de classes |
+| Definições serializadas e primitivas de efeitos | Conteúdo cresce sem ramos por nome de classe | Validador e executor ganham custo; primitiva inédita ainda exige código |
+| ScriptableObjects de autoria com exportação | Conveniência no editor e runtime independente | Exige pipeline de exportação/versionamento; formato final a escolher |
+
+## Decisão
+
+[PROPOSTA] Propor AbilityDefinition, EffectDefinition, StatModifier, ItemDefinition e ClassDefinition, IDs estáveis e executor genérico de efeitos/modificadores. Núcleo não contém ramos específicos para nomes de classes; dados estáticos não se confundem com estado mutável.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-03; aceite em E1 por Teste de extensão por dados. Adicionar habilidade de teste composta por primitivas existentes somente por arquivo, sem recompilar o núcleo; habilidade com primitiva inédita pode exigir código e novo teste. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0005-interface-do-produto.md
+
+# ADR-0005 | Interface do produto
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-04. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| UI Toolkit | Candidata para estilos/layout e separação de apresentação | Compatibilidade de runtime, entrada, recursos gráficos e acessibilidade do projeto [A VERIFICAR] |
+| uGUI | Alternativa candidata para UI runtime e fluxo de prefabs | Manutenção de hierarquias, layout e atualização precisa de avaliação |
+| Manter IMGUI | Preserva protótipo e menor custo imediato | Custo contínuo de foco/layout/localização/acessibilidade; não presumir que seja impossível fazer produto |
+
+## Decisão
+
+[PROPOSTA] Avaliar UI Toolkit e uGUI para UI do produto e MVP/MVVM para separar apresentação. Planejar antes de E2; manter grimório IMGUI como protótipo é alternativa com dívida registrada. Nenhum framework é considerado escolhido.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Preservar arte, escala e navegação aprovadas; migração tecnológica não autoriza redesenho visual sem critério.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-04; aceite em E0 por Spike comparativo + revisão. Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0006-padroes-de-decisao-da-ia.md
+
+# ADR-0006 | Padrões de decisão da IA
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-05. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Menor PV como alvo geral | Heurística simples já descrita na base | Não respeita intenção de tanque/ameaça |
+| Hierarquia de estados + utility AI | Fluxo explícito e pontuação testável | Pesos/empates precisam de contrato e percepção restrita |
+| Árvore de comportamento alternativa | Autoria visual pode ajudar se necessária | Introduz outro sistema; só avaliar após encontro completo |
+
+## Decisão
+
+[PROPOSTA] Propor máquina de estados hierárquica para diretor e fases de chefe; utility AI para pontuar ações comuns por ameaça, distância, risco e recursos. Provocação é restrição obrigatória quando aplicável, não um peso finito que outro termo possa vencer. Exceções de chefe constam de dados e sinais.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-05; aceite em E4 por Teste unitário + simulação. IA-02/04/06 passam; pesos versionados; alvo por menor PV deixa de ser regra geral. Um único pipeline é provado antes de avaliar outro sistema concorrente. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md
+
+# ADR-0007 | Aleatoriedade injetável e determinismo
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-06. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Geração aleatória sem injeção | Pouca mudança imediata | Não oferece controle/replay determinístico |
+| IRandom injetável + inteiro/ponto fixo + ordem estável | Reprodução e simulação entre plataformas | É preciso versionar algoritmo e evitar fontes de não determinismo |
+| Somente registrar resultados | Reprodução de histórico sem sortear de novo | Não permite ressimular decisões por mesma semente; usar como complemento |
+
+## Decisão
+
+[PROPOSTA] Propor IRandom injetada, SeededRandom para testes e ProductionRandom para produção. Nenhum acesso direto a System.Random ou UnityEngine.Random dentro do núcleo. Preferir inteiros/ponto fixo, ordem estável de coleções e regras de empate. Algoritmo e versão do gerador constam do registro.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-06; aceite em E1 por Análise estática + replay multiplataforma. Fixture determinística produz eventos idênticos Mac/Windows em E1; IA-08 usa depois o mesmo contrato com a IA aprofundada. Testes de produção não presumem previsibilidade ou segurança adicionais. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0008-nucleo-independente-de-unity.md
+
+# ADR-0008 | Núcleo independente de Unity
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-07. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Separação apenas por pasta | Estrutura familiar | Não impede dependência de engine |
+| Assembly Definition sem engine | Integração direta com projeto Unity | Provar build CLI/testes e configuração de referências |
+| Biblioteca .NET própria | Fronteira e ferramentas independentes | Exportação/compatibilidade com Unity precisam de adaptação |
+
+## Decisão
+
+[PROPOSTA] Propor Assembly Definition com No Engine References ou biblioteca .NET e projeto de testes próprio. Adaptadores Unity, rede, armazenamento e apresentação ficam fora do núcleo.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-07; aceite em E1 por Build CLI + CI. Compilar e executar testes sem abrir o editor, com bloqueio de dependência de UnityEngine/UnityEditor e resultado publicado no CI. Implementação atual de assemblies: [A VERIFICAR]. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0009-comandos-eventos-e-estado.md
+
+# ADR-0009 | Comandos, eventos e estado
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-08. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Mutação livre + snapshots ocasionais | Menor infraestrutura inicial | Quatro mecanismos separados para replay/retomada/diagnóstico |
+| Comandos/eventos + checkpoints versionados | Um contrato para replay, estado e integração | Redutor, ordenação, compatibilidade e retenção têm custo |
+| Event sourcing integral de todo histórico permanente | Auditoria detalhada | Custo possivelmente excessivo; não é requisito da solução mínima proposta |
+
+## Decisão
+
+[PROPOSTA] Propor comandos validados que geram eventos imutáveis e um redutor que atualiza o estado. Log contém comandos aceitos e eventos resolvidos, semente, versões e ordem. Checkpoint contém estado serializado e posição do log; log sozinho não é checkpoint.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Checkpoint conserva estado e posição do log; retenção/compactação limitam custo. Eventos resolvidos e ressimulação por comandos têm papéis distintos.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-08; aceite em E1 por Integração de replay/checkpoint. Reconstituir estado inicial + eventos e checkpoint + eventos posteriores com o mesmo hash. Entregue o contrato em E1; armazenamento resiliente é ARQ-11, orquestração de masmorra é E4. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0010-recompensas-idempotentes.md
+
+# ADR-0010 | Recompensas idempotentes
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-09. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Marcar entregue antes de gravar inventário em separado | Deduplicação parece simples | Falha entre arquivos perde recompensa |
+| Transação única de inventário + deduplicação | Atomicidade lógica com registro único | Formato/granularidade e sincronização precisam ser definidos |
+| Journal Pending/Committed recuperável | Permite recuperar múltiplas gravações | Recovery e testes de fault points são obrigatórios |
+
+## Decisão
+
+[PROPOSTA] Propor rewardId derivado de instanceId, encounterInstanceId, playerId e rewardDefinitionId. Registrar intenção durável antes de exibir entrega; deduplicação, atualização de inventário e marca de conclusão precisam de transação única ou journal recuperável. Não tratar marca isolada anterior como concessão final.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Marcar somente a deduplicação antes do inventário não é solução suficiente: crash pode causar perda definitiva; a recuperação precisa completar ou reverter a operação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-09; aceite em E2 por Injeção de falha + repetição. Desconectar, repetir evento e interromper entre cada gravação; recuperação entrega exatamente uma vez, sem duplicação e sem perda. Repetir derrota do mesmo encontro não cria nova instância premiável por acidente. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0011-validacao-de-entradas.md
+
+# ADR-0011 | Validação de entradas
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-10. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Desserializar e aceitar campos conhecidos | Menor validador | Entrada malformada/extra pode passar silenciosamente |
+| Schema estrito + validação semântica | Limites e compatibilidade explícitos | Migração por versão e mensagens precisam de manutenção |
+
+## Decisão
+
+[PROPOSTA] Propor schema estrito antes de aceitar perfil/configuração/comando: campos obrigatórios, tipos, faixas, limites de listas/tamanho, IDs conhecidos, campos desconhecidos rejeitados na versão declarada. Verificar propriedade, revisão e permissões após validação estrutural.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-10; aceite em E3 por Teste de entradas malformadas. Corpus de campos ausentes, inesperados, valores fora de faixa, excesso e IDs inválidos rejeitado sem mutação do estado; limites [definir em E0]. Validação não prova origem legítima do inventário. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0012-persistencia-versionada-e-recuperavel.md
+
+# ADR-0012 | Persistência versionada e recuperável
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-11. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Sobrescrever arquivo diretamente | Implementação curta | Escrita interrompida destrói versão íntegra |
+| Temporário + validação + troca + backup | Recuperação e migração controladas | Garantias de filesystem/durabilidade por plataforma precisam de prova |
+| Banco transacional local | Transações podem simplificar certos casos | Dependência, migrações e custo extra; avaliar se justificado |
+
+## Decisão
+
+[PROPOSTA] Propor armazenamento no adaptador Unity em Application.persistentDataPath. Escrever temporário no mesmo volume, validar schema/checksum, manter .bak e substituir pelo mecanismo atômico compatível com a plataforma. schemaVersion, checksum e migrações testadas fazem parte do formato.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-11; aceite em E2 por Falha de I/O + migração + teste manual. Arquivo truncado, versão futura e checksum inválido não sobrescrevem original; oferecer recuperação explícita. Falhas entre operações e restauração de .bak verificadas em Mac/Windows; primitivas de troca/durabilidade [A VERIFICAR]. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0013-identidade-local-persistente.md
+
+# ADR-0013 | Identidade local persistente
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-12. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Identidade transitória de conexão | Já associada ao transporte | Não preserva perfil ao reiniciar |
+| GUID local permanente + characterId | Simples para grupo de confiança e sem conta | Perda de arquivo e cópia de identidade; GUID não autentica |
+| Conta permanente e nuvem | Recuperação entre dispositivos | Infraestrutura fora do MVP proposto |
+
+## Decisão
+
+[PROPOSTA] Propor GUID de perfil gerado uma vez e armazenado localmente; personagem tem GUID próprio. Mapear identidade lógica a conexão transitória. Perder arquivo/backup pode perder identidade; não há conta nem nuvem no recorte proposto. GUID é identificação, não segredo de autenticação.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-12; aceite em E2 por Integração de persistência. Reinícios preservam GUID; personagens distintos não colidem na suíte; alterar connectionId não recria identidade. Restituição de controle exige ARQ-13. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0014-reconexao-e-prova-de-propriedade.md
+
+# ADR-0014 | Reconexão e prova de propriedade
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-13. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Recursos do SDK investigados primeiro | Pode reaproveitar identidade/sessão suportadas | Suporte e limites nas versões usadas [A VERIFICAR] |
+| Token de retorno próprio após investigação | Controle de propriedade do host local | Protocolo, expiração, segurança e armazenamento adicionais |
+| GUID declarado como prova | Implementação simples | Inadequado: permite apropriação; não é opção recomendada |
+
+## Decisão
+
+[PROPOSTA] Investigar em E0/E3 suporte real de Multiplayer Services/Netcode usados: [A VERIFICAR na documentação da versão usada]. Mapear identidade estável ao GUID local e avaliar sessão/token secreto emitido pelo host ou mecanismo autenticado do SDK; não confiar no GUID enviado livremente.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Nunca enviar segredo em log ou interface de jogador; identidade lógica e credencial de retorno são separados.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-13; aceite em E3 por Investigação + teste de reconexão adversarial. Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md
+
+# ADR-0015 | Linha de base e higiene do repositório
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-14. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Branch longa e referência suja | Preserva fluxo atual sem organização | Base ambígua e integração difícil |
+| Baseline limpa/tag + branches curtas | Reprodução, revisão e atribuição de resultados | Exige preservar trabalho e autorização para operações Git |
+| Apagar recuperação sem inspecionar | Reduz arquivos imediatamente | Pode perder trabalho; não recomendado |
+
+## Decisão
+
+[PROPOSTA] Propor referência limpa com tag após preservar alterações do grimório em commit/branch próprios; branches curtas, integração frequente e revisão por pares. Inspecionar Assets/_Recovery, preservar conteúdo útil, removê-lo do versionamento se aplicável e ignorar artefatos recuperáveis. Criar THIRD_PARTY_NOTICES com licenças verificadas.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-14; aceite em E0 por Inspeção documental + inspeção Git. Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0016-conteudo-desacoplado-e-substituivel.md
+
+# ADR-0016 | Conteúdo desacoplado e substituível
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-15. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Conteúdo acoplado ao código/motor | Atalho inicial | Substituir universo exige retrabalho e não rastreia proveniência |
+| Pacotes desacoplados e origem/licença por item | Permite conteúdo original e troca sem mudar núcleo | Autoria/validação adicionais; não equivale a licença |
+| Nomes e arte originais desde o MVP | Reduz dependência de material específico de terceiros | Pode alterar intenção literal DEC-02; escolha do idealizador |
+
+## Decisão
+
+[PROPOSTA] Propor separar motor de nomes, arte, narrativa, mapas e definições por pacotes de dados. Catalogar origem/licença e permitir pacote original. Essa separação facilita substituição; não concede direito de distribuir conteúdo de terceiros.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Conteúdo desacoplado não concede direitos. Adoção de pacote original é decisão de produto pendente, não revogação automática de DEC-02.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-15; aceite em E1 por Integração de substituição de conteúdo. Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md
+
+# ADR-0017 | Tamanho de grupo e participantes ausentes
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O alvo de cinco personagens e a exclusão inicial de companheiros automáticos ainda são propostas. Sem alternativa, um por pessoa exige grupo completo.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Cada pessoa controla múltiplos personagens | Mantém grupo de referência sem IA aliada | Carga cognitiva e UX/propriedade adicionais |
+| Grupos de três a cinco com escala | Facilita agenda e mantém controle humano | Mais combinações e balanceamento de mecânicas |
+| Companheiros automáticos | Preenche função ausente | Reabre escopo de IA aliada |
+| Exigir grupo completo sem substitutos | Menor escopo técnico | Risco de sessões inviáveis quando faltar gente |
+
+## Decisão
+
+[PROPOSTA] Comparar opções sem selecionar por conta própria; o idealizador decide em E0 e atualiza MoSCoW, capacidade, propriedade e matriz de simulação.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] E0-01; SES-02; IA-09. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Antes de fechar recorte e capacidade; rever se a agenda impedir playtests ou composições forem inviáveis.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+## Arquivo: 03-ROADMAP.md
+
+# RPGzin | Roadmap e rastreabilidade
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Leitura e governança
+
+**[DECIDIDO]** Os pilares DEC-01 a DEC-08 estão no GDD. **[PROPOSTA]** Sequenciamento, arquitetura e todos os critérios de implementação abaixo aguardam aceite de planejamento. Requisito decidido não significa implementação concluída. Nenhum requisito novo tem evidência de execução aceita.
+
+O roadmap não contém status vivo. O estado por item fica exclusivamente no [TRACKER-MODELO.md](TRACKER-MODELO.md) ou na ferramenta escolhida que o substitua. Na matriz, a coluna de estado é um apontador ao tracker, não um estado adicional.
+
+## Estágios e dependências [PROPOSTA]
+
+| Etapa | Entrega | Depende de | Faixa relativa |
+| --- | --- | --- | --- |
+| E0 | Alinhamento e pré-requisitos | Revisão do idealizador/equipe | P [estimativa inicial, não compromisso] |
+| E1 | Regras e catálogo inicial | E0 | G [estimativa inicial, não compromisso] |
+| E2 | Perfil e preparação | Contratos de E1; decisão de UI ARQ-04 em E0 | G [estimativa inicial, não compromisso] |
+| E3 | Sessão, papéis e grupo | Contratos de E1 e identidade mínima E2 | G [estimativa inicial, não compromisso] |
+| VS | Fatia vertical (Vertical Slice) | E1 mínimo + E2 mínimo + E3-A | M [estimativa inicial, não compromisso] |
+| E4 | Fundação da IA de masmorra | E1 + configurações mínimas E2; aprofundamento após VS | GG [estimativa inicial, não compromisso] |
+| E5 | Primeira masmorra pronta e integração | Contratos E1/E2 + E3 + fundação E4 | G [estimativa inicial, não compromisso] |
+| E6 | MVP integrado e validação | E2, E3, E4 e E5 aceitos | G [estimativa inicial, não compromisso] |
+| E7 | Classic ampliado | MVP aceito | GG [estimativa inicial, não compromisso] |
+| E8 | Expansões e opcionais | Estabilidade e demanda após base Classic | GG [estimativa inicial, não compromisso] |
+
+P/M/G/GG são estimativas iniciais para discussão, sem conversão em dias. Dividir GG em subentregas antes de iniciar; esforço/risco não é porcentagem concluída. E0 não está concluído por existir documentação.
+
+### Fronteiras entre entregas
+
+**[PROPOSTA]** E1 verifica elegibilidade e efeitos por dados no núcleo. E2 verifica gravação/carregamento e interface; usa REG-01 como dependência, não o contabiliza outra vez. E3 verifica transporte, papel, capacidade e reconexão. VS verifica composição desses módulos com IA simples. E4 aceita a fundação de decisão e condução no laboratório sem dependência da rede completa. E5 verifica autoria real e integração aprofundada IA/rede. E6 verifica a jornada final, não soma novamente os testes unitários como novas funcionalidades.
+
+A exigência de VS antes do aprofundamento E4 introduz dependência do adaptador mínimo E3-A, não da conclusão de E3. A fundação do núcleo pode ser construída em paralelo à rede; o marco impede aprofundar toda a IA sem provar integração mínima. Essa distinção evita tanto acoplamento ao SDK quanto uma integração tardia.
+
+### Pré-requisitos de repositório em E0 [PROPOSTA; E0-02, ARQ-14, CI-01]
+
+- Preservar trabalho do grimório em commit/branch própria antes de escolher referência limpa e tag (nome de exemplo: baseline-0.1; nome real [definir]).
+- Preferir branches curtas e integração frequente com revisão por pares.
+- Inspecionar Assets/_Recovery; salvar o que for útil e propor ignorar/remover artefatos de recuperação. Não apagar trabalho desconhecido.
+- Preparar THIRD_PARTY_NOTICES para SRD 5.2.1 com atribuição aplicável, Bitter com licença real [A VERIFICAR], demais fontes/assets e pacotes Unity com termos [A VERIFICAR]. Licença de pacote não se presume por ser Unity.
+- Definir CI de núcleo/testes e build de projeto Mac/Windows em commit/PR; runners, licença de editor e ferramenta [A DEFINIR]. Verificar execução real em plataformas separadamente da compilação.
+
+[PROPOSTA] Referência de produto, permissões para mudanças de infraestrutura e preservação de trabalho são pré-condições do fluxo de E0.
+
+## Parâmetros sem números inventados [PROPOSTA]
+
+| ID | O que fixar | Método e responsável | Quando | Consumidores |
+| --- | --- | --- | --- | --- |
+| PARAM-01 | Amostra de simulação | Regras/IA propõe N sementes, composições, mapas e casos adversos; equipe aprova matriz antes de rodar. N não preenchido. | E0 | IA-01/03/09 |
+| PARAM-02 | Decisão da IA | Regras/IA mede baseline no equipamento de referência; escolhe percentil, orçamento por decisão e limite de watchdog com idealizador. | E0 | IA-03/11, REQ-NF-01 |
+| PARAM-03 | Terminação e fallback | Regras/IA define teto de operações, turnos sem progresso e tentativas; separa espera legítima de travamento, com fixture para cada caso. | E0 | IA-03/04 |
+| PARAM-04 | Equilíbrio e duração | Design e playtest definem dificuldade, composição, política de recursos e faixas de duração/resultado; rever apenas por decisão registrada, nunca para esconder falha. | E0; instanciar cenário em E5 | REG-04, IA-09 |
+| PARAM-05 | Playtest | Playtest e idealizador escolhem amostra, diversidade, questionário e escala antes da coleta; manter ao menos duas rodadas da v1. | E0 | IA-10, OBS-03 |
+| PARAM-06 | Reconexão | Rede/persistência compara suporte SDK e UX de pausa; fixa janela e prova de propriedade, com aprovação do idealizador. | E0; verificar SDK em E3 | SES-04/05, ARQ-13 |
+| PARAM-07 | Rede e entrada | Rede define redes-alvo, RTT/jitter/perda, confirmação visível, tamanho e limites de envelopes/listas, faixa N e custos Relay. | E0 | SES-02, ARQ-10, REQ-NF-02 |
+| PARAM-08 | Plataformas/build/renderização | Interface/engenharia mede builds e quadros; escolhe SO/arquiteturas/hardware, resolução, percentis, limites de tamanho e FPS com idealizador. | E0 | REQ-NF-03/04/05 |
+| PARAM-09 | Legibilidade/acessibilidade | Interface/arte e playtest escolhem contraste, intervalo de fontes, escala e casos de foco com referência registrada; medir e testar sem cor. | E0 | ACC-01/02 |
+| PARAM-10 | Observabilidade e retenção | Engenharia e idealizador definem schema, exportação local, retenção, nível padrão e tratamento de dados pessoais/ocultos. | E0 | OBS-01/02/03, ARQ-08 |
+
+Todo valor acima está **[definir em E0]**. Onde uma instância depende do conteúdo de E5, E0 fixa método, responsável, limites e seleção de amostra; E5 instancia o roteiro sem retroajustar o limite para aprovar o resultado.
+
+## Critérios canônicos e métodos
+
+Cada ID abaixo é requisito e critério de aceite correspondente; decomposições futuras usam sufixos sem perder o vínculo. Arquitetura tem justificativa no TDD/ADR, mas aceite formal só nesta lista. Evidências são ligadas por ID no tracker.
+
+### E0 — Alinhamento e pré-requisitos
+
+**[PROPOSTA] Objetivo:** Fechar recorte e parâmetros, escolher referência de produto, registrar decisões, responsáveis e infraestrutura de validação.
+
+#### E0-01 [PROPOSTA]
+
+**Enunciado verificável:** Registrar recorte de conteúdo, tamanho do grupo, modo de combate, facções e papel do mestre, distinguindo decisões de propostas.
+
+**Método:** Revisão documental. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Idealizador e equipe decidem em E0; nenhuma lacuna estrutural pode ser tratada como aprovada.
+
+#### E0-02 [PROPOSTA]
+
+**Enunciado verificável:** Identificar uma referência limpa, uma tag e roteiro reproduzível da base, preservando trabalho existente.
+
+**Método:** Inspeção + execução manual. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Equipe de engenharia registra commit/tag, build e resultados; operações Git dependem de autorização específica.
+
+#### E0-03 [PROPOSTA]
+
+**Enunciado verificável:** Registrar parâmetros de aceite e equipamento de referência antes de medir resultados.
+
+**Método:** Revisão documental. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Responsáveis e idealizador fixam em E0 os parâmetros PARAM-01 a PARAM-10, ou registram um bloqueio; nenhum limite presumido.
+
+#### ARQ-04 [PROPOSTA]
+
+**Enunciado verificável:** Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2.
+
+**Método:** Spike comparativo + revisão. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-14 [PROPOSTA]
+
+**Enunciado verificável:** Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem.
+
+**Método:** Inspeção documental + inspeção Git. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### CI-01 [PROPOSTA]
+
+**Enunciado verificável:** Definir pipeline de núcleo, testes e builds Mac/Windows por commit/PR, com revisão antes de integração.
+
+**Método:** Revisão de configuração + execução futura. **Estágio de aceite:** E0.
+
+**Medição, limite e responsável:** Ferramentas, runners, licenças e artefatos [A DEFINIR]; logs e execução real registrados antes de alegar CI operacional.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E1 — Regras e catálogo inicial
+
+**[PROPOSTA] Objetivo:** Definir turno, efeitos, ameaça, percepção e contratos de dados/eventos. Provar funções e configurações no núcleo; não salvar nem manipular widgets.
+
+#### REG-01 [PROPOSTA]
+
+**Enunciado verificável:** Aceitar configurações compatíveis e rejeitar incompatíveis de raça, classe, função, habilidades e equipamentos no núcleo.
+
+**Método:** Teste unitário. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Cobrir tabela de combinações aprovada em E0, incluindo guerreiro DPS/tanque; zero combinações inválidas aceitas na suíte.
+
+#### REG-02 [PROPOSTA]
+
+**Enunciado verificável:** Resolver ação, recurso, recarga, efeito periódico, distância e visão conforme convenção documentada.
+
+**Método:** Teste unitário. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Casos de fronteira de início/fim de turno, duração e alcance enumerados pelo responsável de regras em E1; zero divergências com o contrato.
+
+#### REG-03 [PROPOSTA]
+
+**Enunciado verificável:** Resolver ameaça de dano/cura, provocação, expiração, interrupções, controle e imunidades por regras explícitas.
+
+**Método:** Teste unitário. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Tabela de resultados esperados aprovada por regras em E1; pesos, durações e exceções constam dos dados versionados.
+
+#### REG-04 [PROPOSTA]
+
+**Enunciado verificável:** Demonstrar efeitos distintos de proteção, cura e dano no encontro de laboratório.
+
+**Método:** Simulação controlada. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Comparar scripts com/sem uso de cada função, dano recebido, recuperação, recursos e conclusão; equipe fixa cenário e faixas em E0/E1 antes da medição. Não exigir identidade de DPS.
+
+#### REG-05 [PROPOSTA]
+
+**Enunciado verificável:** Impedir mudança de ficha ativa por alteração do arquivo local após início da aventura.
+
+**Método:** Teste unitário + integração. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Mutar configuração enviada e arquivo local; estado autoritativo conserva a configuração validada, salvo comando explicitamente permitido.
+
+#### ARQ-03 [PROPOSTA]
+
+**Enunciado verificável:** Adicionar habilidade de teste composta por primitivas existentes somente por arquivo, sem recompilar o núcleo; habilidade com primitiva inédita pode exigir código e novo teste.
+
+**Método:** Teste de extensão por dados. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-06 [PROPOSTA]
+
+**Enunciado verificável:** Fixture determinística produz eventos idênticos Mac/Windows em E1; IA-08 usa depois o mesmo contrato com a IA aprofundada. Testes de produção não presumem previsibilidade ou segurança adicionais.
+
+**Método:** Análise estática + replay multiplataforma. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-07 [PROPOSTA]
+
+**Enunciado verificável:** Compilar e executar testes sem abrir o editor, com bloqueio de dependência de UnityEngine/UnityEditor e resultado publicado no CI. Implementação atual de assemblies: [A VERIFICAR].
+
+**Método:** Build CLI + CI. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-08 [PROPOSTA]
+
+**Enunciado verificável:** Reconstituir estado inicial + eventos e checkpoint + eventos posteriores com o mesmo hash. Entregue o contrato em E1; armazenamento resiliente é ARQ-11, orquestração de masmorra é E4.
+
+**Método:** Integração de replay/checkpoint. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-15 [PROPOSTA]
+
+**Enunciado verificável:** Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador.
+
+**Método:** Integração de substituição de conteúdo. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### OBS-01 [PROPOSTA]
+
+**Enunciado verificável:** Registrar logs estruturados com nível, versão, sequence, sessionId, encounterInstanceId, actorId e código de decisão/erro.
+
+**Método:** Teste de contrato + inspeção. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Schema e política de retenção PARAM-10 definidos em E0; sem segredos, tokens ou perfil completo nos logs.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E2 — Perfil e preparação
+
+**[PROPOSTA] Objetivo:** Implementar persistência e interface de identidade/configuração. Provar salvar/carregar e trocar função pela tela; não repetir o aceite da regra de elegibilidade REG-01.
+
+#### PER-01 [PROPOSTA]
+
+**Enunciado verificável:** Salvar e recarregar identidade, aparência, evolução, inventário e configurações do personagem.
+
+**Método:** Integração de persistência. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Comparação de campos persistentes antes/depois de fechar e reabrir o processo; nenhuma perda ou troca de identidade na suíte.
+
+#### PER-02 [PROPOSTA]
+
+**Enunciado verificável:** Trocar DPS/tanque pela interface de preparação, carregar configuração salva e reorganizar a barra.
+
+**Método:** Teste manual + integração. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Mesmo GUID de personagem antes/depois; habilidades/equipamento configurados são preservados após reinício; regra de compatibilidade pertence a REG-01.
+
+#### PER-03 [PROPOSTA]
+
+**Enunciado verificável:** Cancelar prontidão ao mudar configuração e impedir início com ficha inválida.
+
+**Método:** Integração de interface. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Exercitar cada campo editável e mudança concorrente; versão confirmada coincide com a configuração iniciada.
+
+#### PER-04 [PROPOSTA]
+
+**Enunciado verificável:** Informar itens/habilidades ausentes e apresentar o conjunto básico proposto somente se autorizado no escopo.
+
+**Método:** Teste manual + integração. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Conferir requisitos e origem dos itens; zero concessões implícitas por selecionar função. Catálogo básico: [definir em E0].
+
+#### ARQ-09 [PROPOSTA]
+
+**Enunciado verificável:** Desconectar, repetir evento e interromper entre cada gravação; recuperação entrega exatamente uma vez, sem duplicação e sem perda. Repetir derrota do mesmo encontro não cria nova instância premiável por acidente.
+
+**Método:** Injeção de falha + repetição. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-11 [PROPOSTA]
+
+**Enunciado verificável:** Arquivo truncado, versão futura e checksum inválido não sobrescrevem original; oferecer recuperação explícita. Falhas entre operações e restauração de .bak verificadas em Mac/Windows; primitivas de troca/durabilidade [A VERIFICAR].
+
+**Método:** Falha de I/O + migração + teste manual. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-12 [PROPOSTA]
+
+**Enunciado verificável:** Reinícios preservam GUID; personagens distintos não colidem na suíte; alterar connectionId não recria identidade. Restituição de controle exige ARQ-13.
+
+**Método:** Integração de persistência. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### LOC-01 [PROPOSTA]
+
+**Enunciado verificável:** Externalizar todos os textos novos de UI em chaves de localização e separar IDs de conteúdo dos rótulos.
+
+**Método:** Análise estática + teste de fallback. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Nenhuma string nova de produto fixa em widget/regra; exceções técnicas e diagnósticas inventariadas.
+
+#### LOC-02 [PROPOSTA]
+
+**Enunciado verificável:** Disponibilizar textos PT-BR do recorte e avaliar EN como alvo opcional.
+
+**Método:** Teste manual + pseudolocalização. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Cobrir chaves da fatia UI, fallback e expansão de texto; EN só é aceite se incluído no escopo aprovado.
+
+#### ACC-01 [PROPOSTA]
+
+**Enunciado verificável:** Permitir tamanho de fonte ajustável, foco perceptível e contraste legível.
+
+**Método:** Teste manual + medição. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Escala/contraste PARAM-09 fixados em E0 com referência apropriada e equipamento-alvo; sem limite presumido.
+
+#### ACC-02 [PROPOSTA]
+
+**Enunciado verificável:** Expressar sinais de combate por texto/forma/ícone além de cor.
+
+**Método:** Teste manual sem cor. **Estágio de aceite:** E2.
+
+**Medição, limite e responsável:** Roteiro distingue alcance, ameaça e perigo sem depender exclusivamente de cor.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E3 — Sessão, papéis e grupo
+
+**[PROPOSTA] Objetivo:** Separar autoridade e papéis; validar capacidade, propriedade, schema e reconexão. E3-A fornece rede mínima para a fatia; restante amplia robustez/grupo-alvo.
+
+#### SES-01 [PROPOSTA]
+
+**Enunciado verificável:** Hospedar como jogador sem acesso aos comandos de mestre; impedir controle do personagem de outro cliente.
+
+**Método:** Integração/rede. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Matriz de papel, propriedade e comando; zero comandos indevidos aceitos. Inclui interface do host e envio direto de comando.
+
+#### SES-02 [PROPOSTA]
+
+**Enunciado verificável:** Propagar a capacidade configurada ao núcleo, lobby, entradas, aprovação de conexões e Relay.
+
+**Método:** Integração com adaptador + teste real. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Variar N em faixa suportada [definir em E0], testar N e excedente; repetir com serviço real após verificar limites.
+
+#### SES-03 [PROPOSTA]
+
+**Enunciado verificável:** Publicar somente visão e informações permitidas por papel, inclusive para a interface do host-jogador.
+
+**Método:** Integração/rede. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Inspecionar snapshots de preparação e aventura; zero campos ocultos indevidos nas respostas testadas; sem promessa contra inspeção da memória do host.
+
+#### SES-04 [PROPOSTA]
+
+**Enunciado verificável:** Concluir investigação de reconexão da versão usada e validar recuperação do mesmo personagem sem apropriação por outro cliente.
+
+**Método:** Investigação documental + integração/rede. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Documentar suporte real e credencial de retorno; janela [definir em E0]. GUID declarado sozinho não autentica propriedade.
+
+#### SES-05 [PROPOSTA]
+
+**Enunciado verificável:** Tratar perda de cliente/host com mensagem clara, pausa/retorno conforme política e abertura do checkpoint quando disponível.
+
+**Método:** Injeção de falha + teste manual. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Roteiro de desconexão em preparação, combate e recompensa; política fixada em E0. Encerramento seguro não implica migração de host.
+
+#### ARQ-01 [PROPOSTA]
+
+**Enunciado verificável:** SES-01 e SES-03 passam na matriz de papéis e propriedade. Spectator é modelo de permissões; habilitá-lo no MVP é proposta opcional.
+
+**Método:** Integração de permissões. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-02 [PROPOSTA]
+
+**Enunciado verificável:** Alterar N sem editar outros pontos de código; SES-02 passa. Um jogador com múltiplos personagens exige limites distintos de conexões e atores.
+
+**Método:** Teste parametrizado + serviço real. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-10 [PROPOSTA]
+
+**Enunciado verificável:** Corpus de campos ausentes, inesperados, valores fora de faixa, excesso e IDs inválidos rejeitado sem mutação do estado; limites [definir em E0]. Validação não prova origem legítima do inventário.
+
+**Método:** Teste de entradas malformadas. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### ARQ-13 [PROPOSTA]
+
+**Enunciado verificável:** Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio.
+
+**Método:** Investigação + teste de reconexão adversarial. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### OBS-02 [PROPOSTA]
+
+**Enunciado verificável:** Restringir logs/snapshots da interface por papel e emitir métricas de sessão e reconexão.
+
+**Método:** Integração de filtragem. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Nenhuma informação oculta de desenvolvimento aparece na interface do jogador; inspeção com papéis diferentes.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### VS — Fatia vertical (Vertical Slice)
+
+**[PROPOSTA] Objetivo:** Um encontro pequeno, três personagens, um personagem salvo, IA simples, UI mínima, rede e dois modos. Aceite de integração, sem duplicar entregas dos módulos.
+
+#### VS-01 [PROPOSTA]
+
+**Enunciado verificável:** Executar um encontro pequeno em rede com três personagens, UI mínima e ambos os modos de condução.
+
+**Método:** Integração/rede + teste manual. **Estágio de aceite:** VS.
+
+**Medição, limite e responsável:** Mesmo encontro concluído com mestre e com IA simples; cenário e sequência registrados; sem ferramentas de mestre no automático.
+
+#### VS-02 [PROPOSTA]
+
+**Enunciado verificável:** Persistir pelo menos um personagem e reutilizá-lo na sessão em rede da fatia vertical.
+
+**Método:** Integração ponta a ponta. **Estágio de aceite:** VS.
+
+**Medição, limite e responsável:** Fechar/reabrir o jogo, carregar personagem e entrar; resultado comprova composição dos módulos, sem recontar PER-01.
+
+#### VS-03 [PROPOSTA]
+
+**Enunciado verificável:** Registrar problemas de integração e revisar a decisão de aprofundar a IA.
+
+**Método:** Revisão de marco. **Estágio de aceite:** VS.
+
+**Medição, limite e responsável:** Equipe aceita roteiro e evidências VS-01/02; bloqueios de integração resolvidos ou excluídos por decisão explícita antes do aprofundamento.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E4 — Fundação da IA de masmorra
+
+**[PROPOSTA] Objetivo:** Percepção/contratos, ameaça e inimigos, coordenação, chefes, diretor, checkpoints lógicos e laboratório. Não depende da conclusão de E3.
+
+**[DECIDIDO; DEC-06]** Estágio exclusivo e central de IA. **[PROPOSTA]** Subentregas E4-A percepção; E4-B ameaça/inimigos; E4-C coordenação; E4-D chefes; E4-E diretor/derrota/checkpoint; E4-F laboratório/replay/performance. Aceitar fundação por IA-01 a IA-08, IA-11 e ARQ-05. IA-09/10 não bloqueiam a saída de E4; pertencem ao equilíbrio do conteúdo real E5/E6. Laboratório sintético não equivale à masmorra pronta.
+
+#### IA-01 [PROPOSTA]
+
+**Enunciado verificável:** Conduzir a masmorra sintética de teste do início ao fim sem mestre, incluindo iniciativa, objetivos e encerramento.
+
+**Método:** Simulação headless. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Execuções com comandos exclusivamente de personagens; cenários e sementes PARAM-01; zero comandos humanos de mestre e zero bloqueios.
+
+#### IA-02 [PROPOSTA]
+
+**Enunciado verificável:** Selecionar alvos conforme ameaça/provocação, expiração e exceções declaradas.
+
+**Método:** Teste unitário + simulação. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Comparar decisões aos oráculos REG-03; zero desvios na suíte. Empates têm regra estável documentada.
+
+#### IA-03 [PROPOSTA]
+
+**Enunciado verificável:** Evitar travessia de obstáculos, loops e paralisação por falta de alvo/caminho.
+
+**Método:** Simulação adversarial + watchdog. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** N sementes PARAM-01; zero travamentos e zero passos ilegais; limites de operações/decisão PARAM-02/03 fixados em E0, antes de rodar.
+
+#### IA-04 [PROPOSTA]
+
+**Enunciado verificável:** Submeter ações da IA ao executor comum e aplicar alternativa segura quando rejeitadas.
+
+**Método:** Teste unitário + injeção de ação inválida. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Matriz de motivos de rejeição; zero ações inválidas aplicadas e nenhum retry infinito; limite de tentativas PARAM-03.
+
+#### IA-05 [PROPOSTA]
+
+**Enunciado verificável:** Restringir decisão à percepção/memória autorizada, sem ler intenção não confirmada ou informação oculta indevida.
+
+**Método:** Teste de invariância + simulação. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Alterar dados ocultos mantendo percepção idêntica; decisão idêntica, salvo exceção explícita e anunciada.
+
+#### IA-06 [PROPOSTA]
+
+**Enunciado verificável:** Executar fases de chefe, interrupções e sinais com oportunidade legal de reação.
+
+**Método:** Teste unitário + simulação roteirizada. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Cada sinal tem pelo menos uma resposta legal antes da resolução no roteiro de referência; casos de controle, transição e derrota constam do contrato.
+
+#### IA-07 [PROPOSTA]
+
+**Enunciado verificável:** Resolver fuga, derrota e reinício sem duplicar atores, objetivos, recompensas ou progresso.
+
+**Método:** Integração do núcleo + repetição de eventos. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Comparar IDs e totais após sequências repetidas; zero duplicatas e zero perdas; usa o mecanismo ARQ-09 já verificado em E2.
+
+#### IA-08 [PROPOSTA]
+
+**Enunciado verificável:** Reproduzir eventos com versão, configuração, conteúdo, semente e comandos idênticos.
+
+**Método:** Replay determinístico Mac/Windows. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Hashes canônicos dos eventos iguais entre as duas plataformas; sem timestamps/IDs aleatórios não normalizados no cálculo.
+
+#### IA-11 [PROPOSTA]
+
+**Enunciado verificável:** Medir orçamento de tempo de decisão no equipamento de referência.
+
+**Método:** Benchmark headless. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Registrar distribuição e percentil escolhido, pior caso e limite PARAM-02. Responsável de IA e idealizador fixam equipamento/meta em E0; sem valor presumido.
+
+#### ARQ-05 [PROPOSTA]
+
+**Enunciado verificável:** IA-02/04/06 passam; pesos versionados; alvo por menor PV deixa de ser regra geral. Um único pipeline é provado antes de avaliar outro sistema concorrente.
+
+**Método:** Teste unitário + simulação. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Responsável de arquitetura e área executam no estágio indicado; parâmetros referenciados são fechados em E0.
+
+#### REQ-NF-01 [PROPOSTA]
+
+**Enunciado verificável:** Tempo de decisão da IA
+
+**Método:** Benchmark + teste em plataforma real. **Estágio de aceite:** E4.
+
+**Medição, limite e responsável:** Benchmark headless com sementes e mapas de referência; medir distribuição, percentil escolhido e pior caso no equipamento especificado. Limite e equipamento PARAM-02: [definir em E0] por engenharia e idealizador.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E5 — Primeira masmorra pronta e integração
+
+**[PROPOSTA] Objetivo:** Criar mapa, objetivos, inimigos, chefes, recompensas e checkpoints; integrar IA/rede em SES-06; revalidar contratos no conteúdo real e medir equilíbrio.
+
+**[PROPOSTA]** Minas Mortas é candidata, não seleção confirmada. O recorte original sugere dois chefes; referência, extensão e duração são decisões de E0. Sinais, ameaça, ritmo, visão e recursos são reavaliados com conteúdo real em CON-03/IA-09.
+
+#### IA-09 [PROPOSTA]
+
+**Enunciado verificável:** Avaliar equilíbrio da masmorra real em composições suportadas e situações adversas.
+
+**Método:** Simulação headless do conteúdo real. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Matriz de composições, N sementes, duração, recursos, vitórias e causas de derrota PARAM-01/04. Engenharia e design fixam parâmetros em E0 e conteúdo em E5, sem ajustar limites após ver resultados.
+
+#### CON-01 [PROPOSTA]
+
+**Enunciado verificável:** Carregar masmorra versionada por dados com entradas, caminhos, encontros, objetivos e recompensas válidos.
+
+**Método:** Validador + integração de conteúdo. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Zero referências quebradas; validação de conectividade e sequência em todos os pontos obrigatórios; incompatibilidades geram erro legível.
+
+#### CON-02 [PROPOSTA]
+
+**Enunciado verificável:** Concluir a masmorra real nos dois modos com objetivos e chefes aprovados no recorte.
+
+**Método:** Integração + teste manual. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Roteiros completos sem edição corretiva de estado; número de chefes proposto: dois, pendente de E0. IA de laboratório não substitui este teste.
+
+#### CON-03 [PROPOSTA]
+
+**Enunciado verificável:** Revalidar na masmorra real os contratos aceitos em IA-01 a IA-08 e IA-11.
+
+**Método:** Regressão de conteúdo + benchmark. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Mesmos oráculos sobre obstáculos, percepção, fases, derrota e replay; orçamento de decisão também no conteúdo real. Aceite novo é da aplicação do conteúdo, não recontagem da fundação.
+
+#### SES-06 [PROPOSTA]
+
+**Enunciado verificável:** Integrar diretor e políticas de IA aprofundadas ao transporte real, mantendo papéis e projeções filtradas.
+
+**Método:** Integração/rede. **Estágio de aceite:** E5.
+
+**Medição, limite e responsável:** Depende de E3 e fundação E4; clientes não executam simulações autoritativas concorrentes, modo automático progride sem UI de mestre. Não compõe aceite headless E4.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E6 — MVP integrado e validação
+
+**[PROPOSTA] Objetivo:** Sessão real, progressão entre sessões, retomada, textos essenciais, Mac/Windows e redes distintas; playtest e correções impeditivas.
+
+**[PROPOSTA]** Incluir orientações de funções e textos essenciais do grimório; corrigir falhas impeditivas segundo definição em E0. Um protótipo local sem mestre não é o MVP integrado.
+
+#### IA-10 [PROPOSTA]
+
+**Enunciado verificável:** Avaliar clareza, justiça e diversão em playtest humano e revisar problemas encontrados.
+
+**Método:** Playtest estruturado. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Ao menos duas rodadas, preservando o mínimo da v1; amostra, perfis e escala PARAM-05 definidos em E0, após cada rodada plano de correções. Sem usar média como prova universal de diversão.
+
+#### MVP-01 [PROPOSTA]
+
+**Enunciado verificável:** Concluir sessão do grupo-alvo sem mestre e repetir roteiro no modo com mestre.
+
+**Método:** Playtest + integração/rede. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Capacidade escolhida em E0; todos entram, concluem e saem sem ferramenta de desenvolvimento; zero falhas impeditivas no roteiro de aceite.
+
+#### MVP-02 [PROPOSTA]
+
+**Enunciado verificável:** Receber recompensas, salvar e reutilizar personagens em uma nova sessão após encerrar o jogo.
+
+**Método:** Integração ponta a ponta. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Confrontar IDs e inventário entre sessões, incluindo retorno do checkpoint e eventos repetidos; testa integração, não refaz o aceite unitário ARQ-09.
+
+#### MVP-03 [PROPOSTA]
+
+**Enunciado verificável:** Executar builds reais Mac e Windows em redes domésticas distintas.
+
+**Método:** Teste manual + integração/rede. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Resultados por versão, sistema, equipamento e cenário; atender REQ-NF-01 a 05; gerar binário não comprova execução.
+
+#### MVP-04 [PROPOSTA]
+
+**Enunciado verificável:** Distribuir uma candidata de teste com documentação, instruções e limitações conhecidas.
+
+**Método:** Revisão de release. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Sem falhas impeditivas conforme definição fixada em E0; licenças e riscos de distribuição revisados; nenhuma publicação automática autorizada.
+
+#### OBS-03 [PROPOSTA]
+
+**Enunciado verificável:** Vincular playtest estruturado, incidentes e métricas às versões de código/conteúdo.
+
+**Método:** Revisão de evidências. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Formulários PARAM-05 e IDs de sessão permitem investigar cada ocorrência; informação pessoal minimizada.
+
+#### REQ-NF-02 [PROPOSTA]
+
+**Enunciado verificável:** Latência em rede doméstica
+
+**Método:** Benchmark + teste em plataforma real. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Medir RTT e tempo entre comando e confirmação visível; emular perda/jitter e confirmar em redes domésticas distintas. Limite e equipamento PARAM-07: [definir em E0] por engenharia e idealizador.
+
+#### REQ-NF-03 [PROPOSTA]
+
+**Enunciado verificável:** Plataformas e versões mínimas
+
+**Método:** Benchmark + teste em plataforma real. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Definir sistemas, arquiteturas e hardware; instalar e executar os roteiros em Mac/Windows mínimos selecionados. Não inferir mínimo pela versão do motor. Limite e equipamento PARAM-08: [definir em E0] por engenharia e idealizador.
+
+#### REQ-NF-04 [PROPOSTA]
+
+**Enunciado verificável:** Tamanho de build
+
+**Método:** Benchmark + teste em plataforma real. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Medir pacote comprimido e instalação descomprimida por plataforma, com conteúdo incluído e símbolos discriminados. Limite e equipamento PARAM-08: [definir em E0] por engenharia e idealizador.
+
+#### REQ-NF-05 [PROPOSTA]
+
+**Enunciado verificável:** Taxa de quadros e estabilidade visual
+
+**Método:** Benchmark + teste em plataforma real. **Estágio de aceite:** E6.
+
+**Medição, limite e responsável:** Capturar tempos de quadro e percentil escolhido em lobby e combate com cena representativa, resolução e escala definidas. Limite e equipamento PARAM-08: [definir em E0] por engenharia e idealizador.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E7 — Classic ampliado
+
+**[PROPOSTA] Objetivo:** Pacotes incrementais de raças, classes, árvores, masmorras e itens. Ajudantes, invocações, furtividade, formas e totens entram com testes próprios.
+
+#### CON-04 [PROPOSTA]
+
+**Enunciado verificável:** Aceitar cada pacote Classic com regras, salvamentos e suporte nos dois modos.
+
+**Método:** Regressão + playtest por pacote. **Estágio de aceite:** E7.
+
+**Medição, limite e responsável:** Catálogo versionado, migração testada e nenhuma dependência de expansão para conteúdo Vanilla; casos específicos por classe registrados.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+### E8 — Expansões e opcionais
+
+**[PROPOSTA] Objetivo:** Pacotes de expansões e avaliação de profissões, desafios e autoria; DEC-08/BASE-01 para base explorável. Rever escopo se houver antecipação.
+
+#### CON-05 [PROPOSTA]
+
+**Enunciado verificável:** Avaliar cada expansão/opcional com compatibilidade e justificativa de produto.
+
+**Método:** Revisão de escopo + regressão. **Estágio de aceite:** E8.
+
+**Medição, limite e responsável:** Entrada depende de estabilidade do catálogo e demanda registradas; base explorável remete exclusivamente a DEC-08 e BASE-01.
+
+#### BASE-01 [PROPOSTA]
+
+**Enunciado verificável:** Avaliar base explorável somente depois de testar o lobby funcional; manter fora do requisito confirmado.
+
+**Método:** Revisão de produto. **Estágio de aceite:** E8.
+
+**Medição, limite e responsável:** Idealizador compara utilidade observada no lobby, custo e efeito no MVP; registrar decisão sem presumir aprovação.
+
+**[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
+
+## Matriz de rastreabilidade
+
+[PROPOSTA] Estado é fonte externa; decisões de produto e aceite de implementação são eixos distintos.
+
+| ID | Estágio | Método de teste | Estado (fonte externa) |
+| --- | --- | --- | --- |
+| E0-01 | E0 | Revisão documental | [tracker](TRACKER-MODELO.md) |
+| E0-02 | E0 | Inspeção + execução manual | [tracker](TRACKER-MODELO.md) |
+| E0-03 | E0 | Revisão documental | [tracker](TRACKER-MODELO.md) |
+| REG-01 | E1 | Teste unitário | [tracker](TRACKER-MODELO.md) |
+| REG-02 | E1 | Teste unitário | [tracker](TRACKER-MODELO.md) |
+| REG-03 | E1 | Teste unitário | [tracker](TRACKER-MODELO.md) |
+| REG-04 | E1 | Simulação controlada | [tracker](TRACKER-MODELO.md) |
+| REG-05 | E1 | Teste unitário + integração | [tracker](TRACKER-MODELO.md) |
+| PER-01 | E2 | Integração de persistência | [tracker](TRACKER-MODELO.md) |
+| PER-02 | E2 | Teste manual + integração | [tracker](TRACKER-MODELO.md) |
+| PER-03 | E2 | Integração de interface | [tracker](TRACKER-MODELO.md) |
+| PER-04 | E2 | Teste manual + integração | [tracker](TRACKER-MODELO.md) |
+| SES-01 | E3 | Integração/rede | [tracker](TRACKER-MODELO.md) |
+| SES-02 | E3 | Integração com adaptador + teste real | [tracker](TRACKER-MODELO.md) |
+| SES-03 | E3 | Integração/rede | [tracker](TRACKER-MODELO.md) |
+| SES-04 | E3 | Investigação documental + integração/rede | [tracker](TRACKER-MODELO.md) |
+| SES-05 | E3 | Injeção de falha + teste manual | [tracker](TRACKER-MODELO.md) |
+| VS-01 | VS | Integração/rede + teste manual | [tracker](TRACKER-MODELO.md) |
+| VS-02 | VS | Integração ponta a ponta | [tracker](TRACKER-MODELO.md) |
+| VS-03 | VS | Revisão de marco | [tracker](TRACKER-MODELO.md) |
+| IA-01 | E4 | Simulação headless | [tracker](TRACKER-MODELO.md) |
+| IA-02 | E4 | Teste unitário + simulação | [tracker](TRACKER-MODELO.md) |
+| IA-03 | E4 | Simulação adversarial + watchdog | [tracker](TRACKER-MODELO.md) |
+| IA-04 | E4 | Teste unitário + injeção de ação inválida | [tracker](TRACKER-MODELO.md) |
+| IA-05 | E4 | Teste de invariância + simulação | [tracker](TRACKER-MODELO.md) |
+| IA-06 | E4 | Teste unitário + simulação roteirizada | [tracker](TRACKER-MODELO.md) |
+| IA-07 | E4 | Integração do núcleo + repetição de eventos | [tracker](TRACKER-MODELO.md) |
+| IA-08 | E4 | Replay determinístico Mac/Windows | [tracker](TRACKER-MODELO.md) |
+| IA-09 | E5 | Simulação headless do conteúdo real | [tracker](TRACKER-MODELO.md) |
+| IA-10 | E6 | Playtest estruturado | [tracker](TRACKER-MODELO.md) |
+| IA-11 | E4 | Benchmark headless | [tracker](TRACKER-MODELO.md) |
+| CON-01 | E5 | Validador + integração de conteúdo | [tracker](TRACKER-MODELO.md) |
+| CON-02 | E5 | Integração + teste manual | [tracker](TRACKER-MODELO.md) |
+| CON-03 | E5 | Regressão de conteúdo + benchmark | [tracker](TRACKER-MODELO.md) |
+| CON-04 | E7 | Regressão + playtest por pacote | [tracker](TRACKER-MODELO.md) |
+| CON-05 | E8 | Revisão de escopo + regressão | [tracker](TRACKER-MODELO.md) |
+| MVP-01 | E6 | Playtest + integração/rede | [tracker](TRACKER-MODELO.md) |
+| MVP-02 | E6 | Integração ponta a ponta | [tracker](TRACKER-MODELO.md) |
+| MVP-03 | E6 | Teste manual + integração/rede | [tracker](TRACKER-MODELO.md) |
+| MVP-04 | E6 | Revisão de release | [tracker](TRACKER-MODELO.md) |
+| BASE-01 | E8 | Revisão de produto | [tracker](TRACKER-MODELO.md) |
+| ARQ-01 | E3 | Integração de permissões | [tracker](TRACKER-MODELO.md) |
+| ARQ-02 | E3 | Teste parametrizado + serviço real | [tracker](TRACKER-MODELO.md) |
+| ARQ-03 | E1 | Teste de extensão por dados | [tracker](TRACKER-MODELO.md) |
+| ARQ-04 | E0 | Spike comparativo + revisão | [tracker](TRACKER-MODELO.md) |
+| ARQ-05 | E4 | Teste unitário + simulação | [tracker](TRACKER-MODELO.md) |
+| ARQ-06 | E1 | Análise estática + replay multiplataforma | [tracker](TRACKER-MODELO.md) |
+| ARQ-07 | E1 | Build CLI + CI | [tracker](TRACKER-MODELO.md) |
+| ARQ-08 | E1 | Integração de replay/checkpoint | [tracker](TRACKER-MODELO.md) |
+| ARQ-09 | E2 | Injeção de falha + repetição | [tracker](TRACKER-MODELO.md) |
+| ARQ-10 | E3 | Teste de entradas malformadas | [tracker](TRACKER-MODELO.md) |
+| ARQ-11 | E2 | Falha de I/O + migração + teste manual | [tracker](TRACKER-MODELO.md) |
+| ARQ-12 | E2 | Integração de persistência | [tracker](TRACKER-MODELO.md) |
+| ARQ-13 | E3 | Investigação + teste de reconexão adversarial | [tracker](TRACKER-MODELO.md) |
+| ARQ-14 | E0 | Inspeção documental + inspeção Git | [tracker](TRACKER-MODELO.md) |
+| ARQ-15 | E1 | Integração de substituição de conteúdo | [tracker](TRACKER-MODELO.md) |
+| OBS-01 | E1 | Teste de contrato + inspeção | [tracker](TRACKER-MODELO.md) |
+| OBS-02 | E3 | Integração de filtragem | [tracker](TRACKER-MODELO.md) |
+| OBS-03 | E6 | Revisão de evidências | [tracker](TRACKER-MODELO.md) |
+| LOC-01 | E2 | Análise estática + teste de fallback | [tracker](TRACKER-MODELO.md) |
+| LOC-02 | E2 | Teste manual + pseudolocalização | [tracker](TRACKER-MODELO.md) |
+| ACC-01 | E2 | Teste manual + medição | [tracker](TRACKER-MODELO.md) |
+| ACC-02 | E2 | Teste manual sem cor | [tracker](TRACKER-MODELO.md) |
+| CI-01 | E0 | Revisão de configuração + execução futura | [tracker](TRACKER-MODELO.md) |
+| REQ-NF-01 | E4 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
+| REQ-NF-02 | E6 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
+| REQ-NF-03 | E6 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
+| REQ-NF-04 | E6 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
+| REQ-NF-05 | E6 | Benchmark + teste em plataforma real | [tracker](TRACKER-MODELO.md) |
+| SES-06 | E5 | Integração/rede | [tracker](TRACKER-MODELO.md) |
+
+### Vínculo dos pilares [DECIDIDO]
+
+| Decisão | Critérios de implementação relacionados |
+| --- | --- |
+| DEC-01 | E0-01; REG-01; CON-04/05 |
+| DEC-02 | CON-01/02/04 |
+| DEC-03 | SES-01/06; VS-01; MVP-01 |
+| DEC-04 | PER-01; ARQ-12 |
+| DEC-05 | REG-01/05; PER-02/03/04 |
+| DEC-06 | IA-01 a IA-11; ARQ-05; E4 |
+| DEC-07 | PER-01; ARQ-09/11; MVP-02 |
+| DEC-08 | BASE-01 |
+
+## RACI por etapa [PROPOSTA]
+
+R = executa; A = responde pelo aceite (um por linha); C = consultado; I = informado. Todos os nomes são [definir]; preencher antes de iniciar. O idealizador confirma decisões de produto mesmo quando a aceitação técnica tem outro A.
+
+| Etapa | Idealizador | Regras/IA | Rede/persistência | Conteúdo | Interface/arte | Playtest |
+| --- | --- | --- | --- | --- | --- | --- |
+| E0 | A [definir] | R [definir] | R [definir] | C [definir] | C [definir] | C [definir] |
+| E1 | C [definir] | A/R [definir] | C [definir] | R [definir] | C [definir] | C [definir] |
+| E2 | C [definir] | C [definir] | A/R [definir] | C [definir] | R [definir] | C [definir] |
+| E3 | C [definir] | C [definir] | A/R [definir] | I [definir] | R [definir] | R [definir] |
+| VS | A [definir] | R [definir] | R [definir] | R [definir] | R [definir] | R [definir] |
+| E4 | C [definir] | A/R [definir] | C [definir] | R [definir] | C [definir] | R [definir] |
+| E5 | C [definir] | R [definir] | R [definir] | A/R [definir] | R [definir] | R [definir] |
+| E6 | A [definir] | R [definir] | R [definir] | R [definir] | R [definir] | R [definir] |
+| E7 | A [definir] | R [definir] | C [definir] | R [definir] | R [definir] | R [definir] |
+| E8 | A [definir] | C [definir] | C [definir] | R [definir] | C [definir] | R [definir] |
+
+---
+
+## Arquivo: 04-PLANO-DE-TESTES.md
+
+# RPGzin | Plano de testes
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Estratégia [PROPOSTA]
+
+Pirâmide: base com testes unitários rápidos do núcleo; meio com simulação headless, persistência e integração/rede; topo com execução manual e playtest. A aprovação de um nível não substitui o seguinte. **Simulação não comprova diversão.** Ferramentas e provedores de CI são [A DEFINIR]. Ninguém é nomeado sem confirmação; os papéis abaixo recebem nomes no tracker.
+
+| Nível | O que verificar | Quem executa | Quando | Evidência |
+| --- | --- | --- | --- | --- |
+| Unitário do núcleo | Compatibilidade, turno, recurso, efeitos, ameaça, controle, percepção e redução de eventos | Autor da mudança + CI; revisor técnico | A cada commit/PR | Relatório de testes, código/conteúdo e IDs cobertos |
+| Simulação headless | Cenários, comportamento adverso, replay, terminação e benchmark | Regras/IA + CI | Suíte curta a cada commit/PR; matriz ampliada noturna e por marco | Semente, configuração, hashes, métricas, logs e relatório |
+| Persistência/integração | Configurações, arquivos corrompidos, journal de recompensa e migrações | Rede/persistência + CI | A cada commit/PR da área e por marco | Fixtures, fault points, resultado de recuperação |
+| Rede/integração | Permissões, capacidade, snapshots, entrada, reconexão e transporte real | Rede/persistência + CI quando disponível | Adaptadores em cada commit/PR; serviços reais conforme credenciais/custo aprovados e por marco | IDs de sessão, mensagens filtradas, RTT e resultado |
+| Manual multiplataforma | UI, foco, fonte, sinais, instalação e jornada | Interface/arte + playtest | VS e E2/E3/E5/E6; regressões após mudanças relevantes | Roteiro e versão executados em Mac/Windows |
+| Playtest humano | Leitura de função/chefe, justiça, diversão e composição | Playtest + idealizador | VS inicial; E5 no conteúdo real; E6 com ao menos duas rodadas; por pacote | Formulário estruturado, incidentes e ações |
+
+## Mapa de cobertura por nível [PROPOSTA]
+
+| Nível | IDs de critério |
+| --- | --- |
+| Núcleo/unitário | REG-01 a REG-05; IA-02/04/05/06; ARQ-03/05/06/07/08 |
+| Simulação/benchmark | REG-04; IA-01 a IA-09 e IA-11; CON-03; REQ-NF-01 |
+| Persistência/entrada | PER-01; ARQ-09/10/11/12; IA-07; MVP-02 |
+| Integração/rede | SES-01 a SES-06; ARQ-01/02/10/13; OBS-02; VS-01/02; MVP-01/03; REQ-NF-02 |
+| Manual/UI/plataformas | PER-02/03/04; ARQ-04; LOC-01/02; ACC-01/02; CON-01/02; REQ-NF-03/04/05 |
+| Playtest | IA-10; OBS-03; VS-03; MVP-01/04; CON-04/05; BASE-01 |
+| Revisão documental/infra | E0-01/02/03; ARQ-14/15; CI-01; OBS-01; RACI/DoR/DoD |
+
+## Laboratório e conteúdo real [PROPOSTA]
+
+E1 usa encontro sintético para oráculos de regras; VS compõe UI/rede/perfil com IA simples. E4 usa mapas controlados e cenários de corpo a corpo, distância, conjurador, parede/corredor, ausência de caminho/alvo, provocação, controle, chefe e derrota. N sementes e limites seguem PARAM-01/02/03. Não completar um cenário dentro do watchdog é falha, não vitória/derrota normal.
+
+E5 repete contratos na masmorra real por CON-03 e executa IA-09 com matriz suportada; não herda automaticamente números de laboratório. E6 usa IA-10 para leitura e diversão, incluindo jogadores menos familiarizados e funções diferentes conforme PARAM-05. Amostra limitada é registrada, não generalizada.
+
+## Fixtures mínimas [PROPOSTA]
+
+- Configuração válida/inválida de guerreiro DPS/tanque, classe incompatível e requisitos de equipamento.
+- Dano, cura, recurso insuficiente, expiração, múltiplos efeitos e desempate de ameaça/ordem.
+- Provocação obrigatória versus exceção declarada de chefe; evento oculto com percepção inalterada.
+- Obstáculo fechado, canto, destino ocupado, corredor bloqueado, sem alvo e retorno à área.
+- Chefe com sinal e resposta legal na ordem de turnos; interrupção e transição de fase.
+- Ação inválida de IA com fallback e limite de tentativas; zero avanço de estado indevido.
+- Host-jogador tentando editar mapa/comandar monstro; cliente controlando ator alheio; snapshots sem dados ocultos.
+- Capacidade N/excedente, desconexão em cada fase e retorno indevido com apenas GUID copiado.
+- Arquivo truncado, checksum errado, versão futura, migrações e falha em cada ponto de gravação.
+- Recompensa repetida, reinício/fuga, interrupção entre intenção/inventário/commit e retomada.
+- Replay Mac/Windows com mesmos dados/algoritmo, ordenação e resultados resolvidos.
+- UI com fonte maior, teclado/foco, contraste medido, sem cor e expansão de texto.
+
+## Metas, execução e registro [PROPOSTA]
+
+O roadmap contém método/responsável/estágio de cada critério; PARAM-01 a PARAM-10 ficam [definir em E0]. Taxas de vitória, duração, FPS e percentis não são fixados por este plano. O executor registra condição, valor medido, limite aprovado, resultado e versão; falta de limite não permite marcar concluído.
+
+Template de execução: testRunId, criterionId, buildVersion/commit, contentVersion/hash, sistema/arquitetura, hardware, modo/papéis, parâmetros, semente quando aplicável, passos/comandos, resultado esperado/observado, anexos e responsável [definir]. Armazenar artefatos em destino de CI/controle de trabalho [A DEFINIR] ligado ao tracker. Tokens e dados pessoais não entram em anexos compartilhados.
+
+## CI e promoção [PROPOSTA; CI-01]
+
+Cada commit/PR proposto executa build/testes do núcleo e builds do projeto Mac/Windows com ferramentas [A DEFINIR]. Escolher runners, licença Unity, caches e credenciais em E0; se inviável, registrar bloqueio e nova decisão de estratégia antes de declarar integração autorizada. Suítes que requerem serviços reais têm custo/credenciais controlados e cobertura explícita por marco. Nenhuma falha é omitida por não caber no runner.
+
+Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilação cruzada não substitui execução real em Mac/Windows.
+
+---
+
+## Arquivo: 05-REGISTRO-DE-RISCOS.md
+
+# RPGzin | Registro de riscos
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Método [PROPOSTA]
+
+Probabilidade/impacto são avaliações pendentes, não medições estabelecidas. Em E0, equipe define escala e responsáveis e avalia cada linha com evidência; não inventar pontuações. Revisar quando o gatilho ocorrer e por marco. Riscos aceitos exigem decisão identificada do idealizador.
+
+| ID | Risco | Probabilidade | Impacto | Mitigação proposta | Responsável | Gatilho |
+| --- | --- | --- | --- | --- | --- | --- |
+| RISCO-01 | Propriedade intelectual: distribuição de nomes, arte, narrativa ou mapas adaptados de Warcraft | [A AVALIAR em E0] | [A AVALIAR; potencial impeditivo] | ARQ-15 desde E1; inventário/licenças, pacote original candidato e análise especializada antes de qualquer distribuição. | Idealizador [definir] | Preparar compartilhamento de build ou conteúdo; decisão sobre pacote literal/original. |
+| RISCO-02 | Cinco personagens com um por pessoa e sem aliados automáticos dificulta reunir o grupo | [A AVALIAR em E0] | [A AVALIAR em E0] | Comparar múltiplos personagens por pessoa, escala para três a cinco e IA aliada; ADR-0017, sem opção escolhida. | Idealizador [definir] | Falta de participantes no VS ou agenda recorrente impede sessões. |
+| RISCO-03 | Host único encerra a sessão ao cair e pode inspecionar memória | [A AVALIAR em E0] | [A AVALIAR em E0] | Checkpoint/journal, identidade autenticada e encerramento claro; confiança no host explicitada; migração fora do recorte proposto. | Rede/persistência [definir] | Queda do host, retorno indevido ou expectativas de sigilo contra host. |
+| RISCO-04 | Custo, capacidade, quota ou disponibilidade Relay | [A AVALIAR em E0] | [A AVALIAR em E0] | Investigar termos/limites da conta e versões; testar capacidade, monitorar uso e definir orçamento antes de ampliar. | Rede/persistência [definir] | Aumento de participantes, quota/custo excedido ou falha de alocação. |
+| RISCO-05 | Dívida de IMGUI aumenta custo de UI, foco, acessibilidade e localização | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-04 antes de E2; spike comparativo e camadas MVP/MVVM preservando arte do grimório. | Interface/arte [definir] | UI de preparação cresce ou critérios LOC/ACC não são atendidos. |
+| RISCO-06 | Catálogo Classic amplo impede terminar MVP | [A AVALIAR em E0] | [A AVALIAR em E0] | Recorte MoSCoW, VS e pacotes E7; não confundir horizonte com promessa do MVP. | Idealizador/conteúdo [definir] | Nova classe/mecânica entra sem retirar ou estimar trabalho. |
+| RISCO-07 | Equilíbrio sem dados e dificuldade sem critério | [A AVALIAR em E0] | [A AVALIAR em E0] | PARAM-04, IA-09/10, métricas de recursos/derrota e política sem ajuste oculto. | Regras/IA [definir] | Vitórias triviais, derrotas sem resposta ou uma função irrelevante. |
+| RISCO-08 | Viés de playtest com amigos experientes e poucos testadores | [A AVALIAR em E0] | [A AVALIAR em E0] | PARAM-05; variar perfis, funções e familiaridade; registrar amostra e separar relato de evidência geral. | Playtest [definir] | Resultados positivos contradizem compreensão de participantes novos. |
+| RISCO-09 | Falha de salvamento duplica ou perde itens/progresso | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-09/11; transação/journal, backup, falhas injetadas e migrações. | Rede/persistência [definir] | Fechamento abrupto, escrita parcial, eventos repetidos ou versão incompatível. |
+| RISCO-10 | Integração tardia entre núcleo, UI, rede e IA | [A AVALIAR em E0] | [A AVALIAR em E0] | VS antes de aprofundar E4; contratos independentes, integração frequente e critérios separados. | Engenharia [definir] | Módulos isolados passam, mas encontro não progride em rede. |
+| RISCO-11 | GUID tratado como autenticação permite tomar outro personagem | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-13: investigar SDK, prova de propriedade e testes adversariais; não confiar em ID declarado. | Rede/persistência [definir] | Outro cliente envia mesmo profileId/characterId em retorno. |
+| RISCO-12 | CI multiplataforma depende de licença, runners e credenciais ainda não definidos | [A AVALIAR em E0] | [A AVALIAR em E0] | CI-01: prova de execução e custo, bloqueio explícito se indisponível, não presumir testes operacionais. | Engenharia [definir] | PR não consegue produzir/testar artefatos previstos. |
+
+## Propriedade intelectual e distribuição [PROPOSTA; RISCO-01, ARQ-15]
+
+Gratuidade e grupo privado não são autorização de uso/distribuição de propriedade intelectual. Compartilhar builds com conteúdo de terceiros pode expor o projeto a questões de obra derivada e direitos; classificação e permissões concretas precisam de análise especializada. Este documento não emite parecer jurídico nem declara licenciamento da Blizzard.
+
+ARQ-15 propõe desacoplar conteúdo desde E1, rastrear proveniência e permitir substituição por universo/nomes/arte/mapas originais. Separação de motor não elimina risco do conteúdo distribuído. Uma opção é usar conteúdo original já no MVP e Classic somente como referência de design. Essa opção depende do idealizador e não substitui DEC-02 sem decisão explícita. Qualquer distribuição, inclusive entre amigos, precisa de avaliação do conteúdo/direitos por pessoa habilitada; nenhuma autorização é presumida aqui.
+
+Se houver comercialização, reavaliar licenças, identidade visual, narrativa e mapas, a autoridade da progressão e a confiança em perfis locais. Preservar atribuições SRD e demais licenças do material efetivamente mantido, com verificação em ARQ-14. Licença de uma fonte/pacote não cobre marcas ou arte de Warcraft.
+
+## Opções de grupo incompleto [PROPOSTA; RISCO-02]
+
+Comparação canônica no GDD e ADR-0017. Escolha muda custo de UX, propriedade de atores, escala de dificuldade ou IA aliada; não resolver o risco significa aceitar explicitamente a necessidade de reunir o número de pessoas definido. Dispensar mestre continua sendo válido, mas não garante flexibilidade de tamanho do grupo.
+
+---
+
+## Arquivo: 06-GUIA-DE-CONTRIBUICAO.md
+
+# RPGzin | Guia de contribuição
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Decisões e responsabilidades [PROPOSTA]
+
+Preservar DEC-01 a DEC-08; mudança de pilar pede decisão explícita do idealizador. Recomendações e ADRs Proposto não autorizam implementação como escolha aprovada. RACI e tamanho relativo estão no roadmap; nomes e estimativas refinadas são preenchidos no tracker antes de iniciar.
+
+## Estados oficiais do trabalho
+
+| Estado | Definição |
+| --- | --- |
+| proposto | Registrado para avaliação, sem aprovação para iniciar nem evidência de aceite |
+| pronto para iniciar | Escopo priorizado e DoR satisfeito |
+| em desenvolvimento | Implementação iniciada pelo responsável |
+| em validação | Implementação apresentada para critérios, testes e revisão |
+| concluído | Critério aceito e DoD satisfeito com evidências |
+| bloqueado | Impedimento registrado impede avançar; causa e condição de desbloqueio identificadas |
+
+**[PROPOSTA]** Usar apenas esses estados para tarefas. ADR tem ciclo próprio Proposto/Aceito/Substituído; rótulo DECIDIDO/PROPOSTA é autoridade de produto, não status de tarefa. Pendência, fase do jogo e estado transacional não são estados do tracker. Status vivo fica no tracker/ferramenta escolhida, não no roadmap.
+
+## Definition of Ready — DoR [PROPOSTA]
+
+Uma subentrega entra em pronto para iniciar somente com ID, critério verificável, método/limite de aceite definido quando necessário, dependências resolvidas, responsável nomeado e estimativa. ADR que afeta a implementação precisa de decisão ou escopo explícito de investigação, com saída verificável. Para GG, decompor antes de executar.
+
+## Definition of Done — DoD [PROPOSTA]
+
+Uma subentrega entra em concluído somente com critério aceito, versão de código/conteúdo registrada, evidência anexada, testes automatizados pertinentes, revisão por pares, documentação atualizada e ausência de impedimento de aceite. Registrar exceção quando teste não é aplicável; sem testes/evidência não usar linguagem de conclusão. Documento existente não comprova implementação.
+
+Um componente aceito e uma integração posterior são entregas distintas somente quando têm critérios diferentes. Não repetir contagem do mesmo trabalho em E1/E2/VS/E6. Métricas de avanço usam itens mutuamente exclusivos e pesos acordados após decomposição; alterações de escopo alteram o denominador de forma registrada. Nenhuma porcentagem global é calculada antes disso.
+
+## Formulário de sugestão
+
+- **ID / autor / data:** [definir]
+- **Problema ou oportunidade:** [definir]
+- **Comportamento proposto e exemplo de uso:** [definir]
+- **Etiqueta:** [DECIDIDO] existente por referência ou [PROPOSTA] nova.
+- **Estágio afetado / requisitos relacionados:** [definir]
+- **Entra no MVP ou depois? Por quê? MoSCoW:** [definir]
+- **Dependências e impacto em regras, IA, rede, dados ou arte:** [definir]
+- **Critério verificável, método, limite e fonte de evidência:** [definir]
+- **Riscos e alternativa mais simples:** [definir]
+- **ADR novo/alterado:** [definir]
+- **Decisão da equipe/idealizador, responsável e estimativa:** [definir]
+
+## Revisão e integração [PROPOSTA; ARQ-14, CI-01]
+
+Preferir branches curtas com revisão por pares e integração frequente. CI de núcleo e builds Mac/Windows a cada commit/PR, ferramentas [A DEFINIR], deve fornecer relatórios e bloquear integração quando checagens pertinentes falharem. Execução em sistema-alvo é evidência diferente de compilação. Não presumir CI existente.
+
+[PROPOSTA; ARQ-14] Preservar mudanças em andamento; inspecionar e preservar conteúdo útil de Assets/_Recovery antes de qualquer proposta de remoção.
+
+## Primeira revisão em grupo
+
+1. Confirmar turnos ou investigar tempo real antes de ampliar habilidades (ADR-0001).
+2. Confirmar tamanho do grupo, classes/raças/árvores e alternativa para grupo incompleto (ADR-0017).
+3. Escolher primeira masmorra, duração desejada, dificuldade e requisitos de composição.
+4. Definir mestre narrador, adversário com orçamento ou modos distintos.
+5. Confirmar configuração livre na preparação, itens básicos, facções mistas, temporizador e trocas internas.
+6. Definir derrota, recursos, checkpoints, progressão, política de saque e eventual normalização.
+7. Distribuir responsáveis, revisar RACI e refinar P/M/G/GG sem converter em datas.
+8. Referenciar DEC-08/BASE-01 para avaliação da base explorável.
+9. Decidir tecnologia UI e política de migração antes de E2.
+10. Fixar PARAM-01 a PARAM-10, investigar SDK/CI/licenças e decidir conteúdo literal/original e revisão jurídica.
+
+## Fontes dos indicadores [PROPOSTA]
+
+| Indicador | Fonte de dados | Critérios |
+| --- | --- | --- |
+| Entrega por estágio | Itens aceitos/evidência no tracker; sem duplicar pesos de requisitos e componentes | DoD, E0-01 |
+| Bloqueios | Campo impedimento com responsável e condição de saída | DoR/DoD |
+| IA | Logs de decisão/rejeição, watchdog, simulador, benchmark e replay | OBS-01, IA-01 a IA-11 |
+| Sessão | Eventos de início/fim/desconexão/retorno e medições de transporte | OBS-02, SES-04/05, REQ-NF-02 |
+| Progressão | Journal de recompensa, validação/checksum e fixtures de salvamento | ARQ-09/11, MVP-02 |
+| Experiência humana | Formulários por sessão/função e incidentes correlacionados | IA-10, OBS-03 |
+
+Dados privados e informação oculta de combate não são publicados na interface nem em evidência compartilhada sem filtragem. Fonte ausente significa indicador indisponível, não valor zero.
+
+---
+
+## Arquivo: 07-GLOSSARIO.md
+
+# RPGzin | Glossário e nomenclatura
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Convenção [PROPOSTA]
+
+Português do Brasil no design e na interface; tipos/enumerações em PascalCase, membros em camelCase e IDs de conteúdo estáveis em convenção [definir em E0]. Identificadores abaixo são propostas e não afirmações sobre classes existentes. Exemplos de enumeração qualificados não são membros camelCase; o nome da propriedade permanece camelCase.
+
+| Termo de design (português) | Identificador no código (inglês) | Texto da interface (português) |
+| --- | --- | --- |
+| Perfil | PlayerProfile / profileId | Perfil |
+| Personagem | CharacterProfile / characterId | Personagem |
+| Raça | RaceDefinition / raceId | Raça |
+| Classe | ClassDefinition / classId | Classe |
+| Especialização/árvore | SpecializationDefinition / specializationId | Especialização; árvores com rótulo inglês provisório |
+| Função | CombatRole / combatRole | Função |
+| Tanque | CombatRole.Tank | Tanque |
+| Curador | CombatRole.Healer | Curador |
+| Causador de dano | CombatRole.Damage | DPS (dano) |
+| Configuração | LoadoutDefinition / loadoutId | Configuração |
+| Habilidade | AbilityDefinition / abilityId | Habilidade |
+| Efeito | EffectDefinition / effectId | Efeito |
+| Modificador de atributo | StatModifier / statModifiers | Modificador de atributo |
+| Item | ItemDefinition / itemId | Item |
+| Ameaça | ThreatTable / threat | Ameaça |
+| Provocação | TauntEffect / tauntTargetId | Provocação |
+| Recarga | CooldownState / remainingRounds | Recarga |
+| Pontos de vida | ActorState / health | PV |
+| Masmorra | DungeonDefinition / dungeonId | Masmorra |
+| Encontro | EncounterDefinition / encounterInstanceId | Encontro |
+| Chefe | BossDefinition / bossId | Chefe |
+| Diretor de masmorra | DungeonDirector / directorState | Condução automática |
+| Autoridade | SimulationAuthority / authorityId | Hospedagem (quando pertinente) |
+| Papel de sessão | Role / role | Mestre, Jogador, Espectador |
+| Controlador | IController / controller | Controle |
+| Hospedeiro | SessionHost / hostId | Quem hospeda |
+| Prontidão | ReadyState / isReady | Pronto |
+| Recompensa | RewardGrant / rewardId | Recompensa |
+| Checkpoint | CheckpointState / checkpointSequence | Ponto de retomada |
+| Replay | ReplayRecord / replayId | Reprodução da partida |
+| Semente | IRandom / seed | Semente (diagnóstico) |
+| Raide | RaidDefinition / raidId | Raide |
+| Fatia vertical | VerticalSliceScenario / scenarioId | Cenário de teste |
+| Registro estruturado | LogEntry / correlationId | Diagnóstico (filtrado) |
+
+## Árvores de talento e traduções
+
+**[PROPOSTA]** Tradução PT-BR das árvores é pendência de produto. Até definição, usar consistentemente os nomes ingleses da tabela canônica no GDD, inclusive Arms, Protection, Holy e Frost do recorte. Não alternar com traduções não aprovadas. Interface localizada definitiva depende de LOC-01/02; exceção provisória de nomenclatura deve ser removida quando o glossário for aprovado.
+
+**[PROPOSTA]** Em prosa, usar tanque, curador, DPS, masmorra, chefe e raide; tank/healer/boss ficam somente em identificadores ou citação técnica. Host é abreviação técnica de quem hospeda, não sinônimo de mestre. Função de combate e papel de sessão são conceitos diferentes.
+
+## Estados e etiquetas
+
+Estados de tarefas: proposto, pronto para iniciar, em desenvolvimento, em validação, concluído, bloqueado. Definições canônicas no guia de contribuição. Status de ADR: Proposto, Aceito, Substituído. Etiquetas [DECIDIDO] e [PROPOSTA] indicam autoridade de produto; não são estados de implementação. Marcadores [A VERIFICAR], [A DEFINIR] e [definir] indicam informação pendente, nunca evidência aceita.
+
+---
+
+## Arquivo: CHANGELOG-DO-DOCUMENTO.md
+
+# RPGzin | Changelog da documentação
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Versão 2.0 — data da revisão: 30/11/2026
+
+Reorganização da blueprint 1.0 em documentos de função única; decisões do idealizador preservadas literalmente; recorte e arquitetura continuam propostas. Adicionados rastreabilidade, métodos/parametrização, ADRs, fatia vertical, testes, riscos, RACI, CI/DoR/DoD, observabilidade, localização e acessibilidade. Resumo item a item em 00-RESUMO-DAS-MUDANCAS.md.
+
+A reescrita usa como base o documento RPGzin-Blueprint-WoW-Revisao.md e o pedido PROMPT-GPT-RPGzin-Blueprint-v2.md. Não houve nova auditoria técnica do jogo. Fatos do repositório não foram ampliados além da fonte original. Arquitetura/SDK/licenças sem informação ficam [A VERIFICAR]; metas e pessoas ficam [definir].
+
+Referência histórica da v1: checkout local Jota0404/RPGzin-Prototipo, feature/grimoire-menu-lobby, commit 90186ba, com alterações locais em GrimoireMenu.cs, SessionMenu.cs, fontes Bitter e Assets/_Recovery. A origem registrou leitura de código/documentação sem execução de jogo/testes/builds e sem verificar coincidência com remoto. Números históricos de testes referem-se às versões antigas, não à nova proposta.
+
+A fonte consolidava README, docs/SITUACAO.md, docs/RETOMADA.md, docs/GRIMORIO-AUDITORIA.md e regras do protótipo; a situação histórica citada era anterior à revisão. Não havia blueprint independente localizado. Esses relatos de autoria foram retirados do corpo dos documentos.
+
+As propostas v2 foram produzidas em diretório de planejamento separado. Nenhuma alteração do código do jogo, commit, push, tag, branch, PR, .gitignore, licença ou CI foi executada para este pacote. Alterações locais anteriores permanecem trabalho preexistente. Isso não equivale a garantir que outros processos não modifiquem o checkout.
+
+### Mapa de fontes herdadas
+
+- README.md, docs/SITUACAO.md e docs/RETOMADA.md: visão, restrições e resultados históricos.
+- docs/GRIMORIO-AUDITORIA.md, GrimoireMenu.cs e SessionMenu.cs: interface/menu; GrimoireMotion.cs foi apenas identificado no inventário original, sem auditoria detalhada.
+- DungeonGame.cs e MonsterPlanning.cs: estado, comandos, regras e planejamento corpo a corpo descritos na origem.
+- TableSession.cs: associação host/mestre, protocolo, Relay e identidade transitória.
+- DungeonView.cs: identificadores e apresentação de classe/raça.
+- REGRAS-MARCO2.md, Packages/manifest.json e ProjectSettings/ProjectVersion.txt: regras anteriores, dependências e motor.
+
+### Referências externas presentes na origem
+
+- [Taking Your First Steps in World of Warcraft Classic](https://news.blizzard.com/en-us/article/23317716/taking-your-first-steps-in-world-of-warcraft-classic).
+- [WoW Classic Primer for New Players](https://news.blizzard.com/en-gb/article/23090134/wow-classic-primer-for-new-players).
+- [Blizzard End User License Agreement](https://www.blizzard.com/en-us/legal/2c72a35c-bf1b-4ae6-99ec-80624e1b429c/blizzard-end-user-license-agreement).
+
+São referências herdadas, não parecer jurídico nem nova verificação de documentação de SDK. Reconexão, UI, licenças e garantias de filesystem exigem investigação específica nas versões usadas. Nenhuma alegação de implementação, desempenho, correção ou segurança da nova direção é feita.
+
+## Versão 1.0 — data da revisão: 30/11/2026
+
+Proposta inicial de mudança do RPGzin para masmorras cooperativas inspiradas em Classic, com nove estágios, personagens persistentes e IA central. Sem implementação ou aceite de funcionalidades novas; referência conceitual preservada pela versão 2.0.
+
+---
+
+## Arquivo: TRACKER-MODELO.md
+
+# RPGzin | Modelo de acompanhamento
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Modelo de uso [PROPOSTA]
+
+Copiar para GitHub Projects ou ferramenta equivalente [A DEFINIR]. Esta é a única fonte de estado vivo sugerida; manter links de evidência e versão junto do item. Estado inicial proposto significa que ainda não há aceite de implementação, mesmo para um pilar [DECIDIDO]. Campos de nomes e estimativas não são preenchidos por inferência.
+
+Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTRIBUICAO.md). Dependências específicas são refinadas da tabela do roadmap antes de passar por DoR. Não somar peso do critério arquitetural e funcional que usam a mesma implementação sem decompor trabalho exclusivo.
+
+| ID | Responsável | Dependência | Tamanho estimado | Critério | Estado | Referência da implementação | Evidência | Impedimento |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E0-01 | [definir] | [definir conforme roadmap] | [definir] | Registrar recorte de conteúdo, tamanho do grupo, modo de combate, facções e papel do mestre, distinguindo decisões de propostas. | proposto |  |  |  |
+| E0-02 | [definir] | [definir conforme roadmap] | [definir] | Identificar uma referência limpa, uma tag e roteiro reproduzível da base, preservando trabalho existente. | proposto |  |  |  |
+| E0-03 | [definir] | [definir conforme roadmap] | [definir] | Registrar parâmetros de aceite e equipamento de referência antes de medir resultados. | proposto |  |  |  |
+| REG-01 | [definir] | [definir conforme roadmap] | [definir] | Aceitar configurações compatíveis e rejeitar incompatíveis de raça, classe, função, habilidades e equipamentos no núcleo. | proposto |  |  |  |
+| REG-02 | [definir] | [definir conforme roadmap] | [definir] | Resolver ação, recurso, recarga, efeito periódico, distância e visão conforme convenção documentada. | proposto |  |  |  |
+| REG-03 | [definir] | [definir conforme roadmap] | [definir] | Resolver ameaça de dano/cura, provocação, expiração, interrupções, controle e imunidades por regras explícitas. | proposto |  |  |  |
+| REG-04 | [definir] | [definir conforme roadmap] | [definir] | Demonstrar efeitos distintos de proteção, cura e dano no encontro de laboratório. | proposto |  |  |  |
+| REG-05 | [definir] | [definir conforme roadmap] | [definir] | Impedir mudança de ficha ativa por alteração do arquivo local após início da aventura. | proposto |  |  |  |
+| PER-01 | [definir] | [definir conforme roadmap] | [definir] | Salvar e recarregar identidade, aparência, evolução, inventário e configurações do personagem. | proposto |  |  |  |
+| PER-02 | [definir] | [definir conforme roadmap] | [definir] | Trocar DPS/tanque pela interface de preparação, carregar configuração salva e reorganizar a barra. | proposto |  |  |  |
+| PER-03 | [definir] | [definir conforme roadmap] | [definir] | Cancelar prontidão ao mudar configuração e impedir início com ficha inválida. | proposto |  |  |  |
+| PER-04 | [definir] | [definir conforme roadmap] | [definir] | Informar itens/habilidades ausentes e apresentar o conjunto básico proposto somente se autorizado no escopo. | proposto |  |  |  |
+| SES-01 | [definir] | [definir conforme roadmap] | [definir] | Hospedar como jogador sem acesso aos comandos de mestre; impedir controle do personagem de outro cliente. | proposto |  |  |  |
+| SES-02 | [definir] | [definir conforme roadmap] | [definir] | Propagar a capacidade configurada ao núcleo, lobby, entradas, aprovação de conexões e Relay. | proposto |  |  |  |
+| SES-03 | [definir] | [definir conforme roadmap] | [definir] | Publicar somente visão e informações permitidas por papel, inclusive para a interface do host-jogador. | proposto |  |  |  |
+| SES-04 | [definir] | [definir conforme roadmap] | [definir] | Concluir investigação de reconexão da versão usada e validar recuperação do mesmo personagem sem apropriação por outro cliente. | proposto |  |  |  |
+| SES-05 | [definir] | [definir conforme roadmap] | [definir] | Tratar perda de cliente/host com mensagem clara, pausa/retorno conforme política e abertura do checkpoint quando disponível. | proposto |  |  |  |
+| VS-01 | [definir] | [definir conforme roadmap] | [definir] | Executar um encontro pequeno em rede com três personagens, UI mínima e ambos os modos de condução. | proposto |  |  |  |
+| VS-02 | [definir] | [definir conforme roadmap] | [definir] | Persistir pelo menos um personagem e reutilizá-lo na sessão em rede da fatia vertical. | proposto |  |  |  |
+| VS-03 | [definir] | [definir conforme roadmap] | [definir] | Registrar problemas de integração e revisar a decisão de aprofundar a IA. | proposto |  |  |  |
+| IA-01 | [definir] | [definir conforme roadmap] | [definir] | Conduzir a masmorra sintética de teste do início ao fim sem mestre, incluindo iniciativa, objetivos e encerramento. | proposto |  |  |  |
+| IA-02 | [definir] | [definir conforme roadmap] | [definir] | Selecionar alvos conforme ameaça/provocação, expiração e exceções declaradas. | proposto |  |  |  |
+| IA-03 | [definir] | [definir conforme roadmap] | [definir] | Evitar travessia de obstáculos, loops e paralisação por falta de alvo/caminho. | proposto |  |  |  |
+| IA-04 | [definir] | [definir conforme roadmap] | [definir] | Submeter ações da IA ao executor comum e aplicar alternativa segura quando rejeitadas. | proposto |  |  |  |
+| IA-05 | [definir] | [definir conforme roadmap] | [definir] | Restringir decisão à percepção/memória autorizada, sem ler intenção não confirmada ou informação oculta indevida. | proposto |  |  |  |
+| IA-06 | [definir] | [definir conforme roadmap] | [definir] | Executar fases de chefe, interrupções e sinais com oportunidade legal de reação. | proposto |  |  |  |
+| IA-07 | [definir] | [definir conforme roadmap] | [definir] | Resolver fuga, derrota e reinício sem duplicar atores, objetivos, recompensas ou progresso. | proposto |  |  |  |
+| IA-08 | [definir] | [definir conforme roadmap] | [definir] | Reproduzir eventos com versão, configuração, conteúdo, semente e comandos idênticos. | proposto |  |  |  |
+| IA-09 | [definir] | [definir conforme roadmap] | [definir] | Avaliar equilíbrio da masmorra real em composições suportadas e situações adversas. | proposto |  |  |  |
+| IA-10 | [definir] | [definir conforme roadmap] | [definir] | Avaliar clareza, justiça e diversão em playtest humano e revisar problemas encontrados. | proposto |  |  |  |
+| IA-11 | [definir] | [definir conforme roadmap] | [definir] | Medir orçamento de tempo de decisão no equipamento de referência. | proposto |  |  |  |
+| CON-01 | [definir] | [definir conforme roadmap] | [definir] | Carregar masmorra versionada por dados com entradas, caminhos, encontros, objetivos e recompensas válidos. | proposto |  |  |  |
+| CON-02 | [definir] | [definir conforme roadmap] | [definir] | Concluir a masmorra real nos dois modos com objetivos e chefes aprovados no recorte. | proposto |  |  |  |
+| CON-03 | [definir] | [definir conforme roadmap] | [definir] | Revalidar na masmorra real os contratos aceitos em IA-01 a IA-08 e IA-11. | proposto |  |  |  |
+| CON-04 | [definir] | [definir conforme roadmap] | [definir] | Aceitar cada pacote Classic com regras, salvamentos e suporte nos dois modos. | proposto |  |  |  |
+| CON-05 | [definir] | [definir conforme roadmap] | [definir] | Avaliar cada expansão/opcional com compatibilidade e justificativa de produto. | proposto |  |  |  |
+| MVP-01 | [definir] | [definir conforme roadmap] | [definir] | Concluir sessão do grupo-alvo sem mestre e repetir roteiro no modo com mestre. | proposto |  |  |  |
+| MVP-02 | [definir] | [definir conforme roadmap] | [definir] | Receber recompensas, salvar e reutilizar personagens em uma nova sessão após encerrar o jogo. | proposto |  |  |  |
+| MVP-03 | [definir] | [definir conforme roadmap] | [definir] | Executar builds reais Mac e Windows em redes domésticas distintas. | proposto |  |  |  |
+| MVP-04 | [definir] | [definir conforme roadmap] | [definir] | Distribuir uma candidata de teste com documentação, instruções e limitações conhecidas. | proposto |  |  |  |
+| BASE-01 | [definir] | [definir conforme roadmap] | [definir] | Avaliar base explorável somente depois de testar o lobby funcional; manter fora do requisito confirmado. | proposto |  |  |  |
+| ARQ-01 | [definir] | [definir conforme roadmap] | [definir] | SES-01 e SES-03 passam na matriz de papéis e propriedade. Spectator é modelo de permissões; habilitá-lo no MVP é proposta opcional. | proposto |  |  |  |
+| ARQ-02 | [definir] | [definir conforme roadmap] | [definir] | Alterar N sem editar outros pontos de código; SES-02 passa. Um jogador com múltiplos personagens exige limites distintos de conexões e atores. | proposto |  |  |  |
+| ARQ-03 | [definir] | [definir conforme roadmap] | [definir] | Adicionar habilidade de teste composta por primitivas existentes somente por arquivo, sem recompilar o núcleo; habilidade com primitiva inédita pode exigir código e novo teste. | proposto |  |  |  |
+| ARQ-04 | [definir] | [definir conforme roadmap] | [definir] | Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2. | proposto |  |  |  |
+| ARQ-05 | [definir] | [definir conforme roadmap] | [definir] | IA-02/04/06 passam; pesos versionados; alvo por menor PV deixa de ser regra geral. Um único pipeline é provado antes de avaliar outro sistema concorrente. | proposto |  |  |  |
+| ARQ-06 | [definir] | [definir conforme roadmap] | [definir] | Fixture determinística produz eventos idênticos Mac/Windows em E1; IA-08 usa depois o mesmo contrato com a IA aprofundada. Testes de produção não presumem previsibilidade ou segurança adicionais. | proposto |  |  |  |
+| ARQ-07 | [definir] | [definir conforme roadmap] | [definir] | Compilar e executar testes sem abrir o editor, com bloqueio de dependência de UnityEngine/UnityEditor e resultado publicado no CI. Implementação atual de assemblies: [A VERIFICAR]. | proposto |  |  |  |
+| ARQ-08 | [definir] | [definir conforme roadmap] | [definir] | Reconstituir estado inicial + eventos e checkpoint + eventos posteriores com o mesmo hash. Entregue o contrato em E1; armazenamento resiliente é ARQ-11, orquestração de masmorra é E4. | proposto |  |  |  |
+| ARQ-09 | [definir] | [definir conforme roadmap] | [definir] | Desconectar, repetir evento e interromper entre cada gravação; recuperação entrega exatamente uma vez, sem duplicação e sem perda. Repetir derrota do mesmo encontro não cria nova instância premiável por acidente. | proposto |  |  |  |
+| ARQ-10 | [definir] | [definir conforme roadmap] | [definir] | Corpus de campos ausentes, inesperados, valores fora de faixa, excesso e IDs inválidos rejeitado sem mutação do estado; limites [definir em E0]. Validação não prova origem legítima do inventário. | proposto |  |  |  |
+| ARQ-11 | [definir] | [definir conforme roadmap] | [definir] | Arquivo truncado, versão futura e checksum inválido não sobrescrevem original; oferecer recuperação explícita. Falhas entre operações e restauração de .bak verificadas em Mac/Windows; primitivas de troca/durabilidade [A VERIFICAR]. | proposto |  |  |  |
+| ARQ-12 | [definir] | [definir conforme roadmap] | [definir] | Reinícios preservam GUID; personagens distintos não colidem na suíte; alterar connectionId não recria identidade. Restituição de controle exige ARQ-13. | proposto |  |  |  |
+| ARQ-13 | [definir] | [definir conforme roadmap] | [definir] | Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio. | proposto |  |  |  |
+| ARQ-14 | [definir] | [definir conforme roadmap] | [definir] | Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem. | proposto |  |  |  |
+| ARQ-15 | [definir] | [definir conforme roadmap] | [definir] | Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador. | proposto |  |  |  |
+| OBS-01 | [definir] | [definir conforme roadmap] | [definir] | Registrar logs estruturados com nível, versão, sequence, sessionId, encounterInstanceId, actorId e código de decisão/erro. | proposto |  |  |  |
+| OBS-02 | [definir] | [definir conforme roadmap] | [definir] | Restringir logs/snapshots da interface por papel e emitir métricas de sessão e reconexão. | proposto |  |  |  |
+| OBS-03 | [definir] | [definir conforme roadmap] | [definir] | Vincular playtest estruturado, incidentes e métricas às versões de código/conteúdo. | proposto |  |  |  |
+| LOC-01 | [definir] | [definir conforme roadmap] | [definir] | Externalizar todos os textos novos de UI em chaves de localização e separar IDs de conteúdo dos rótulos. | proposto |  |  |  |
+| LOC-02 | [definir] | [definir conforme roadmap] | [definir] | Disponibilizar textos PT-BR do recorte e avaliar EN como alvo opcional. | proposto |  |  |  |
+| ACC-01 | [definir] | [definir conforme roadmap] | [definir] | Permitir tamanho de fonte ajustável, foco perceptível e contraste legível. | proposto |  |  |  |
+| ACC-02 | [definir] | [definir conforme roadmap] | [definir] | Expressar sinais de combate por texto/forma/ícone além de cor. | proposto |  |  |  |
+| CI-01 | [definir] | [definir conforme roadmap] | [definir] | Definir pipeline de núcleo, testes e builds Mac/Windows por commit/PR, com revisão antes de integração. | proposto |  |  |  |
+| REQ-NF-01 | [definir] | [definir conforme roadmap] | [definir] | Tempo de decisão da IA | proposto |  |  |  |
+| REQ-NF-02 | [definir] | [definir conforme roadmap] | [definir] | Latência em rede doméstica | proposto |  |  |  |
+| REQ-NF-03 | [definir] | [definir conforme roadmap] | [definir] | Plataformas e versões mínimas | proposto |  |  |  |
+| REQ-NF-04 | [definir] | [definir conforme roadmap] | [definir] | Tamanho de build | proposto |  |  |  |
+| REQ-NF-05 | [definir] | [definir conforme roadmap] | [definir] | Taxa de quadros e estabilidade visual | proposto |  |  |  |
+| SES-06 | [definir] | [definir conforme roadmap] | [definir] | Integrar diretor e políticas de IA aprofundadas ao transporte real, mantendo papéis e projeções filtradas. | proposto |  |  |  |
+
+## Registro de parâmetros [PROPOSTA]
+
+| ID | Valor/limite | Responsável nominal | Método/ADR | Evidência da definição |
+| --- | --- | --- | --- | --- |
+| PARAM-01 | [definir em E0] | [definir] | Regras/IA propõe N sementes, composições, mapas e casos adversos; equipe aprova matriz antes de rodar. N não preenchido. |  |
+| PARAM-02 | [definir em E0] | [definir] | Regras/IA mede baseline no equipamento de referência; escolhe percentil, orçamento por decisão e limite de watchdog com idealizador. |  |
+| PARAM-03 | [definir em E0] | [definir] | Regras/IA define teto de operações, turnos sem progresso e tentativas; separa espera legítima de travamento, com fixture para cada caso. |  |
+| PARAM-04 | [definir em E0] | [definir] | Design e playtest definem dificuldade, composição, política de recursos e faixas de duração/resultado; rever apenas por decisão registrada, nunca para esconder falha. |  |
+| PARAM-05 | [definir em E0] | [definir] | Playtest e idealizador escolhem amostra, diversidade, questionário e escala antes da coleta; manter ao menos duas rodadas da v1. |  |
+| PARAM-06 | [definir em E0] | [definir] | Rede/persistência compara suporte SDK e UX de pausa; fixa janela e prova de propriedade, com aprovação do idealizador. |  |
+| PARAM-07 | [definir em E0] | [definir] | Rede define redes-alvo, RTT/jitter/perda, confirmação visível, tamanho e limites de envelopes/listas, faixa N e custos Relay. |  |
+| PARAM-08 | [definir em E0] | [definir] | Interface/engenharia mede builds e quadros; escolhe SO/arquiteturas/hardware, resolução, percentis, limites de tamanho e FPS com idealizador. |  |
+| PARAM-09 | [definir em E0] | [definir] | Interface/arte e playtest escolhem contraste, intervalo de fontes, escala e casos de foco com referência registrada; medir e testar sem cor. |  |
+| PARAM-10 | [definir em E0] | [definir] | Engenharia e idealizador definem schema, exportação local, retenção, nível padrão e tratamento de dados pessoais/ocultos. |  |
+
+## Modelo de subentrega
+
+ID com sufixo; ID pai; responsável; dependências; estimativa; critério; estado; implementação; evidência; impedimento. Escolhas de produto e aceite de ADR são registrados à parte, sem marcar tarefa concluída por decisão textual.
+
+---
+
+## Arquivo: LEIA-PRIMEIRO.md
+
+# RPGzin | Blueprint v2 — índice
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+**[DECIDIDO]** Pilares de produto no GDD. **[PROPOSTA]** Soluções, escopo detalhado e critérios aguardam decisões e implementação. Documentação não comprova funcionalidade nova.
+
+1. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
+2. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
+3. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
+4. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
+5. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
+6. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
+7. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
+8. [Glossário](07-GLOSSARIO.md): design, código e interface.
+9. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
+10. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
+11. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
+
+ADRs propostos:
+
+- [ADR-0001: Turnos ou tempo real](adr/ADR-0001-turnos-ou-tempo-real.md)
+- [ADR-0002: Autoridade, papel e controlador](adr/ADR-0002-autoridade-papel-e-controlador.md)
+- [ADR-0003: Capacidade centralizada](adr/ADR-0003-capacidade-centralizada.md)
+- [ADR-0004: Conteúdo orientado a dados](adr/ADR-0004-conteudo-orientado-a-dados.md)
+- [ADR-0005: Interface do produto](adr/ADR-0005-interface-do-produto.md)
+- [ADR-0006: Padrões de decisão da IA](adr/ADR-0006-padroes-de-decisao-da-ia.md)
+- [ADR-0007: Aleatoriedade injetável e determinismo](adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md)
+- [ADR-0008: Núcleo independente de Unity](adr/ADR-0008-nucleo-independente-de-unity.md)
+- [ADR-0009: Comandos, eventos e estado](adr/ADR-0009-comandos-eventos-e-estado.md)
+- [ADR-0010: Recompensas idempotentes](adr/ADR-0010-recompensas-idempotentes.md)
+- [ADR-0011: Validação de entradas](adr/ADR-0011-validacao-de-entradas.md)
+- [ADR-0012: Persistência versionada e recuperável](adr/ADR-0012-persistencia-versionada-e-recuperavel.md)
+- [ADR-0013: Identidade local persistente](adr/ADR-0013-identidade-local-persistente.md)
+- [ADR-0014: Reconexão e prova de propriedade](adr/ADR-0014-reconexao-e-prova-de-propriedade.md)
+- [ADR-0015: Linha de base e higiene do repositório](adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md)
+- [ADR-0016: Conteúdo desacoplado e substituível](adr/ADR-0016-conteudo-desacoplado-e-substituivel.md)
+- [ADR-0017: Tamanho de grupo e participantes ausentes](adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md)
+
+O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resumo, arquivos técnicos e ADRs, desacordos e pendências. Os arquivos separados são a fonte editável; não editar somente a cópia consolidada para evitar divergência.
+
+---
+
+# RPGzin | Desacordos e pendências
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Desacordos e ajustes técnicos
+
+1. **Item 2.4:** não tratar UI Toolkit como escolha automática ou como padrão obrigatório de Unity 6. IMGUI não é declarado incapaz de servir a um produto; comparar custos e necessidades via spike. ADR-0005 fica Proposto.
+2. **Item 2.9:** gravar apenas um marcador de recompensa entregue antes do inventário pode causar perda se houver falha. A intenção durável precede exposição, mas concessão e deduplicação precisam ser atômicas ou recuperáveis. ADR-0010 explicita transação/journal e testa falhas entre operações.
+3. **Itens 2.12/2.13:** GUID é identificador, não prova de propriedade. Reconexão exige autenticação/credencial de sessão e investigação do SDK; não criar promessa de segurança baseada só no GUID.
+4. **Itens 1.11/3.3:** desacoplar núcleo de rede e exigir fatia em rede antes de aprofundar IA gera uma dependência mínima inevitável. Fundação headless depende de contratos E1/E2; aprofundamento E4 sucede VS, que usa E3-A, sem aguardar E3 completo. Integração aprofundada SES-06 é aceita em E5.
+5. **Itens 1.3/1.10:** uma matriz com estado atual no roadmap contradiz a exigência de roadmap sem status vivo. A coluna estado aponta ao tracker; só o tracker contém estado real. Nenhum estado adicional foi inventado.
+6. **Item 1.7:** preservar literalmente o bloco de decisões impede inserir etiquetas dentro de cada frase original. Etiqueta [DECIDIDO] no cabeçalho governa todo o bloco; DEC-01 a DEC-08 fornecem referências por item. As frases não foram alteradas.
+7. **Item 2.3:** habilidade só por dados é verificável quando usa primitivas de efeitos já suportadas; uma mecânica inédita pode legitimamente exigir nova primitiva em código. Não prometer expressividade ilimitada sem mudanças no núcleo.
+8. **Item 3.6:** risco jurídico foi promovido a requisito arquitetural, mas não se declara conclusão jurídica sobre toda forma de compartilhamento. Conteúdo original no MVP é opção dependente do idealizador, pois não pode substituir DEC-02 silenciosamente.
+9. **Item 1.6:** grupo de cinco sem bots é risco de disponibilidade, não contradição lógica do modo sem mestre. As alternativas permanecem em aberto, inclusive aceitar grupo completo por escolha explícita.
+10. **Item 3.9:** P/M/G/GG são novas estimativas pedidas pelo prompt, identificadas como iniciais e sem compromisso. Não são valores medidos, prazos ou nomes inventados.
+11. **Item 2.14:** baseline limpa/tag, .gitignore e remoção de recuperação foram planejados sem execução. A autorização anterior proíbe atualizar o repositório; o plano não a revoga. Recovery precisa de inspeção/preservação antes de remoção.
+
+## Pendências de verificação — inventário completo
+
+| Assunto | Marcador | Local/ação |
+| --- | --- | --- |
+| Documentação real de reconexão/identidade no Multiplayer Services 2.4.1 e Netcode 2.14.0 | [A VERIFICAR na documentação da versão usada] | ARQ-13 / ADR-0014, investigação E0/E3 |
+| Capacidade/quota/custo Relay e limites da conta | [A VERIFICAR] | ARQ-02 e RISCO-04; verificar antes de definir N |
+| Assembly Definitions, No Engine References e CI atuais | [A VERIFICAR] | ARQ-07 / ADR-0008; não presumir existência |
+| UI Toolkit/uGUI runtime, entrada e necessidades do projeto | [A VERIFICAR] | ARQ-04 / ADR-0005; spike em E0 |
+| Troca atômica/durabilidade do arquivo em Mac/Windows e efeitos de falha | [A VERIFICAR] | ARQ-11 / ADR-0012; prova por plataforma |
+| Licença real Bitter, outras fontes/assets e termos dos pacotes Unity/SRD mantidos | [A VERIFICAR] | ARQ-14 / THIRD_PARTY_NOTICES futuro |
+| Plataforma mínima/arquiteturas e hardware | [definir em E0] | PARAM-08; não inferir do motor |
+| Metas e amostras de IA, equilíbrio, rede, build, FPS, fontes/contraste e logs | [definir em E0] | PARAM-01 a PARAM-10 no roadmap/tracker |
+| Ferramenta CI, runners, licenças Unity, credenciais e destino de artefatos | [A DEFINIR] | CI-01; avaliar custo/viabilidade e registrar bloqueio |
+| Formato final de conteúdo, efeitos e schema; IDs de conteúdo | [definir em E0] | ADR-0004 e glossário |
+| Nomes dos responsáveis/revisores e pesos/estimativas refinadas | [definir] | RACI e tracker, antes de DoR |
+| Nome/commit/tag da baseline e política de branches | [definir] | E0-02/ARQ-14, somente quando autorizado |
+| Ferramenta de acompanhamento, referência da implementação e evidência | [A DEFINIR] ou campos vazios | Tracker; não preencher com resultados inexistentes |
+| Tradução PT-BR das árvores e nomes finais de UI | [definir] | Glossário / LOC-02 |
+| Probabilidade/impacto e escala de riscos | [A AVALIAR em E0] | Registro de riscos; nenhuma pontuação simulada |
+
+## Perguntas para o idealizador
+
+1. Confirmar combate por turnos no MVP ou investigar tempo real?
+2. Confirmar grupo-alvo e escolher como lidar com participantes ausentes: múltiplos personagens por pessoa, escala de três a cinco, IA aliada ou grupo completo obrigatório?
+3. Aprovar ou ajustar guerreiro/sacerdote/mago, quatro árvores e três raças do recorte? Confirmar grupos mistos de facções e duplicação de classes?
+4. Escolher primeira masmorra e confirmar extensão, dois chefes sugeridos e duração desejada?
+5. Mestre será narrador, adversário com orçamento ou modos separados? Mestre remoto e espectador entram no MVP ou depois?
+6. Aprovar configurações salvas, itens básicos, tempo livre na preparação, temporizador opcional e regras de troca durante aventura?
+7. Definir nível/faixa, saque pessoal ou compartilhado, dificuldade, normalização, derrota, descanso/recursos e checkpoint?
+8. Escolher pacote literal de referência ou conteúdo original no MVP e responsável pela análise especializada antes de distribuir?
+9. Aceitar perfil local sem conta/nuvem e suas limitações de recuperação e confiança?
+10. Definir responsáveis, plataforma/hardware-alvo, metas PARAM-01 a PARAM-10 e viabilidade do CI antes de iniciar?
+
+DEC-08 permanece canônico; avaliação via BASE-01 depois do lobby funcional. A presença de um ADR Proposto ou prioridade Must não responde a nenhuma dessas perguntas por conta própria.

@@ -1,0 +1,61 @@
+# RPGzin | Plano de testes
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Estratégia [PROPOSTA]
+
+Pirâmide: base com testes unitários rápidos do núcleo; meio com simulação headless, persistência e integração/rede; topo com execução manual e playtest. A aprovação de um nível não substitui o seguinte. **Simulação não comprova diversão.** Ferramentas e provedores de CI são [A DEFINIR]. Ninguém é nomeado sem confirmação; os papéis abaixo recebem nomes no tracker.
+
+| Nível | O que verificar | Quem executa | Quando | Evidência |
+| --- | --- | --- | --- | --- |
+| Unitário do núcleo | Compatibilidade, turno, recurso, efeitos, ameaça, controle, percepção e redução de eventos | Autor da mudança + CI; revisor técnico | A cada commit/PR | Relatório de testes, código/conteúdo e IDs cobertos |
+| Simulação headless | Cenários, comportamento adverso, replay, terminação e benchmark | Regras/IA + CI | Suíte curta a cada commit/PR; matriz ampliada noturna e por marco | Semente, configuração, hashes, métricas, logs e relatório |
+| Persistência/integração | Configurações, arquivos corrompidos, journal de recompensa e migrações | Rede/persistência + CI | A cada commit/PR da área e por marco | Fixtures, fault points, resultado de recuperação |
+| Rede/integração | Permissões, capacidade, snapshots, entrada, reconexão e transporte real | Rede/persistência + CI quando disponível | Adaptadores em cada commit/PR; serviços reais conforme credenciais/custo aprovados e por marco | IDs de sessão, mensagens filtradas, RTT e resultado |
+| Manual multiplataforma | UI, foco, fonte, sinais, instalação e jornada | Interface/arte + playtest | VS e E2/E3/E5/E6; regressões após mudanças relevantes | Roteiro e versão executados em Mac/Windows |
+| Playtest humano | Leitura de função/chefe, justiça, diversão e composição | Playtest + idealizador | VS inicial; E5 no conteúdo real; E6 com ao menos duas rodadas; por pacote | Formulário estruturado, incidentes e ações |
+
+## Mapa de cobertura por nível [PROPOSTA]
+
+| Nível | IDs de critério |
+| --- | --- |
+| Núcleo/unitário | REG-01 a REG-05; IA-02/04/05/06; ARQ-03/05/06/07/08 |
+| Simulação/benchmark | REG-04; IA-01 a IA-09 e IA-11; CON-03; REQ-NF-01 |
+| Persistência/entrada | PER-01; ARQ-09/10/11/12; IA-07; MVP-02 |
+| Integração/rede | SES-01 a SES-06; ARQ-01/02/10/13; OBS-02; VS-01/02; MVP-01/03; REQ-NF-02 |
+| Manual/UI/plataformas | PER-02/03/04; ARQ-04; LOC-01/02; ACC-01/02; CON-01/02; REQ-NF-03/04/05 |
+| Playtest | IA-10; OBS-03; VS-03; MVP-01/04; CON-04/05; BASE-01 |
+| Revisão documental/infra | E0-01/02/03; ARQ-14/15; CI-01; OBS-01; RACI/DoR/DoD |
+
+## Laboratório e conteúdo real [PROPOSTA]
+
+E1 usa encontro sintético para oráculos de regras; VS compõe UI/rede/perfil com IA simples. E4 usa mapas controlados e cenários de corpo a corpo, distância, conjurador, parede/corredor, ausência de caminho/alvo, provocação, controle, chefe e derrota. N sementes e limites seguem PARAM-01/02/03. Não completar um cenário dentro do watchdog é falha, não vitória/derrota normal.
+
+E5 repete contratos na masmorra real por CON-03 e executa IA-09 com matriz suportada; não herda automaticamente números de laboratório. E6 usa IA-10 para leitura e diversão, incluindo jogadores menos familiarizados e funções diferentes conforme PARAM-05. Amostra limitada é registrada, não generalizada.
+
+## Fixtures mínimas [PROPOSTA]
+
+- Configuração válida/inválida de guerreiro DPS/tanque, classe incompatível e requisitos de equipamento.
+- Dano, cura, recurso insuficiente, expiração, múltiplos efeitos e desempate de ameaça/ordem.
+- Provocação obrigatória versus exceção declarada de chefe; evento oculto com percepção inalterada.
+- Obstáculo fechado, canto, destino ocupado, corredor bloqueado, sem alvo e retorno à área.
+- Chefe com sinal e resposta legal na ordem de turnos; interrupção e transição de fase.
+- Ação inválida de IA com fallback e limite de tentativas; zero avanço de estado indevido.
+- Host-jogador tentando editar mapa/comandar monstro; cliente controlando ator alheio; snapshots sem dados ocultos.
+- Capacidade N/excedente, desconexão em cada fase e retorno indevido com apenas GUID copiado.
+- Arquivo truncado, checksum errado, versão futura, migrações e falha em cada ponto de gravação.
+- Recompensa repetida, reinício/fuga, interrupção entre intenção/inventário/commit e retomada.
+- Replay Mac/Windows com mesmos dados/algoritmo, ordenação e resultados resolvidos.
+- UI com fonte maior, teclado/foco, contraste medido, sem cor e expansão de texto.
+
+## Metas, execução e registro [PROPOSTA]
+
+O roadmap contém método/responsável/estágio de cada critério; PARAM-01 a PARAM-10 ficam [definir em E0]. Taxas de vitória, duração, FPS e percentis não são fixados por este plano. O executor registra condição, valor medido, limite aprovado, resultado e versão; falta de limite não permite marcar concluído.
+
+Template de execução: testRunId, criterionId, buildVersion/commit, contentVersion/hash, sistema/arquitetura, hardware, modo/papéis, parâmetros, semente quando aplicável, passos/comandos, resultado esperado/observado, anexos e responsável [definir]. Armazenar artefatos em destino de CI/controle de trabalho [A DEFINIR] ligado ao tracker. Tokens e dados pessoais não entram em anexos compartilhados.
+
+## CI e promoção [PROPOSTA; CI-01]
+
+Cada commit/PR proposto executa build/testes do núcleo e builds do projeto Mac/Windows com ferramentas [A DEFINIR]. Escolher runners, licença Unity, caches e credenciais em E0; se inviável, registrar bloqueio e nova decisão de estratégia antes de declarar integração autorizada. Suítes que requerem serviços reais têm custo/credenciais controlados e cobertura explícita por marco. Nenhuma falha é omitida por não caber no runner.
+
+Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilação cruzada não substitui execução real em Mac/Windows.
