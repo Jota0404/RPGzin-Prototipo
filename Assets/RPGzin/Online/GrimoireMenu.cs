@@ -16,7 +16,7 @@ namespace RPGzin.Online
         readonly Texture2D[] seals = { Art("tutorial"), Art("regras"), Art("bestiario"), Art("info"), Art("notas") };
         static readonly string[] entries = { "Tutorial", "Guia de regras", "Bestiário", "Informações do jogo", "Notas de atualização" };
         static readonly Page[] destinations = { Page.Tutorial, Page.Rules, Page.Bestiary, Page.Information, Page.Notes };
-        GUIStyle ink, gold;
+        GUIStyle ink, gold, indexLabel;
 
         void HomeLink(Rect bounds, string label, Page next, Texture2D seal = null)
         {
@@ -30,11 +30,18 @@ namespace RPGzin.Online
             }
             else
             {
-                GUI.DrawTexture(new Rect(bounds.x+bounds.height*.48f,bounds.y+bounds.height*.12f,bounds.width-bounds.height*.48f,bounds.height*.76f), strip);
+                GUI.DrawTexture(new Rect(bounds.x+bounds.height*.48f,bounds.y-bounds.height*.03f,bounds.width-bounds.height*.48f,bounds.height*1.06f), strip);
                 GUI.DrawTexture(new Rect(bounds.x, bounds.y, bounds.height, bounds.height), seal, ScaleMode.ScaleToFit);
-                var caption = new Rect(bounds.x + bounds.height + 2, bounds.y, bounds.width - bounds.height - 12, bounds.height);
-                GUI.Label(caption, label, ink);
-                if (hover) GUI.DrawTexture(new Rect(caption.x, caption.yMax - 8, 120, 2), Texture2D.whiteTexture);
+                float left = bounds.x + bounds.height * 1.12f;
+                float right = bounds.xMax - bounds.height * .56f;
+                var caption = new Rect(left, bounds.y, right - left, bounds.height);
+                var content = new GUIContent(label);
+                indexLabel.fontSize = 34;
+                while (indexLabel.fontSize > 18 && indexLabel.CalcSize(content).x > caption.width)
+                    indexLabel.fontSize--;
+                indexLabel.normal.textColor = hover ? new Color32(101, 44, 8, 255) : new Color32(47, 20, 9, 255);
+                indexLabel.hover.textColor = indexLabel.normal.textColor;
+                GUI.Label(caption, content, indexLabel);
             }
             if (pressed) Go(next);
         }
@@ -56,6 +63,7 @@ namespace RPGzin.Online
                 ink = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 24, alignment = TextAnchor.MiddleLeft };
                 ink.normal.textColor = new Color32(65, 34, 20, 255);
                 ink.hover.textColor = ink.normal.textColor;
+                indexLabel = new GUIStyle(ink) { alignment = TextAnchor.MiddleCenter, wordWrap = false, padding = new RectOffset() };
                 gold = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 39, alignment = TextAnchor.MiddleCenter };
                 gold.normal.textColor = new Color32(255, 245, 211, 255);
             }
