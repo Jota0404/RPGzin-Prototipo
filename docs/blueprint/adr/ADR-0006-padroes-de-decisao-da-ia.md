@@ -1,6 +1,6 @@
 # ADR-0006 | Padrões de decisão da IA
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Status
 
@@ -8,7 +8,7 @@ Proposto
 
 ## Contexto
 
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-05. Não há evidência de implementação da solução nova.
+A hierarquia de responsabilidades está aceita em ADR-0019. Este ADR continua Proposto para a escolha detalhada de máquinas de estados, utility AI e critérios de arbitragem; aprovação da hierarquia não aprova automaticamente técnica ou pesos. Não há evidência de implementação.
 
 ## Opções consideradas
 
@@ -22,7 +22,7 @@ O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-05. Não h�
 
 [PROPOSTA] Propor máquina de estados hierárquica para diretor e fases de chefe; utility AI para pontuar ações comuns por ameaça, distância, risco e recursos. Provocação é restrição obrigatória quando aplicável, não um peso finito que outro termo possa vencer. Exceções de chefe constam de dados e sinais.
 
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+A direção hierárquica é DEC-12; a opção técnica completa deste ADR ainda não está aceita. O laboratório e os contratos de regras orientarão a decisão.
 
 ## Consequências
 

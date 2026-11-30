@@ -1,10 +1,10 @@
 # RPGzin | Guia de contribuição
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Decisões e responsabilidades [PROPOSTA]
 
-Preservar DEC-01 a DEC-08; mudança de pilar pede decisão explícita do idealizador. Recomendações e ADRs Proposto não autorizam implementação como escolha aprovada. RACI e tamanho relativo estão no roadmap; nomes e estimativas refinadas são preenchidos no tracker antes de iniciar.
+Preservar DEC-01 a DEC-12; mudança de pilar pede decisão explícita do idealizador. Recomendações e ADRs Proposto não autorizam implementação como escolha aprovada. RACI e tamanho relativo estão no roadmap; nomes e estimativas refinadas são preenchidos no tracker antes de iniciar.
 
 ## Estados oficiais do trabalho
 
@@ -51,9 +51,9 @@ Preferir branches curtas com revisão por pares e integração frequente. CI de 
 
 ## Primeira revisão em grupo
 
-1. Confirmar turnos ou investigar tempo real antes de ampliar habilidades (ADR-0001).
+1. [DECIDIDO; DEC-09] Turnos e isometria confirmados; fechar os contratos de ação, recarga e efeitos antes de ampliar habilidades (ADR-0001).
 2. Confirmar tamanho do grupo, classes/raças/árvores e alternativa para grupo incompleto (ADR-0017).
-3. Escolher primeira masmorra, duração desejada, dificuldade e requisitos de composição.
+3. Escolher masmorra e versão de referência (CON-06); estrutura, mobs e chefes completos já estão definidos por DEC-10. Fixar duração-alvo, dificuldade e composição sem reduzir o elenco por suposição.
 4. Definir mestre narrador, adversário com orçamento ou modos distintos.
 5. Confirmar configuração livre na preparação, itens básicos, facções mistas, temporizador e trocas internas.
 6. Definir derrota, recursos, checkpoints, progressão, política de saque e eventual normalização.

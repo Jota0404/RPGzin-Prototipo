@@ -1,6 +1,6 @@
 # RPGzin | Modelo de acompanhamento
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Modelo de uso [PROPOSTA]
 
@@ -42,7 +42,7 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 | IA-10 | [definir] | [definir conforme roadmap] | [definir] | Avaliar clareza, justiça e diversão em playtest humano e revisar problemas encontrados. | proposto |  |  |  |
 | IA-11 | [definir] | [definir conforme roadmap] | [definir] | Medir orçamento de tempo de decisão no equipamento de referência. | proposto |  |  |  |
 | CON-01 | [definir] | [definir conforme roadmap] | [definir] | Carregar masmorra versionada por dados com entradas, caminhos, encontros, objetivos e recompensas válidos. | proposto |  |  |  |
-| CON-02 | [definir] | [definir conforme roadmap] | [definir] | Concluir a masmorra real nos dois modos com objetivos e chefes aprovados no recorte. | proposto |  |  |  |
+| CON-02 | [definir] | [definir conforme roadmap] | [definir] | Concluir a masmorra completa nos dois modos com estrutura, mobs e chefes da referência definida em CON-06/07. | proposto |  |  |  |
 | CON-03 | [definir] | [definir conforme roadmap] | [definir] | Revalidar na masmorra real os contratos aceitos em IA-01 a IA-08 e IA-11. | proposto |  |  |  |
 | CON-04 | [definir] | [definir conforme roadmap] | [definir] | Aceitar cada pacote Classic com regras, salvamentos e suporte nos dois modos. | proposto |  |  |  |
 | CON-05 | [definir] | [definir conforme roadmap] | [definir] | Avaliar cada expansão/opcional com compatibilidade e justificativa de produto. | proposto |  |  |  |
@@ -80,6 +80,10 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 | REQ-NF-04 | [definir] | [definir conforme roadmap] | [definir] | Tamanho de build | proposto |  |  |  |
 | REQ-NF-05 | [definir] | [definir conforme roadmap] | [definir] | Taxa de quadros e estabilidade visual | proposto |  |  |  |
 | SES-06 | [definir] | [definir conforme roadmap] | [definir] | Integrar diretor e políticas de IA aprofundadas ao transporte real, mantendo papéis e projeções filtradas. | proposto |  |  |  |
+| CON-06 | [definir] | [definir conforme roadmap] | [definir] | Fixar a masmorra e a versão/patch de referência, com fontes para topologia, população e chefes. | proposto |  |  |  |
+| CON-07 | [definir] | [definir conforme roadmap] | [definir] | Cobrir a estrutura, mobs e chefes da referência completa, com cada adaptação de representação/combate documentada. | proposto |  |  |  |
+| CON-08 | [definir] | [definir conforme roadmap] | [definir] | Preservar população, chefes e estrutura da referência durante a condução automática. | proposto |  |  |  |
+| ARQ-16 | [definir] | [definir conforme roadmap] | [definir] | Implementar responsabilidades distintas de diretor, encontro, chefe e ator sobre um executor autoritativo comum. | proposto |  |  |  |
 
 ## Registro de parâmetros [PROPOSTA]
 

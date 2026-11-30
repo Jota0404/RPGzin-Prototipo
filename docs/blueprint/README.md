@@ -1,8 +1,8 @@
-# RPGzin | Blueprint v2 — índice
+# RPGzin | Blueprint — índice
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
-**[DECIDIDO]** Pilares de produto no GDD. **[PROPOSTA]** Soluções, escopo detalhado e critérios aguardam decisões e implementação. Documentação não comprova funcionalidade nova.
+**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-12 no GDD, incluindo turnos, fidelidade e hierarquia de IA. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
 
 1. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
 2. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
@@ -12,11 +12,12 @@
 6. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
 7. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
 8. [Glossário](07-GLOSSARIO.md): design, código e interface.
-9. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
-10. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
-11. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
+9. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
+10. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
+11. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
+12. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
 
-ADRs propostos:
+ADRs (status em cada arquivo; ADR-0001/0018/0019 aceitos como direção, não como implementação):
 
 - [ADR-0001: Turnos ou tempo real](adr/ADR-0001-turnos-ou-tempo-real.md)
 - [ADR-0002: Autoridade, papel e controlador](adr/ADR-0002-autoridade-papel-e-controlador.md)
@@ -35,5 +36,8 @@ ADRs propostos:
 - [ADR-0015: Linha de base e higiene do repositório](adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md)
 - [ADR-0016: Conteúdo desacoplado e substituível](adr/ADR-0016-conteudo-desacoplado-e-substituivel.md)
 - [ADR-0017: Tamanho de grupo e participantes ausentes](adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md)
+
+- [ADR-0018: Fidelidade estrutural](adr/ADR-0018-fidelidade-estrutural-da-masmorra.md)
+- [ADR-0019: Hierarquia da IA](adr/ADR-0019-hierarquia-de-responsabilidades-da-ia.md)
 
 O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resumo, arquivos técnicos e ADRs, desacordos e pendências. Os arquivos separados são a fonte editável; não editar somente a cópia consolidada para evitar divergência.

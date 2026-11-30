@@ -1,10 +1,10 @@
 # RPGzin | Plano de testes
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Estratégia [PROPOSTA]
 
-Pirâmide: base com testes unitários rápidos do núcleo; meio com simulação headless, persistência e integração/rede; topo com execução manual e playtest. A aprovação de um nível não substitui o seguinte. **Simulação não comprova diversão.** Ferramentas e provedores de CI são [A DEFINIR]. Ninguém é nomeado sem confirmação; os papéis abaixo recebem nomes no tracker.
+Pirâmide: base com testes unitários rápidos do núcleo; meio com simulação headless, persistência e integração/rede; topo com execução manual e playtest. A aprovação de um nível não substitui o seguinte. **Simulação não comprova diversão.** [DECIDIDO; DEC-11] A fatia jogável integrada é mantida antes do aprofundamento da IA. Ferramentas e provedores de CI são [A DEFINIR]. Ninguém é nomeado sem confirmação; os papéis abaixo recebem nomes no tracker.
 
 | Nível | O que verificar | Quem executa | Quando | Evidência |
 | --- | --- | --- | --- | --- |
@@ -47,6 +47,10 @@ E5 repete contratos na masmorra real por CON-03 e executa IA-09 com matriz supor
 - Recompensa repetida, reinício/fuga, interrupção entre intenção/inventário/commit e retomada.
 - Replay Mac/Windows com mesmos dados/algoritmo, ordenação e resultados resolvidos.
 - UI com fonte maior, teclado/foco, contraste medido, sem cor e expansão de texto.
+
+## Fidelidade e hierarquia [PROPOSTA]
+
+ARQ-16 exige testes por responsabilidade de diretor/encontro/chefe/ator; políticas e scripts só emitem intenções. CON-06 fixa referência/patch/fontes. CON-07 compara grafo de conexões e IDs do manifesto com estrutura, mobs e chefes implementados. CON-08 audita eventos para impedir população ou layout adaptativos não previstos. Trechos/chefes de laboratório são marcos intermediários, não aceite da masmorra completa.
 
 ## Metas, execução e registro [PROPOSTA]
 

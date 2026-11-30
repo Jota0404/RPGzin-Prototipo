@@ -1,8 +1,12 @@
 # RPGzin | Resumo das mudanças
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
-## Resumo das mudanças
+## Atualização 2.1
+
+[DECIDIDO] Turnos/isometria, fidelidade estrutural e de elenco completos, manutenção da fatia integrada e direção hierárquica registrados. Documento 08 detalha contratos; ADR-0001/0018/0019 aceitos, ADR-0006 ainda Proposto para técnica individual. Acrescentados ARQ-16 e CON-06/07/08; a sugestão de dois chefes deixa de limitar E5. Critérios novos permanecem propostos, sem implementação aceita.
+
+## Resumo histórico das mudanças 2.0
 
 1. **1.1:** Narração de autoria concentrada no changelog; corpo dedicado a produto/contratos.
 2. **1.2:** Seis estados de trabalho definidos no guia e aplicados ao tracker; ADR tem ciclo próprio.

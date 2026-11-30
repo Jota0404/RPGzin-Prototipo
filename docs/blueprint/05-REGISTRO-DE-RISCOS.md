@@ -1,6 +1,6 @@
 # RPGzin | Registro de riscos
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Método [PROPOSTA]
 
@@ -13,7 +13,7 @@ Probabilidade/impacto são avaliações pendentes, não medições estabelecidas
 | RISCO-03 | Host único encerra a sessão ao cair e pode inspecionar memória | [A AVALIAR em E0] | [A AVALIAR em E0] | Checkpoint/journal, identidade autenticada e encerramento claro; confiança no host explicitada; migração fora do recorte proposto. | Rede/persistência [definir] | Queda do host, retorno indevido ou expectativas de sigilo contra host. |
 | RISCO-04 | Custo, capacidade, quota ou disponibilidade Relay | [A AVALIAR em E0] | [A AVALIAR em E0] | Investigar termos/limites da conta e versões; testar capacidade, monitorar uso e definir orçamento antes de ampliar. | Rede/persistência [definir] | Aumento de participantes, quota/custo excedido ou falha de alocação. |
 | RISCO-05 | Dívida de IMGUI aumenta custo de UI, foco, acessibilidade e localização | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-04 antes de E2; spike comparativo e camadas MVP/MVVM preservando arte do grimório. | Interface/arte [definir] | UI de preparação cresce ou critérios LOC/ACC não são atendidos. |
-| RISCO-06 | Catálogo Classic amplo impede terminar MVP | [A AVALIAR em E0] | [A AVALIAR em E0] | Recorte MoSCoW, VS e pacotes E7; não confundir horizonte com promessa do MVP. | Idealizador/conteúdo [definir] | Nova classe/mecânica entra sem retirar ou estimar trabalho. |
+| RISCO-06 | Catálogo Classic amplo impede terminar MVP | [A AVALIAR em E0] | [A AVALIAR em E0] | Recorte MoSCoW de classes, VS e pacotes E7; masmorra completa/fiel por DEC-10 exige inventário, levantamento de geometria e refinamento do esforço de E5; não cortar elenco para cumprir estimativa antiga. | Idealizador/conteúdo [definir] | Nova classe/mecânica entra sem retirar ou estimar trabalho. |
 | RISCO-07 | Equilíbrio sem dados e dificuldade sem critério | [A AVALIAR em E0] | [A AVALIAR em E0] | PARAM-04, IA-09/10, métricas de recursos/derrota e política sem ajuste oculto. | Regras/IA [definir] | Vitórias triviais, derrotas sem resposta ou uma função irrelevante. |
 | RISCO-08 | Viés de playtest com amigos experientes e poucos testadores | [A AVALIAR em E0] | [A AVALIAR em E0] | PARAM-05; variar perfis, funções e familiaridade; registrar amostra e separar relato de evidência geral. | Playtest [definir] | Resultados positivos contradizem compreensão de participantes novos. |
 | RISCO-09 | Falha de salvamento duplica ou perde itens/progresso | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-09/11; transação/journal, backup, falhas injetadas e migrações. | Rede/persistência [definir] | Fechamento abrupto, escrita parcial, eventos repetidos ou versão incompatível. |
@@ -28,6 +28,10 @@ Gratuidade e grupo privado não são autorização de uso/distribuição de prop
 ARQ-15 propõe desacoplar conteúdo desde E1, rastrear proveniência e permitir substituição por universo/nomes/arte/mapas originais. Separação de motor não elimina risco do conteúdo distribuído. Uma opção é usar conteúdo original já no MVP e Classic somente como referência de design. Essa opção depende do idealizador e não substitui DEC-02 sem decisão explícita. Qualquer distribuição, inclusive entre amigos, precisa de avaliação do conteúdo/direitos por pessoa habilitada; nenhuma autorização é presumida aqui.
 
 Se houver comercialização, reavaliar licenças, identidade visual, narrativa e mapas, a autoridade da progressão e a confiança em perfis locais. Preservar atribuições SRD e demais licenças do material efetivamente mantido, com verificação em ARQ-14. Licença de uma fonte/pacote não cobre marcas ou arte de Warcraft.
+
+## Restrição de mapa e fidelidade [PROPOSTA]
+
+DEC-10 exige preservar topologia e elenco completos; o tamanho de mapa descrito na base pode não bastar. ARQ-16 e CON-06/07 orientam investigar múltiplos níveis/setores ou mapa maior antes de produzir a instância real. Dimensões/quantidades da referência são [A VERIFICAR] após escolha.
 
 ## Opções de grupo incompleto [PROPOSTA; RISCO-02]
 

@@ -1,6 +1,6 @@
 # RPGzin | Documento de design do jogo
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Autoridade das decisões
 
@@ -27,6 +27,10 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-06 | Sexto item: IA central com estágio dedicado |
 | DEC-07 | Sétimo item: progressão entre sessões |
 | DEC-08 | Oitavo item: base explorável em avaliação |
+| DEC-09 | [DECIDIDO] Manter combate por turnos e apresentação isométrica |
+| DEC-10 | [DECIDIDO] Masmorra completa com estrutura, mobs e chefes da referência escolhida, com adaptação tática |
+| DEC-11 | [DECIDIDO] Manter a fatia jogável antes do aprofundamento da IA |
+| DEC-12 | [DECIDIDO] Organizar o planejamento da IA por hierarquia de responsabilidades |
 
 **[DECIDIDO] DEC-08 é a única definição de situação da base explorável. [PROPOSTA] BASE-01:** decidir somente depois de testar o lobby funcional; avaliar utilidade, custo e impacto no MVP. Os demais documentos referenciam esses IDs, sem criar outra decisão.
 
@@ -34,7 +38,7 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 
 **[DECIDIDO; DEC-01/03/06]** RPG tático cooperativo de masmorras inspirado em WoW Classic/Vanilla; modo sem mestre como pilar. Projeto entre amigos, sem finalidade comercial por enquanto. A experiência busca coordenação de personagens, encontros com identidade e continuidade entre sessões.
 
-**[PROPOSTA; ADR-0001]** Manter combate por turnos, grade e projeção isométrica da base Unity/C#. Regras do protótipo derivadas de SRD serão adaptadas gradualmente; trocar nomes não constitui migração de regras. Não se propõe trocar de motor.
+**[DECIDIDO; DEC-09; ADR-0001]** Manter combate por turnos e projeção isométrica. **[PROPOSTA]** Preservar a grade e adaptar regras na base Unity/C#. Regras do protótipo derivadas de SRD serão adaptadas gradualmente; trocar nomes não constitui migração de regras. Não se propõe trocar de motor.
 
 **[DECIDIDO; DEC-01]** Classic/Vanilla significa o jogo original. Não incorpora automaticamente Burning Crusade, expansões seguintes, Season of Discovery ou recursos do WoW moderno. A cobertura do catálogo é incremental.
 
@@ -80,13 +84,13 @@ Todas as linhas abaixo são **[PROPOSTA]**, exceto os pilares identificados como
 | Personagem e preparação | [DECIDIDO; DEC-04/05/07] Identidade, função e progressão persistentes | Must | Continuidade entre sessões |
 | IA de masmorra | [DECIDIDO; DEC-06] Etapa exclusiva e aventura sem intervenção de mestre | Must | Centro do produto |
 | Grupo-alvo | Cinco personagens, tanque/cura/três DPS; mestre adicional opcional no modo humano | Should | Referência de composição, ainda depende da decisão sobre grupos incompletos |
-| Fatia vertical | Três personagens, um encontro, UI mínima, rede, um personagem salvo e dois modos | Must | Descobrir incompatibilidades cedo |
+| Fatia vertical | [DECIDIDO; DEC-11] Manter o marco integrado; [PROPOSTA] três personagens, um encontro, UI mínima, rede e um personagem salvo | Must | Descobrir incompatibilidades cedo |
 | Classes | Guerreiro, sacerdote e mago | Should | Cobrir funções com escopo pequeno |
 | Especializações | Guerreiro Arms/Protection; sacerdote Holy; mago Frost | Should | Duas funções do guerreiro; quatro árvores no recorte |
 | Raças | Humano, orc, morto-vivo | Should | Identidade inicial limitada |
 | Combinações | Guerreiro humano/orc/morto-vivo; sacerdote humano/morto-vivo; mago humano/morto-vivo | Should | Recorte da referência Vanilla; não aprova todas as combinações possíveis |
 | Personalização | Nome, retrato e opções visuais limitadas | Must | Identidade persistente com custo contido |
-| Masmorra | Uma adaptação curta Classic, exploração, inimigos comuns e dois chefes | Must | Ciclo completo; número e referência sujeitos a E0 |
+| Masmorra | [DECIDIDO; DEC-10] Uma masmorra Classic completa com estrutura, mobs e chefes da referência escolhida, adaptada a turnos/isometria | Must | Referência/versão em E0; entrega incremental até a instância completa, sem limite artificial de dois chefes |
 | Progressão | Faixa curta, equipamento e pelo menos uma escolha de melhoria | Must | Validar continuidade sem reproduzir níveis 1 a 60 |
 | Combate | Turnos, ameaça, provocação, dano, cura, recargas, controle e recursos | Must | Contratos necessários aos encontros |
 | Salvamento | Perfil local e checkpoint, sem conta/nuvem | Must | Reutilização e recuperação com infraestrutura limitada |
@@ -138,7 +142,7 @@ Raças: humanos, anões, gnomos, elfos noturnos, orcs, trolls, taurens e mortos-
 
 Tanque administra ameaça/proteção; curador escolhe recuperação/prevenção; DPS combina dano, controle, interrupção e sobrevivência. Cada função precisa ter efeito verificável, sem exigir igualdade numérica de contribuição. Chefes devem exigir colaboração além de PV maior.
 
-Se turnos forem aprovados: recargas/efeitos por rodada, convenção única de aplicação/expiração e distâncias em casas. Mana/raiva entram primeiro; outros recursos acompanham suas classes. Cada habilidade informa custo, alcance, alvo, recarga, efeitos, ameaça e interação com visão. Provocação tem condições/duração explícitas. Controle/imunidades são legíveis e não produzem bloqueio permanente não anunciado.
+Com turnos definidos por DEC-09, propõe-se: recargas/efeitos por rodada, convenção única de aplicação/expiração e distâncias em casas. Mana/raiva entram primeiro; outros recursos acompanham suas classes. Cada habilidade informa custo, alcance, alvo, recarga, efeitos, ameaça e interação com visão. Provocação tem condições/duração explícitas. Controle/imunidades são legíveis e não produzem bloqueio permanente não anunciado.
 
 **[PROPOSTA; IA-02/05/06/09/10]** Selecionar dificuldade antes do encontro, sem ajuste oculto de dano/PV/probabilidades no MVP. IA não lê comandos não confirmados nem dados fora da percepção; exceções de chefe são declaradas e sinalizadas. Taxa de vitória e duração são definidas por método e amostra, não inventadas. Simulação não comprova diversão.
 
@@ -151,3 +155,7 @@ Se turnos forem aprovados: recargas/efeitos por rodada, convenção única de ap
 ## Rastreabilidade e distribuição
 
 Critérios verificáveis estão em [03-ROADMAP.md](03-ROADMAP.md); arquitetura em [02-TDD.md](02-TDD.md). **[PROPOSTA; ARQ-15]** Separar conteúdo e motor desde E1 e avaliar pacote original no MVP. Essa opção não revoga DEC-02 silenciosamente: depende de decisão do idealizador sobre uso literal ou inspiração de design. Riscos e análise especializada estão em [05-REGISTRO-DE-RISCOS.md](05-REGISTRO-DE-RISCOS.md).
+
+## Arquitetura da IA e fidelidade
+
+[08-ARQUITETURA-IA.md](08-ARQUITETURA-IA.md) detalha DEC-10/12 e contratos propostos. A hierarquia e a fidelidade estão decididas; a escolha de masmorra/versão, valores de combate, técnica individual e tamanho de grupo continuam pendentes.
