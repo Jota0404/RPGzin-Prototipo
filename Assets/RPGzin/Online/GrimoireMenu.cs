@@ -11,12 +11,12 @@ namespace RPGzin.Online
         Vector2 scroll;
 
         static Texture2D Art(string name) => Resources.Load<Texture2D>("Visual/Grimorio/" + name);
-        readonly Texture2D book = Art("livro"), wood = Art("madeira"), ribbon = Art("faixa");
+        readonly Texture2D book = Art("livro"), library = Art("biblioteca"), crest = Art("brasao"), strip = Art("pergaminho"), swords = Art("espadas"), gear = Art("engrenagem");
         readonly Texture2D[] frames = { Art("botao0"), Art("botao1"), Art("botao2") };
         readonly Texture2D[] seals = { Art("tutorial"), Art("regras"), Art("bestiario"), Art("info"), Art("notas") };
-        static readonly string[] entries = { "Tutorial", "Guia de regras", "Bestiário", "Informações", "Notas de atualização" };
+        static readonly string[] entries = { "Tutorial", "Guia de regras", "Bestiário", "Informações do jogo", "Notas de atualização" };
         static readonly Page[] destinations = { Page.Tutorial, Page.Rules, Page.Bestiary, Page.Information, Page.Notes };
-        GUIStyle ink, gold, wordmark, motto;
+        GUIStyle ink, gold;
 
         void HomeLink(Rect bounds, string label, Page next, Texture2D seal = null)
         {
@@ -25,12 +25,14 @@ namespace RPGzin.Online
             if (seal == null)
             {
                 GUI.DrawTexture(bounds, frames[hover ? (GUIUtility.hotControl != 0 ? 2 : 1) : 0], ScaleMode.ScaleToFit);
-                GUI.Label(bounds, label, gold);
+                GUI.DrawTexture(new Rect(bounds.x + bounds.width*.12f, bounds.y + bounds.height*.20f, bounds.height*.6f, bounds.height*.6f), next == Page.Play ? swords : gear, ScaleMode.ScaleToFit);
+                GUI.Label(new Rect(bounds.x+bounds.width*.20f,bounds.y,bounds.width*.70f,bounds.height), label, gold);
             }
             else
             {
+                GUI.DrawTexture(new Rect(bounds.x+bounds.height*.48f,bounds.y+bounds.height*.12f,bounds.width-bounds.height*.48f,bounds.height*.76f), strip);
                 GUI.DrawTexture(new Rect(bounds.x, bounds.y, bounds.height, bounds.height), seal, ScaleMode.ScaleToFit);
-                var caption = new Rect(bounds.x + bounds.height + 12, bounds.y, bounds.width - bounds.height - 12, bounds.height);
+                var caption = new Rect(bounds.x + bounds.height + 2, bounds.y, bounds.width - bounds.height - 12, bounds.height);
                 GUI.Label(caption, label, ink);
                 if (hover) GUI.DrawTexture(new Rect(caption.x, caption.yMax - 8, 120, 2), Texture2D.whiteTexture);
             }
@@ -43,7 +45,7 @@ namespace RPGzin.Online
         public void Draw(AdventureSkin theme, TableSession session, DisplayOptions display, ref bool options, ref bool legacyMode, MoverHeroi legacy)
         {
             var screen = new Rect(0, 0, ScreenLayout.Width, ScreenLayout.Height);
-            GUI.DrawTexture(screen, wood, ScaleMode.ScaleAndCrop);
+            GUI.DrawTexture(screen, library, ScaleMode.ScaleAndCrop);
             float width = Mathf.Min(screen.width - 32, (screen.height - 16) * book.width / book.height);
             float height = width * book.height / book.width;
             var spread = new Rect((screen.width-width)/2, (screen.height-height)/2, width, height);
@@ -51,30 +53,19 @@ namespace RPGzin.Online
             Rect OnBook(float x, float y, float w, float h) => new Rect(spread.x+x*width, spread.y+y*height, w*width, h*height);
             if (ink == null)
             {
-                ink = new GUIStyle(GUI.skin.label) { fontSize = 24, alignment = TextAnchor.MiddleLeft };
+                ink = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 24, alignment = TextAnchor.MiddleLeft };
                 ink.normal.textColor = new Color32(65, 34, 20, 255);
                 ink.hover.textColor = ink.normal.textColor;
-                gold = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 26, alignment = TextAnchor.MiddleCenter };
+                gold = new GUIStyle(GUI.skin.label) { font = GUI.skin.button.font, fontSize = 39, alignment = TextAnchor.MiddleCenter };
                 gold.normal.textColor = new Color32(255, 245, 211, 255);
             }
-            if (wordmark == null)
-            {
-                wordmark = new GUIStyle(ink) {
-                    font = Resources.Load<Font>("Visual/interface/Titulo"), fontSize = 36,
-                    alignment = TextAnchor.MiddleCenter, wordWrap = false
-                };
-                motto = new GUIStyle(gold) { fontSize = 20 };
-            }
-            GUI.Label(OnBook(.10f,.135f,.35f,.093f), "RPGzin", wordmark);
-            var ribbonBounds = OnBook(.166f,.218f,.218f,.106f);
-            GUI.DrawTexture(ribbonBounds, ribbon, ScaleMode.ScaleToFit);
-            GUI.Label(ribbonBounds, "pros crias", motto);
+            GUI.DrawTexture(OnBook(.086f,.095f,.385f,.273f), crest, ScaleMode.ScaleToFit);
             if (page == Page.Home)
             {
-                HomeLink(OnBook(.13f,.37f,.29f,.115f), "Jogar", Page.Play);
-                HomeLink(OnBook(.13f,.52f,.29f,.115f), "Opções", Page.Options);
+                HomeLink(OnBook(.083f,.392f,.39f,.164f), "Jogar", Page.Play);
+                HomeLink(OnBook(.083f,.582f,.39f,.164f), "Opções", Page.Options);
                 for (int i = 0; i < entries.Length; i++)
-                    HomeLink(OnBook(.55f,.18f+i*.12f,.36f,.095f), entries[i], destinations[i], seals[i]);
+                    HomeLink(OnBook(.536f,.103f+i*.145f,.393f,.14f), entries[i], destinations[i], seals[i]);
                 return;
             }
             GUI.Label(OnBook(.14f,.36f,.30f,.09f), Title(page), ink);
