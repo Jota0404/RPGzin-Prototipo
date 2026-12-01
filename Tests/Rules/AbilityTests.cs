@@ -7,17 +7,20 @@ static class AbilityTests
     // Blueprint 12 arithmetic fixtures. No class stats or production ability costs.
     sealed class Fixture
     {
-        public readonly DungeonGame Game = new DungeonGame(new SequenceDice(20, 1));
+        public readonly DungeonGame Game;
         public readonly int Actor, Target;
         int sequence;
 
-        public Fixture(int current = 10)
+        public Fixture(int current = 10, int targetX = 3, bool wall = false, bool secondEncounter = false, IDice dice = null)
         {
+            Game = new DungeonGame(dice ?? new SequenceDice(20, 1));
             Send("hero", choice: "mago", sender: 7, master: false);
-            Send("monster", choice: "goblin", x: 3, y: 1);
+            Send("monster", choice: "goblin", x: targetX, y: 1);
+            if (wall) Send("tile", choice: "Wall", x: 2, y: 1);
             var actors = Game.View(0, true).actors;
             Actor = actors.Single(a => !a.monster).id;
             Target = actors.Single(a => a.monster).id;
+            if (secondEncounter) Send("monster", choice: "goblin", x: 4, y: 2, value: 2);
             Game.ConfigureAbilities(Actor, new CombatResource(ResourceKind.Mana, current, 10),
                 new AbilityDefinition("prepared", ResourceKind.Mana, 3, 2, AbilityAction.Main, true, false),
                 new AbilityDefinition("instant", ResourceKind.Mana, 3, 2, AbilityAction.Bonus, false, false));
@@ -35,12 +38,66 @@ static class AbilityTests
         public bool Apply(DungeonCommand command, ulong sender = 7) => Game.Apply(sender, false, command, out _);
 
         public void Send(string action, string choice = "", int x = 0, int y = 0, int actor = 0,
-            int value = 0, ulong sender = 0, bool master = true)
+            int value = 0, ulong sender = 0, bool master = true, int target = 0)
         {
             var command = new DungeonCommand { action = action, choice = choice, x = x, y = y,
-                actor = actor, value = value, species = "humano", sequence = ++sequence, revision = Game.Revision };
+                actor = actor, target = target, value = value, species = "humano", sequence = ++sequence, revision = Game.Revision };
             if (!Game.Apply(sender, master, command, out var error)) throw new Exception(action + ": " + error);
         }
+    }
+
+    static void CheckRejectedTarget(Fixture f, bool visible, Action<bool, string> check, string scenario)
+    {
+        var hero = f.Hero;
+        var target = f.Game.View(0, true).actors.Single(a => a.id == f.Target);
+        int distance = Math.Max(Math.Abs(hero.x - target.x), Math.Abs(hero.y - target.y));
+        check((visible ? distance == 3 : distance == 2) &&
+            f.Game.View(7, false).actors.Any(a => a.id == f.Target) == visible, scenario + ": posição e visão");
+
+        int revision = f.Game.Revision;
+        check(!f.Apply(f.Start()) && f.Mana == 10 && f.Hero.action && f.Hero.bonus &&
+            f.Hero.attacks == hero.attacks && f.Hero.movement == hero.movement &&
+            f.Game.Revision == revision && f.Game.AbilityEvents.Count == 0, scenario + ": rejeição sem mutação");
+    }
+
+    static bool OnlyStartedThenCancelled(Fixture f, string commandId)
+    {
+        var events = f.Game.AbilityEvents;
+        return f.Mana == 7 && events.Count == 2 &&
+            events[0].Stage == AbilityStage.Started && events[1].Stage == AbilityStage.Cancelled &&
+            events.All(e => e.CommandId == commandId);
+    }
+
+    static void CheckCasterDeath(Action<bool, string> check)
+    {
+        var f = new Fixture(targetX: 2, dice: new SequenceDice(20, 1, 19, 4));
+        f.Send("hp", actor: f.Actor, value: 1 - f.Hero.hp);
+        var start = f.Start();
+        check(f.Apply(start), "morte: inicia preparação");
+        f.Send("turn", actor: f.Actor);
+        f.Send("attack", actor: f.Target, target: f.Actor);
+        check(f.Hero.hp == 0 && f.Game.View(0, true).phase == "combate" &&
+            OnlyStartedThenCancelled(f, start.commandId), "dano letal cancela uma vez durante o combate");
+
+        // Restore HP through the existing GM control solely to exercise the next caster turn.
+        f.Send("hp", actor: f.Actor, value: 1);
+        f.Send("turn", actor: f.Target);
+        check(f.Game.View(0, true).turnId == f.Actor && OnlyStartedThenCancelled(f, start.commandId),
+            "preparação cancelada pela morte não conclui no próximo turno do autor");
+    }
+
+    static void CheckCombatEnd(Action<bool, string> check)
+    {
+        var f = new Fixture(secondEncounter: true, dice: new SequenceDice(20, 1, 20, 1));
+        var start = f.Start();
+        check(f.Apply(start), "fim do combate: inicia preparação");
+        f.Send("endcombat");
+        check(f.Game.View(0, true).phase == "exploração" && f.Hero.hp > 0 &&
+            OnlyStartedThenCancelled(f, start.commandId), "encerrar combate cancela uma vez com o autor vivo");
+        f.Send("combat");
+        var state = f.Game.View(0, true);
+        check(state.phase == "combate" && state.encounters == 2 && state.turnId == f.Actor &&
+            OnlyStartedThenCancelled(f, start.commandId), "preparação encerrada não conclui no encontro seguinte");
     }
 
     public static void Run(Action<bool, string> check)
@@ -52,6 +109,11 @@ static class AbilityTests
             catch (ArgumentOutOfRangeException) { rejected = true; }
             check(rejected, "invariantes de recurso " + pair);
         }
+
+        CheckRejectedTarget(new Fixture(targetX: 4), true, check, "alvo visível fora do alcance");
+        CheckRejectedTarget(new Fixture(wall: true), false, check, "alvo ao alcance atrás da parede");
+        CheckCasterDeath(check);
+        CheckCombatEnd(check);
 
         var poor = new Fixture(2);
         int revision = poor.Game.Revision;
