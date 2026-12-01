@@ -8,6 +8,7 @@ class Program
  static void Check(bool value,string name) { if(!value) throw new Exception(name); checks++; Console.WriteLine("PASS "+name); }
  static void Main()
  {
+  AbilityTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {
    float angle=(float)(rotation*Math.PI/4); CameraGrid.Rotate(3,7,angle,out float x,out float y); CameraGrid.Unrotate(x,y,angle,out float xx,out float yy);
    Check(Math.Abs(xx-3)<.0001f && Math.Abs(yy-7)<.0001f,"rotação e seleção inversa da grade "+rotation);
