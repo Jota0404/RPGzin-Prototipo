@@ -11,10 +11,11 @@ static class AbilityTests
         public readonly int Actor, Target;
         int sequence;
 
-        public Fixture(int current = 10, int targetX = 3, bool wall = false, bool secondEncounter = false, IDice dice = null)
+        public Fixture(int current = 10, int targetX = 3, bool wall = false, bool secondEncounter = false,
+            IDice dice = null, string heroClass = "mago")
         {
             Game = new DungeonGame(dice ?? new SequenceDice(20, 1));
-            Send("hero", choice: "mago", sender: 7, master: false);
+            Send("hero", choice: heroClass, sender: 7, master: false);
             Send("monster", choice: "goblin", x: targetX, y: 1);
             if (wall) Send("tile", choice: "Wall", x: 2, y: 1);
             var actors = Game.View(0, true).actors;
@@ -100,6 +101,57 @@ static class AbilityTests
             OnlyStartedThenCancelled(f, start.commandId), "preparação encerrada não conclui no encontro seguinte");
     }
 
+    static void CheckExtraActionAndRegularTurn(Action<bool, string> check)
+    {
+        // The warrior exposes Action Surge. The prepared ability is synthetic.
+        var f = new Fixture(heroClass: "guerreiro");
+        var start = f.Start();
+        check(f.Apply(start) && !f.Hero.action, "turnos: preparação gasta a ação original");
+
+        f.Send("surge", actor: f.Actor, sender: 7, master: false);
+        check(f.Hero.action, "surto concede uma ação extra");
+        f.Send("disengage", actor: f.Actor, sender: 7, master: false);
+        check(!f.Hero.action && f.Game.View(0, true).turnId == f.Actor &&
+            f.Game.AbilityEvents.Count == 1, "ação extra é usada sem concluir a preparação");
+
+        f.Send("turn", actor: f.Actor);
+        check(f.Game.View(0, true).turnId == f.Target && f.Game.AbilityEvents.Count == 1,
+            "entrada no turno do oponente não conclui a preparação");
+        f.Send("turn", actor: f.Target);
+        var events = f.Game.AbilityEvents;
+        check(f.Game.View(0, true).turnId == f.Actor && events.Count == 2 &&
+            events[0].Stage == AbilityStage.Started && events[1].Stage == AbilityStage.Completed &&
+            events.All(e => e.CommandId == start.commandId) && events[1].Revision == f.Game.Revision,
+            "preparação conclui uma vez no início do próximo turno regular do autor");
+
+        check(f.Hero.action, "conclusão preserva a nova ação principal");
+        f.Send("disengage", actor: f.Actor, sender: 7, master: false);
+        check(!f.Hero.action, "autor consegue gastar a nova ação principal");
+        f.Send("turn", actor: f.Actor);
+        f.Send("turn", actor: f.Target);
+        check(f.Game.View(0, true).turnId == f.Actor && events.Count == 2,
+            "turno regular posterior não repete a conclusão");
+    }
+
+    static void CheckRegularTurnPassedByMaster(Action<bool, string> check)
+    {
+        var f = new Fixture();
+        var start = f.Start();
+        check(f.Apply(start), "turno passado pelo mestre: inicia preparação");
+        f.Send("turn", actor: f.Actor, sender: 7, master: false);
+        f.Send("turn", actor: f.Target);
+        int turnStartRevision = f.Game.Revision;
+        check(f.Game.View(0, true).turnId == f.Actor, "inicia o turno regular do autor");
+
+        // The master passes the turn before the caster submits any action.
+        f.Send("turn", actor: f.Actor);
+        var events = f.Game.AbilityEvents;
+        check(f.Game.View(0, true).turnId == f.Target && events.Count == 2 &&
+            events[1].Stage == AbilityStage.Completed && events[1].CommandId == start.commandId &&
+            events[1].Revision == turnStartRevision,
+            "turno passado sem ação do autor conclui a preparação na abertura");
+    }
+
     public static void Run(Action<bool, string> check)
     {
         foreach (var pair in new[] { (-1, 10), (11, 10), (0, -1) })
@@ -114,6 +166,8 @@ static class AbilityTests
         CheckRejectedTarget(new Fixture(wall: true), false, check, "alvo ao alcance atrás da parede");
         CheckCasterDeath(check);
         CheckCombatEnd(check);
+        CheckExtraActionAndRegularTurn(check);
+        CheckRegularTurnPassedByMaster(check);
 
         var poor = new Fixture(2);
         int revision = poor.Game.Revision;
