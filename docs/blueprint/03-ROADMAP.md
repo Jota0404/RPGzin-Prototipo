@@ -1,6 +1,6 @@
 # RPGzin | Roadmap e rastreabilidade
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Leitura e governança
 
@@ -855,6 +855,9 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | DEC-12 | ARQ-16; IA-01/04/05/06/08; ADR-0019 |
 | DEC-13 a DEC-23 | REG-01/02/03/04/07/08; CON-06/07; ADR-0017/0020/0021 |
 | DEC-24 a DEC-40 | REG-06/07; SES-07; VS-01; IA-10; ADR-0022 |
+| DEC-41 a DEC-44; DEC-49/50 | REG-02/03/06/07; documento 11 |
+| DEC-45 a DEC-48 | REG-06; SES-07; PER-03; IA-05; documento 11 |
+| DEC-51 a DEC-55 | REG-01/02/03/04/07; PER-02; IA-09/10; documento 11 |
 
 ## RACI por etapa [PROPOSTA]
 

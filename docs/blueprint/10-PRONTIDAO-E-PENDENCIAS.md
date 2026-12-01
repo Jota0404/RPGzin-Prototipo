@@ -1,6 +1,6 @@
 # RPGzin | Prontidão e pendências para desenvolvimento
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Diagnóstico documental
 
@@ -24,10 +24,10 @@ E4 mantém estágio exclusivo. Planejar sua arquitetura primeiro não dispensa E
 
 | ID | Falta definir/verificar | Bloqueia | Ação e responsável |
 | --- | --- | --- | --- |
-| PEND-01 | Raças, combinações, facções, faixa/nível e kit mínimo das três classes; equipamentos e consumíveis | Catálogo jogável E1 / preparação E2 | Idealizador + regras; propor recorte sem repetir o questionário de iniciativa |
-| PEND-02 | Atributos, sorteio de iniciativa, acerto, defesa, dano, cura, movimento, diagonal, alcance, visão e ocupação | Encontro verificável E1 | Regras especifica tabela de resolução e fixtures; números não viram balanceamento aprovado por conveniência |
+| PEND-01 | Raças, facções e kit de quatro classes definidos; faltam faixa final, equipamentos, consumíveis e contratos por habilidade | Catálogo jogável E1 / preparação E2 | Idealizador + regras; propor recorte sem repetir o questionário de iniciativa |
+| PEND-02 | Modelos e grade definidos; faltam conversões numéricas, defesas, orçamento e dados de resolução | Encontro verificável E1 | Regras especifica tabela de resolução e fixtures; números não viram balanceamento aprovado por conveniência |
 | PEND-03 | Custos, regeneração, recargas seletivas, ameaça/taunt e parâmetros dos totens | Recursos/combate E1 e equilíbrio E5 | Regras propõe dados experimentais versionados e critérios de avaliação |
-| PEND-04 | Ordem dos eventos de início, turno perdido por prazo/controle, durações autor/alvo, múltiplos danos e preparação | Agendador definitivo E1 | Engenharia/regras propõe tabela de transições compatível com os relógios aceitos; idealizador decide consequências de produto |
+| PEND-04 | Ordem macro, duração comum e testes por dano definidos; faltam concorrência fina, abertura e exceções | Agendador definitivo E1 | Engenharia/regras propõe tabela de transições compatível com os relógios aceitos; idealizador decide consequências de produto |
 | PEND-05 | Entrada tardia antes da primeira ativação, saída/retorno de participantes, invocações e visibilidade filtrada dos blocos | E1/E3 | Especificar vida útil e informação autorizada sem turno extra nem vazamento |
 | PEND-06 | Ressurreição, recuperação de recursos, fuga e estado de totens/efeitos no wipe | Derrota/retomada E1/E3/E5 | Regras + persistência, preservando encontros concluídos e deduplicação |
 | PEND-07 | Comandos na borda do prazo, pausa sobreposta, autenticação, retorno e perda do host; suporte real SDK | Robustez E3 | Rede verifica versões e escreve cenários; 60 s de pausa não é garantia técnica de reconexão |
@@ -40,3 +40,8 @@ E4 mantém estágio exclusivo. Planejar sua arquitetura primeiro não dispensa E
 Preparar E1-A: estado/recursos, comando validado, início atômico de habilidade e eventos, com fixture mínima explicitamente experimental. Pode avançar em partes independentes enquanto PEND-01 a PEND-04 são fechadas; o encontro completo e o agendador definitivo dependem delas. Não começar por IA completa nem migração visual abrangente.
 
 Antes de iniciar cada tarefa: cumprir DoR, registrar critério e responsável no tracker; antes de concluir: evidência e DoD. Não há código/build/teste funcional novo nesta revisão documental.
+
+
+## Revisão 2.5
+
+Decisões recentes no [documento 11](11-REGRAS-EXPLORACAO-E-KITS.md); [documento 12](12-PRIMEIRO-INCREMENTO.md) especifica E1-A com fixtures e bloqueios do encontro completo. Nenhuma implementação aceita por esta revisão.

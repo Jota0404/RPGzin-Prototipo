@@ -1,8 +1,8 @@
 # RPGzin | Blueprint — entrega integral
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
-Cópia derivada; fontes editáveis nos arquivos separados. Links relativos ajustados para leitura a partir desta pasta.
+Cópia derivada; fontes editáveis nos arquivos separados.
 
 <!-- fonte: 00-RESUMO-DAS-MUDANCAS.md -->
 
@@ -63,24 +63,26 @@ DEC-13 a DEC-40 incorporam os questionários: mana, preparação, totens, ameaç
 
 # RPGzin | Blueprint — índice
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
-**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-40 no GDD, incluindo trio, mana, Cavernas Ígneas e iniciativa por blocos. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
+**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-55 no GDD, incluindo trio, mana, Cavernas Ígneas e iniciativa por blocos. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
 
-1. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
-2. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
-3. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
-4. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
-5. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
-6. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
-7. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
-8. [Glossário](07-GLOSSARIO.md): design, código e interface.
-9. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
-10. [Contrato de combate](09-CONTRATO-COMBATE-E1.md): regras aprovadas, cronômetros e lacunas técnicas.
-11. [Prontidão e pendências](10-PRONTIDAO-E-PENDENCIAS.md): diagnóstico por estágio e próximos bloqueios.
-12. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
-13. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
-14. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
+1. [Regras recentes e kits](11-REGRAS-EXPLORACAO-E-KITS.md): resolução, exploração, quatro classes e catálogo.
+2. [Primeiro incremento](12-PRIMEIRO-INCREMENTO.md): proposta técnica e bloqueios.
+3. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
+4. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
+5. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
+6. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
+7. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
+8. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
+9. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
+10. [Glossário](07-GLOSSARIO.md): design, código e interface.
+11. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
+12. [Contrato de combate](09-CONTRATO-COMBATE-E1.md): regras aprovadas, cronômetros e lacunas técnicas.
+13. [Prontidão e pendências](10-PRONTIDAO-E-PENDENCIAS.md): diagnóstico por estágio e próximos bloqueios.
+14. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
+15. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
+16. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
 
 ADRs (status em cada arquivo; ADR-0001/0017/0018/0019/0020/0021/0022 aceitos como direção, não como implementação):
 
@@ -117,7 +119,7 @@ O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resum
 
 # RPGzin | Documento de design do jogo
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Autoridade das decisões
 
@@ -149,16 +151,16 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-11 | [DECIDIDO] Manter a fatia jogável antes do aprofundamento da IA |
 | DEC-12 | [DECIDIDO] Organizar o planejamento da IA por hierarquia de responsabilidades |
 | DEC-13 | [DECIDIDO] Mana como recurso compartilhado entre habilidades, combinada com ações e recargas seletivas; recuperação controlada, sem espaços de magia. |
-| DEC-14 | [DECIDIDO] MVP com três personagens: guerreiro, xamã e mago; cinco personagens deixam de ser o alvo deste ciclo. |
+| DEC-14 | [DECIDIDO] Três personagens por grupo; catálogo/composição ampliados por DEC-51/52/53. |
 | DEC-15 | [DECIDIDO] Movimento, uma ação principal e uma ação bônus compartilhada por turno regular. A iniciativa individual antes escolhida foi substituída por DEC-24; a economia de ações permanece. |
 | DEC-16 | [DECIDIDO] Pequena regeneração natural de mana no início do próprio turno regular, inclusive após conjurar; bebidas/preparação fora de combate; vitória não restaura tudo automaticamente. |
 | DEC-17 | [DECIDIDO] Habilidades imediatas ou preparadas. Preparar consome ação principal e mana no início válido; conclui no início do próximo turno regular do autor, sem consumir a nova ação principal; uma preparação pendente por autor. |
 | DEC-18 | [DECIDIDO] Totens de terra, fogo, água e ar: um ativo por elemento; novo totem substitui o anterior do mesmo elemento. Colocação custa mana e ação bônus; fixos, destrutíveis, com alcance/duração. Pulsos periódicos no início do turno regular do xamã. |
 | DEC-19 | [DECIDIDO] Ameaça acumulada; provocação eleva ao topo quando necessário e força o alvo temporariamente. Cura gera ameaça somente sobre PV efetivamente restaurados, excluindo sobrecura. Coeficientes e durações ainda pendentes. |
-| DEC-20 | [DECIDIDO] Preparação exige teste de Constituição ao sofrer dano; interrupção compatível e movimento voluntário cancelam. Pode mover antes de começar. Mana de início válido não é devolvida. Essa concentração não é exigida automaticamente de totens/buffs já aplicados. |
+| DEC-20 | [DECIDIDO] Preparação interrompível, sem reembolso após início válido. Constituição foi adaptada para Vigor (DEC-41/50); demais restrições preservadas. |
 | DEC-21 | [DECIDIDO] A zero PV, personagem morto; cura comum não ressuscita. Ressurreição apropriada ou recuperação após derrota total. Wipe retorna ao último checkpoint, preserva encontros concluídos e reinicia os inacabados, sem duplicar recompensas. |
 | DEC-22 | [DECIDIDO] Primeira masmorra: Cavernas Ígneas / Ragefire Chasm, do Vanilla original anterior a The Burning Crusade. Patch histórico exato e manifesto de fontes ainda precisam ser fixados. |
-| DEC-23 | [DECIDIDO] Configurações iniciais: guerreiro Protection/Arms, xamã Restoration com cura/suporte e dano, mago Frost. Áreas ofensivas comuns atingem somente inimigos, sem fogo amigo. |
+| DEC-23 | [DECIDIDO] Áreas ofensivas comuns sem fogo amigo; configurações ampliadas por DEC-51. |
 | DEC-24 | [DECIDIDO] Iniciativa sorteada uma vez com atributo, mantida no combate. Aliados consecutivos formam blocos; execução individual, sem planejamento simultâneo automático. Substitui a ordenação individual estrita de DEC-15. |
 | DEC-25 | [DECIDIDO] Após cada turno, escolher o próximo elegível do bloco. Um turno regular por personagem por rodada; cada turno termina antes de outro começar. |
 | DEC-26 | [DECIDIDO] Prazo para escolher e prazo individual para jogar, configuráveis. Sem escolha confirmada, começa o próximo elegível da fila original. Ao expirar o turno, encerra o restante sem desfazer o executado nem jogar automaticamente pelo personagem. |
@@ -176,6 +178,21 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-38 | [DECIDIDO] Inimigo visível preparando magia revela habilidade e conclusão prevista. Alvo/área aparecem somente conforme aviso explícito da habilidade; não revela decisões futuras não iniciadas. |
 | DEC-39 | [DECIDIDO] Empate no resultado de iniciativa compara atributo de iniciativa; persistindo, sorteio adicional registrado fixa a ordem, sem preferência automática por lado. |
 | DEC-40 | [DECIDIDO] Parâmetros iniciais de teste: 10 s para escolha; 60 s por turno; orçamento de pausa de reconexão de 60 s por jogador por combate, compartilhado pelas desconexões repetidas desse jogador e sem renovação. Configuráveis e não validados por playtest. |
+| DEC-41 | [DECIDIDO] Atributos Vanilla: Força, Agilidade, Vigor, Intelecto e Espírito. Vigor fundamenta o antigo teste de Constituição; Espírito influencia regeneração. Conversões numéricas pendentes. |
+| DEC-42 | [DECIDIDO] Acerto percentual, dano/cura em faixa pequena variável e armadura em redução percentual física. Críticos em efeitos diretos elegíveis, periódicos só por exceção; cura válida sem teste de acerto. |
+| DEC-43 | [DECIDIDO] D20 automático em iniciativa/testes, animação curta opcional, sem clique extra. Agilidade fundamenta iniciativa. Testes comparam total com dificuldade, sem 1/20 automáticos. |
+| DEC-44 | [DECIDIDO] Diagonal custa como passo reto, sem cortar quinas; alcance pela mesma contagem direta. Movimento divisível, atravessa aliados sem terminar na mesma casa; inimigos bloqueiam. Atores não bloqueiam visão; obstáculos opacos/portas fechadas bloqueiam. |
+| DEC-45 | [DECIDIDO] Ação hostil válida ou detecção por hostil iniciam combate; entrar na sala não basta. Preparação hostil inicia combate ao começar. Puxadas ativam vínculos/alertas do encontro, não toda a sala automaticamente. |
+| DEC-46 | [DECIDIDO] Parar exploração livre e incluir grupo nas posições reais, sem teleporte. Abertura por habilidade concede primeiro turno excepcional ao iniciador, consumindo ação exigida, sem outro turno regular na rodada. Segunda rodada segue iniciativa normal; detecção não concede prioridade. |
+| DEC-47 | [DECIDIDO] Limite de separação fora de combate: aviso e bloqueio do afastamento adicional, permitindo retorno. Prontidão informativa solicitada por jogador, sem bloquear/iniciar combate. Cálculo e distância ainda pendentes. |
+| DEC-48 | [DECIDIDO] Interface reduzida na exploração e completa em combate. Visão tática individual opcional na exploração, sem pausa; prévias sem executar habilidades, mesmos cálculos reais e percepção filtrada. Aggro calculável com incertezas explícitas. |
+| DEC-49 | [DECIDIDO] Início regular: periódicos devidos e consequências, conclusão válida de preparação, recuperação de mana e recargas. Turno impedido/expirado processa relógios uma vez. Duração comum conta próximos turnos regulares do alvo e expira no fim, sem contar aplicação em turno já em andamento. |
+| DEC-50 | [DECIDIDO] Um teste de Vigor por evento real de dano enquanto houver preparação; números visuais não são eventos. Dificuldade min(30,max(10,floor(dano/2))) preservada. Controles/exceções por habilidade pendentes. |
+| DEC-51 | [DECIDIDO] Três personagens por grupo; quatro classes/cinco configurações: paladino Protection, xamã Restoration, mago Frost, guerreiro Arms/Protection. Padrão paladino/xamã/mago, pronto e editável. Substitui composição de DEC-14/23. |
+| DEC-52 | [DECIDIDO] Oito raças e combinações Vanilla. Facções mistas permitidas por padrão, desativáveis na sala. Sem paladino tauren nem xamã anão. |
+| DEC-53 | [DECIDIDO] Kit técnico mínimo por função, sem fixar níveis de desbloqueio final. Catálogo de 32 habilidades no documento 11. Paladino mantém kit Vanilla sem provocação acrescentada. |
+| DEC-54 | [DECIDIDO] Básico complementar opcional, no máximo um por turno regular e separado da ação bônus. Botão direito com alvo explícito válido no alcance; sem busca de outro alvo, proximidade automática ou ataque por timeout. Sem básico durante preparação; compatibilidade por habilidade. Golpe Heroico aprimora o básico sem golpe duplicado. |
+| DEC-55 | [DECIDIDO] Raiva por básico com dano, dano sofrido e geradores explícitos; gastos não geram de volta automaticamente. Zero ao entrar/sair do combate no laboratório. Batalha/Defesa trocáveis por ação bônus. Defesa bem-sucedida libera um uso de Revanche até fim do próximo turno regular; renova sem acumular. |
 
 **[DECIDIDO] DEC-08 é a única definição de situação da base explorável. [PROPOSTA] BASE-01:** decidir somente depois de testar o lobby funcional; avaliar utilidade, custo e impacto no MVP. Os demais documentos referenciam esses IDs, sem criar outra decisão.
 
@@ -228,12 +245,12 @@ Linhas sem etiqueta [DECIDIDO] são **[PROPOSTA]**. DEC-14/22/23 fixam grupo, cl
 | Dois modos | [DECIDIDO; DEC-03] Mesmas regras/conteúdo, com mestre ou automático | Must | Pilar da experiência |
 | Personagem e preparação | [DECIDIDO; DEC-04/05/07] Identidade, função e progressão persistentes | Must | Continuidade entre sessões |
 | IA de masmorra | [DECIDIDO; DEC-06] Etapa exclusiva e aventura sem intervenção de mestre | Must | Centro do produto |
-| Grupo-alvo | [DECIDIDO; DEC-14] Três personagens: guerreiro, xamã e mago | Must | Recorte do MVP; mestre é papel separado do personagem |
+| Grupo-alvo | [DECIDIDO; DEC-51] Três personagens; padrão paladino/xamã/mago | Must | Quatro classes disponíveis, não quatro vagas |
 | Fatia vertical | [DECIDIDO; DEC-11] Manter o marco integrado; [PROPOSTA] três personagens, um encontro, UI mínima, rede e um personagem salvo | Must | Descobrir incompatibilidades cedo |
-| Classes | [DECIDIDO; DEC-14] Guerreiro, xamã e mago | Must | Sacerdote deixa de compor o recorte inicial |
-| Especializações | [DECIDIDO; DEC-23] Guerreiro Arms/Protection; xamã Restoration; mago Frost | Must | Configurações iniciais, sem promessa de catálogo completo de talentos |
-| Raças | [PENDENTE] Escolher raças e combinações compatíveis com o trio Vanilla | Should | Não aceitar silenciosamente a seleção antiga ao trocar sacerdote por xamã |
-| Combinações | [PENDENTE] Matriz raça/classe e política de grupos mistos | Should | Depende da seleção de raças; validar antes do catálogo jogável |
+| Classes | [DECIDIDO; DEC-51] Paladino, xamã, mago e guerreiro | Must | Catálogo no documento 11 |
+| Especializações | [DECIDIDO; DEC-51] Paladino Protection; xamã Restoration; mago Frost; guerreiro Arms/Protection | Must | Cinco configurações iniciais |
+| Raças | [DECIDIDO; DEC-52] Oito raças Vanilla | Must | Matriz no documento 11 |
+| Combinações | [DECIDIDO; DEC-52] Combinações Vanilla | Must | Mistura de facção não libera novas combinações |
 | Personalização | Nome, retrato e opções visuais limitadas | Must | Identidade persistente com custo contido |
 | Masmorra | [DECIDIDO; DEC-10] Uma masmorra Classic completa com estrutura, mobs e chefes da referência escolhida, adaptada a turnos/isometria | Must | Cavernas Ígneas Vanilla escolhida (DEC-22); fontes/patch ainda em E0; entrega incremental sem limitar chefes |
 | Progressão | Faixa curta, equipamento e pelo menos uma escolha de melhoria | Must | Validar continuidade sem reproduzir níveis 1 a 60 |
@@ -244,7 +261,7 @@ Linhas sem etiqueta [DECIDIDO] são **[PROPOSTA]**. DEC-14/22/23 fixam grupo, cl
 | Acessibilidade básica | Fonte ajustável, contraste/foco e sinais além da cor | Must | Legibilidade desde E2 |
 | Temporizador de preparação | Tempo configurável | Could | Conveniência; não necessário ao ciclo |
 | Saque pessoal | Recompensa pessoal; regra compartilhada posterior | Should | Reduz conflito no teste de progressão |
-| Grupo misto de facções | Aliança/Horda juntos; restrições raça/classe selecionadas | Could | Facilita reunir amigos; decisão em E0 |
+| Grupo misto de facções | [DECIDIDO; DEC-52] Permitido por padrão, desativável | Must | Cura e suporte entre aliados |
 | Companheiros automáticos | Exclusão inicial sob revisão: RISCO-02 | Won't, provisório | Evitar custo de IA aliada até decidir grupo incompleto |
 | Outros sistemas | Mundo aberto, economia, leilão, PvP, raides, profissões completas, procedural, temporadas | Won't | Não necessários à primeira masmorra cooperativa |
 | Infraestrutura posterior | Contas, nuvem, migração automática de host | Won't | Custo e responsabilidade além do recorte |
@@ -296,6 +313,11 @@ Critérios verificáveis estão em [03-ROADMAP.md](03-ROADMAP.md); arquitetura e
 ## Arquitetura da IA e fidelidade
 
 [08-ARQUITETURA-IA.md](08-ARQUITETURA-IA.md) detalha DEC-10/12 e contratos propostos. A hierarquia e a fidelidade estão decididas; Cavernas Ígneas Vanilla e trio do MVP estão escolhidos (DEC-14/22). Manifesto/fontes/patch exato, valores de combate e técnica individual continuam pendentes. Contrato consolidado em [09-CONTRATO-COMBATE-E1.md](09-CONTRATO-COMBATE-E1.md); prontidão e bloqueios em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md).
+
+
+## Contrato ampliado
+
+[Documento 11](11-REGRAS-EXPLORACAO-E-KITS.md) detalha DEC-41 a DEC-55; [documento 12](12-PRIMEIRO-INCREMENTO.md) separa infraestrutura iniciável de parâmetros e contratos ainda impeditivos.
 
 ---
 
@@ -460,7 +482,7 @@ Antes de implementar o agendador definitivo, especificar as transições ainda a
 
 # RPGzin | Roadmap e rastreabilidade
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Leitura e governança
 
@@ -1315,6 +1337,9 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | DEC-12 | ARQ-16; IA-01/04/05/06/08; ADR-0019 |
 | DEC-13 a DEC-23 | REG-01/02/03/04/07/08; CON-06/07; ADR-0017/0020/0021 |
 | DEC-24 a DEC-40 | REG-06/07; SES-07; VS-01; IA-10; ADR-0022 |
+| DEC-41 a DEC-44; DEC-49/50 | REG-02/03/06/07; documento 11 |
+| DEC-45 a DEC-48 | REG-06; SES-07; PER-03; IA-05; documento 11 |
+| DEC-51 a DEC-55 | REG-01/02/03/04/07; PER-02; IA-09/10; documento 11 |
 
 ## RACI por etapa [PROPOSTA]
 
@@ -1339,7 +1364,7 @@ R = executa; A = responde pelo aceite (um por linha); C = consultado; I = inform
 
 # RPGzin | Plano de testes
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Estratégia [PROPOSTA]
 
@@ -1424,6 +1449,21 @@ Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilaç�
 | Mestre e máquina | Mestre usa prazos humanos iguais; máquina usa orçamento técnico, respeita percepção/ameaça e não assume jogador desconectado | SES-07 / E3; IA-02/11 / E4 |
 
 PEND-04/05/07 exigem especificação das fronteiras antes de converter cenários em resultados esperados completos. Fixtures numéricas são dados de teste, não valores oficiais de habilidades. Em VS/E6, medir espera, estouros de prazo, clareza, concentração de ataques e relevância das funções; não adotar as estimativas de tempo ou limites de aprovação do texto do Claude como medições.
+
+
+## Regressões da revisão 2.5 [PROPOSTA; não executadas]
+
+| Caso | Oráculo | Critério relacionado |
+| --- | --- | --- |
+| Oito raças/quatro classes | Aceitar matriz Vanilla e rejeitar paladino tauren/xamã anão; grupo misto ativo por padrão | REG-01; PER-02 |
+| Abertura por skill/detecção | Consumo único, sem turno duplicado; ordem normal na segunda rodada; detecção sem prioridade | REG-06; SES-07 |
+| Básico/raiva | Uma oportunidade; alvo explícito; sem golpe por timeout, sem básico extra por skill/alvo; Golpe Heroico não duplica | REG-02/07 |
+| Posturas/Revanche | Troca usa bônus; requisitos respeitados; defesa libera um uso, renovação sem acumular | REG-03/07 |
+| Relógios | Periódicos antes da preparação, um teste por dano, expiração no fim do turno alvo, sem duplicar início | REG-02/07 |
+| Prontidão/visão tática | Não pausa/inicia/bloqueia combate; prévia não executa ação nem revela ocultos | PER-03; SES-07; IA-05 |
+| Recursos e comandos | Gasto atômico, rejeição sem mutação e reenvio idempotente; fixtures aritméticas do documento 12 | REG-02; ARQ-08 |
+
+Antes de completar oráculos, fechar as fronteiras indicadas em 12-PRIMEIRO-INCREMENTO.md. As fixtures não são parâmetros balanceados das 32 habilidades.
 
 ---
 
@@ -1782,20 +1822,20 @@ DEC-24/28: o controlador escolhe o próximo ator elegível dentro do bloco, não
 
 # RPGzin | Contrato de combate para E1
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Autoridade e situação
 
-**[DECIDIDO]** Consolidação das respostas expressas do idealizador nesta conversa; IDs canônicos no GDD, DEC-13 a DEC-40. Aprovação de design não comprova implementação, equilíbrio nem término de E0. O novo combate por blocos substitui somente a ordenação individual estrita anterior; mantém economia de ações e demais regras aprovadas.
+**[DECIDIDO]** Consolidação das respostas expressas do idealizador nesta conversa; IDs canônicos no GDD, DEC-13 a DEC-55. Aprovação de design não comprova implementação, equilíbrio nem término de E0. O novo combate por blocos substitui somente a ordenação individual estrita anterior; mantém economia de ações e demais regras aprovadas.
 
 Propostas externas só podem complementar lacunas. Qualquer proposta do Claude que contradiga decisões expressamente aprovadas é descartada. Intenções inimigas totalmente reveladas, tokens de reação, velocidade por habilidade e execução simultânea automática não foram aprovados. Os números do encontro do Claude não são dados oficiais do projeto.
 
 ## Recorte e referência [DEC-14/22/23]
 
-- Três personagens: guerreiro (Protection/Arms), xamã (Restoration, cura/suporte e dano) e mago (Frost).
+- Três personagens por grupo; catálogo de paladino Protection, xamã Restoration, mago Frost e guerreiro Arms/Protection. Padrão paladino/xamã/mago (DEC-51).
 - Primeira masmorra: Cavernas Ígneas / Ragefire Chasm, Vanilla original pré-The Burning Crusade, com estrutura, mobs e chefes completos adaptados à grade e aos turnos.
 - Classic Era pode auxiliar pesquisa; não equivale à escolha de um patch histórico exato. Manifesto de fontes, divergências e versão ainda não foi validado. Não há inventário de mobs/chefes declarado pronto.
-- Raças, facções, níveis, itens e kit de habilidades ainda precisam de recorte. Área ofensiva comum atinge inimigos, sem fogo amigo.
+- Oito raças/combinações Vanilla, facções mistas por padrão e catálogo de 32 habilidades escolhidos; níveis finais, itens e valores ainda pendentes. Área ofensiva comum atinge inimigos, sem fogo amigo.
 
 ## Iniciativa, blocos e rodada [DEC-24/25/27/28/30/33/39]
 
@@ -1815,8 +1855,8 @@ Exemplo: guerreiro e xamã / inimigo A / mago / inimigo B. A ordem guerreiro-xam
 - Mana natural, avanço de recargas e pulsos periódicos dos totens acontecem no início do próprio turno regular. Ações extras não avançam esses relógios.
 - O autor de magia preparada conclui no início do seu próximo turno regular, sem gastar a nova ação principal. Trocar a ordem dentro do bloco não cria turnos extras.
 - A duração não avança enquanto alguém pensa, confirma ordem, assiste animação ou reconecta. O cronômetro real limita decisões e não mede tempo ficcional.
-- Ordem exata entre conclusão de magia, pulsos, regeneração e outros efeitos concorrentes ainda precisa de contrato técnico. Variação do intervalo entre turnos ao trocar a ordem exige testes, sem deslocar silenciosamente efeitos para o fim global da rodada.
-- A semântica de início de turno perdido por tempo/controle, expiração de efeitos vinculados ao autor/alvo e entrada tardia ainda requer tabela de casos; não resolver por suposição.
+- Ordem macro: periódicos e consequências, conclusão válida, mana/recargas (DEC-49). Ordem fina concorrente ainda precisa de contrato técnico. Variação do intervalo entre turnos ao trocar a ordem exige testes, sem deslocar silenciosamente efeitos para o fim global da rodada.
+- Turno perdido processa relógios uma vez; duração comum expira no fim dos próximos turnos regulares do alvo (DEC-49). Entrada tardia e fronteiras ainda exigem tabela.
 
 ## Mana e preparação [DEC-13/16/17/20/31/32]
 
@@ -1824,7 +1864,7 @@ Mana é recurso compartilhado entre habilidades, sem espaços de magia. Ações 
 
 Habilidade imediata resolve no turno. Preparada gasta mana e ação principal no início válido, mantém no máximo uma preparação por autor e tenta concluir no início do próximo turno regular. O novo turno mantém sua ação principal.
 
-Preparação cancela por movimento voluntário após iniciar, deslocamento forçado, morte e interrupção/controle compatíveis. Pode mover antes de começar. Dano exige teste de Constituição; a fórmula escolhida para a dificuldade é `min(30, max(10, floor(danoRecebido / 2)))`, uma adaptação tática, não uma regra de WoW. Bônus e resultado do teste seguem a resolução de atributos ainda a especificar. Ordem de múltiplos pacotes de dano e controles compatíveis precisam de tabela explícita.
+Preparação cancela por movimento voluntário após iniciar, deslocamento forçado, morte e interrupção/controle compatíveis. Pode mover antes de começar. Dano exige teste de Vigor; a fórmula escolhida para a dificuldade é `min(30, max(10, floor(danoRecebido / 2)))`, uma adaptação tática, não uma regra de WoW. D20 + bônus derivado de Vigor contra dificuldade, sem 1/20 automáticos; um teste por evento real de dano enquanto prepara (DEC-43/50). Conversão do bônus e controles compatíveis pendentes.
 
 Ao concluir, revalidar vida do alvo, alcance e requisitos da habilidade. Alvo inválido faz falhar e encerrar, sem redirecionamento e sem reembolso de mana. Não gasta a nova ação principal. Entrada inválida antes de iniciar deve ser distinguida de uma magia validamente iniciada e depois interrompida.
 
@@ -1864,13 +1904,18 @@ Fila e blocos mostram somente participantes conhecidos. Inimigos ocultos não po
 
 Critérios canônicos de aceite: REG-02/03/04/06/07/08 e SES-04/05/07 no [roadmap](03-ROADMAP.md). Casos executáveis propostos no [plano de testes](04-PLANO-DE-TESTES.md). Bloqueios reais em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md). Nenhum teste novo foi executado para aprovar este contrato.
 
+
+## Extensão vigente
+
+[Documento 11](11-REGRAS-EXPLORACAO-E-KITS.md) acrescenta básico complementar, raiva/posturas, resolução, exploração e abertura excepcional. Fila estável tem exceção da primeira rodada iniciada por habilidade, sem ativação duplicada nem ressorteio. A economia anterior recebe a oportunidade complementar de básico aprovada, sem consumir ação bônus.
+
 ---
 
 <!-- fonte: 10-PRONTIDAO-E-PENDENCIAS.md -->
 
 # RPGzin | Prontidão e pendências para desenvolvimento
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Diagnóstico documental
 
@@ -1894,10 +1939,10 @@ E4 mantém estágio exclusivo. Planejar sua arquitetura primeiro não dispensa E
 
 | ID | Falta definir/verificar | Bloqueia | Ação e responsável |
 | --- | --- | --- | --- |
-| PEND-01 | Raças, combinações, facções, faixa/nível e kit mínimo das três classes; equipamentos e consumíveis | Catálogo jogável E1 / preparação E2 | Idealizador + regras; propor recorte sem repetir o questionário de iniciativa |
-| PEND-02 | Atributos, sorteio de iniciativa, acerto, defesa, dano, cura, movimento, diagonal, alcance, visão e ocupação | Encontro verificável E1 | Regras especifica tabela de resolução e fixtures; números não viram balanceamento aprovado por conveniência |
+| PEND-01 | Raças, facções e kit de quatro classes definidos; faltam faixa final, equipamentos, consumíveis e contratos por habilidade | Catálogo jogável E1 / preparação E2 | Idealizador + regras; propor recorte sem repetir o questionário de iniciativa |
+| PEND-02 | Modelos e grade definidos; faltam conversões numéricas, defesas, orçamento e dados de resolução | Encontro verificável E1 | Regras especifica tabela de resolução e fixtures; números não viram balanceamento aprovado por conveniência |
 | PEND-03 | Custos, regeneração, recargas seletivas, ameaça/taunt e parâmetros dos totens | Recursos/combate E1 e equilíbrio E5 | Regras propõe dados experimentais versionados e critérios de avaliação |
-| PEND-04 | Ordem dos eventos de início, turno perdido por prazo/controle, durações autor/alvo, múltiplos danos e preparação | Agendador definitivo E1 | Engenharia/regras propõe tabela de transições compatível com os relógios aceitos; idealizador decide consequências de produto |
+| PEND-04 | Ordem macro, duração comum e testes por dano definidos; faltam concorrência fina, abertura e exceções | Agendador definitivo E1 | Engenharia/regras propõe tabela de transições compatível com os relógios aceitos; idealizador decide consequências de produto |
 | PEND-05 | Entrada tardia antes da primeira ativação, saída/retorno de participantes, invocações e visibilidade filtrada dos blocos | E1/E3 | Especificar vida útil e informação autorizada sem turno extra nem vazamento |
 | PEND-06 | Ressurreição, recuperação de recursos, fuga e estado de totens/efeitos no wipe | Derrota/retomada E1/E3/E5 | Regras + persistência, preservando encontros concluídos e deduplicação |
 | PEND-07 | Comandos na borda do prazo, pausa sobreposta, autenticação, retorno e perda do host; suporte real SDK | Robustez E3 | Rede verifica versões e escreve cenários; 60 s de pausa não é garantia técnica de reconexão |
@@ -1911,13 +1956,157 @@ Preparar E1-A: estado/recursos, comando validado, início atômico de habilidade
 
 Antes de iniciar cada tarefa: cumprir DoR, registrar critério e responsável no tracker; antes de concluir: evidência e DoD. Não há código/build/teste funcional novo nesta revisão documental.
 
+
+## Revisão 2.5
+
+Decisões recentes no [documento 11](11-REGRAS-EXPLORACAO-E-KITS.md); [documento 12](12-PRIMEIRO-INCREMENTO.md) especifica E1-A com fixtures e bloqueios do encontro completo. Nenhuma implementação aceita por esta revisão.
+
+---
+
+<!-- fonte: 11-REGRAS-EXPLORACAO-E-KITS.md -->
+
+# RPGzin | Regras recentes, exploração e kits
+
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Autoridade e substituições
+
+[DECIDIDO] Respostas expressas posteriores à v2.4, IDs DEC-41 a DEC-55 no GDD. Decisão de design não significa implementação, equilíbrio ou fidelidade histórica validada. Substituem seis atributos SRD, trio limitado a guerreiro/xamã/mago, seis raças e exclusão de guerreiro Protection. Mantêm grupo com três personagens. Propostas de paladino tauren e xamã anão foram descartadas em favor das combinações Vanilla.
+
+## Resolução, grade e relógios
+
+Cinco atributos: Força, Agilidade, Vigor, Intelecto, Espírito. Vigor fundamenta resistência da preparação com d20 e dificuldade preservada; falta conversão atributo→bônus. Espírito influencia regeneração, sem mudar o início regular. Agilidade fundamenta iniciativa. Rolagens automáticas, animação opcional curta, histórico de dado/bônus/total, sem confirmação extra; 1/20 não decidem testes automaticamente.
+
+Acerto percentual, armadura reduz dano físico percentualmente; dano/cura com faixa pequena variável. Críticos para efeitos diretos elegíveis; periódicos somente por exceção. Cura válida sem acerto. Fórmulas, limites, multiplicadores, resistências e arredondamento pendentes.
+
+Passos retos/diagonais com mesmo custo, sem cortar quinas. Alcance direto pela mesma métrica, separado de caminho e visão. Movimento divisível, sem ampliar orçamento; mover após iniciar preparação cancela. Atravessa aliados sem terminar ocupado; inimigos bloqueiam. Atores não bloqueiam visão; obstáculos opacos e portas fechadas bloqueiam.
+
+Início regular: periódicos devidos, consequências e testes de Vigor por evento real de dano; conclusão válida da preparação; depois mana e recargas. Pulsos de totens continuam no início regular do xamã. Turnos sem ação processam relógios uma vez. Duração comum conta próximos turnos regulares do alvo e expira ao final; aplicação no turno em andamento não o conta. Ordem entre dois periódicos concorrentes e mortes simultâneas ainda exige contrato.
+
+## Exploração e detecção
+
+[DECIDIDO] Limite de separação fora do combate: aviso e bloqueio de afastamento adicional, permitindo retorno. [PROPOSTA] Usar maior distância por caminho caminhável entre participantes em vez de centro móvel. Valor, mortos/desconectados, portas e recuperação de separação já existente ainda precisam de especificação. Não há distância em casas aprovada.
+
+[PROPOSTA DE CONTROLE] WASD contínuo por casas e clique alternativo, com personagem próprio selecionado. A ideia foi discutida, mas a aprovação da visão tática não fixou todos os detalhes da entrada; confirmar esquema definitivo antes de implementação. Não autoriza deslocamento em tempo real durante combate.
+
+Entrar na sala não inicia combate. Ação hostil válida, inclusive provocação sem dano quando disponível, ou detecção por hostil disparam combate. Preparação hostil inicia combate ao começar, com custo normal e conclusão no próximo turno regular. Aggro, níveis, furtividade/percepção e vínculos de mobs precisam de dados da referência; sem raio numérico validado. Alertas/patrulhas podem juntar outros mobs, sem ativar a sala inteira por conveniência.
+
+Parar exploração livre na transição e preservar posições reais do grupo, sem teleporte. Personagens já presentes entram na abertura, não são ingresso tardio DEC-33. Iniciador por habilidade tem primeiro turno excepcional, gasto da ação apropriada e nenhuma segunda ativação na primeira rodada; depois segue fila normal. Não promove aliados do bloco junto. Detecção usa fila normal. Ainda especificar término da abertura, blocos excepcionais, comandos concorrentes, habilidade bônus como abertura e efeitos de início; não conceder ataque gratuito pela interface.
+
+## Prontidão e visão tática
+
+Qualquer jogador solicita prontidão, colegas sinalizam. Todas as confirmações não iniciam combate e ausência de confirmação não o impede. Não protege contra detecção. Regras de limpar sinalização após mudanças de estado ainda pendentes.
+
+Exploração com interface reduzida e grade discreta; combate com apresentação tática completa. Visão tática opcional e individual na exploração sem pausa no mundo. Exibe grade, distâncias, áreas, auras conhecidas e obstáculos; consultar não executa habilidade nem gasta recurso. Mesmos cálculos do núcleo e informações autorizadas, sem revelar ocultos. Aggro calculável com incertezas, sem garantia contra patrulhas. Ângulo/zoom/atalho não escolhidos.
+
+## Raças e classes
+
+Três personagens por grupo. Catálogo: paladino Protection; xamã Restoration; mago Frost; guerreiro Arms ou Protection. Padrão paladino/xamã/mago, pronto e editável. Alternativas não significam quatro vagas nem qualquer composição equilibrada.
+
+| Facção | Raça | Paladino | Xamã | Mago | Guerreiro |
+| --- | --- | --- | --- | --- | --- |
+| Aliança | Humano | Sim | Não | Sim | Sim |
+| Aliança | Anão | Sim | Não | Não | Sim |
+| Aliança | Gnomo | Não | Não | Sim | Sim |
+| Aliança | Elfo noturno | Não | Não | Não | Sim |
+| Horda | Orc | Não | Sim | Não | Sim |
+| Horda | Tauren | Não | Sim | Não | Sim |
+| Horda | Troll | Não | Sim | Sim | Sim |
+| Horda | Renegado | Não | Não | Sim | Sim |
+
+Grupos mistos ativos por padrão, desativáveis na sala; cura/suporte entre aliados normalmente. Isso não libera combinações adicionais de raça/classe.
+
+## Catálogo aprovado para laboratório
+
+Seleção por função, sem fixar níveis/ranks/desbloqueios definitivos nem toda a árvore de talentos. Configurações podem compartilhar habilidades respeitando requisitos. Cada definição histórica ainda precisa de validação de versão, efeitos e requisitos antes de implementação.
+
+| Classe | Habilidades | Quantidade |
+| --- | --- | --- |
+| Paladino | Aura de Devoção; Fúria Íntegra; Selo da Retidão; Julgamento; Consagração; Escudo Sagrado; Martelo da Justiça; Luz Sagrada | 8 |
+| Xamã | Onda Curativa; Raio; Choque Terreno; Totem Pele de Pedra; Totem Calcinante; Totem Fonte de Cura; Totem Graça do Ar | 7 |
+| Mago | Seta de Gelo; Nova Congelante; Polimorfia; Contrafeitiço; Armadura Gélida; Explosão Arcana | 6 |
+| Guerreiro, catálogo compartilhado | Golpe Heroico; Dilacerar; Cortar Tendão; Investida; Grito de Batalha; Provocar; Fender Armadura; Bloqueio com Escudo; Pancada com Escudo; Revanche; Grito Desmoralizador | 11 |
+
+32 habilidades mais sistema comum de básico. Paladino sem provocação importada/adaptada; aumentar ameaça não equivale a forçar alvo. Selos/Julgamento, bloqueio, alvos/ameaça de totens e requisitos de postura ainda precisam de contrato. Manual antigo pode conter descrições de fases anteriores de Vanilla; não substitui manifesto do patch.
+
+## Básico, raiva e posturas
+
+Básico complementar opcional, no máximo um por turno regular, independente de ação bônus. Botão direito no inimigo válido dentro do alcance da arma comanda o ataque no próprio turno, sem caminhar automaticamente. Não acrescentar um básico por skill, alvo de área ou bônus. Sem skill disponível, pode usar somente básico, sem segundo golpe. Habilidade que incorpora/substitui golpe não ganha básico duplicado. Enquanto prepara magia, sem básico; instantânea por si só não o impede. Compatibilidade por arma/ação, sem bônus universal a todas as classes.
+
+Alvo explícito e revalidado, sem escolher outro por proximidade. Ao terminar turno voluntariamente, só atacar se intenção/alvo tiverem sido armados explicitamente. Timeout não dispara ataque nem substitui jogador ausente. Definir momento da oportunidade, erro/esquiva, cancelamento e movimento. Golpe Heroico aprimora oportunidade única; geração de raiva desse golpe ainda precisa de decisão.
+
+Raiva por básico com dano, dano sofrido e geradores explícitos; gastos não geram automaticamente de volta. Quantidades pendentes. Laboratório começa cada combate em zero e descarta saldo ao sair: simplificação própria, não cópia do decaimento Vanilla.
+
+Batalha/Defesa trocáveis pela única ação bônus; requisitos por habilidade/equipamento. Retenção/perda de raiva e modificadores das posturas pendentes. Bloquear/esquivar/aparar libera uma oportunidade de Revanche até fim do próximo turno regular; novos gatilhos renovam sem acumular.
+
+## Verificação e limites
+
+Fonte de aprovação: respostas do idealizador nesta conversa. Referências auxiliares: [matriz oficial](https://news.blizzard.com/en-us/article/23090134/wow-classic-primer-for-new-players) e [manual](https://us.media.blizzard.com/manuals/wow/wow-classic-manual-enUS.pdf). Sem nova validação histórica integral das 32 habilidades ou medição de equilíbrio nesta consolidação.
+
+Critérios relacionados: REG-01/02/03/06/07/08, SES-07, PER-02/03 e IA-02/05/09/10, conforme etapas do roadmap. Próximo incremento e bloqueios no [documento 12](12-PRIMEIRO-INCREMENTO.md).
+
+---
+
+<!-- fonte: 12-PRIMEIRO-INCREMENTO.md -->
+
+# RPGzin | Primeiro incremento e lacunas impeditivas
+
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Objetivo [PROPOSTA TÉCNICA]
+
+E1-A: núcleo pequeno de recursos, comando validado, início atômico de habilidade e eventos. Não implementar 32 habilidades simultaneamente nem esperar equilíbrio final para construir infraestrutura. Essa entrega não equivale a encontro jogável ou IA completa. E4 e fatia VS mantidos.
+
+## Contrato mínimo proposto
+
+1. Recurso com atual, máximo e tipo; invariantes 0 ≤ atual ≤ máximo.
+2. Comando com ID, autor, habilidade, alvo, revisão e identidade validável. Separar validações de formato, permissão, turno, requisitos, alcance e saldo. Rejeição não altera estado, ações ou recursos.
+3. Início válido consome recurso e orçamento atomicamente, produzindo evento resolvido; não aplicar meio comando.
+4. Repetir commandId não cobra novamente nem duplica efeito/evento. Distinguir início, conclusão e cancelamento.
+5. Executor comum a humano e máquina, sem UI/rede no teste de regras. Inspecionar base antes de escolher biblioteca ou mudar assemblies.
+6. Aleatoriedade/relógio injetáveis; reaplicar evento não sorteia novamente. Fixtures não são balanceamento.
+
+## Fixtures aritméticas ilustrativas [PROPOSTA]
+
+| Caso | Entrada | Resultado esperado |
+| --- | --- | --- |
+| Gasto válido | Mana 10/10, custo 3 | Mana 7 e um início |
+| Sem saldo | Mana 2/10, custo 3 | Rejeição sem gasto ou início |
+| Reenvio do ID válido | Mesmo comando já processado | Continua 7, sem cobrança nova |
+| Alvo inválido no início | Mana 10, custo 3 | Sem início, ações preservadas e mana 10 |
+| Cancelar após início válido | Iniciar por 3 e cancelar | Continua 7, sem reembolso |
+
+Números não pertencem a classe/habilidade real. Testar comportamento observável, não espelhar implementação.
+
+## Bloqueios do encontro completo
+
+| Área | Pendência |
+| --- | --- |
+| Matemática | Conversões de atributos, acerto/crítico, mitigação/resistências, bloqueio/esquiva/aparo, dano/cura e orçamento de movimento |
+| Ações | Custo de cada habilidade, oportunidade do básico/Golpe Heroico, raiva na mudança de postura |
+| Mecânicas | Selos/Julgamento, escudos, controles/imunidades, alvos/ameaça de totens, Consagração e efeitos concorrentes |
+| Exploração | Raio de aggro, cálculo do limite de separação, mortes/desconexões, controles e transição da abertura |
+| Conteúdo | Manifesto/patch/fontes da masmorra e das habilidades; equipamentos, consumíveis e níveis finais |
+| Rede/operação | Credencial, retorno, fronteira do prazo, pausas sobrepostas e perda do host; responsáveis/CI |
+| Recuperação | Ressurreição, valores pós-wipe, fuga e estado de efeitos/totens |
+
+Propostas técnicas podem avançar independentemente; consequências de produto ainda abertas precisam de decisão antes de virar regra.
+
+## Calibração proposta
+
+Medir dano total por turno (skill + básico + periódicos/procs), sobrevivência, recursos, ameaça, espera e ações disponíveis. Comparar paladino/guerreiro tanque nas mesmas condições, sem exigir kits idênticos. Cobrir erros, recursos baixos, múltiplos inimigos, controle e preparação interrompida. Avaliar normalização por velocidade da arma para não favorecer injustamente golpe lento por turno; fórmula ainda não aprovada. Guardar versões e parâmetros. Simulações não provam diversão; playtest avalia clareza e experiência.
+
+## Situação
+
+Proposta documental: sem implementação, testes funcionais ou CI executados nesta revisão. Fixar responsável e evidência antes de marcar tarefas prontas/concluídas.
+
 ---
 
 <!-- fonte: TRACKER-MODELO.md -->
 
 # RPGzin | Modelo de acompanhamento
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Modelo de uso [PROPOSTA]
 
@@ -2025,13 +2214,22 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 
 ID com sufixo; ID pai; responsável; dependências; estimativa; critério; estado; implementação; evidência; impedimento. Escolhas de produto e aceite de ADR são registrados à parte, sem marcar tarefa concluída por decisão textual.
 
+
+## Recorte vigente 2.5
+
+DEC-41 a DEC-55 e documentos 11/12 atualizam o recorte sem marcar tarefas concluídas. E1-A proposto: recursos, validação, gasto atômico e eventos, vinculado a REG-02/ARQ-08. Responsável, implementação e evidência ainda não preenchidos. Não confundir catálogo de quatro classes com capacidade de quatro personagens.
+
 ---
 
 <!-- fonte: CHANGELOG-DO-DOCUMENTO.md -->
 
 # RPGzin | Changelog da documentação
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Versão 2.5 — data da revisão: 01/12/2026
+
+Consolida DEC-41 a DEC-55 após PR #13: atributos Vanilla, resolução, grade, exploração/aggro/abertura, prontidão/visão tática, relógios, oito raças, facções mistas por padrão, quatro classes/cinco configurações, 32 habilidades e básico/raiva/posturas. Guerreiro Protection retorna; paladino sem provocação adicionada. Documentos 11/12 separam decisões, propostas e fixtures de valores balanceados. Sem código, assets, testes executáveis ou configuração; sem aceite funcional novo.
 
 ## Versão 2.4 — data da revisão: 01/12/2026
 
@@ -3037,7 +3235,7 @@ Rever se testes mostrarem espera excessiva, baixa clareza, abuso de relógios ou
 
 # RPGzin | Desacordos e pendências
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Desacordos e ajustes técnicos
 
@@ -3087,3 +3285,8 @@ O inventário operacional canônico está em [10-PRONTIDAO-E-PENDENCIAS.md](10-P
 Permanecem decisões de produto: raças/facções/níveis e kit mínimo; política abaixo de três personagens; papel do mestre como narrador/adversário, mestre remoto/espectador; regras de troca de configuração durante aventura; saque/dificuldade/normalização; detalhe de recuperação/ressurreição; formato de distribuição e limitações do perfil local. Técnicas e valores experimentais não viram decisões por prioridade Must.
 
 DEC-08 permanece canônico para base explorável. A existência de proposta externa ou ADR Proposto não revoga decisões aceitas. Uma contradição requer decisão explícita antes de alterar o contrato.
+
+
+## Revisão vigente 2.5
+
+Raças/facções, atributos, grade, duração comum e catálogo têm decisão em DEC-41 a DEC-55. Perguntas antigas respondidas não permanecem abertas. Pendências revisadas nos documentos [10](10-PRONTIDAO-E-PENDENCIAS.md) e [12](12-PRIMEIRO-INCREMENTO.md). Cálculo do limite de separação e detalhes WASD continuam propostas.

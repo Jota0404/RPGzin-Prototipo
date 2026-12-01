@@ -1,6 +1,6 @@
 # RPGzin | Modelo de acompanhamento
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Modelo de uso [PROPOSTA]
 
@@ -107,3 +107,8 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 ## Modelo de subentrega
 
 ID com sufixo; ID pai; responsável; dependências; estimativa; critério; estado; implementação; evidência; impedimento. Escolhas de produto e aceite de ADR são registrados à parte, sem marcar tarefa concluída por decisão textual.
+
+
+## Recorte vigente 2.5
+
+DEC-41 a DEC-55 e documentos 11/12 atualizam o recorte sem marcar tarefas concluídas. E1-A proposto: recursos, validação, gasto atômico e eventos, vinculado a REG-02/ARQ-08. Responsável, implementação e evidência ainda não preenchidos. Não confundir catálogo de quatro classes com capacidade de quatro personagens.

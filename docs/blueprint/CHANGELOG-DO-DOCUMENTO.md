@@ -1,6 +1,10 @@
 # RPGzin | Changelog da documentação
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Versão 2.5 — data da revisão: 01/12/2026
+
+Consolida DEC-41 a DEC-55 após PR #13: atributos Vanilla, resolução, grade, exploração/aggro/abertura, prontidão/visão tática, relógios, oito raças, facções mistas por padrão, quatro classes/cinco configurações, 32 habilidades e básico/raiva/posturas. Guerreiro Protection retorna; paladino sem provocação adicionada. Documentos 11/12 separam decisões, propostas e fixtures de valores balanceados. Sem código, assets, testes executáveis ou configuração; sem aceite funcional novo.
 
 ## Versão 2.4 — data da revisão: 01/12/2026
 

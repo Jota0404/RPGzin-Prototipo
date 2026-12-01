@@ -1,6 +1,6 @@
 # RPGzin | Documento de design do jogo
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Autoridade das decisões
 
@@ -32,16 +32,16 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-11 | [DECIDIDO] Manter a fatia jogável antes do aprofundamento da IA |
 | DEC-12 | [DECIDIDO] Organizar o planejamento da IA por hierarquia de responsabilidades |
 | DEC-13 | [DECIDIDO] Mana como recurso compartilhado entre habilidades, combinada com ações e recargas seletivas; recuperação controlada, sem espaços de magia. |
-| DEC-14 | [DECIDIDO] MVP com três personagens: guerreiro, xamã e mago; cinco personagens deixam de ser o alvo deste ciclo. |
+| DEC-14 | [DECIDIDO] Três personagens por grupo; catálogo/composição ampliados por DEC-51/52/53. |
 | DEC-15 | [DECIDIDO] Movimento, uma ação principal e uma ação bônus compartilhada por turno regular. A iniciativa individual antes escolhida foi substituída por DEC-24; a economia de ações permanece. |
 | DEC-16 | [DECIDIDO] Pequena regeneração natural de mana no início do próprio turno regular, inclusive após conjurar; bebidas/preparação fora de combate; vitória não restaura tudo automaticamente. |
 | DEC-17 | [DECIDIDO] Habilidades imediatas ou preparadas. Preparar consome ação principal e mana no início válido; conclui no início do próximo turno regular do autor, sem consumir a nova ação principal; uma preparação pendente por autor. |
 | DEC-18 | [DECIDIDO] Totens de terra, fogo, água e ar: um ativo por elemento; novo totem substitui o anterior do mesmo elemento. Colocação custa mana e ação bônus; fixos, destrutíveis, com alcance/duração. Pulsos periódicos no início do turno regular do xamã. |
 | DEC-19 | [DECIDIDO] Ameaça acumulada; provocação eleva ao topo quando necessário e força o alvo temporariamente. Cura gera ameaça somente sobre PV efetivamente restaurados, excluindo sobrecura. Coeficientes e durações ainda pendentes. |
-| DEC-20 | [DECIDIDO] Preparação exige teste de Constituição ao sofrer dano; interrupção compatível e movimento voluntário cancelam. Pode mover antes de começar. Mana de início válido não é devolvida. Essa concentração não é exigida automaticamente de totens/buffs já aplicados. |
+| DEC-20 | [DECIDIDO] Preparação interrompível, sem reembolso após início válido. Constituição foi adaptada para Vigor (DEC-41/50); demais restrições preservadas. |
 | DEC-21 | [DECIDIDO] A zero PV, personagem morto; cura comum não ressuscita. Ressurreição apropriada ou recuperação após derrota total. Wipe retorna ao último checkpoint, preserva encontros concluídos e reinicia os inacabados, sem duplicar recompensas. |
 | DEC-22 | [DECIDIDO] Primeira masmorra: Cavernas Ígneas / Ragefire Chasm, do Vanilla original anterior a The Burning Crusade. Patch histórico exato e manifesto de fontes ainda precisam ser fixados. |
-| DEC-23 | [DECIDIDO] Configurações iniciais: guerreiro Protection/Arms, xamã Restoration com cura/suporte e dano, mago Frost. Áreas ofensivas comuns atingem somente inimigos, sem fogo amigo. |
+| DEC-23 | [DECIDIDO] Áreas ofensivas comuns sem fogo amigo; configurações ampliadas por DEC-51. |
 | DEC-24 | [DECIDIDO] Iniciativa sorteada uma vez com atributo, mantida no combate. Aliados consecutivos formam blocos; execução individual, sem planejamento simultâneo automático. Substitui a ordenação individual estrita de DEC-15. |
 | DEC-25 | [DECIDIDO] Após cada turno, escolher o próximo elegível do bloco. Um turno regular por personagem por rodada; cada turno termina antes de outro começar. |
 | DEC-26 | [DECIDIDO] Prazo para escolher e prazo individual para jogar, configuráveis. Sem escolha confirmada, começa o próximo elegível da fila original. Ao expirar o turno, encerra o restante sem desfazer o executado nem jogar automaticamente pelo personagem. |
@@ -59,6 +59,21 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-38 | [DECIDIDO] Inimigo visível preparando magia revela habilidade e conclusão prevista. Alvo/área aparecem somente conforme aviso explícito da habilidade; não revela decisões futuras não iniciadas. |
 | DEC-39 | [DECIDIDO] Empate no resultado de iniciativa compara atributo de iniciativa; persistindo, sorteio adicional registrado fixa a ordem, sem preferência automática por lado. |
 | DEC-40 | [DECIDIDO] Parâmetros iniciais de teste: 10 s para escolha; 60 s por turno; orçamento de pausa de reconexão de 60 s por jogador por combate, compartilhado pelas desconexões repetidas desse jogador e sem renovação. Configuráveis e não validados por playtest. |
+| DEC-41 | [DECIDIDO] Atributos Vanilla: Força, Agilidade, Vigor, Intelecto e Espírito. Vigor fundamenta o antigo teste de Constituição; Espírito influencia regeneração. Conversões numéricas pendentes. |
+| DEC-42 | [DECIDIDO] Acerto percentual, dano/cura em faixa pequena variável e armadura em redução percentual física. Críticos em efeitos diretos elegíveis, periódicos só por exceção; cura válida sem teste de acerto. |
+| DEC-43 | [DECIDIDO] D20 automático em iniciativa/testes, animação curta opcional, sem clique extra. Agilidade fundamenta iniciativa. Testes comparam total com dificuldade, sem 1/20 automáticos. |
+| DEC-44 | [DECIDIDO] Diagonal custa como passo reto, sem cortar quinas; alcance pela mesma contagem direta. Movimento divisível, atravessa aliados sem terminar na mesma casa; inimigos bloqueiam. Atores não bloqueiam visão; obstáculos opacos/portas fechadas bloqueiam. |
+| DEC-45 | [DECIDIDO] Ação hostil válida ou detecção por hostil iniciam combate; entrar na sala não basta. Preparação hostil inicia combate ao começar. Puxadas ativam vínculos/alertas do encontro, não toda a sala automaticamente. |
+| DEC-46 | [DECIDIDO] Parar exploração livre e incluir grupo nas posições reais, sem teleporte. Abertura por habilidade concede primeiro turno excepcional ao iniciador, consumindo ação exigida, sem outro turno regular na rodada. Segunda rodada segue iniciativa normal; detecção não concede prioridade. |
+| DEC-47 | [DECIDIDO] Limite de separação fora de combate: aviso e bloqueio do afastamento adicional, permitindo retorno. Prontidão informativa solicitada por jogador, sem bloquear/iniciar combate. Cálculo e distância ainda pendentes. |
+| DEC-48 | [DECIDIDO] Interface reduzida na exploração e completa em combate. Visão tática individual opcional na exploração, sem pausa; prévias sem executar habilidades, mesmos cálculos reais e percepção filtrada. Aggro calculável com incertezas explícitas. |
+| DEC-49 | [DECIDIDO] Início regular: periódicos devidos e consequências, conclusão válida de preparação, recuperação de mana e recargas. Turno impedido/expirado processa relógios uma vez. Duração comum conta próximos turnos regulares do alvo e expira no fim, sem contar aplicação em turno já em andamento. |
+| DEC-50 | [DECIDIDO] Um teste de Vigor por evento real de dano enquanto houver preparação; números visuais não são eventos. Dificuldade min(30,max(10,floor(dano/2))) preservada. Controles/exceções por habilidade pendentes. |
+| DEC-51 | [DECIDIDO] Três personagens por grupo; quatro classes/cinco configurações: paladino Protection, xamã Restoration, mago Frost, guerreiro Arms/Protection. Padrão paladino/xamã/mago, pronto e editável. Substitui composição de DEC-14/23. |
+| DEC-52 | [DECIDIDO] Oito raças e combinações Vanilla. Facções mistas permitidas por padrão, desativáveis na sala. Sem paladino tauren nem xamã anão. |
+| DEC-53 | [DECIDIDO] Kit técnico mínimo por função, sem fixar níveis de desbloqueio final. Catálogo de 32 habilidades no documento 11. Paladino mantém kit Vanilla sem provocação acrescentada. |
+| DEC-54 | [DECIDIDO] Básico complementar opcional, no máximo um por turno regular e separado da ação bônus. Botão direito com alvo explícito válido no alcance; sem busca de outro alvo, proximidade automática ou ataque por timeout. Sem básico durante preparação; compatibilidade por habilidade. Golpe Heroico aprimora o básico sem golpe duplicado. |
+| DEC-55 | [DECIDIDO] Raiva por básico com dano, dano sofrido e geradores explícitos; gastos não geram de volta automaticamente. Zero ao entrar/sair do combate no laboratório. Batalha/Defesa trocáveis por ação bônus. Defesa bem-sucedida libera um uso de Revanche até fim do próximo turno regular; renova sem acumular. |
 
 **[DECIDIDO] DEC-08 é a única definição de situação da base explorável. [PROPOSTA] BASE-01:** decidir somente depois de testar o lobby funcional; avaliar utilidade, custo e impacto no MVP. Os demais documentos referenciam esses IDs, sem criar outra decisão.
 
@@ -111,12 +126,12 @@ Linhas sem etiqueta [DECIDIDO] são **[PROPOSTA]**. DEC-14/22/23 fixam grupo, cl
 | Dois modos | [DECIDIDO; DEC-03] Mesmas regras/conteúdo, com mestre ou automático | Must | Pilar da experiência |
 | Personagem e preparação | [DECIDIDO; DEC-04/05/07] Identidade, função e progressão persistentes | Must | Continuidade entre sessões |
 | IA de masmorra | [DECIDIDO; DEC-06] Etapa exclusiva e aventura sem intervenção de mestre | Must | Centro do produto |
-| Grupo-alvo | [DECIDIDO; DEC-14] Três personagens: guerreiro, xamã e mago | Must | Recorte do MVP; mestre é papel separado do personagem |
+| Grupo-alvo | [DECIDIDO; DEC-51] Três personagens; padrão paladino/xamã/mago | Must | Quatro classes disponíveis, não quatro vagas |
 | Fatia vertical | [DECIDIDO; DEC-11] Manter o marco integrado; [PROPOSTA] três personagens, um encontro, UI mínima, rede e um personagem salvo | Must | Descobrir incompatibilidades cedo |
-| Classes | [DECIDIDO; DEC-14] Guerreiro, xamã e mago | Must | Sacerdote deixa de compor o recorte inicial |
-| Especializações | [DECIDIDO; DEC-23] Guerreiro Arms/Protection; xamã Restoration; mago Frost | Must | Configurações iniciais, sem promessa de catálogo completo de talentos |
-| Raças | [PENDENTE] Escolher raças e combinações compatíveis com o trio Vanilla | Should | Não aceitar silenciosamente a seleção antiga ao trocar sacerdote por xamã |
-| Combinações | [PENDENTE] Matriz raça/classe e política de grupos mistos | Should | Depende da seleção de raças; validar antes do catálogo jogável |
+| Classes | [DECIDIDO; DEC-51] Paladino, xamã, mago e guerreiro | Must | Catálogo no documento 11 |
+| Especializações | [DECIDIDO; DEC-51] Paladino Protection; xamã Restoration; mago Frost; guerreiro Arms/Protection | Must | Cinco configurações iniciais |
+| Raças | [DECIDIDO; DEC-52] Oito raças Vanilla | Must | Matriz no documento 11 |
+| Combinações | [DECIDIDO; DEC-52] Combinações Vanilla | Must | Mistura de facção não libera novas combinações |
 | Personalização | Nome, retrato e opções visuais limitadas | Must | Identidade persistente com custo contido |
 | Masmorra | [DECIDIDO; DEC-10] Uma masmorra Classic completa com estrutura, mobs e chefes da referência escolhida, adaptada a turnos/isometria | Must | Cavernas Ígneas Vanilla escolhida (DEC-22); fontes/patch ainda em E0; entrega incremental sem limitar chefes |
 | Progressão | Faixa curta, equipamento e pelo menos uma escolha de melhoria | Must | Validar continuidade sem reproduzir níveis 1 a 60 |
@@ -127,7 +142,7 @@ Linhas sem etiqueta [DECIDIDO] são **[PROPOSTA]**. DEC-14/22/23 fixam grupo, cl
 | Acessibilidade básica | Fonte ajustável, contraste/foco e sinais além da cor | Must | Legibilidade desde E2 |
 | Temporizador de preparação | Tempo configurável | Could | Conveniência; não necessário ao ciclo |
 | Saque pessoal | Recompensa pessoal; regra compartilhada posterior | Should | Reduz conflito no teste de progressão |
-| Grupo misto de facções | Aliança/Horda juntos; restrições raça/classe selecionadas | Could | Facilita reunir amigos; decisão em E0 |
+| Grupo misto de facções | [DECIDIDO; DEC-52] Permitido por padrão, desativável | Must | Cura e suporte entre aliados |
 | Companheiros automáticos | Exclusão inicial sob revisão: RISCO-02 | Won't, provisório | Evitar custo de IA aliada até decidir grupo incompleto |
 | Outros sistemas | Mundo aberto, economia, leilão, PvP, raides, profissões completas, procedural, temporadas | Won't | Não necessários à primeira masmorra cooperativa |
 | Infraestrutura posterior | Contas, nuvem, migração automática de host | Won't | Custo e responsabilidade além do recorte |
@@ -179,3 +194,8 @@ Critérios verificáveis estão em [03-ROADMAP.md](03-ROADMAP.md); arquitetura e
 ## Arquitetura da IA e fidelidade
 
 [08-ARQUITETURA-IA.md](08-ARQUITETURA-IA.md) detalha DEC-10/12 e contratos propostos. A hierarquia e a fidelidade estão decididas; Cavernas Ígneas Vanilla e trio do MVP estão escolhidos (DEC-14/22). Manifesto/fontes/patch exato, valores de combate e técnica individual continuam pendentes. Contrato consolidado em [09-CONTRATO-COMBATE-E1.md](09-CONTRATO-COMBATE-E1.md); prontidão e bloqueios em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md).
+
+
+## Contrato ampliado
+
+[Documento 11](11-REGRAS-EXPLORACAO-E-KITS.md) detalha DEC-41 a DEC-55; [documento 12](12-PRIMEIRO-INCREMENTO.md) separa infraestrutura iniciável de parâmetros e contratos ainda impeditivos.
