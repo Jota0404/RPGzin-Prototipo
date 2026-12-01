@@ -1,6 +1,6 @@
 # RPGzin | Desacordos e pendências
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Desacordos e ajustes técnicos
 
@@ -50,3 +50,8 @@ O inventário operacional canônico está em [10-PRONTIDAO-E-PENDENCIAS.md](10-P
 Permanecem decisões de produto: raças/facções/níveis e kit mínimo; política abaixo de três personagens; papel do mestre como narrador/adversário, mestre remoto/espectador; regras de troca de configuração durante aventura; saque/dificuldade/normalização; detalhe de recuperação/ressurreição; formato de distribuição e limitações do perfil local. Técnicas e valores experimentais não viram decisões por prioridade Must.
 
 DEC-08 permanece canônico para base explorável. A existência de proposta externa ou ADR Proposto não revoga decisões aceitas. Uma contradição requer decisão explícita antes de alterar o contrato.
+
+
+## Revisão vigente 2.5
+
+Raças/facções, atributos, grade, duração comum e catálogo têm decisão em DEC-41 a DEC-55. Perguntas antigas respondidas não permanecem abertas. Pendências revisadas nos documentos [10](10-PRONTIDAO-E-PENDENCIAS.md) e [12](12-PRIMEIRO-INCREMENTO.md). Cálculo do limite de separação e detalhes WASD continuam propostas.

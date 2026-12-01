@@ -1,6 +1,6 @@
 # RPGzin | Plano de testes
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Estratégia [PROPOSTA]
 
@@ -85,3 +85,18 @@ Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilaç�
 | Mestre e máquina | Mestre usa prazos humanos iguais; máquina usa orçamento técnico, respeita percepção/ameaça e não assume jogador desconectado | SES-07 / E3; IA-02/11 / E4 |
 
 PEND-04/05/07 exigem especificação das fronteiras antes de converter cenários em resultados esperados completos. Fixtures numéricas são dados de teste, não valores oficiais de habilidades. Em VS/E6, medir espera, estouros de prazo, clareza, concentração de ataques e relevância das funções; não adotar as estimativas de tempo ou limites de aprovação do texto do Claude como medições.
+
+
+## Regressões da revisão 2.5 [PROPOSTA; não executadas]
+
+| Caso | Oráculo | Critério relacionado |
+| --- | --- | --- |
+| Oito raças/quatro classes | Aceitar matriz Vanilla e rejeitar paladino tauren/xamã anão; grupo misto ativo por padrão | REG-01; PER-02 |
+| Abertura por skill/detecção | Consumo único, sem turno duplicado; ordem normal na segunda rodada; detecção sem prioridade | REG-06; SES-07 |
+| Básico/raiva | Uma oportunidade; alvo explícito; sem golpe por timeout, sem básico extra por skill/alvo; Golpe Heroico não duplica | REG-02/07 |
+| Posturas/Revanche | Troca usa bônus; requisitos respeitados; defesa libera um uso, renovação sem acumular | REG-03/07 |
+| Relógios | Periódicos antes da preparação, um teste por dano, expiração no fim do turno alvo, sem duplicar início | REG-02/07 |
+| Prontidão/visão tática | Não pausa/inicia/bloqueia combate; prévia não executa ação nem revela ocultos | PER-03; SES-07; IA-05 |
+| Recursos e comandos | Gasto atômico, rejeição sem mutação e reenvio idempotente; fixtures aritméticas do documento 12 | REG-02; ARQ-08 |
+
+Antes de completar oráculos, fechar as fronteiras indicadas em 12-PRIMEIRO-INCREMENTO.md. As fixtures não são parâmetros balanceados das 32 habilidades.

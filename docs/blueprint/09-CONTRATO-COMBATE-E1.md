@@ -1,19 +1,19 @@
 # RPGzin | Contrato de combate para E1
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Autoridade e situação
 
-**[DECIDIDO]** Consolidação das respostas expressas do idealizador nesta conversa; IDs canônicos no GDD, DEC-13 a DEC-40. Aprovação de design não comprova implementação, equilíbrio nem término de E0. O novo combate por blocos substitui somente a ordenação individual estrita anterior; mantém economia de ações e demais regras aprovadas.
+**[DECIDIDO]** Consolidação das respostas expressas do idealizador nesta conversa; IDs canônicos no GDD, DEC-13 a DEC-55. Aprovação de design não comprova implementação, equilíbrio nem término de E0. O novo combate por blocos substitui somente a ordenação individual estrita anterior; mantém economia de ações e demais regras aprovadas.
 
 Propostas externas só podem complementar lacunas. Qualquer proposta do Claude que contradiga decisões expressamente aprovadas é descartada. Intenções inimigas totalmente reveladas, tokens de reação, velocidade por habilidade e execução simultânea automática não foram aprovados. Os números do encontro do Claude não são dados oficiais do projeto.
 
 ## Recorte e referência [DEC-14/22/23]
 
-- Três personagens: guerreiro (Protection/Arms), xamã (Restoration, cura/suporte e dano) e mago (Frost).
+- Três personagens por grupo; catálogo de paladino Protection, xamã Restoration, mago Frost e guerreiro Arms/Protection. Padrão paladino/xamã/mago (DEC-51).
 - Primeira masmorra: Cavernas Ígneas / Ragefire Chasm, Vanilla original pré-The Burning Crusade, com estrutura, mobs e chefes completos adaptados à grade e aos turnos.
 - Classic Era pode auxiliar pesquisa; não equivale à escolha de um patch histórico exato. Manifesto de fontes, divergências e versão ainda não foi validado. Não há inventário de mobs/chefes declarado pronto.
-- Raças, facções, níveis, itens e kit de habilidades ainda precisam de recorte. Área ofensiva comum atinge inimigos, sem fogo amigo.
+- Oito raças/combinações Vanilla, facções mistas por padrão e catálogo de 32 habilidades escolhidos; níveis finais, itens e valores ainda pendentes. Área ofensiva comum atinge inimigos, sem fogo amigo.
 
 ## Iniciativa, blocos e rodada [DEC-24/25/27/28/30/33/39]
 
@@ -33,8 +33,8 @@ Exemplo: guerreiro e xamã / inimigo A / mago / inimigo B. A ordem guerreiro-xam
 - Mana natural, avanço de recargas e pulsos periódicos dos totens acontecem no início do próprio turno regular. Ações extras não avançam esses relógios.
 - O autor de magia preparada conclui no início do seu próximo turno regular, sem gastar a nova ação principal. Trocar a ordem dentro do bloco não cria turnos extras.
 - A duração não avança enquanto alguém pensa, confirma ordem, assiste animação ou reconecta. O cronômetro real limita decisões e não mede tempo ficcional.
-- Ordem exata entre conclusão de magia, pulsos, regeneração e outros efeitos concorrentes ainda precisa de contrato técnico. Variação do intervalo entre turnos ao trocar a ordem exige testes, sem deslocar silenciosamente efeitos para o fim global da rodada.
-- A semântica de início de turno perdido por tempo/controle, expiração de efeitos vinculados ao autor/alvo e entrada tardia ainda requer tabela de casos; não resolver por suposição.
+- Ordem macro: periódicos e consequências, conclusão válida, mana/recargas (DEC-49). Ordem fina concorrente ainda precisa de contrato técnico. Variação do intervalo entre turnos ao trocar a ordem exige testes, sem deslocar silenciosamente efeitos para o fim global da rodada.
+- Turno perdido processa relógios uma vez; duração comum expira no fim dos próximos turnos regulares do alvo (DEC-49). Entrada tardia e fronteiras ainda exigem tabela.
 
 ## Mana e preparação [DEC-13/16/17/20/31/32]
 
@@ -42,7 +42,7 @@ Mana é recurso compartilhado entre habilidades, sem espaços de magia. Ações 
 
 Habilidade imediata resolve no turno. Preparada gasta mana e ação principal no início válido, mantém no máximo uma preparação por autor e tenta concluir no início do próximo turno regular. O novo turno mantém sua ação principal.
 
-Preparação cancela por movimento voluntário após iniciar, deslocamento forçado, morte e interrupção/controle compatíveis. Pode mover antes de começar. Dano exige teste de Constituição; a fórmula escolhida para a dificuldade é `min(30, max(10, floor(danoRecebido / 2)))`, uma adaptação tática, não uma regra de WoW. Bônus e resultado do teste seguem a resolução de atributos ainda a especificar. Ordem de múltiplos pacotes de dano e controles compatíveis precisam de tabela explícita.
+Preparação cancela por movimento voluntário após iniciar, deslocamento forçado, morte e interrupção/controle compatíveis. Pode mover antes de começar. Dano exige teste de Vigor; a fórmula escolhida para a dificuldade é `min(30, max(10, floor(danoRecebido / 2)))`, uma adaptação tática, não uma regra de WoW. D20 + bônus derivado de Vigor contra dificuldade, sem 1/20 automáticos; um teste por evento real de dano enquanto prepara (DEC-43/50). Conversão do bônus e controles compatíveis pendentes.
 
 Ao concluir, revalidar vida do alvo, alcance e requisitos da habilidade. Alvo inválido faz falhar e encerrar, sem redirecionamento e sem reembolso de mana. Não gasta a nova ação principal. Entrada inválida antes de iniciar deve ser distinguida de uma magia validamente iniciada e depois interrompida.
 
@@ -81,3 +81,8 @@ Fila e blocos mostram somente participantes conhecidos. Inimigos ocultos não po
 ## Verificação e pendências
 
 Critérios canônicos de aceite: REG-02/03/04/06/07/08 e SES-04/05/07 no [roadmap](03-ROADMAP.md). Casos executáveis propostos no [plano de testes](04-PLANO-DE-TESTES.md). Bloqueios reais em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md). Nenhum teste novo foi executado para aprovar este contrato.
+
+
+## Extensão vigente
+
+[Documento 11](11-REGRAS-EXPLORACAO-E-KITS.md) acrescenta básico complementar, raiva/posturas, resolução, exploração e abertura excepcional. Fila estável tem exceção da primeira rodada iniciada por habilidade, sem ativação duplicada nem ressorteio. A economia anterior recebe a oportunidade complementar de básico aprovada, sem consumir ação bônus.

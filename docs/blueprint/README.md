@@ -1,23 +1,25 @@
 # RPGzin | Blueprint — índice
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.5 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
-**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-40 no GDD, incluindo trio, mana, Cavernas Ígneas e iniciativa por blocos. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
+**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-55 no GDD, incluindo trio, mana, Cavernas Ígneas e iniciativa por blocos. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
 
-1. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
-2. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
-3. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
-4. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
-5. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
-6. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
-7. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
-8. [Glossário](07-GLOSSARIO.md): design, código e interface.
-9. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
-10. [Contrato de combate](09-CONTRATO-COMBATE-E1.md): regras aprovadas, cronômetros e lacunas técnicas.
-11. [Prontidão e pendências](10-PRONTIDAO-E-PENDENCIAS.md): diagnóstico por estágio e próximos bloqueios.
-12. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
-13. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
-14. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
+1. [Regras recentes e kits](11-REGRAS-EXPLORACAO-E-KITS.md): resolução, exploração, quatro classes e catálogo.
+2. [Primeiro incremento](12-PRIMEIRO-INCREMENTO.md): proposta técnica e bloqueios.
+3. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
+4. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
+5. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
+6. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
+7. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
+8. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
+9. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
+10. [Glossário](07-GLOSSARIO.md): design, código e interface.
+11. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
+12. [Contrato de combate](09-CONTRATO-COMBATE-E1.md): regras aprovadas, cronômetros e lacunas técnicas.
+13. [Prontidão e pendências](10-PRONTIDAO-E-PENDENCIAS.md): diagnóstico por estágio e próximos bloqueios.
+14. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
+15. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
+16. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
 
 ADRs (status em cada arquivo; ADR-0001/0017/0018/0019/0020/0021/0022 aceitos como direção, não como implementação):
 
