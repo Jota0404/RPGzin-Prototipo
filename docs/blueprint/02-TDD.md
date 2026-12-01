@@ -1,10 +1,10 @@
 # RPGzin | Documento de design técnico
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Convenções e limites
 
-Soluções técnicas novas são **[PROPOSTA]** salvo decisões explicitamente aceitas. Pilares DEC-01 a DEC-12 seguem o GDD; ARQ-05 mantém técnica detalhada proposta apesar da hierarquia aceita em ADR-0019. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
+Soluções técnicas novas são **[PROPOSTA]** salvo decisões explicitamente aceitas. Pilares DEC-01 a DEC-40 seguem o GDD e o contrato 09; ARQ-05 mantém técnica detalhada proposta apesar da hierarquia aceita em ADR-0019. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
 
 ## Base descrita pelo documento de origem
 
@@ -117,7 +117,7 @@ A rede não é dependência da fundação headless. A fatia vertical valida inte
 
 Host executa simulação tanto no modo automático quanto humano; host e mestre não são sinônimos. Mestre remoto completo pode ser incrementado depois. GUID estável identifica, mas não prova propriedade. Investigar identidade/reconexão reais do SDK antes de escolher token próprio; compatibilidade com as versões informadas é [A VERIFICAR na documentação da versão usada].
 
-Perda de cliente pausa e abre janela conforme política de E0; retorno exige prova de propriedade. Perda do host encerra de maneira controlada; retomada parte do último checkpoint válido. Migração automática de host permanece proposta de exclusão do MVP. Validação de schema/permissão não constitui anti-cheat; perfis locais e host malicioso continuam limitações de confiança.
+[DECIDIDO; DEC-34/40] Perda de jogador pausa dentro do saldo inicial de 60 s por jogador por combate; retorno ou esgotamento retoma os prazos, sem renovar o saldo. Retorno exige prova de propriedade; a janela técnica do SDK ainda precisa de investigação e não é comprovada pela política de pausa. Perda do host encerra de maneira controlada; retomada parte do último checkpoint válido. Migração automática de host permanece proposta de exclusão do MVP. Validação de schema/permissão não constitui anti-cheat; perfis locais e host malicioso continuam limitações de confiança.
 
 ## Requisitos não funcionais [PROPOSTA]
 
@@ -142,3 +142,11 @@ Nenhum sistema mínimo, tamanho, latência, FPS ou prazo de IA está fixado. Eng
 ## Referências e implantação
 
 O modelo de habilidades considera padrões de sistemas de habilidades orientados a dados, inclusive Gameplay Ability System como referência de design, sem copiar API nem afirmar implementação compatível. Documentação técnica das versões, licenças, suporte de plataformas/SDK e práticas de UI específicas: [A VERIFICAR]. Nenhuma implementação de CI, assembly, migração, reconexão, eventos ou nova UI é declarada existente. ADRs trazem alternativas, consequências e condição de revisão.
+
+## Contrato de combate e agendador
+
+**[DECIDIDO]** Semântica de jogo no [documento 09](09-CONTRATO-COMBATE-E1.md). **[PROPOSTA TÉCNICA]** Separar TurnScheduler (fila estável, blocos por rodada, elegibilidade e ator ativo), ResourceState, PendingCast e CombatClock (relógio real injetável), todos sem depender da tela. Estes nomes não indicam tipos implementados. Estado autoritativo registra ordem sorteada, desempates, atores que já jogaram, preparação, saldos de pausa e configurações. Projeção ao cliente filtra atores ocultos.
+
+Clock de decisão e relógio ficcional são distintos; ação extra, animação, troca de ordem e reconexão não concedem regeneração/recarga adicional. Comandos rejeitados não alteram recursos. Início válido e gasto devem formar transição atômica; cancelamento posterior segue contrato sem reembolso. Autoridade resolve expiração e deduplica comandos. Fronteira do prazo, simultaneidade de efeitos e snapshots de pausa são PEND-04/07, não comportamento já aprovado por inferência.
+
+Antes de implementar o agendador definitivo, especificar as transições ainda abertas no documento 10. Seed/IRandom e eventos resolvidos preservam replay com acaso; não se adota combate sem acaso por sugestão externa.

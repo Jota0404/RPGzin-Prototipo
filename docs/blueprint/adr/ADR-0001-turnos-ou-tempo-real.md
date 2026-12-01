@@ -1,6 +1,6 @@
 # ADR-0001 | Turnos ou tempo real
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Status
 
@@ -21,7 +21,7 @@ O idealizador confirmou a adaptação da masmorra para visão isométrica e comb
 
 [DECIDIDO; DEC-09] Manter combate por turnos e apresentação isométrica no primeiro ciclo.
 
-Direção aceita pelo idealizador em 30/11/2026. Semântica de ações, recargas, ameaça e conversão de habilidades permanece proposta a detalhar em E1; não há aceite de implementação.
+Direção aceita pelo idealizador em 30/11/2026. Semântica aprovada ampliada por DEC-13 a DEC-40, ADR-0020/0021/0022 e contrato 09. Fórmulas e casos ainda abertos seguem documento 10; não há aceite de implementação.
 
 ## Consequências
 

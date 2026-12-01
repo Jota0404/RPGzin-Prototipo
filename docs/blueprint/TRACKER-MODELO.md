@@ -1,6 +1,6 @@
 # RPGzin | Modelo de acompanhamento
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Modelo de uso [PROPOSTA]
 
@@ -80,10 +80,14 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 | REQ-NF-04 | [definir] | [definir conforme roadmap] | [definir] | Tamanho de build | proposto |  |  |  |
 | REQ-NF-05 | [definir] | [definir conforme roadmap] | [definir] | Taxa de quadros e estabilidade visual | proposto |  |  |  |
 | SES-06 | [definir] | [definir conforme roadmap] | [definir] | Integrar diretor e políticas de IA aprofundadas ao transporte real, mantendo papéis e projeções filtradas. | proposto |  |  |  |
-| CON-06 | [definir] | [definir conforme roadmap] | [definir] | Fixar a masmorra e a versão/patch de referência, com fontes para topologia, população e chefes. | proposto |  |  |  |
+| CON-06 | [definir] | [definir conforme roadmap] | [definir] | Completar manifesto/patch/fontes de Cavernas Ígneas Vanilla já escolhida, cobrindo topologia, população e chefes. | proposto |  |  |  |
 | CON-07 | [definir] | [definir conforme roadmap] | [definir] | Cobrir a estrutura, mobs e chefes da referência completa, com cada adaptação de representação/combate documentada. | proposto |  |  |  |
 | CON-08 | [definir] | [definir conforme roadmap] | [definir] | Preservar população, chefes e estrutura da referência durante a condução automática. | proposto |  |  |  |
 | ARQ-16 | [definir] | [definir conforme roadmap] | [definir] | Implementar responsabilidades distintas de diretor, encontro, chefe e ator sobre um executor autoritativo comum. | proposto |  |  |  |
+| REG-06 | [definir] | [definir conforme roadmap] | [definir] | Resolver iniciativa estável, desempates, blocos por rodada, seleção elegível e entrada tardia conforme contrato 09. | proposto |  |  |  |
+| REG-07 | [definir] | [definir conforme roadmap] | [definir] | Resolver mana, preparação e totens segundo os relógios e cancelamentos aprovados. | proposto |  |  |  |
+| REG-08 | [definir] | [definir conforme roadmap] | [definir] | Resolver morte a zero PV e contrato de wipe/checkpoint sem cura comum ressuscitar nem recompensa duplicada. | proposto |  |  |  |
+| SES-07 | [definir] | [definir conforme roadmap] | [definir] | Aplicar escolha confirmada, prazos, pausa limitada e projeção da iniciativa sem vantagem por duplicação de comandos ou vazamento de ocultos. | proposto |  |  |  |
 
 ## Registro de parâmetros [PROPOSTA]
 
@@ -94,7 +98,7 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 | PARAM-03 | [definir em E0] | [definir] | Regras/IA define teto de operações, turnos sem progresso e tentativas; separa espera legítima de travamento, com fixture para cada caso. |  |
 | PARAM-04 | [definir em E0] | [definir] | Design e playtest definem dificuldade, composição, política de recursos e faixas de duração/resultado; rever apenas por decisão registrada, nunca para esconder falha. |  |
 | PARAM-05 | [definir em E0] | [definir] | Playtest e idealizador escolhem amostra, diversidade, questionário e escala antes da coleta; manter ao menos duas rodadas da v1. |  |
-| PARAM-06 | [definir em E0] | [definir] | Rede/persistência compara suporte SDK e UX de pausa; fixa janela e prova de propriedade, com aprovação do idealizador. |  |
+| PARAM-06 | Pausa: 60 s/jogador/combate; janela técnica pendente | [definir] | Pausa de UX aprovada: 60 s por jogador por combate, saldo não renovável; rede/persistência verifica suporte SDK, janela técnica e prova de propriedade. |  |
 | PARAM-07 | [definir em E0] | [definir] | Rede define redes-alvo, RTT/jitter/perda, confirmação visível, tamanho e limites de envelopes/listas, faixa N e custos Relay. |  |
 | PARAM-08 | [definir em E0] | [definir] | Interface/engenharia mede builds e quadros; escolhe SO/arquiteturas/hardware, resolução, percentis, limites de tamanho e FPS com idealizador. |  |
 | PARAM-09 | [definir em E0] | [definir] | Interface/arte e playtest escolhem contraste, intervalo de fontes, escala e casos de foco com referência registrada; medir e testar sem cor. |  |

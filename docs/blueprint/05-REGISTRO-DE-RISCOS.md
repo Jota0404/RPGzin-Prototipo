@@ -1,6 +1,6 @@
 # RPGzin | Registro de riscos
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Método [PROPOSTA]
 
@@ -9,7 +9,7 @@ Probabilidade/impacto são avaliações pendentes, não medições estabelecidas
 | ID | Risco | Probabilidade | Impacto | Mitigação proposta | Responsável | Gatilho |
 | --- | --- | --- | --- | --- | --- | --- |
 | RISCO-01 | Propriedade intelectual: distribuição de nomes, arte, narrativa ou mapas adaptados de Warcraft | [A AVALIAR em E0] | [A AVALIAR; potencial impeditivo] | ARQ-15 desde E1; inventário/licenças, pacote original candidato e análise especializada antes de qualquer distribuição. | Idealizador [definir] | Preparar compartilhamento de build ou conteúdo; decisão sobre pacote literal/original. |
-| RISCO-02 | Cinco personagens com um por pessoa e sem aliados automáticos dificulta reunir o grupo | [A AVALIAR em E0] | [A AVALIAR em E0] | Comparar múltiplos personagens por pessoa, escala para três a cinco e IA aliada; ADR-0017, sem opção escolhida. | Idealizador [definir] | Falta de participantes no VS ou agenda recorrente impede sessões. |
+| RISCO-02 | Ausência de participantes pode impedir reunir o trio aprovado do MVP | [A AVALIAR em E0] | [A AVALIAR em E0] | Trio escolhido em DEC-14/ADR-0017; política abaixo de três, múltipla propriedade e IA aliada continuam pendentes; não ampliar escopo automaticamente. | Idealizador [definir] | Falta de participantes no VS ou agenda recorrente impede sessões. |
 | RISCO-03 | Host único encerra a sessão ao cair e pode inspecionar memória | [A AVALIAR em E0] | [A AVALIAR em E0] | Checkpoint/journal, identidade autenticada e encerramento claro; confiança no host explicitada; migração fora do recorte proposto. | Rede/persistência [definir] | Queda do host, retorno indevido ou expectativas de sigilo contra host. |
 | RISCO-04 | Custo, capacidade, quota ou disponibilidade Relay | [A AVALIAR em E0] | [A AVALIAR em E0] | Investigar termos/limites da conta e versões; testar capacidade, monitorar uso e definir orçamento antes de ampliar. | Rede/persistência [definir] | Aumento de participantes, quota/custo excedido ou falha de alocação. |
 | RISCO-05 | Dívida de IMGUI aumenta custo de UI, foco, acessibilidade e localização | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-04 antes de E2; spike comparativo e camadas MVP/MVVM preservando arte do grimório. | Interface/arte [definir] | UI de preparação cresce ou critérios LOC/ACC não são atendidos. |
@@ -36,3 +36,12 @@ DEC-10 exige preservar topologia e elenco completos; o tamanho de mapa descrito 
 ## Opções de grupo incompleto [PROPOSTA; RISCO-02]
 
 Comparação canônica no GDD e ADR-0017. Escolha muda custo de UX, propriedade de atores, escala de dificuldade ou IA aliada; não resolver o risco significa aceitar explicitamente a necessidade de reunir o número de pessoas definido. Dispensar mestre continua sendo válido, mas não garante flexibilidade de tamanho do grupo.
+
+## Riscos do combate por blocos [PROPOSTA de acompanhamento]
+
+- RISCO-11: blocos longos permitem foco de ataques antes da resposta; medir mortes antes de agir, contribuição das funções e oportunidade de resposta, sem impedir artificialmente eliminar alvos fracos.
+- RISCO-12: troca de ordem encurta/estende intervalos entre turnos; testar preparação, recargas, efeitos periódicos e expiração sem avançar relógios extras.
+- RISCO-13: prazos, latência, pausas repetidas e animações podem causar perda indevida de ações; relógio autoritativo testável, fronteiras e reprodução em rede.
+- RISCO-14: interface da iniciativa pode denunciar inimigos ocultos por retratos, lacunas ou blocos; testar projeção autorizada.
+
+Probabilidade/impacto e responsáveis continuam [A AVALIAR]/[definir]; não são falhas observadas nem riscos já medidos.

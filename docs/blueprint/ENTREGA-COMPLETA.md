@@ -1,10 +1,14 @@
 # RPGzin | Blueprint — entrega integral
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+Cópia derivada; fontes editáveis nos arquivos separados. Links relativos ajustados para leitura a partir desta pasta.
+
+<!-- fonte: 00-RESUMO-DAS-MUDANCAS.md -->
 
 # RPGzin | Resumo das mudanças
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Atualização 2.1
 
@@ -49,13 +53,71 @@
 35. **3.10:** OBS-01 a 03 definem logs, correlação, fontes de métricas e playtest sem expor informação oculta.
 36. **3.11:** LOC-01/02 e ACC-01/02 incluem localização e acessibilidade desde E2 com Must/Could propostos.
 
+## Atualização 2.4 — decisões consolidadas
+
+DEC-13 a DEC-40 incorporam os questionários: mana, preparação, totens, ameaça, morte/wipe, trio guerreiro/xamã/mago, Cavernas Ígneas Vanilla e iniciativa por blocos com prazos. A ordem individual estrita anterior fica substituída, sem alterar a economia de ações. ADR-0017 agora aceita o trio; ADR-0020/0021/0022 registram as novas decisões. Documentos 09 e 10 distinguem contrato aprovado, valores experimentais e bloqueios. GDD, TDD, IA, riscos, roadmap, tracker, testes e consolidado sincronizados. Nenhuma alteração de código, configuração de jogo ou implementação aprovada.
+
 ---
 
-## Arquivo: 01-GDD.md
+<!-- fonte: README.md -->
+
+# RPGzin | Blueprint — índice
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-40 no GDD, incluindo trio, mana, Cavernas Ígneas e iniciativa por blocos. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
+
+1. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
+2. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
+3. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
+4. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
+5. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
+6. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
+7. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
+8. [Glossário](07-GLOSSARIO.md): design, código e interface.
+9. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
+10. [Contrato de combate](09-CONTRATO-COMBATE-E1.md): regras aprovadas, cronômetros e lacunas técnicas.
+11. [Prontidão e pendências](10-PRONTIDAO-E-PENDENCIAS.md): diagnóstico por estágio e próximos bloqueios.
+12. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
+13. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
+14. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
+
+ADRs (status em cada arquivo; ADR-0001/0017/0018/0019/0020/0021/0022 aceitos como direção, não como implementação):
+
+- [ADR-0001: Turnos ou tempo real](adr/ADR-0001-turnos-ou-tempo-real.md)
+- [ADR-0002: Autoridade, papel e controlador](adr/ADR-0002-autoridade-papel-e-controlador.md)
+- [ADR-0003: Capacidade centralizada](adr/ADR-0003-capacidade-centralizada.md)
+- [ADR-0004: Conteúdo orientado a dados](adr/ADR-0004-conteudo-orientado-a-dados.md)
+- [ADR-0005: Interface do produto](adr/ADR-0005-interface-do-produto.md)
+- [ADR-0006: Padrões de decisão da IA](adr/ADR-0006-padroes-de-decisao-da-ia.md)
+- [ADR-0007: Aleatoriedade injetável e determinismo](adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md)
+- [ADR-0008: Núcleo independente de Unity](adr/ADR-0008-nucleo-independente-de-unity.md)
+- [ADR-0009: Comandos, eventos e estado](adr/ADR-0009-comandos-eventos-e-estado.md)
+- [ADR-0010: Recompensas idempotentes](adr/ADR-0010-recompensas-idempotentes.md)
+- [ADR-0011: Validação de entradas](adr/ADR-0011-validacao-de-entradas.md)
+- [ADR-0012: Persistência versionada e recuperável](adr/ADR-0012-persistencia-versionada-e-recuperavel.md)
+- [ADR-0013: Identidade local persistente](adr/ADR-0013-identidade-local-persistente.md)
+- [ADR-0014: Reconexão e prova de propriedade](adr/ADR-0014-reconexao-e-prova-de-propriedade.md)
+- [ADR-0015: Linha de base e higiene do repositório](adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md)
+- [ADR-0016: Conteúdo desacoplado e substituível](adr/ADR-0016-conteudo-desacoplado-e-substituivel.md)
+- [ADR-0017: Tamanho de grupo e participantes ausentes](adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md)
+
+- [ADR-0018: Fidelidade estrutural](adr/ADR-0018-fidelidade-estrutural-da-masmorra.md)
+- [ADR-0019: Hierarquia da IA](adr/ADR-0019-hierarquia-de-responsabilidades-da-ia.md)
+
+- [ADR-0020: Modelo de mana](adr/ADR-0020-modelo-de-mana.md)
+- [ADR-0021: Recorte e regras iniciais](adr/ADR-0021-recorte-e-regras-iniciais.md)
+- [ADR-0022: Iniciativa por blocos](adr/ADR-0022-iniciativa-por-blocos.md)
+
+O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resumo, arquivos técnicos e ADRs, desacordos e pendências. Os arquivos separados são a fonte editável; não editar somente a cópia consolidada para evitar divergência.
+
+---
+
+<!-- fonte: 01-GDD.md -->
 
 # RPGzin | Documento de design do jogo
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Autoridade das decisões
 
@@ -86,6 +148,34 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-10 | [DECIDIDO] Masmorra completa com estrutura, mobs e chefes da referência escolhida, com adaptação tática |
 | DEC-11 | [DECIDIDO] Manter a fatia jogável antes do aprofundamento da IA |
 | DEC-12 | [DECIDIDO] Organizar o planejamento da IA por hierarquia de responsabilidades |
+| DEC-13 | [DECIDIDO] Mana como recurso compartilhado entre habilidades, combinada com ações e recargas seletivas; recuperação controlada, sem espaços de magia. |
+| DEC-14 | [DECIDIDO] MVP com três personagens: guerreiro, xamã e mago; cinco personagens deixam de ser o alvo deste ciclo. |
+| DEC-15 | [DECIDIDO] Movimento, uma ação principal e uma ação bônus compartilhada por turno regular. A iniciativa individual antes escolhida foi substituída por DEC-24; a economia de ações permanece. |
+| DEC-16 | [DECIDIDO] Pequena regeneração natural de mana no início do próprio turno regular, inclusive após conjurar; bebidas/preparação fora de combate; vitória não restaura tudo automaticamente. |
+| DEC-17 | [DECIDIDO] Habilidades imediatas ou preparadas. Preparar consome ação principal e mana no início válido; conclui no início do próximo turno regular do autor, sem consumir a nova ação principal; uma preparação pendente por autor. |
+| DEC-18 | [DECIDIDO] Totens de terra, fogo, água e ar: um ativo por elemento; novo totem substitui o anterior do mesmo elemento. Colocação custa mana e ação bônus; fixos, destrutíveis, com alcance/duração. Pulsos periódicos no início do turno regular do xamã. |
+| DEC-19 | [DECIDIDO] Ameaça acumulada; provocação eleva ao topo quando necessário e força o alvo temporariamente. Cura gera ameaça somente sobre PV efetivamente restaurados, excluindo sobrecura. Coeficientes e durações ainda pendentes. |
+| DEC-20 | [DECIDIDO] Preparação exige teste de Constituição ao sofrer dano; interrupção compatível e movimento voluntário cancelam. Pode mover antes de começar. Mana de início válido não é devolvida. Essa concentração não é exigida automaticamente de totens/buffs já aplicados. |
+| DEC-21 | [DECIDIDO] A zero PV, personagem morto; cura comum não ressuscita. Ressurreição apropriada ou recuperação após derrota total. Wipe retorna ao último checkpoint, preserva encontros concluídos e reinicia os inacabados, sem duplicar recompensas. |
+| DEC-22 | [DECIDIDO] Primeira masmorra: Cavernas Ígneas / Ragefire Chasm, do Vanilla original anterior a The Burning Crusade. Patch histórico exato e manifesto de fontes ainda precisam ser fixados. |
+| DEC-23 | [DECIDIDO] Configurações iniciais: guerreiro Protection/Arms, xamã Restoration com cura/suporte e dano, mago Frost. Áreas ofensivas comuns atingem somente inimigos, sem fogo amigo. |
+| DEC-24 | [DECIDIDO] Iniciativa sorteada uma vez com atributo, mantida no combate. Aliados consecutivos formam blocos; execução individual, sem planejamento simultâneo automático. Substitui a ordenação individual estrita de DEC-15. |
+| DEC-25 | [DECIDIDO] Após cada turno, escolher o próximo elegível do bloco. Um turno regular por personagem por rodada; cada turno termina antes de outro começar. |
+| DEC-26 | [DECIDIDO] Prazo para escolher e prazo individual para jogar, configuráveis. Sem escolha confirmada, começa o próximo elegível da fila original. Ao expirar o turno, encerra o restante sem desfazer o executado nem jogar automaticamente pelo personagem. |
+| DEC-27 | [DECIDIDO] Mortos saem da fila; uma morte não une blocos durante a rodada. Recalcular os blocos apenas na próxima rodada, sem ressorteio dos sobreviventes. |
+| DEC-28 | [DECIDIDO] Controlador humano ou máquina escolhe o próximo inimigo elegível do bloco, respeitando ameaça, provocação e percepção autorizada. |
+| DEC-29 | [DECIDIDO] Interface mostra fila/blocos dos participantes conhecidos; não revela inimigos ocultos nem suas ações futuras. |
+| DEC-30 | [DECIDIDO] Adiar somente dentro do bloco. Antes de encerrá-lo, o personagem realiza ou perde seu turno; não transfere a vez para depois de um bloco inimigo. |
+| DEC-31 | [DECIDIDO] Deslocamento forçado também cancela preparação, sem reembolso da mana gasta. |
+| DEC-32 | [DECIDIDO] Na conclusão, alvo morto, fora de alcance ou inválido faz a magia preparada falhar e encerrar, sem redirecionamento/reembolso; nova ação principal preservada. |
+| DEC-33 | [DECIDIDO] Novo participante entra no cenário imediatamente, mas recebe primeiro turno regular na próxima rodada; sorteia iniciativa e então integra os blocos. Invocações podem ter regras próprias explícitas. |
+| DEC-34 | [DECIDIDO] Desconexão de jogador concede pausa automática limitada para reconexão; retorno ou fim da tolerância retoma os prazos. Não concede controle automático do personagem à máquina. |
+| DEC-35 | [DECIDIDO] Cronômetro individual cobra tempo de decisão; pausa durante execução obrigatória, animações e resolução de efeitos e retoma quando o jogador pode agir. |
+| DEC-36 | [DECIDIDO] Qualquer aliado indica o próximo personagem elegível; seu jogador aceita para começar. Sem aceite no prazo, aplica a fila original. |
+| DEC-37 | [DECIDIDO] Mestre humano segue os mesmos prazos de escolha e execução nos turnos inimigos. Máquina tem limite técnico de processamento separado e não espera o cronômetro humano. |
+| DEC-38 | [DECIDIDO] Inimigo visível preparando magia revela habilidade e conclusão prevista. Alvo/área aparecem somente conforme aviso explícito da habilidade; não revela decisões futuras não iniciadas. |
+| DEC-39 | [DECIDIDO] Empate no resultado de iniciativa compara atributo de iniciativa; persistindo, sorteio adicional registrado fixa a ordem, sem preferência automática por lado. |
+| DEC-40 | [DECIDIDO] Parâmetros iniciais de teste: 10 s para escolha; 60 s por turno; orçamento de pausa de reconexão de 60 s por jogador por combate, compartilhado pelas desconexões repetidas desse jogador e sem renovação. Configuráveis e não validados por playtest. |
 
 **[DECIDIDO] DEC-08 é a única definição de situação da base explorável. [PROPOSTA] BASE-01:** decidir somente depois de testar o lobby funcional; avaliar utilidade, custo e impacto no MVP. Os demais documentos referenciam esses IDs, sem criar outra decisão.
 
@@ -131,21 +221,21 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 
 ## Recorte do MVP e priorização
 
-Todas as linhas abaixo são **[PROPOSTA]**, exceto os pilares identificados como [DECIDIDO]. Must/Should/Could/Won't descrevem prioridade sugerida deste ciclo; o idealizador confirma o recorte em E0.
+Linhas sem etiqueta [DECIDIDO] são **[PROPOSTA]**. DEC-14/22/23 fixam grupo, classes, configurações e primeira masmorra; Must/Should/Could/Won't não aprovam os itens restantes por associação.
 
 | Item | Recorte sugerido | Prioridade | Justificativa |
 | --- | --- | --- | --- |
 | Dois modos | [DECIDIDO; DEC-03] Mesmas regras/conteúdo, com mestre ou automático | Must | Pilar da experiência |
 | Personagem e preparação | [DECIDIDO; DEC-04/05/07] Identidade, função e progressão persistentes | Must | Continuidade entre sessões |
 | IA de masmorra | [DECIDIDO; DEC-06] Etapa exclusiva e aventura sem intervenção de mestre | Must | Centro do produto |
-| Grupo-alvo | Cinco personagens, tanque/cura/três DPS; mestre adicional opcional no modo humano | Should | Referência de composição, ainda depende da decisão sobre grupos incompletos |
+| Grupo-alvo | [DECIDIDO; DEC-14] Três personagens: guerreiro, xamã e mago | Must | Recorte do MVP; mestre é papel separado do personagem |
 | Fatia vertical | [DECIDIDO; DEC-11] Manter o marco integrado; [PROPOSTA] três personagens, um encontro, UI mínima, rede e um personagem salvo | Must | Descobrir incompatibilidades cedo |
-| Classes | Guerreiro, sacerdote e mago | Should | Cobrir funções com escopo pequeno |
-| Especializações | Guerreiro Arms/Protection; sacerdote Holy; mago Frost | Should | Duas funções do guerreiro; quatro árvores no recorte |
-| Raças | Humano, orc, morto-vivo | Should | Identidade inicial limitada |
-| Combinações | Guerreiro humano/orc/morto-vivo; sacerdote humano/morto-vivo; mago humano/morto-vivo | Should | Recorte da referência Vanilla; não aprova todas as combinações possíveis |
+| Classes | [DECIDIDO; DEC-14] Guerreiro, xamã e mago | Must | Sacerdote deixa de compor o recorte inicial |
+| Especializações | [DECIDIDO; DEC-23] Guerreiro Arms/Protection; xamã Restoration; mago Frost | Must | Configurações iniciais, sem promessa de catálogo completo de talentos |
+| Raças | [PENDENTE] Escolher raças e combinações compatíveis com o trio Vanilla | Should | Não aceitar silenciosamente a seleção antiga ao trocar sacerdote por xamã |
+| Combinações | [PENDENTE] Matriz raça/classe e política de grupos mistos | Should | Depende da seleção de raças; validar antes do catálogo jogável |
 | Personalização | Nome, retrato e opções visuais limitadas | Must | Identidade persistente com custo contido |
-| Masmorra | [DECIDIDO; DEC-10] Uma masmorra Classic completa com estrutura, mobs e chefes da referência escolhida, adaptada a turnos/isometria | Must | Referência/versão em E0; entrega incremental até a instância completa, sem limite artificial de dois chefes |
+| Masmorra | [DECIDIDO; DEC-10] Uma masmorra Classic completa com estrutura, mobs e chefes da referência escolhida, adaptada a turnos/isometria | Must | Cavernas Ígneas Vanilla escolhida (DEC-22); fontes/patch ainda em E0; entrega incremental sem limitar chefes |
 | Progressão | Faixa curta, equipamento e pelo menos uma escolha de melhoria | Must | Validar continuidade sem reproduzir níveis 1 a 60 |
 | Combate | Turnos, ameaça, provocação, dano, cura, recargas, controle e recursos | Must | Contratos necessários aos encontros |
 | Salvamento | Perfil local e checkpoint, sem conta/nuvem | Must | Reutilização e recuperação com infraestrutura limitada |
@@ -163,17 +253,9 @@ Todas as linhas abaixo são **[PROPOSTA]**, exceto os pilares identificados como
 
 **[PROPOSTA]** Repetir classes para compor o grupo é permitido no recorte. Caçador é próxima adição candidata, não escolha aprovada: ajudante exige IA, comandos e balanceamento específicos. O ranger atual não equivale a Caçador Classic implementado.
 
-### Grupo incompleto: decisão pendente [PROPOSTA; RISCO-02]
+### Grupo do MVP [DECIDIDO; DEC-14]
 
-Cinco personagens com um por pessoa e sem aliados automáticos exigem cinco pessoas presentes. Dispensar mestre não resolve ausência de participantes. Não há opção escolhida:
-
-| Opção | Benefício | Custo/risco |
-| --- | --- | --- |
-| Uma pessoa controla mais de um personagem | Preserva composição sem IA aliada | Mais carga cognitiva, múltipla propriedade/turnos e UI |
-| Grupos de três a cinco com escala | Menor dependência de agenda | Mais combinações, calibração e cuidado com mecânicas obrigatórias |
-| Companheiros controlados pela IA | Completa função ausente | Novo escopo de IA aliada, configuração e avaliação de justiça |
-
-Escolha pelo idealizador em E0, registrada em ADR-0017; isso pode alterar grupo-alvo e exclusões do MVP.
+Três personagens no recorte inicial. Não se presume escala automática para outros tamanhos nem IA aliada para preencher ausências. Política de sessão com menos de três personagens, múltiplos personagens por pessoa e composições alternativas continuam pendentes; [ADR-0017](adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md).
 
 ## Catálogo Classic de referência [DECIDIDO; DEC-01]
 
@@ -197,13 +279,13 @@ Raças: humanos, anões, gnomos, elfos noturnos, orcs, trolls, taurens e mortos-
 
 Tanque administra ameaça/proteção; curador escolhe recuperação/prevenção; DPS combina dano, controle, interrupção e sobrevivência. Cada função precisa ter efeito verificável, sem exigir igualdade numérica de contribuição. Chefes devem exigir colaboração além de PV maior.
 
-Com turnos definidos por DEC-09, propõe-se: recargas/efeitos por rodada, convenção única de aplicação/expiração e distâncias em casas. Mana/raiva entram primeiro; outros recursos acompanham suas classes. Cada habilidade informa custo, alcance, alvo, recarga, efeitos, ameaça e interação com visão. Provocação tem condições/duração explícitas. Controle/imunidades são legíveis e não produzem bloqueio permanente não anunciado.
+[DECIDIDO; DEC-15 a DEC-20, DEC-24 a DEC-40] Iniciativa por blocos, economia de ações e relógios seguem o [contrato de combate](09-CONTRATO-COMBATE-E1.md). Mana, recargas e pulsos avançam no início do próprio turno regular, não no fim global da rodada nem pelo tempo real. Durações específicas e distâncias em casas ainda exigem parâmetros. Mana/raiva entram primeiro; outros recursos acompanham suas classes. Cada habilidade informa custo, alcance, alvo, recarga, efeitos, ameaça e interação com visão. Provocação tem condições/duração explícitas. Controle/imunidades são legíveis e não produzem bloqueio permanente não anunciado.
 
 **[PROPOSTA; IA-02/05/06/09/10]** Selecionar dificuldade antes do encontro, sem ajuste oculto de dano/PV/probabilidades no MVP. IA não lê comandos não confirmados nem dados fora da percepção; exceções de chefe são declaradas e sinalizadas. Taxa de vitória e duração são definidas por método e amostra, não inventadas. Simulação não comprova diversão.
 
 ## Progressão e modos
 
-**[DECIDIDO; DEC-07]** Evolução continua entre sessões. **[PROPOSTA; PER-01, MVP-02]** Salvar experiência, faixa/nível, desbloqueios, inventário e configurações; recompensas pessoais e faixa curta inicialmente. Regras de derrota, descanso/recursos, fuga e reinício são fechadas em E0 e não dependem de ajuste manual de PV pelo mestre.
+**[DECIDIDO; DEC-07]** Evolução continua entre sessões. **[PROPOSTA; PER-01, MVP-02]** Salvar experiência, faixa/nível, desbloqueios, inventário e configurações; recompensas pessoais e faixa curta inicialmente. Morte/wipe e recuperação básica seguem DEC-21. Quantidades recuperadas, ressurreição, fuga e descanso detalhado continuam pendentes e não dependem de ajuste manual de PV pelo mestre.
 
 **[DECIDIDO; DEC-03]** Há condução humana e automática. **[PROPOSTA; SES-01]** Host pode ser jogador no automático; modo com mestre preserva editor/condução manual. Mestre remoto independente do host pode vir depois. Competição mestre x jogadores requer orçamento, restrições e vitória próprios: permissões administrativas ilimitadas não definem disputa equilibrada. Ser narrador ou adversário permanece decisão do idealizador.
 
@@ -213,19 +295,19 @@ Critérios verificáveis estão em [03-ROADMAP.md](03-ROADMAP.md); arquitetura e
 
 ## Arquitetura da IA e fidelidade
 
-[08-ARQUITETURA-IA.md](08-ARQUITETURA-IA.md) detalha DEC-10/12 e contratos propostos. A hierarquia e a fidelidade estão decididas; a escolha de masmorra/versão, valores de combate, técnica individual e tamanho de grupo continuam pendentes.
+[08-ARQUITETURA-IA.md](08-ARQUITETURA-IA.md) detalha DEC-10/12 e contratos propostos. A hierarquia e a fidelidade estão decididas; Cavernas Ígneas Vanilla e trio do MVP estão escolhidos (DEC-14/22). Manifesto/fontes/patch exato, valores de combate e técnica individual continuam pendentes. Contrato consolidado em [09-CONTRATO-COMBATE-E1.md](09-CONTRATO-COMBATE-E1.md); prontidão e bloqueios em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md).
 
 ---
 
-## Arquivo: 02-TDD.md
+<!-- fonte: 02-TDD.md -->
 
 # RPGzin | Documento de design técnico
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Convenções e limites
 
-Soluções técnicas novas são **[PROPOSTA]** salvo decisões explicitamente aceitas. Pilares DEC-01 a DEC-12 seguem o GDD; ARQ-05 mantém técnica detalhada proposta apesar da hierarquia aceita em ADR-0019. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
+Soluções técnicas novas são **[PROPOSTA]** salvo decisões explicitamente aceitas. Pilares DEC-01 a DEC-40 seguem o GDD e o contrato 09; ARQ-05 mantém técnica detalhada proposta apesar da hierarquia aceita em ADR-0019. Nomes de tipos/membros são modelos propostos, não declaração de código existente. A existência de uma pasta Core não comprova isolamento de assembly, CI ou execução headless.
 
 ## Base descrita pelo documento de origem
 
@@ -338,7 +420,7 @@ A rede não é dependência da fundação headless. A fatia vertical valida inte
 
 Host executa simulação tanto no modo automático quanto humano; host e mestre não são sinônimos. Mestre remoto completo pode ser incrementado depois. GUID estável identifica, mas não prova propriedade. Investigar identidade/reconexão reais do SDK antes de escolher token próprio; compatibilidade com as versões informadas é [A VERIFICAR na documentação da versão usada].
 
-Perda de cliente pausa e abre janela conforme política de E0; retorno exige prova de propriedade. Perda do host encerra de maneira controlada; retomada parte do último checkpoint válido. Migração automática de host permanece proposta de exclusão do MVP. Validação de schema/permissão não constitui anti-cheat; perfis locais e host malicioso continuam limitações de confiança.
+[DECIDIDO; DEC-34/40] Perda de jogador pausa dentro do saldo inicial de 60 s por jogador por combate; retorno ou esgotamento retoma os prazos, sem renovar o saldo. Retorno exige prova de propriedade; a janela técnica do SDK ainda precisa de investigação e não é comprovada pela política de pausa. Perda do host encerra de maneira controlada; retomada parte do último checkpoint válido. Migração automática de host permanece proposta de exclusão do MVP. Validação de schema/permissão não constitui anti-cheat; perfis locais e host malicioso continuam limitações de confiança.
 
 ## Requisitos não funcionais [PROPOSTA]
 
@@ -364,997 +446,21 @@ Nenhum sistema mínimo, tamanho, latência, FPS ou prazo de IA está fixado. Eng
 
 O modelo de habilidades considera padrões de sistemas de habilidades orientados a dados, inclusive Gameplay Ability System como referência de design, sem copiar API nem afirmar implementação compatível. Documentação técnica das versões, licenças, suporte de plataformas/SDK e práticas de UI específicas: [A VERIFICAR]. Nenhuma implementação de CI, assembly, migração, reconexão, eventos ou nova UI é declarada existente. ADRs trazem alternativas, consequências e condição de revisão.
 
----
+## Contrato de combate e agendador
 
-## Arquivo: 08-ARQUITETURA-IA.md
+**[DECIDIDO]** Semântica de jogo no [documento 09](09-CONTRATO-COMBATE-E1.md). **[PROPOSTA TÉCNICA]** Separar TurnScheduler (fila estável, blocos por rodada, elegibilidade e ator ativo), ResourceState, PendingCast e CombatClock (relógio real injetável), todos sem depender da tela. Estes nomes não indicam tipos implementados. Estado autoritativo registra ordem sorteada, desempates, atores que já jogaram, preparação, saldos de pausa e configurações. Projeção ao cliente filtra atores ocultos.
 
-# RPGzin | Arquitetura e planejamento da IA
+Clock de decisão e relógio ficcional são distintos; ação extra, animação, troca de ordem e reconexão não concedem regeneração/recarga adicional. Comandos rejeitados não alteram recursos. Início válido e gasto devem formar transição atômica; cancelamento posterior segue contrato sem reembolso. Autoridade resolve expiração e deduplica comandos. Fronteira do prazo, simultaneidade de efeitos e snapshots de pausa são PEND-04/07, não comportamento já aprovado por inferência.
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Decisões e limite de aceite
-
-**[DECIDIDO; DEC-09/10/11/12]** Combate por turnos com visão isométrica; masmorra com estrutura, mobs e chefes da referência WoW escolhida; manutenção da fatia jogável antes de aprofundar a IA; organização hierárquica para condução e comportamento. Essas escolhas não aprovam automaticamente todos os detalhes técnicos abaixo nem demonstram implementação.
-
-**[PROPOSTA]** O detalhamento usa os contratos de ARQ-01/03/05/06/07/08 e IA-01 a IA-11. Tipos e métodos abaixo são modelos de contrato, não classes declaradas existentes. Utility AI permanece candidata em ADR-0006; a hierarquia de responsabilidades está aceita em ADR-0019. A máquina não precisa de IA generativa para conduzir o jogo.
-
-## Hierarquia de responsabilidades
-
-| Camada | Módulo conceitual | Decide | Não decide |
-| --- | --- | --- | --- |
-| Condução da aventura | DungeonDirector | Quais objetivos/encontros definidos estão habilitados; exploração, vitória, derrota e retomada | Não cria mobs, chefes ou salas extras para ajustar dificuldade |
-| Condução do encontro | EncounterController | Ativação, participantes, patrulha/alerta previstos, combate, retorno e reinício | Não altera dano, recursos ou concessões fora do núcleo |
-| Mecânica de chefe | BossEncounterScript | Fase, gatilhos, sequência e restrições específicas do chefe | Não aplica efeitos por acesso direto ao estado nem inventa fases não previstas |
-| Comportamento individual | ActorPolicy + PerceptionModel | Ação, alvo e deslocamento conforme observação, ameaça e mecânica | Não conhece automaticamente todos os personagens ou suas intenções privadas |
-| Planejamento espacial | ActionPlanner + NavigationQuery | Caminho e candidatos de posição legal, risco e alcance | Não move o ator nem ignora ocupação, cantos, visão ou custo |
-| Execução de regras | CommandValidator + RuleExecutor | Legalidade, custo, efeitos, aleatoriedade e eventos resolvidos | Não escolhe estratégia por ser mestre, jogador ou IA |
-
-O executor é a fronteira autoritativa comum, não uma IA superior. A hierarquia coordena responsabilidades; não é uma cadeia de permissões irrestritas. O script de chefe especializa o encontro e limita políticas individuais quando a mecânica exige, sem criar outro executor de combate.
-
-```mermaid
-flowchart TD
-    D["Diretor da masmorra"] --> E["Controlador de encontro"]
-    E --> B["Mecânica de chefe"]
-    E --> A["Política do ator e planejamento"]
-    B --> A
-    P["Percepção e memória permitidas"] --> A
-    A --> V["Validação e execução de regras"]
-    V --> R["Eventos resolvidos"]
-    R --> D
-    R --> E
-    R --> P
-```
-
-**[PROPOSTA]** Diretor e fases usam máquinas de estados hierárquicas com guardas/transições explícitas. Encontros comuns e chefes compartilham o ciclo-base. Políticas individuais podem começar com prioridades legíveis no laboratório e evoluir para pontuação de ações após comparação de comportamento. Não construir, simultaneamente, múltiplos frameworks de decisão para a mesma responsabilidade.
-
-## Estados propostos, sem status de implementação
-
-| Responsável | Estados de domínio candidatos | Exemplos de transição a testar |
-| --- | --- | --- |
-| Diretor | Preparation, Exploring, ResolvingEncounter, Completed, Defeated, Restoring | Pré-condições satisfeitas habilitam encontro; objetivo terminal emite conclusão; retomada restaura sequência confirmada |
-| Encontro | Dormant, Patrolling, Alerted, Engaged, Resetting, Cleared | Percepção/ativador válido inicia; perda de combate segue política de retorno; morte/objetivo satisfaz Cleared |
-| Chefe | Estados/fases definidos no conteúdo, com subestados Telegraphing/Resolving quando aplicáveis | Gatilho de fase, sinal, oportunidade de resposta, resolução ou interrupção |
-| Ator | Idle, AcquiringTarget, Acting, Disabled, Returning, Dead | Sem alvo escolhe fallback; controle impede ação; retorno não permite atravessar geometria |
-
-**[PROPOSTA]** Os nomes exatos e a presença de cada estado dependem dos comportamentos necessários; um mob sem patrulha não precisa percorrer Patrolling. Pausa de conexão é estado da sessão e não deve reexecutar uma fase do chefe. Limiar de fase, distância de alerta e condições de retorno são dados de referência/adaptação, não números inventados neste plano.
-
-## Contratos que precisamos fechar junto das regras
-
-| Contrato proposto | Entrada mínima | Saída e responsabilidade | Critérios existentes |
-| --- | --- | --- | --- |
-| PerceptionModel.Observe | Ator, revisão e acesso controlado ao mundo | ActorObservation: células/atores percebidos, memória autorizada e ameaça permitida | IA-05; REG-02 |
-| RuleQuery.GetLegalActions | Observação, ator, recursos e turno | Ações/alvos/casas legais; sem gastar recurso | REG-01/02/03; IA-04 |
-| ActorPolicy.Decide | Observação, ações legais, restrições de mecânica e IRandom quando necessário | ActionIntent com motivo, alvo, caminho e revisão esperada | IA-02/04/08 |
-| NavigationQuery.FindPath | Origem, destino, custo/ocupação e geometria permitida | Caminho ou motivo de ausência de caminho; sem mutação | IA-03 |
-| EncounterController.React | Eventos autorizados, definição e estado de encontro | Solicitações de transição/intenção para o núcleo | IA-01/06/07 |
-| RuleExecutor.Apply | Comando com origem/permissão, ator e revisão | Eventos resolvidos ou rejeição sem mutação parcial | ARQ-01/08; IA-04 |
-| CheckpointStore.Restore | Identidade da instância, versão e sequência | Estado e eventos posteriores deduplicados | ARQ-09/11; IA-07/08 |
-
-Uma query de legalidade não pode vazar informação oculta indiretamente: não devolver IDs, coordenadas ou razões que revelem atores fora da observação permitida. Navegação usa conhecimento permitido ao ator; uma exceção de conhecimento do ambiente precisa estar declarada na política. O diretor pode conhecer objetivos globais para condução, mas não transfere essa onisciência ao seletor de alvo.
-
-### Contrato mínimo do combate [PROPOSTA; REG-02/03]
-
-Antes de implementar a decisão individual, especificar início/fim de turno, movimento/ação/reação, momento de renovação de recurso/recarga, aplicação de efeito periódico, resolução de controle, transições de fase e encerramento do encontro. A ordem precisa ser única e testável. Essa ordem ainda não está aprovada; será saída de E1, usando as regras atuais apenas como referência de migração.
-
-Definir também: métrica de distância, custo de diagonal, linha de visão, ocupação, alcance, ameaça de dano/cura, troca de alvo, provocação e suas imunidades/exceções, morte, fuga, retorno e reinício. Parâmetros de WoW em tempo real precisam de tradução explícita para rodadas. Não escolher valores de habilidade, duração ou pesos sem o contrato e evidência da referência.
-
-## Um turno automático, ponta a ponta [PROPOSTA]
-
-1. Scheduler autoritativo confirma ator ativo, revisão e estado da sessão; é independente da tela aberta.
-2. Núcleo aplica a ordem de início de turno aprovada e publica eventos correspondentes.
-3. Observação e memória do ator são atualizadas; restrições de fase/provocação são consideradas.
-4. Consultas enumeram ações e trajetos permitidos sem alterar estado.
-5. Política produz intenção determinística para aquela observação; o resultado inclui motivo de decisão para diagnóstico.
-6. Comando é revalidado por papel/capacidade interna, propriedade, recursos, turno, alcance, geometria e revisão.
-7. Executor resolve a ação com IRandom e emite eventos; encontro/diretor/persistência consomem esses eventos.
-8. Rejeição ou ausência de ação segue fallback limitado por PARAM-03. Revisão obsoleta exige nova observação; não gastar ação em rejeição nem repetir indefinidamente.
-9. Scheduler encerra ou continua a ação conforme economia de turno aprovada. Clientes apenas recebem projeções filtradas.
-
-**[PROPOSTA]** Ordem de empate, memória, algoritmo aleatório e versões fazem parte do registro reprodutível. IA não lê comando humano ainda não confirmado e não depende de frame, relógio de UI ou UnityEngine.Random para decisão do núcleo.
-
-## Alvo, ameaça e decisões individuais [PROPOSTA]
-
-Primeiro vêm as restrições: ator pode agir? ação é legal? há provocação aplicável? a habilidade possui exceção explícita de alvo? Só então uma política compara alternativas. Provocação não é peso que uma cura ou um alvo com pouco PV possa superar.
-
-O alvo de um ataque comum segue o contrato de ameaça/troca de alvo de REG-03. Utility AI, se adotada, compara ações e posições dentro do conjunto permitido; não pode contornar o contrato de ameaça para perseguir o curador por conveniência. Habilidade que ataca alvo diferente pode fazê-lo quando essa regra estiver declarada na definição do encontro/habilidade.
-
-Arbitragem sugerida: regra de chefe obrigatória e válida; restrição de alvo/controle; ação legal de prioridade ou maior utilidade; desempate estável; fallback seguro. A utilidade pode considerar alcance, recurso, risco e contribuição tática, mas normalização/pesos/limites ficam pendentes do laboratório. HP pode informar uma habilidade específica, não substituir ameaça como heurística universal.
-
-## Fidelidade da masmorra [DECIDIDO; DEC-10; ADR-0018]
-
-A primeira masmorra de conteúdo real será completa e estruturalmente equivalente à versão WoW escolhida. O cenário sintético e um trecho inicial continuam válidos como marcos intermediários, mas não contam como entrega da masmorra completa. A sugestão antiga de limitar a entrega final a dois chefes está substituída.
-
-| Aspecto preservado | Evidência a registrar antes da implementação real | Adaptação permitida, com justificativa |
-| --- | --- | --- |
-| Topologia | Salas, corredores, conexões, entradas/saídas e transições de nível | Projeção e discretização em grade preservando adjacências e caminhos relevantes |
-| População | Identidade e posições/grupos dos mobs; patrulhas e variações da versão de referência | Coordenadas na grade e comportamento traduzido para turnos; não substituir espécies para simplificar |
-| Chefes | Mesmo elenco, locais e ordem/requisitos quando existirem | Tradução de sinais, recargas e efeitos para o sistema tático |
-| Estrutura dos encontros | Ativadores, portas, dependências, eventos e objetivos da referência | Implementação por contratos de dados e mecanismos do núcleo |
-| Comportamento característico | Habilidades, padrões e exceções identificados por fonte | Números, duração e escala conforme adaptação documentada; não afirmar identidade numérica de sistemas diferentes |
-
-**[PROPOSTA; CON-06/07]** Criar DungeonReferenceManifest com dungeonId, versão/patch, fontes e inventário de elementos. Para cada elemento: referenceId, sourceLocation, runtimeDefinitionId, implementationEvidence e adaptationNote. Informação sem fonte é [A VERIFICAR], nunca preenchida como fiel por suposição. Conferência por cobertura e grafo de conexões, não apenas por parecer visualmente semelhante.
-
-**[PROPOSTA; CON-08]** Modo de fidelidade fixa não cria hordas extras, troca chefes, muda população ou altera layout para compensar desempenho. O diretor gerencia as regras da instância. Aleatoriedade já prevista na referência pode existir se documentada; variação adaptativa nova é outro modo futuro e não integra o aceite de fidelidade.
-
-Escolha da masmorra e versão/patch continuam pendentes. Não assumir que Classic Era, Vanilla de um patch específico, Hardcore e versões refeitas têm conteúdo idêntico. Nenhum inventário de mobs/chefes foi validado ainda.
-
-### Geometria e capacidade
-
-**[PROPOSTA]** O mapa 32 x 24 descrito na base é uma restrição técnica existente, não autorização para cortar salas da referência. Depois do levantamento, comparar mapa maior, setores conectados e múltiplos níveis. O contrato deve preservar identidade da instância, objetivos e encontros ao cruzar setores. Escolher representação só após conhecer a topologia; não prometer suporte já implementado.
-
-## Ordem de trabalho e entregas
-
-| Entrega | Conteúdo | Aceite e estágio |
-| --- | --- | --- |
-| Arquitetura e contratos | Hierarquia, permissões de leitura, transições e regra de fidelidade | ADR-0018/19 aceitam direção; detalhamento técnico continua proposta de E0/E1 |
-| Regras mínimas | Tanque/cura/dano, turno, ameaça, provocação e efeitos | REG-01 a REG-05 em E1 |
-| Fatia jogável preservada | Encontro pequeno, três personagens, perfil salvo, UI mínima, rede e dois modos | VS-01 a VS-03; nenhum pedido de masmorra completa antes deste marco |
-| IA aprofundada | Políticas, percepção, coordenação, chefe sintético, diretor, replay e terminação | E4; IA-01 a IA-08, IA-11 e ARQ-16 |
-| Masmorra real incremental | Trechos e encontros da referência até cobrir a instância completa | E5; CON-01/02/03/07/08; integração SES-06 |
-| Validação da experiência | Equilíbrio, progressão, redes reais e modos | IA-09 em E5; IA-10/MVP em E6 |
-| Acabamento | Arte, animação, áudio e apresentação final | [PROPOSTA] Após comprovar o ciclo; sinais/UI funcionais já existem nos marcos anteriores |
-
-Nenhuma classe/raça, quantidade final de jogadores ou primeira masmorra foi escolhida por este plano. Arte aprovada do grimório pode ser preservada enquanto usamos elementos provisórios legíveis na mesa.
-
-## Cenários de laboratório [PROPOSTA]
-
-| Cenário | Oráculo de verificação | Critérios |
-| --- | --- | --- |
-| Tanque gera ameaça e provoca | Alvo respeita contrato; expiração restaura regra prevista | REG-03; IA-02 |
-| Curador fora da percepção | Decisão não muda só por alterar informação oculta | IA-05 |
-| Porta/corredor bloqueado | Nenhum passo ilegal; ausência de caminho encerra decisão no limite | IA-03/04 |
-| Conjurador sem recurso | Política escolhe alternativa válida ou encerra; não aplica efeito parcial | REG-02; IA-04 |
-| Chefe sinaliza habilidade | Há resposta legal; interrupção e transição obedecem ordem | IA-06 |
-| Grupo derrotado e reinício | Atores/objetivos retornam ao estado previsto sem prêmio duplicado | IA-07; ARQ-09 |
-| Mesma partida reproduzida | Mesmos eventos canônicos por versão, conteúdo, semente e comandos | IA-08 |
-| Chefes/mobs fixos | Diretor não muda manifesto ou spawn fora de regra da referência | CON-07/08 |
-
-Cada execução usa parâmetros aprovados em PARAM-01 a PARAM-10. Zero violações de contrato na suíte; amostra, equipamento e limites de tempo ainda [definir em E0]. Simulação não comprova diversão.
-
-## Referências profissionais e aplicação ao projeto
-
-- [Michael Booth, Valve — The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf): referência de comportamento hierárquico, percepção e separação de sistemas de condução. Sua população procedural e adaptação de ritmo não são adotadas para a masmorra fiel.
-- [Kevin Dill e Dave Mark — Embracing the Dark Art of Mathematical Modeling in AI, GDC](https://gdcvault.com/play/1015683/Embracing-the-Dark-Art-of): referência para comparação de ações por utilidade, ainda candidata do laboratório.
-- [Greg Donovan, Volition — The Vertical Slice Challenge, GDC](https://www.gdcvault.com/play/1022329/Inside-Unity-5-Engine-Architecture): referência de integração antes de ampliar produção; não significa que todos os estúdios usem um processo idêntico.
-
-Hierarquia, contratos, etapas e critérios acima são aplicação de engenharia ao RPGzin, não uma alegação de que Valve ou Volition usam este desenho exato, nem de que a IA interna de WoW funciona desta forma.
+Antes de implementar o agendador definitivo, especificar as transições ainda abertas no documento 10. Seed/IRandom e eventos resolvidos preservam replay com acaso; não se adota combate sem acaso por sugestão externa.
 
 ---
 
-## Arquivo: adr/ADR-0001-turnos-ou-tempo-real.md
-
-# ADR-0001 | Turnos ou tempo real
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Aceito
-
-## Contexto
-
-O idealizador confirmou a adaptação da masmorra para visão isométrica e combate por turnos do RPGzin. A base anterior possui turnos; a tradução de mecânicas WoW continua exigindo contrato explícito.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Turnos sobre a base atual | Reaproveita regras, favorece leitura tática e diagnóstico | Exige converter recargas/tempo real para rodadas |
-| Tempo real | Aproxima o ritmo do MMO de referência | Amplia sincronização, UX, IA e custo; precisa de investigação própria |
-
-## Decisão
-
-[DECIDIDO; DEC-09] Manter combate por turnos e apresentação isométrica no primeiro ciclo.
-
-Direção aceita pelo idealizador em 30/11/2026. Semântica de ações, recargas, ameaça e conversão de habilidades permanece proposta a detalhar em E1; não há aceite de implementação.
-
-## Consequências
-
-[DECIDIDO] Mecânicas em tempo real precisam de adaptação para o formato tático. [PROPOSTA] Critérios REG-02/03 verificarão ordem de turno, recargas e efeitos; UI funcional e testes acompanham a integração.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] E0-01, REG-02. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever por decisão explícita do idealizador se evidências de teste indicarem que o formato impede a experiência desejada ou torna a adaptação inviável.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0002-autoridade-papel-e-controlador.md
-
-# ADR-0002 | Autoridade, papel e controlador
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-01. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Autoridade = mestre | Modelo atual simples de explicar | Impede host-jogador sem privilégio e mistura permissões |
-| Autoridade, Role e IController separados | Suporta condução automática e host-jogador com validação comum | Mais contratos e testes; diferença entre transporte remoto e intenção humana deve ser explícita |
-
-## Decisão
-
-[PROPOSTA] Separar servidor autoritativo, Role = Master / Player / Spectator e IController com HumanController, RemoteController e AutomaticController. Propriedade e permissões validam DungeonCommand; ser host não concede comandos de mestre. A IA recebe capacidade explícita sobre monstros, sem fingir ser jogador.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-01; aceite em E3 por Integração de permissões. SES-01 e SES-03 passam na matriz de papéis e propriedade. Spectator é modelo de permissões; habilitá-lo no MVP é proposta opcional. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0003-capacidade-centralizada.md
-
-# ADR-0003 | Capacidade centralizada
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-02. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Limites distribuídos | Pouca mudança inicial | Deriva de capacidade entre núcleo/lobby/Relay |
-| SessionConfig central validada | Um contrato para limites e capacidades | Precisa mapear restrições do serviço e distinguir atores/conexões |
-
-## Decisão
-
-[PROPOSTA] Propor SessionConfig com maxPlayers, maxSpectators, maxMasters e capacidade total derivada. Validar uma vez, propagar para núcleo, lobby, entradas, aprovação e adaptador Relay. Capacidade de serviço é investigada, não presumida.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-02; aceite em E3 por Teste parametrizado + serviço real. Alterar N sem editar outros pontos de código; SES-02 passa. Um jogador com múltiplos personagens exige limites distintos de conexões e atores. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0004-conteudo-orientado-a-dados.md
-
-# ADR-0004 | Conteúdo orientado a dados
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-03. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Classes/habilidades em ramificações de código | Simples para catálogo muito pequeno | Toda expansão altera núcleo e testes de classes |
-| Definições serializadas e primitivas de efeitos | Conteúdo cresce sem ramos por nome de classe | Validador e executor ganham custo; primitiva inédita ainda exige código |
-| ScriptableObjects de autoria com exportação | Conveniência no editor e runtime independente | Exige pipeline de exportação/versionamento; formato final a escolher |
-
-## Decisão
-
-[PROPOSTA] Propor AbilityDefinition, EffectDefinition, StatModifier, ItemDefinition e ClassDefinition, IDs estáveis e executor genérico de efeitos/modificadores. Núcleo não contém ramos específicos para nomes de classes; dados estáticos não se confundem com estado mutável.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-03; aceite em E1 por Teste de extensão por dados. Adicionar habilidade de teste composta por primitivas existentes somente por arquivo, sem recompilar o núcleo; habilidade com primitiva inédita pode exigir código e novo teste. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0005-interface-do-produto.md
-
-# ADR-0005 | Interface do produto
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-04. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| UI Toolkit | Candidata para estilos/layout e separação de apresentação | Compatibilidade de runtime, entrada, recursos gráficos e acessibilidade do projeto [A VERIFICAR] |
-| uGUI | Alternativa candidata para UI runtime e fluxo de prefabs | Manutenção de hierarquias, layout e atualização precisa de avaliação |
-| Manter IMGUI | Preserva protótipo e menor custo imediato | Custo contínuo de foco/layout/localização/acessibilidade; não presumir que seja impossível fazer produto |
-
-## Decisão
-
-[PROPOSTA] Avaliar UI Toolkit e uGUI para UI do produto e MVP/MVVM para separar apresentação. Planejar antes de E2; manter grimório IMGUI como protótipo é alternativa com dívida registrada. Nenhum framework é considerado escolhido.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Preservar arte, escala e navegação aprovadas; migração tecnológica não autoriza redesenho visual sem critério.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-04; aceite em E0 por Spike comparativo + revisão. Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0006-padroes-de-decisao-da-ia.md
-
-# ADR-0006 | Padrões de decisão da IA
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-A hierarquia de responsabilidades está aceita em ADR-0019. Este ADR continua Proposto para a escolha detalhada de máquinas de estados, utility AI e critérios de arbitragem; aprovação da hierarquia não aprova automaticamente técnica ou pesos. Não há evidência de implementação.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Menor PV como alvo geral | Heurística simples já descrita na base | Não respeita intenção de tanque/ameaça |
-| Hierarquia de estados + utility AI | Fluxo explícito e pontuação testável | Pesos/empates precisam de contrato e percepção restrita |
-| Árvore de comportamento alternativa | Autoria visual pode ajudar se necessária | Introduz outro sistema; só avaliar após encontro completo |
-
-## Decisão
-
-[PROPOSTA] Propor máquina de estados hierárquica para diretor e fases de chefe; utility AI para pontuar ações comuns por ameaça, distância, risco e recursos. Provocação é restrição obrigatória quando aplicável, não um peso finito que outro termo possa vencer. Exceções de chefe constam de dados e sinais.
-
-A direção hierárquica é DEC-12; a opção técnica completa deste ADR ainda não está aceita. O laboratório e os contratos de regras orientarão a decisão.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-05; aceite em E4 por Teste unitário + simulação. IA-02/04/06 passam; pesos versionados; alvo por menor PV deixa de ser regra geral. Um único pipeline é provado antes de avaliar outro sistema concorrente. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md
-
-# ADR-0007 | Aleatoriedade injetável e determinismo
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-06. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Geração aleatória sem injeção | Pouca mudança imediata | Não oferece controle/replay determinístico |
-| IRandom injetável + inteiro/ponto fixo + ordem estável | Reprodução e simulação entre plataformas | É preciso versionar algoritmo e evitar fontes de não determinismo |
-| Somente registrar resultados | Reprodução de histórico sem sortear de novo | Não permite ressimular decisões por mesma semente; usar como complemento |
-
-## Decisão
-
-[PROPOSTA] Propor IRandom injetada, SeededRandom para testes e ProductionRandom para produção. Nenhum acesso direto a System.Random ou UnityEngine.Random dentro do núcleo. Preferir inteiros/ponto fixo, ordem estável de coleções e regras de empate. Algoritmo e versão do gerador constam do registro.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-06; aceite em E1 por Análise estática + replay multiplataforma. Fixture determinística produz eventos idênticos Mac/Windows em E1; IA-08 usa depois o mesmo contrato com a IA aprofundada. Testes de produção não presumem previsibilidade ou segurança adicionais. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0008-nucleo-independente-de-unity.md
-
-# ADR-0008 | Núcleo independente de Unity
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-07. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Separação apenas por pasta | Estrutura familiar | Não impede dependência de engine |
-| Assembly Definition sem engine | Integração direta com projeto Unity | Provar build CLI/testes e configuração de referências |
-| Biblioteca .NET própria | Fronteira e ferramentas independentes | Exportação/compatibilidade com Unity precisam de adaptação |
-
-## Decisão
-
-[PROPOSTA] Propor Assembly Definition com No Engine References ou biblioteca .NET e projeto de testes próprio. Adaptadores Unity, rede, armazenamento e apresentação ficam fora do núcleo.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-07; aceite em E1 por Build CLI + CI. Compilar e executar testes sem abrir o editor, com bloqueio de dependência de UnityEngine/UnityEditor e resultado publicado no CI. Implementação atual de assemblies: [A VERIFICAR]. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0009-comandos-eventos-e-estado.md
-
-# ADR-0009 | Comandos, eventos e estado
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-08. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Mutação livre + snapshots ocasionais | Menor infraestrutura inicial | Quatro mecanismos separados para replay/retomada/diagnóstico |
-| Comandos/eventos + checkpoints versionados | Um contrato para replay, estado e integração | Redutor, ordenação, compatibilidade e retenção têm custo |
-| Event sourcing integral de todo histórico permanente | Auditoria detalhada | Custo possivelmente excessivo; não é requisito da solução mínima proposta |
-
-## Decisão
-
-[PROPOSTA] Propor comandos validados que geram eventos imutáveis e um redutor que atualiza o estado. Log contém comandos aceitos e eventos resolvidos, semente, versões e ordem. Checkpoint contém estado serializado e posição do log; log sozinho não é checkpoint.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Checkpoint conserva estado e posição do log; retenção/compactação limitam custo. Eventos resolvidos e ressimulação por comandos têm papéis distintos.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-08; aceite em E1 por Integração de replay/checkpoint. Reconstituir estado inicial + eventos e checkpoint + eventos posteriores com o mesmo hash. Entregue o contrato em E1; armazenamento resiliente é ARQ-11, orquestração de masmorra é E4. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0010-recompensas-idempotentes.md
-
-# ADR-0010 | Recompensas idempotentes
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-09. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Marcar entregue antes de gravar inventário em separado | Deduplicação parece simples | Falha entre arquivos perde recompensa |
-| Transação única de inventário + deduplicação | Atomicidade lógica com registro único | Formato/granularidade e sincronização precisam ser definidos |
-| Journal Pending/Committed recuperável | Permite recuperar múltiplas gravações | Recovery e testes de fault points são obrigatórios |
-
-## Decisão
-
-[PROPOSTA] Propor rewardId derivado de instanceId, encounterInstanceId, playerId e rewardDefinitionId. Registrar intenção durável antes de exibir entrega; deduplicação, atualização de inventário e marca de conclusão precisam de transação única ou journal recuperável. Não tratar marca isolada anterior como concessão final.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Marcar somente a deduplicação antes do inventário não é solução suficiente: crash pode causar perda definitiva; a recuperação precisa completar ou reverter a operação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-09; aceite em E2 por Injeção de falha + repetição. Desconectar, repetir evento e interromper entre cada gravação; recuperação entrega exatamente uma vez, sem duplicação e sem perda. Repetir derrota do mesmo encontro não cria nova instância premiável por acidente. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0011-validacao-de-entradas.md
-
-# ADR-0011 | Validação de entradas
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-10. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Desserializar e aceitar campos conhecidos | Menor validador | Entrada malformada/extra pode passar silenciosamente |
-| Schema estrito + validação semântica | Limites e compatibilidade explícitos | Migração por versão e mensagens precisam de manutenção |
-
-## Decisão
-
-[PROPOSTA] Propor schema estrito antes de aceitar perfil/configuração/comando: campos obrigatórios, tipos, faixas, limites de listas/tamanho, IDs conhecidos, campos desconhecidos rejeitados na versão declarada. Verificar propriedade, revisão e permissões após validação estrutural.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-10; aceite em E3 por Teste de entradas malformadas. Corpus de campos ausentes, inesperados, valores fora de faixa, excesso e IDs inválidos rejeitado sem mutação do estado; limites [definir em E0]. Validação não prova origem legítima do inventário. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0012-persistencia-versionada-e-recuperavel.md
-
-# ADR-0012 | Persistência versionada e recuperável
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-11. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Sobrescrever arquivo diretamente | Implementação curta | Escrita interrompida destrói versão íntegra |
-| Temporário + validação + troca + backup | Recuperação e migração controladas | Garantias de filesystem/durabilidade por plataforma precisam de prova |
-| Banco transacional local | Transações podem simplificar certos casos | Dependência, migrações e custo extra; avaliar se justificado |
-
-## Decisão
-
-[PROPOSTA] Propor armazenamento no adaptador Unity em Application.persistentDataPath. Escrever temporário no mesmo volume, validar schema/checksum, manter .bak e substituir pelo mecanismo atômico compatível com a plataforma. schemaVersion, checksum e migrações testadas fazem parte do formato.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-11; aceite em E2 por Falha de I/O + migração + teste manual. Arquivo truncado, versão futura e checksum inválido não sobrescrevem original; oferecer recuperação explícita. Falhas entre operações e restauração de .bak verificadas em Mac/Windows; primitivas de troca/durabilidade [A VERIFICAR]. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0013-identidade-local-persistente.md
-
-# ADR-0013 | Identidade local persistente
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-12. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Identidade transitória de conexão | Já associada ao transporte | Não preserva perfil ao reiniciar |
-| GUID local permanente + characterId | Simples para grupo de confiança e sem conta | Perda de arquivo e cópia de identidade; GUID não autentica |
-| Conta permanente e nuvem | Recuperação entre dispositivos | Infraestrutura fora do MVP proposto |
-
-## Decisão
-
-[PROPOSTA] Propor GUID de perfil gerado uma vez e armazenado localmente; personagem tem GUID próprio. Mapear identidade lógica a conexão transitória. Perder arquivo/backup pode perder identidade; não há conta nem nuvem no recorte proposto. GUID é identificação, não segredo de autenticação.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-12; aceite em E2 por Integração de persistência. Reinícios preservam GUID; personagens distintos não colidem na suíte; alterar connectionId não recria identidade. Restituição de controle exige ARQ-13. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0014-reconexao-e-prova-de-propriedade.md
-
-# ADR-0014 | Reconexão e prova de propriedade
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-13. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Recursos do SDK investigados primeiro | Pode reaproveitar identidade/sessão suportadas | Suporte e limites nas versões usadas [A VERIFICAR] |
-| Token de retorno próprio após investigação | Controle de propriedade do host local | Protocolo, expiração, segurança e armazenamento adicionais |
-| GUID declarado como prova | Implementação simples | Inadequado: permite apropriação; não é opção recomendada |
-
-## Decisão
-
-[PROPOSTA] Investigar em E0/E3 suporte real de Multiplayer Services/Netcode usados: [A VERIFICAR na documentação da versão usada]. Mapear identidade estável ao GUID local e avaliar sessão/token secreto emitido pelo host ou mecanismo autenticado do SDK; não confiar no GUID enviado livremente.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Nunca enviar segredo em log ou interface de jogador; identidade lógica e credencial de retorno são separados.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-13; aceite em E3 por Investigação + teste de reconexão adversarial. Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md
-
-# ADR-0015 | Linha de base e higiene do repositório
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-14. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Branch longa e referência suja | Preserva fluxo atual sem organização | Base ambígua e integração difícil |
-| Baseline limpa/tag + branches curtas | Reprodução, revisão e atribuição de resultados | Exige preservar trabalho e autorização para operações Git |
-| Apagar recuperação sem inspecionar | Reduz arquivos imediatamente | Pode perder trabalho; não recomendado |
-
-## Decisão
-
-[PROPOSTA] Propor referência limpa com tag após preservar alterações do grimório em commit/branch próprios; branches curtas, integração frequente e revisão por pares. Inspecionar Assets/_Recovery, preservar conteúdo útil, removê-lo do versionamento se aplicável e ignorar artefatos recuperáveis. Criar THIRD_PARTY_NOTICES com licenças verificadas.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-14; aceite em E0 por Inspeção documental + inspeção Git. Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0016-conteudo-desacoplado-e-substituivel.md
-
-# ADR-0016 | Conteúdo desacoplado e substituível
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-15. Não há evidência de implementação da solução nova.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Conteúdo acoplado ao código/motor | Atalho inicial | Substituir universo exige retrabalho e não rastreia proveniência |
-| Pacotes desacoplados e origem/licença por item | Permite conteúdo original e troca sem mudar núcleo | Autoria/validação adicionais; não equivale a licença |
-| Nomes e arte originais desde o MVP | Reduz dependência de material específico de terceiros | Pode alterar intenção literal DEC-02; escolha do idealizador |
-
-## Decisão
-
-[PROPOSTA] Propor separar motor de nomes, arte, narrativa, mapas e definições por pacotes de dados. Catalogar origem/licença e permitir pacote original. Essa separação facilita substituição; não concede direito de distribuir conteúdo de terceiros.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Conteúdo desacoplado não concede direitos. Adoção de pacote original é decisão de produto pendente, não revogação automática de DEC-02.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] ARQ-15; aceite em E1 por Integração de substituição de conteúdo. Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md
-
-# ADR-0017 | Tamanho de grupo e participantes ausentes
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Proposto
-
-## Contexto
-
-O alvo de cinco personagens e a exclusão inicial de companheiros automáticos ainda são propostas. Sem alternativa, um por pessoa exige grupo completo.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Cada pessoa controla múltiplos personagens | Mantém grupo de referência sem IA aliada | Carga cognitiva e UX/propriedade adicionais |
-| Grupos de três a cinco com escala | Facilita agenda e mantém controle humano | Mais combinações e balanceamento de mecânicas |
-| Companheiros automáticos | Preenche função ausente | Reabre escopo de IA aliada |
-| Exigir grupo completo sem substitutos | Menor escopo técnico | Risco de sessões inviáveis quando faltar gente |
-
-## Decisão
-
-[PROPOSTA] Comparar opções sem selecionar por conta própria; o idealizador decide em E0 e atualiza MoSCoW, capacidade, propriedade e matriz de simulação.
-
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
-
-## Consequências
-
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
-
-## Critério de aceite e estágio
-
-[PROPOSTA] E0-01; SES-02; IA-09. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
-
-## Critério de revisão
-
-Antes de fechar recorte e capacidade; rever se a agenda impedir playtests ou composições forem inviáveis.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
-
----
-
-## Arquivo: adr/ADR-0018-fidelidade-estrutural-da-masmorra.md
-
-# ADR-0018 | Fidelidade estrutural da masmorra
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Aceito
-
-## Contexto
-
-O idealizador esclareceu que a masmorra deve preservar estrutura, mobs e chefes de WoW, adaptando visão isométrica e combate por turnos. Uma instância curta com elenco reduzido não atende à entrega completa, embora continue útil como marco intermediário.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Adaptação livre e curta | Menor custo inicial | Não atende ao requisito esclarecido |
-| Estrutura/elenco completos com adaptação tática | Preserva referência reconhecível e cabe no formato RPGzin | Exige levantamento, suporte de geometria e maior produção/validação |
-| Reprodução literal de apresentação e tempo real | Aproxima representação do original | Conflita com turnos/isometria escolhidos |
-
-## Decisão
-
-**[DECIDIDO; DEC-10]** Preservar estrutura, população de mobs e elenco de chefes da masmorra e versão WoW escolhidas. Traduzir representação e combate para isometria/turnos, documentando adaptações de escala, duração e números. A entrega final inclui a masmorra completa; marcos de laboratório/trechos não são apresentados como completa.
-
-Aceite da direção pelo idealizador em 30/11/2026. Escolha da masmorra e versão ainda pendente. Esta decisão não comprova implementação nem concede licença de conteúdo.
-
-## Consequências
-
-CON-06 registra referência/versão/fontes; CON-07 verifica cobertura estrutural/elenco; CON-08 impede variações novas que descaracterizem a referência. A sugestão anterior de dois chefes para a entrega final é substituída pelo elenco completo da referência. E5 cresce conforme o levantamento; estimativas precisam ser refinadas. VS permanece anterior ao aprofundamento.
-
-## Critério de aceite e estágio
-
-Direção de produto aceita em E0. Implementação só é aceita por CON-06 em E0 e CON-02/07/08 em E5, com manifesto, grafo e roteiros. Nenhum desses critérios está concluído por existir este ADR.
-
-## Critério de revisão
-
-Rever por decisão explícita do idealizador se custo, restrições técnicas ou estratégia de conteúdo inviabilizarem fidelidade. Não substituir/eliminar mobs, chefes ou salas silenciosamente.
-
----
-
-## Arquivo: adr/ADR-0019-hierarquia-de-responsabilidades-da-ia.md
-
-# ADR-0019 | Hierarquia de responsabilidades da IA
-
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
-
-## Status
-
-Aceito
-
-## Contexto
-
-O idealizador aprovou organizar primeiro arquitetura/planejamento da IA por hierarquia e manter a fatia integrada anterior ao aprofundamento. A IA precisa conduzir a instância sem confundir decisão estratégica, ação individual e execução de regra.
-
-## Opções consideradas
-
-| Opção | Prós | Contras |
-| --- | --- | --- |
-| Controlador único com todas as decisões | Poucos módulos iniciais | Acoplamento de mapa, chefe, alvo, regra e rede |
-| Hierarquia por responsabilidade com executor comum | Permite teste isolado e integração incremental | Requer contratos claros e prevenção de múltiplas autoridades |
-| Framework diferente para cada inimigo/chefe | Liberdade local de autoria | Duplica execução e dificulta consistência/replay |
-
-## Decisão
-
-**[DECIDIDO; DEC-12]** Organizar IA em condução de masmorra, condução de encontro, mecânica específica de chefe e comportamento individual, com planejamento espacial e executor de regras compartilhados. Começar pelo planejamento e contratos mínimos; manter a fatia integrada antes de aprofundar o conjunto.
-
-Aceite da direção pelo idealizador em 30/11/2026. Nomes de tipos, grafos exatos de estado, pontuações, pesos e técnica de decisão individual continuam propostas; não interpretar aprovação da hierarquia como aceite de todo o ADR-0006.
-
-## Consequências
-
-Diretor não modifica arbitrariamente população fiel; chefes especializam o encontro; políticas de ator usam percepção limitada; apenas o núcleo valida/aplica efeitos. IA pode ser testada sem rede. Utility AI e máquinas de estados detalhadas serão avaliadas como especificado em ADR-0006 e no documento de arquitetura.
-
-## Critério de aceite e estágio
-
-Direção aceita em E0; contratos são detalhados em E1 e exercitados na VS. Implementação da hierarquia é ARQ-16 em E4, junto de IA-01/04/05/06/08. Uma decisão documental não encerra esses itens.
-
-## Critério de revisão
-
-Rever se testes mostrarem autoridade duplicada, vazamento de percepção, contratos difíceis de simular ou custo injustificado. Alterar a técnica interna por novo ADR sem retirar os pilares de experiência por presunção.
-
----
-
-## Arquivo: 03-ROADMAP.md
+<!-- fonte: 03-ROADMAP.md -->
 
 # RPGzin | Roadmap e rastreabilidade
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Leitura e governança
 
@@ -1404,7 +510,7 @@ P/M/G/GG são estimativas iniciais para discussão, sem conversão em dias. Divi
 | PARAM-03 | Terminação e fallback | Regras/IA define teto de operações, turnos sem progresso e tentativas; separa espera legítima de travamento, com fixture para cada caso. | E0 | IA-03/04 |
 | PARAM-04 | Equilíbrio e duração | Design e playtest definem dificuldade, composição, política de recursos e faixas de duração/resultado; rever apenas por decisão registrada, nunca para esconder falha. | E0; instanciar cenário em E5 | REG-04, IA-09 |
 | PARAM-05 | Playtest | Playtest e idealizador escolhem amostra, diversidade, questionário e escala antes da coleta; manter ao menos duas rodadas da v1. | E0 | IA-10, OBS-03 |
-| PARAM-06 | Reconexão | Rede/persistência compara suporte SDK e UX de pausa; fixa janela e prova de propriedade, com aprovação do idealizador. | E0; verificar SDK em E3 | SES-04/05, ARQ-13 |
+| PARAM-06 | Reconexão | Pausa de UX aprovada: 60 s por jogador por combate, saldo não renovável; rede/persistência verifica suporte SDK, janela técnica e prova de propriedade sem confundir com essa tolerância. | E0; verificar SDK em E3 | SES-04/05, ARQ-13 |
 | PARAM-07 | Rede e entrada | Rede define redes-alvo, RTT/jitter/perda, confirmação visível, tamanho e limites de envelopes/listas, faixa N e custos Relay. | E0 | SES-02, ARQ-10, REQ-NF-02 |
 | PARAM-08 | Plataformas/build/renderização | Interface/engenharia mede builds e quadros; escolhe SO/arquiteturas/hardware, resolução, percentis, limites de tamanho e FPS com idealizador. | E0 | REQ-NF-03/04/05 |
 | PARAM-09 | Legibilidade/acessibilidade | Interface/arte e playtest escolhem contraste, intervalo de fontes, escala e casos de foco com referência registrada; medir e testar sem cor. | E0 | ACC-01/02 |
@@ -1474,7 +580,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **Método:** Revisão de referência e inventário. **Estágio de aceite:** E0.
 
-**Medição, limite e responsável:** Idealizador escolhe masmorra/versão; conteúdo e regras registram manifesto. Referências faltantes ficam [A VERIFICAR]; E0 não encerra com a escolha em branco.
+**Medição, limite e responsável:** Cavernas Ígneas Vanilla já escolhida (DEC-22); conteúdo e regras fixam patch/fontes e registram manifesto. Referências faltantes ficam [A VERIFICAR]; E0 não encerra com a escolha em branco.
 
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
@@ -1569,6 +675,30 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 **Método:** Teste de contrato + inspeção. **Estágio de aceite:** E1.
 
 **Medição, limite e responsável:** Schema e política de retenção PARAM-10 definidos em E0; sem segredos, tokens ou perfil completo nos logs.
+
+#### REG-06 [PROPOSTA]
+
+**Enunciado verificável:** Resolver iniciativa estável, desempates, blocos por rodada, seleção elegível e entrada tardia conforme contrato 09.
+
+**Método:** Teste unitário + simulação de turnos. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Cobrir ordem interna, adiamento limitado ao bloco, uma ativação regular por rodada, morte sem fusão imediata e entrada só na próxima rodada; zero ativações indevidas. Responsável de implementação/aceite: [definir antes de iniciar].
+
+#### REG-07 [PROPOSTA]
+
+**Enunciado verificável:** Resolver mana, preparação e totens segundo os relógios e cancelamentos aprovados.
+
+**Método:** Teste unitário + replay. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Cobrir início válido/gasto único, Constituição, movimento voluntário/forçado, alvo inválido sem reembolso, ação principal nova preservada, substituição por elemento e ausência de avanço em ações extras; fechar PEND-03/04 antes do aceite. Responsável de implementação/aceite: [definir antes de iniciar].
+
+#### REG-08 [PROPOSTA]
+
+**Enunciado verificável:** Resolver morte a zero PV e contrato de wipe/checkpoint sem cura comum ressuscitar nem recompensa duplicada.
+
+**Método:** Teste unitário + simulação de derrota. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Concluir PEND-06; cenário com encontro concluído e outro inacabado preserva/reinicia corretamente; recompensa aplicada uma única vez, inclusive ao repetir eventos. Responsável de implementação/aceite: [definir antes de iniciar].
 
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
@@ -1750,6 +880,14 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **Medição, limite e responsável:** Nenhuma informação oculta de desenvolvimento aparece na interface do jogador; inspeção com papéis diferentes.
 
+#### SES-07 [PROPOSTA]
+
+**Enunciado verificável:** Aplicar escolha confirmada, prazos, pausa limitada e projeção da iniciativa sem vantagem por duplicação de comandos ou vazamento de ocultos.
+
+**Método:** Integração/rede + relógio simulado. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Cobrir 10/60/60 s configuráveis, aceite/fallback, execução fora do prazo, pausa de animações, desconexões repetidas/sobrepostas e autenticação de retorno. Mestre usa mesmos prazos; máquina orçamento separado. Fechar PEND-05/07 antes do aceite. Responsável de implementação/aceite: [definir antes de iniciar].
+
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
 ### VS — Fatia vertical (Vertical Slice)
@@ -1890,7 +1028,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **[PROPOSTA] Objetivo:** Criar mapa, objetivos, inimigos, chefes, recompensas e checkpoints; integrar IA/rede em SES-06; revalidar contratos no conteúdo real e medir equilíbrio.
 
-**[DECIDIDO; DEC-10]** E5 visa a masmorra completa, com estrutura, mobs e chefes da referência escolhida. **[PROPOSTA]** Minas Mortas continua apenas candidata; escolha/versão/fontes são CON-06 em E0. A entrega pode ser incremental, mas dois chefes não limitam o aceite final. Fidelidade e condução fixa são CON-07/08; sinais e equilíbrio, CON-03/IA-09.
+**[DECIDIDO; DEC-10]** E5 visa a masmorra completa, com estrutura, mobs e chefes da referência escolhida. **[DECIDIDO; DEC-22]** Cavernas Ígneas Vanilla é a primeira masmorra. Patch/fontes e manifesto são CON-06 em E0. A entrega pode ser incremental, mas dois chefes não limitam o aceite final. Fidelidade e condução fixa são CON-07/08; sinais e equilíbrio, CON-03/IA-09.
 
 #### IA-09 [PROPOSTA]
 
@@ -2040,7 +1178,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 ### E7 — Classic ampliado
 
-**[PROPOSTA] Objetivo:** Pacotes incrementais de raças, classes, árvores, masmorras e itens. Ajudantes, invocações, furtividade, formas e totens entram com testes próprios.
+**[PROPOSTA] Objetivo:** Pacotes incrementais de raças, classes, árvores, masmorras e itens. Ajudantes, invocações, furtividade e formas entram com testes próprios; totens mínimos do xamã já fazem parte do recorte E1/VS.
 
 #### CON-04 [PROPOSTA]
 
@@ -2154,6 +1292,10 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | CON-07 | E5 | Comparação de grafo/manifesto + teste manual e integração | [tracker](TRACKER-MODELO.md) |
 | CON-08 | E5 | Simulação + auditoria de eventos | [tracker](TRACKER-MODELO.md) |
 | ARQ-16 | E4 | Teste unitário + simulação headless + integração | [tracker](TRACKER-MODELO.md) |
+| REG-06 | E1 | Teste unitário + simulação de turnos | [tracker](TRACKER-MODELO.md) |
+| REG-07 | E1 | Teste unitário + replay | [tracker](TRACKER-MODELO.md) |
+| REG-08 | E1 | Teste unitário + simulação de derrota | [tracker](TRACKER-MODELO.md) |
+| SES-07 | E3 | Integração/rede + relógio simulado | [tracker](TRACKER-MODELO.md) |
 
 ### Vínculo dos pilares [DECIDIDO]
 
@@ -2171,6 +1313,8 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | DEC-10 | CON-06/07/08; CON-02; ADR-0018 |
 | DEC-11 | VS-01/02/03 |
 | DEC-12 | ARQ-16; IA-01/04/05/06/08; ADR-0019 |
+| DEC-13 a DEC-23 | REG-01/02/03/04/07/08; CON-06/07; ADR-0017/0020/0021 |
+| DEC-24 a DEC-40 | REG-06/07; SES-07; VS-01; IA-10; ADR-0022 |
 
 ## RACI por etapa [PROPOSTA]
 
@@ -2191,11 +1335,11 @@ R = executa; A = responde pelo aceite (um por linha); C = consultado; I = inform
 
 ---
 
-## Arquivo: 04-PLANO-DE-TESTES.md
+<!-- fonte: 04-PLANO-DE-TESTES.md -->
 
 # RPGzin | Plano de testes
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Estratégia [PROPOSTA]
 
@@ -2259,13 +1403,35 @@ Cada commit/PR proposto executa build/testes do núcleo e builds do projeto Mac/
 
 Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilação cruzada não substitui execução real em Mac/Windows.
 
+## Suíte do contrato consolidado [PROPOSTA; sem execução nesta revisão]
+
+| Cenário | Oráculo esperado | Critério/etapa |
+| --- | --- | --- |
+| Sorteio e empate | Mesma semente/regras reproduzem fila; atributo e sorteio adicional resolvem empate sem preferência por lado | REG-06 / E1 |
+| Escolha dentro de bloco | Apenas elegíveis escolhem; turno completo individual, sem duplicação ou adiamento para fora | REG-06 / E1 |
+| Morte separando aliados | Remove morto sem juntar blocos; nova rodada recalcula sem ressorteio geral | REG-06 / E1 |
+| Entrada tardia | Entra no cenário, sem turno até a próxima rodada; sem ativação retroativa | REG-06 / E1 |
+| Troca de ordem entre rodadas | Nenhuma regeneração/recarga/pulso extra; medir intervalo de preparação e expiração | REG-06/07 / E1 |
+| Preparação e interrupção | Gasto único no início válido; Constituição por dano, movimento voluntário/forçado e controle compatível; sem reembolso após cancelamento | REG-07 / E1 |
+| Alvo inválido na conclusão | Falha e encerra sem redirecionar; ação principal do novo turno disponível | REG-07 / E1 |
+| Totens | Um por elemento; substituição, ação bônus compartilhada, alcance/destruição e pulsos no turno do xamã | REG-07 / E1 |
+| Ameaça e cura | Sobrecura não gera ameaça; provocação restringe alvo; desempate por menor PV não contorna contrato | REG-03 / E1 |
+| Morte e wipe | Zero PV não aceita cura comum como ressurreição; preserva concluídos, reinicia inacabados e não duplica recompensa | REG-08 / E1; integração E3/E5 |
+| Escolha e expiração | Indicação/aceite; sem escolha, fila original; expiração termina restante sem desfazer ação executada ou gerar ataque automático | SES-07 / E3 |
+| Tempo sem decisão | Animação/execução obrigatória não consome prazo nem produz recursos; relógio injetável permite fronteiras exatas | SES-07 / E3 |
+| Reconexões repetidas | Saldo 60 s por jogador/combate não renova; retorno retoma com propriedade validada; pausas sobrepostas seguem especificação fechada | SES-04/05/07 / E3 |
+| Informações ocultas | Fila/blocos não denunciam ocultos; conjuração revela apenas habilidade, conclusão e avisos previstos | SES-07 / E3; IA-05 / E4 |
+| Mestre e máquina | Mestre usa prazos humanos iguais; máquina usa orçamento técnico, respeita percepção/ameaça e não assume jogador desconectado | SES-07 / E3; IA-02/11 / E4 |
+
+PEND-04/05/07 exigem especificação das fronteiras antes de converter cenários em resultados esperados completos. Fixtures numéricas são dados de teste, não valores oficiais de habilidades. Em VS/E6, medir espera, estouros de prazo, clareza, concentração de ataques e relevância das funções; não adotar as estimativas de tempo ou limites de aprovação do texto do Claude como medições.
+
 ---
 
-## Arquivo: 05-REGISTRO-DE-RISCOS.md
+<!-- fonte: 05-REGISTRO-DE-RISCOS.md -->
 
 # RPGzin | Registro de riscos
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Método [PROPOSTA]
 
@@ -2274,7 +1440,7 @@ Probabilidade/impacto são avaliações pendentes, não medições estabelecidas
 | ID | Risco | Probabilidade | Impacto | Mitigação proposta | Responsável | Gatilho |
 | --- | --- | --- | --- | --- | --- | --- |
 | RISCO-01 | Propriedade intelectual: distribuição de nomes, arte, narrativa ou mapas adaptados de Warcraft | [A AVALIAR em E0] | [A AVALIAR; potencial impeditivo] | ARQ-15 desde E1; inventário/licenças, pacote original candidato e análise especializada antes de qualquer distribuição. | Idealizador [definir] | Preparar compartilhamento de build ou conteúdo; decisão sobre pacote literal/original. |
-| RISCO-02 | Cinco personagens com um por pessoa e sem aliados automáticos dificulta reunir o grupo | [A AVALIAR em E0] | [A AVALIAR em E0] | Comparar múltiplos personagens por pessoa, escala para três a cinco e IA aliada; ADR-0017, sem opção escolhida. | Idealizador [definir] | Falta de participantes no VS ou agenda recorrente impede sessões. |
+| RISCO-02 | Ausência de participantes pode impedir reunir o trio aprovado do MVP | [A AVALIAR em E0] | [A AVALIAR em E0] | Trio escolhido em DEC-14/ADR-0017; política abaixo de três, múltipla propriedade e IA aliada continuam pendentes; não ampliar escopo automaticamente. | Idealizador [definir] | Falta de participantes no VS ou agenda recorrente impede sessões. |
 | RISCO-03 | Host único encerra a sessão ao cair e pode inspecionar memória | [A AVALIAR em E0] | [A AVALIAR em E0] | Checkpoint/journal, identidade autenticada e encerramento claro; confiança no host explicitada; migração fora do recorte proposto. | Rede/persistência [definir] | Queda do host, retorno indevido ou expectativas de sigilo contra host. |
 | RISCO-04 | Custo, capacidade, quota ou disponibilidade Relay | [A AVALIAR em E0] | [A AVALIAR em E0] | Investigar termos/limites da conta e versões; testar capacidade, monitorar uso e definir orçamento antes de ampliar. | Rede/persistência [definir] | Aumento de participantes, quota/custo excedido ou falha de alocação. |
 | RISCO-05 | Dívida de IMGUI aumenta custo de UI, foco, acessibilidade e localização | [A AVALIAR em E0] | [A AVALIAR em E0] | ARQ-04 antes de E2; spike comparativo e camadas MVP/MVVM preservando arte do grimório. | Interface/arte [definir] | UI de preparação cresce ou critérios LOC/ACC não são atendidos. |
@@ -2302,9 +1468,18 @@ DEC-10 exige preservar topologia e elenco completos; o tamanho de mapa descrito 
 
 Comparação canônica no GDD e ADR-0017. Escolha muda custo de UX, propriedade de atores, escala de dificuldade ou IA aliada; não resolver o risco significa aceitar explicitamente a necessidade de reunir o número de pessoas definido. Dispensar mestre continua sendo válido, mas não garante flexibilidade de tamanho do grupo.
 
+## Riscos do combate por blocos [PROPOSTA de acompanhamento]
+
+- RISCO-11: blocos longos permitem foco de ataques antes da resposta; medir mortes antes de agir, contribuição das funções e oportunidade de resposta, sem impedir artificialmente eliminar alvos fracos.
+- RISCO-12: troca de ordem encurta/estende intervalos entre turnos; testar preparação, recargas, efeitos periódicos e expiração sem avançar relógios extras.
+- RISCO-13: prazos, latência, pausas repetidas e animações podem causar perda indevida de ações; relógio autoritativo testável, fronteiras e reprodução em rede.
+- RISCO-14: interface da iniciativa pode denunciar inimigos ocultos por retratos, lacunas ou blocos; testar projeção autorizada.
+
+Probabilidade/impacto e responsáveis continuam [A AVALIAR]/[definir]; não são falhas observadas nem riscos já medidos.
+
 ---
 
-## Arquivo: 06-GUIA-DE-CONTRIBUICAO.md
+<!-- fonte: 06-GUIA-DE-CONTRIBUICAO.md -->
 
 # RPGzin | Guia de contribuição
 
@@ -2385,11 +1560,11 @@ Dados privados e informação oculta de combate não são publicados na interfac
 
 ---
 
-## Arquivo: 07-GLOSSARIO.md
+<!-- fonte: 07-GLOSSARIO.md -->
 
 # RPGzin | Glossário e nomenclatura
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
 
 ## Convenção [PROPOSTA]
 
@@ -2444,58 +1619,305 @@ Estados de tarefas: proposto, pronto para iniciar, em desenvolvimento, em valida
 
 ---
 
-## Arquivo: CHANGELOG-DO-DOCUMENTO.md
+<!-- fonte: 08-ARQUITETURA-IA.md -->
 
-# RPGzin | Changelog da documentação
+# RPGzin | Arquitetura e planejamento da IA
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
-## Versão 2.1 — data da revisão: 30/11/2026
+## Decisões e limite de aceite
 
-Registradas as confirmações do idealizador: turnos/isometria, fidelidade estrutural e de mobs/chefes completos, manutenção da fatia integrada e direção hierárquica. Acrescentados documento 08, ADR-0018/0019 e requisitos ARQ-16/CON-06/07/08. ADR-0001 aceito; ADR-0006 permanece proposta de detalhamento. Corrigidas referências atuais a masmorra curta/dois chefes; consolidado sincronizado. Nenhuma implementação nova foi aceita por esta atualização.
+**[DECIDIDO; DEC-09/10/11/12]** Combate por turnos com visão isométrica; masmorra com estrutura, mobs e chefes da referência WoW escolhida; manutenção da fatia jogável antes de aprofundar a IA; organização hierárquica para condução e comportamento. Essas escolhas não aprovam automaticamente todos os detalhes técnicos abaixo nem demonstram implementação.
 
-Arquivos de planejamento são preparados para revisão documental em branch própria, preservando as alterações locais do jogo. O PR anterior da blueprint foi mesclado; a direção nova não implica que E0 ou qualquer implementação esteja concluída.
+**[PROPOSTA]** O detalhamento usa os contratos de ARQ-01/03/05/06/07/08 e IA-01 a IA-11. Tipos e métodos abaixo são modelos de contrato, não classes declaradas existentes. Utility AI permanece candidata em ADR-0006; a hierarquia de responsabilidades está aceita em ADR-0019. A máquina não precisa de IA generativa para conduzir o jogo.
 
-## Versão 2.0 — data da revisão: 30/11/2026
+## Hierarquia de responsabilidades
 
-Reorganização da blueprint 1.0 em documentos de função única; decisões do idealizador preservadas literalmente; recorte e arquitetura continuam propostas. Adicionados rastreabilidade, métodos/parametrização, ADRs, fatia vertical, testes, riscos, RACI, CI/DoR/DoD, observabilidade, localização e acessibilidade. Resumo item a item em 00-RESUMO-DAS-MUDANCAS.md.
+| Camada | Módulo conceitual | Decide | Não decide |
+| --- | --- | --- | --- |
+| Condução da aventura | DungeonDirector | Quais objetivos/encontros definidos estão habilitados; exploração, vitória, derrota e retomada | Não cria mobs, chefes ou salas extras para ajustar dificuldade |
+| Condução do encontro | EncounterController | Ativação, participantes, patrulha/alerta previstos, combate, retorno e reinício | Não altera dano, recursos ou concessões fora do núcleo |
+| Mecânica de chefe | BossEncounterScript | Fase, gatilhos, sequência e restrições específicas do chefe | Não aplica efeitos por acesso direto ao estado nem inventa fases não previstas |
+| Comportamento individual | ActorPolicy + PerceptionModel | Ação, alvo e deslocamento conforme observação, ameaça e mecânica | Não conhece automaticamente todos os personagens ou suas intenções privadas |
+| Planejamento espacial | ActionPlanner + NavigationQuery | Caminho e candidatos de posição legal, risco e alcance | Não move o ator nem ignora ocupação, cantos, visão ou custo |
+| Execução de regras | CommandValidator + RuleExecutor | Legalidade, custo, efeitos, aleatoriedade e eventos resolvidos | Não escolhe estratégia por ser mestre, jogador ou IA |
 
-A reescrita usa como base o documento RPGzin-Blueprint-WoW-Revisao.md e o pedido PROMPT-GPT-RPGzin-Blueprint-v2.md. Não houve nova auditoria técnica do jogo. Fatos do repositório não foram ampliados além da fonte original. Arquitetura/SDK/licenças sem informação ficam [A VERIFICAR]; metas e pessoas ficam [definir].
+O executor é a fronteira autoritativa comum, não uma IA superior. A hierarquia coordena responsabilidades; não é uma cadeia de permissões irrestritas. O script de chefe especializa o encontro e limita políticas individuais quando a mecânica exige, sem criar outro executor de combate.
 
-Referência histórica da v1: checkout local Jota0404/RPGzin-Prototipo, feature/grimoire-menu-lobby, commit 90186ba, com alterações locais em GrimoireMenu.cs, SessionMenu.cs, fontes Bitter e Assets/_Recovery. A origem registrou leitura de código/documentação sem execução de jogo/testes/builds e sem verificar coincidência com remoto. Números históricos de testes referem-se às versões antigas, não à nova proposta.
+```mermaid
+flowchart TD
+    D["Diretor da masmorra"] --> E["Controlador de encontro"]
+    E --> B["Mecânica de chefe"]
+    E --> A["Política do ator e planejamento"]
+    B --> A
+    P["Percepção e memória permitidas"] --> A
+    A --> V["Validação e execução de regras"]
+    V --> R["Eventos resolvidos"]
+    R --> D
+    R --> E
+    R --> P
+```
 
-A fonte consolidava README, docs/SITUACAO.md, docs/RETOMADA.md, docs/GRIMORIO-AUDITORIA.md e regras do protótipo; a situação histórica citada era anterior à revisão. Não havia blueprint independente localizado. Esses relatos de autoria foram retirados do corpo dos documentos.
+**[PROPOSTA]** Diretor e fases usam máquinas de estados hierárquicas com guardas/transições explícitas. Encontros comuns e chefes compartilham o ciclo-base. Políticas individuais podem começar com prioridades legíveis no laboratório e evoluir para pontuação de ações após comparação de comportamento. Não construir, simultaneamente, múltiplos frameworks de decisão para a mesma responsabilidade.
 
-As propostas v2 foram produzidas em diretório de planejamento separado. Nenhuma alteração do código do jogo, commit, push, tag, branch, PR, .gitignore, licença ou CI foi executada para este pacote. Alterações locais anteriores permanecem trabalho preexistente. Isso não equivale a garantir que outros processos não modifiquem o checkout.
+## Estados propostos, sem status de implementação
 
-### Mapa de fontes herdadas
+| Responsável | Estados de domínio candidatos | Exemplos de transição a testar |
+| --- | --- | --- |
+| Diretor | Preparation, Exploring, ResolvingEncounter, Completed, Defeated, Restoring | Pré-condições satisfeitas habilitam encontro; objetivo terminal emite conclusão; retomada restaura sequência confirmada |
+| Encontro | Dormant, Patrolling, Alerted, Engaged, Resetting, Cleared | Percepção/ativador válido inicia; perda de combate segue política de retorno; morte/objetivo satisfaz Cleared |
+| Chefe | Estados/fases definidos no conteúdo, com subestados Telegraphing/Resolving quando aplicáveis | Gatilho de fase, sinal, oportunidade de resposta, resolução ou interrupção |
+| Ator | Idle, AcquiringTarget, Acting, Disabled, Returning, Dead | Sem alvo escolhe fallback; controle impede ação; retorno não permite atravessar geometria |
 
-- README.md, docs/SITUACAO.md e docs/RETOMADA.md: visão, restrições e resultados históricos.
-- docs/GRIMORIO-AUDITORIA.md, GrimoireMenu.cs e SessionMenu.cs: interface/menu; GrimoireMotion.cs foi apenas identificado no inventário original, sem auditoria detalhada.
-- DungeonGame.cs e MonsterPlanning.cs: estado, comandos, regras e planejamento corpo a corpo descritos na origem.
-- TableSession.cs: associação host/mestre, protocolo, Relay e identidade transitória.
-- DungeonView.cs: identificadores e apresentação de classe/raça.
-- REGRAS-MARCO2.md, Packages/manifest.json e ProjectSettings/ProjectVersion.txt: regras anteriores, dependências e motor.
+**[PROPOSTA]** Os nomes exatos e a presença de cada estado dependem dos comportamentos necessários; um mob sem patrulha não precisa percorrer Patrolling. Pausa de conexão é estado da sessão e não deve reexecutar uma fase do chefe. Limiar de fase, distância de alerta e condições de retorno são dados de referência/adaptação, não números inventados neste plano.
 
-### Referências externas presentes na origem
+## Contratos que precisamos fechar junto das regras
 
-- [Taking Your First Steps in World of Warcraft Classic](https://news.blizzard.com/en-us/article/23317716/taking-your-first-steps-in-world-of-warcraft-classic).
-- [WoW Classic Primer for New Players](https://news.blizzard.com/en-gb/article/23090134/wow-classic-primer-for-new-players).
-- [Blizzard End User License Agreement](https://www.blizzard.com/en-us/legal/2c72a35c-bf1b-4ae6-99ec-80624e1b429c/blizzard-end-user-license-agreement).
+| Contrato proposto | Entrada mínima | Saída e responsabilidade | Critérios existentes |
+| --- | --- | --- | --- |
+| PerceptionModel.Observe | Ator, revisão e acesso controlado ao mundo | ActorObservation: células/atores percebidos, memória autorizada e ameaça permitida | IA-05; REG-02 |
+| RuleQuery.GetLegalActions | Observação, ator, recursos e turno | Ações/alvos/casas legais; sem gastar recurso | REG-01/02/03; IA-04 |
+| ActorPolicy.Decide | Observação, ações legais, restrições de mecânica e IRandom quando necessário | ActionIntent com motivo, alvo, caminho e revisão esperada | IA-02/04/08 |
+| NavigationQuery.FindPath | Origem, destino, custo/ocupação e geometria permitida | Caminho ou motivo de ausência de caminho; sem mutação | IA-03 |
+| EncounterController.React | Eventos autorizados, definição e estado de encontro | Solicitações de transição/intenção para o núcleo | IA-01/06/07 |
+| RuleExecutor.Apply | Comando com origem/permissão, ator e revisão | Eventos resolvidos ou rejeição sem mutação parcial | ARQ-01/08; IA-04 |
+| CheckpointStore.Restore | Identidade da instância, versão e sequência | Estado e eventos posteriores deduplicados | ARQ-09/11; IA-07/08 |
 
-São referências herdadas, não parecer jurídico nem nova verificação de documentação de SDK. Reconexão, UI, licenças e garantias de filesystem exigem investigação específica nas versões usadas. Nenhuma alegação de implementação, desempenho, correção ou segurança da nova direção é feita.
+Uma query de legalidade não pode vazar informação oculta indiretamente: não devolver IDs, coordenadas ou razões que revelem atores fora da observação permitida. Navegação usa conhecimento permitido ao ator; uma exceção de conhecimento do ambiente precisa estar declarada na política. O diretor pode conhecer objetivos globais para condução, mas não transfere essa onisciência ao seletor de alvo.
 
-## Versão 1.0 — data da revisão: 30/11/2026
+### Contrato mínimo do combate [PROPOSTA; REG-02/03]
 
-Proposta inicial de mudança do RPGzin para masmorras cooperativas inspiradas em Classic, com nove estágios, personagens persistentes e IA central. Sem implementação ou aceite de funcionalidades novas; referência conceitual preservada pela versão 2.0.
+Antes de implementar a decisão individual, especificar início/fim de turno, movimento/ação/reação, momento de renovação de recurso/recarga, aplicação de efeito periódico, resolução de controle, transições de fase e encerramento do encontro. A ordem precisa ser única e testável. Essa ordem ainda não está aprovada; será saída de E1, usando as regras atuais apenas como referência de migração.
+
+Definir também: métrica de distância, custo de diagonal, linha de visão, ocupação, alcance, ameaça de dano/cura, troca de alvo, provocação e suas imunidades/exceções, morte, fuga, retorno e reinício. Parâmetros de WoW em tempo real precisam de tradução explícita para rodadas. Não escolher valores de habilidade, duração ou pesos sem o contrato e evidência da referência.
+
+## Um turno automático, ponta a ponta [PROPOSTA]
+
+1. Scheduler autoritativo confirma ator ativo, revisão e estado da sessão; é independente da tela aberta.
+2. Núcleo aplica a ordem de início de turno aprovada e publica eventos correspondentes.
+3. Observação e memória do ator são atualizadas; restrições de fase/provocação são consideradas.
+4. Consultas enumeram ações e trajetos permitidos sem alterar estado.
+5. Política produz intenção determinística para aquela observação; o resultado inclui motivo de decisão para diagnóstico.
+6. Comando é revalidado por papel/capacidade interna, propriedade, recursos, turno, alcance, geometria e revisão.
+7. Executor resolve a ação com IRandom e emite eventos; encontro/diretor/persistência consomem esses eventos.
+8. Rejeição ou ausência de ação segue fallback limitado por PARAM-03. Revisão obsoleta exige nova observação; não gastar ação em rejeição nem repetir indefinidamente.
+9. Scheduler encerra ou continua a ação conforme economia de turno aprovada. Clientes apenas recebem projeções filtradas.
+
+**[PROPOSTA]** Ordem de empate, memória, algoritmo aleatório e versões fazem parte do registro reprodutível. IA não lê comando humano ainda não confirmado e não depende de frame, relógio de UI ou UnityEngine.Random para decisão do núcleo.
+
+## Alvo, ameaça e decisões individuais [PROPOSTA]
+
+Primeiro vêm as restrições: ator pode agir? ação é legal? há provocação aplicável? a habilidade possui exceção explícita de alvo? Só então uma política compara alternativas. Provocação não é peso que uma cura ou um alvo com pouco PV possa superar.
+
+O alvo de um ataque comum segue o contrato de ameaça/troca de alvo de REG-03. Utility AI, se adotada, compara ações e posições dentro do conjunto permitido; não pode contornar o contrato de ameaça para perseguir o curador por conveniência. Habilidade que ataca alvo diferente pode fazê-lo quando essa regra estiver declarada na definição do encontro/habilidade.
+
+Arbitragem sugerida: regra de chefe obrigatória e válida; restrição de alvo/controle; ação legal de prioridade ou maior utilidade; desempate estável; fallback seguro. A utilidade pode considerar alcance, recurso, risco e contribuição tática, mas normalização/pesos/limites ficam pendentes do laboratório. HP pode informar uma habilidade específica, não substituir ameaça como heurística universal.
+
+## Fidelidade da masmorra [DECIDIDO; DEC-10; ADR-0018]
+
+A primeira masmorra de conteúdo real será completa e estruturalmente equivalente à versão WoW escolhida. O cenário sintético e um trecho inicial continuam válidos como marcos intermediários, mas não contam como entrega da masmorra completa. A sugestão antiga de limitar a entrega final a dois chefes está substituída.
+
+| Aspecto preservado | Evidência a registrar antes da implementação real | Adaptação permitida, com justificativa |
+| --- | --- | --- |
+| Topologia | Salas, corredores, conexões, entradas/saídas e transições de nível | Projeção e discretização em grade preservando adjacências e caminhos relevantes |
+| População | Identidade e posições/grupos dos mobs; patrulhas e variações da versão de referência | Coordenadas na grade e comportamento traduzido para turnos; não substituir espécies para simplificar |
+| Chefes | Mesmo elenco, locais e ordem/requisitos quando existirem | Tradução de sinais, recargas e efeitos para o sistema tático |
+| Estrutura dos encontros | Ativadores, portas, dependências, eventos e objetivos da referência | Implementação por contratos de dados e mecanismos do núcleo |
+| Comportamento característico | Habilidades, padrões e exceções identificados por fonte | Números, duração e escala conforme adaptação documentada; não afirmar identidade numérica de sistemas diferentes |
+
+**[PROPOSTA; CON-06/07]** Criar DungeonReferenceManifest com dungeonId, versão/patch, fontes e inventário de elementos. Para cada elemento: referenceId, sourceLocation, runtimeDefinitionId, implementationEvidence e adaptationNote. Informação sem fonte é [A VERIFICAR], nunca preenchida como fiel por suposição. Conferência por cobertura e grafo de conexões, não apenas por parecer visualmente semelhante.
+
+**[PROPOSTA; CON-08]** Modo de fidelidade fixa não cria hordas extras, troca chefes, muda população ou altera layout para compensar desempenho. O diretor gerencia as regras da instância. Aleatoriedade já prevista na referência pode existir se documentada; variação adaptativa nova é outro modo futuro e não integra o aceite de fidelidade.
+
+[DECIDIDO; DEC-22] Cavernas Ígneas Vanilla foi escolhida. Versão/patch exato e manifesto de fontes continuam pendentes. Não assumir que Classic Era, Vanilla de um patch específico, Hardcore e versões refeitas têm conteúdo idêntico. Nenhum inventário de mobs/chefes foi validado ainda.
+
+### Geometria e capacidade
+
+**[PROPOSTA]** O mapa 32 x 24 descrito na base é uma restrição técnica existente, não autorização para cortar salas da referência. Depois do levantamento, comparar mapa maior, setores conectados e múltiplos níveis. O contrato deve preservar identidade da instância, objetivos e encontros ao cruzar setores. Escolher representação só após conhecer a topologia; não prometer suporte já implementado.
+
+## Ordem de trabalho e entregas
+
+| Entrega | Conteúdo | Aceite e estágio |
+| --- | --- | --- |
+| Arquitetura e contratos | Hierarquia, permissões de leitura, transições e regra de fidelidade | ADR-0018/19 aceitam direção; detalhamento técnico continua proposta de E0/E1 |
+| Regras mínimas | Tanque/cura/dano, turno, ameaça, provocação e efeitos | REG-01 a REG-05 em E1 |
+| Fatia jogável preservada | Encontro pequeno, três personagens, perfil salvo, UI mínima, rede e dois modos | VS-01 a VS-03; nenhum pedido de masmorra completa antes deste marco |
+| IA aprofundada | Políticas, percepção, coordenação, chefe sintético, diretor, replay e terminação | E4; IA-01 a IA-08, IA-11 e ARQ-16 |
+| Masmorra real incremental | Trechos e encontros da referência até cobrir a instância completa | E5; CON-01/02/03/07/08; integração SES-06 |
+| Validação da experiência | Equilíbrio, progressão, redes reais e modos | IA-09 em E5; IA-10/MVP em E6 |
+| Acabamento | Arte, animação, áudio e apresentação final | [PROPOSTA] Após comprovar o ciclo; sinais/UI funcionais já existem nos marcos anteriores |
+
+Nenhuma classe/raça, quantidade final de jogadores ou primeira masmorra foi escolhida por este plano. Arte aprovada do grimório pode ser preservada enquanto usamos elementos provisórios legíveis na mesa.
+
+## Cenários de laboratório [PROPOSTA]
+
+| Cenário | Oráculo de verificação | Critérios |
+| --- | --- | --- |
+| Tanque gera ameaça e provoca | Alvo respeita contrato; expiração restaura regra prevista | REG-03; IA-02 |
+| Curador fora da percepção | Decisão não muda só por alterar informação oculta | IA-05 |
+| Porta/corredor bloqueado | Nenhum passo ilegal; ausência de caminho encerra decisão no limite | IA-03/04 |
+| Conjurador sem recurso | Política escolhe alternativa válida ou encerra; não aplica efeito parcial | REG-02; IA-04 |
+| Chefe sinaliza habilidade | Há resposta legal; interrupção e transição obedecem ordem | IA-06 |
+| Grupo derrotado e reinício | Atores/objetivos retornam ao estado previsto sem prêmio duplicado | IA-07; ARQ-09 |
+| Mesma partida reproduzida | Mesmos eventos canônicos por versão, conteúdo, semente e comandos | IA-08 |
+| Chefes/mobs fixos | Diretor não muda manifesto ou spawn fora de regra da referência | CON-07/08 |
+
+Cada execução usa parâmetros aprovados em PARAM-01 a PARAM-10. Zero violações de contrato na suíte; amostra, equipamento e limites de tempo ainda [definir em E0]. Simulação não comprova diversão.
+
+## Referências profissionais e aplicação ao projeto
+
+- [Michael Booth, Valve — The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf): referência de comportamento hierárquico, percepção e separação de sistemas de condução. Sua população procedural e adaptação de ritmo não são adotadas para a masmorra fiel.
+- [Kevin Dill e Dave Mark — Embracing the Dark Art of Mathematical Modeling in AI, GDC](https://gdcvault.com/play/1015683/Embracing-the-Dark-Art-of): referência para comparação de ações por utilidade, ainda candidata do laboratório.
+- [Greg Donovan, Volition — The Vertical Slice Challenge, GDC](https://www.gdcvault.com/play/1022329/Inside-Unity-5-Engine-Architecture): referência de integração antes de ampliar produção; não significa que todos os estúdios usem um processo idêntico.
+
+Hierarquia, contratos, etapas e critérios acima são aplicação de engenharia ao RPGzin, não uma alegação de que Valve ou Volition usam este desenho exato, nem de que a IA interna de WoW funciona desta forma.
+
+## Integração com o combate aprovado
+
+DEC-24/28: o controlador escolhe o próximo ator elegível dentro do bloco, não reordena livremente a fila global. Políticas respeitam ameaça/provocação e percepção. DEC-29/38: fila pública filtrada e avisos de conjuração não autorizam vazamento de inimigos ocultos nem decisões futuras. DEC-37: orçamento de CPU é separado dos prazos humanos. Contrato canônico no [documento 09](09-CONTRATO-COMBATE-E1.md); restrições temporais devem ser testadas antes de pontuar ações em E4.
 
 ---
 
-## Arquivo: TRACKER-MODELO.md
+<!-- fonte: 09-CONTRATO-COMBATE-E1.md -->
+
+# RPGzin | Contrato de combate para E1
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Autoridade e situação
+
+**[DECIDIDO]** Consolidação das respostas expressas do idealizador nesta conversa; IDs canônicos no GDD, DEC-13 a DEC-40. Aprovação de design não comprova implementação, equilíbrio nem término de E0. O novo combate por blocos substitui somente a ordenação individual estrita anterior; mantém economia de ações e demais regras aprovadas.
+
+Propostas externas só podem complementar lacunas. Qualquer proposta do Claude que contradiga decisões expressamente aprovadas é descartada. Intenções inimigas totalmente reveladas, tokens de reação, velocidade por habilidade e execução simultânea automática não foram aprovados. Os números do encontro do Claude não são dados oficiais do projeto.
+
+## Recorte e referência [DEC-14/22/23]
+
+- Três personagens: guerreiro (Protection/Arms), xamã (Restoration, cura/suporte e dano) e mago (Frost).
+- Primeira masmorra: Cavernas Ígneas / Ragefire Chasm, Vanilla original pré-The Burning Crusade, com estrutura, mobs e chefes completos adaptados à grade e aos turnos.
+- Classic Era pode auxiliar pesquisa; não equivale à escolha de um patch histórico exato. Manifesto de fontes, divergências e versão ainda não foi validado. Não há inventário de mobs/chefes declarado pronto.
+- Raças, facções, níveis, itens e kit de habilidades ainda precisam de recorte. Área ofensiva comum atinge inimigos, sem fogo amigo.
+
+## Iniciativa, blocos e rodada [DEC-24/25/27/28/30/33/39]
+
+1. No início do combate, sortear iniciativa com atributo. Maior resultado joga antes; empate compara atributo e depois sorteio adicional registrado. A fila dos sobreviventes permanece durante o combate.
+2. Participantes aliados consecutivos formam blocos. Não é uma fase única de todos os jogadores nem planejamento simultâneo de comandos.
+3. No bloco de jogadores, escolher um personagem elegível. Qualquer aliado indica; o dono aceita. Ele completa seu turno antes de outro começar.
+4. Após o turno, escolher o próximo entre os que ainda não jogaram no bloco. Cada personagem recebe apenas um turno regular por rodada. Não pode adiar para depois de um bloco inimigo.
+5. No bloco inimigo, mestre ou máquina escolhe o próximo elegível, respeitando as regras e a percepção autorizada. Escolher a ordem não permite ignorar ameaça/provocação.
+6. Morte remove o participante da fila, mas não une blocos nesta rodada. Recalcular blocos na próxima rodada, sem ressorteio geral. Todos os aliados podem ficar juntos se a iniciativa assim resultar; ataques concentrados continuam possíveis e exigem playtest.
+7. Novo participante entra no cenário imediatamente, porém recebe o primeiro turno regular apenas na próxima rodada, quando sua iniciativa é sorteada e ele integra os blocos. Invocações podem ter regras próprias explícitas; não há regra genérica de turno gratuito aprovada.
+
+Exemplo: guerreiro e xamã / inimigo A / mago / inimigo B. A ordem guerreiro-xamã pode ser invertida; o mago não atravessa o inimigo A para entrar no primeiro bloco.
+
+## Economia e relógio de jogo [DEC-15/16/17/18]
+
+- Turno regular: movimento, uma ação principal e uma ação bônus compartilhada pelas habilidades que a utilizam. Totem usa ação bônus; não permite colocar quatro livremente no mesmo turno.
+- Mana natural, avanço de recargas e pulsos periódicos dos totens acontecem no início do próprio turno regular. Ações extras não avançam esses relógios.
+- O autor de magia preparada conclui no início do seu próximo turno regular, sem gastar a nova ação principal. Trocar a ordem dentro do bloco não cria turnos extras.
+- A duração não avança enquanto alguém pensa, confirma ordem, assiste animação ou reconecta. O cronômetro real limita decisões e não mede tempo ficcional.
+- Ordem exata entre conclusão de magia, pulsos, regeneração e outros efeitos concorrentes ainda precisa de contrato técnico. Variação do intervalo entre turnos ao trocar a ordem exige testes, sem deslocar silenciosamente efeitos para o fim global da rodada.
+- A semântica de início de turno perdido por tempo/controle, expiração de efeitos vinculados ao autor/alvo e entrada tardia ainda requer tabela de casos; não resolver por suposição.
+
+## Mana e preparação [DEC-13/16/17/20/31/32]
+
+Mana é recurso compartilhado entre habilidades, sem espaços de magia. Ações e recargas seletivas limitam uso; valores e lista de habilidades estão pendentes. Regeneração natural pequena ocorre inclusive ao conjurar. Bebidas/preparação são fora de combate; vencer não restaura automaticamente todos os recursos.
+
+Habilidade imediata resolve no turno. Preparada gasta mana e ação principal no início válido, mantém no máximo uma preparação por autor e tenta concluir no início do próximo turno regular. O novo turno mantém sua ação principal.
+
+Preparação cancela por movimento voluntário após iniciar, deslocamento forçado, morte e interrupção/controle compatíveis. Pode mover antes de começar. Dano exige teste de Constituição; a fórmula escolhida para a dificuldade é `min(30, max(10, floor(danoRecebido / 2)))`, uma adaptação tática, não uma regra de WoW. Bônus e resultado do teste seguem a resolução de atributos ainda a especificar. Ordem de múltiplos pacotes de dano e controles compatíveis precisam de tabela explícita.
+
+Ao concluir, revalidar vida do alvo, alcance e requisitos da habilidade. Alvo inválido faz falhar e encerrar, sem redirecionamento e sem reembolso de mana. Não gasta a nova ação principal. Entrada inválida antes de iniciar deve ser distinguida de uma magia validamente iniciada e depois interrompida.
+
+Essa concentração pertence à preparação pendente; não torna totens ou buffs já aplicados dependentes de concentração contínua.
+
+## Totens e ameaça [DEC-18/19]
+
+Um totem ativo por elemento: terra, fogo, água e ar. Recolocar o mesmo elemento substitui o anterior; não há bloqueio de colocação até o antigo desaparecer. Colocação custa mana e a ação bônus. Totens são fixos, destrutíveis e têm alcance e duração próprios; pulsos periódicos ocorrem no início do turno regular do xamã. Vida, custos, raios, duração e primeiro pulso ainda precisam de dados.
+
+Cada inimigo acumula ameaça conforme regras de dano e cura. Cura considera PV efetivamente restaurados, sem sobrecura. Provocação eleva ao topo se necessário e força o alvo temporariamente; ao terminar, volta a regra normal de ameaça. Valores, margem de troca, divisão da ameaça de cura, duração, imunidades e exceções explícitas permanecem pendentes. Menor PV não substitui universalmente ameaça.
+
+## Morte, derrota e retorno [DEC-21]
+
+A zero PV, o personagem está morto; cura comum não ressuscita. Retorno depende de ressurreição apropriada ou recuperação após derrota total. Wipe retorna ao último checkpoint, preservando encontros concluídos, reiniciando os inacabados e impedindo recompensa duplicada. Recursos recuperados, posição exata de retorno, condições/custos da ressurreição, efeitos sobre preparação/totens e regras de fuga ainda precisam de especificação.
+
+## Cronômetros e desconexão [DEC-26/34/35/36/37/40]
+
+| Parâmetro aprovado para teste | Valor inicial | Regra |
+| --- | --- | --- |
+| Escolha do próximo ator | 10 s | Sem aceite, começa o próximo elegível da fila original |
+| Execução individual | 60 s | Ao expirar, encerra o restante; mantém o que já foi executado |
+| Pausa de reconexão | 60 s por jogador por combate | Desconexões repetidas consomem o saldo restante; reconectar encerra a pausa sem renovar saldo |
+
+Valores configuráveis na sala, experimentais e não validados por playtest. O cronômetro individual pausa durante execução obrigatória, animações e resolução de efeitos; retoma quando se pode decidir. Não há ataque, uso de item ou controle pela máquina como substituto automático de jogador ausente.
+
+O mestre humano usa os mesmos prazos para escolher/executar os turnos inimigos. A máquina usa orçamento técnico próprio (PARAM-02/03), sem aguardar o prazo humano. Não se confunde watchdog com tempo disponível ao jogador.
+
+Desconexão pausa o combate dentro da tolerância. Retorno ou esgotamento retoma os prazos normais. Essa política de UX não comprova suporte de reconexão do SDK nem autentica propriedade. Perda do host e retomada de instância continuam nos contratos E3; migração automática não foi aprovada. Pausas sobrepostas precisam de especificação para impedir renovação indevida.
+
+## Informação e autoridade [DEC-29/38]
+
+Fila e blocos mostram somente participantes conhecidos. Inimigos ocultos não podem ser denunciados por retratos ou agrupamentos da interface; representação filtrada precisa de teste. Inimigo visível conjurando revela habilidade e conclusão prevista; alvo/área somente se a habilidade tiver aviso explícito. Isso não aprova antecipar todas as decisões inimigas.
+
+**[PROPOSTA TÉCNICA]** Agendador autoritativo valida ator, bloco, rodada, elegibilidade, remetente, revisão e prazo. Comandos/eventos e aleatoriedade com semente permitem replay; determinismo não exige eliminar dados. Rede, relógio monotônico injetável, fronteira do prazo, comandos em trânsito, atomicidade de execução e pause/resume exigem especificação e testes antes de implementação final.
+
+## Verificação e pendências
+
+Critérios canônicos de aceite: REG-02/03/04/06/07/08 e SES-04/05/07 no [roadmap](03-ROADMAP.md). Casos executáveis propostos no [plano de testes](04-PLANO-DE-TESTES.md). Bloqueios reais em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md). Nenhum teste novo foi executado para aprovar este contrato.
+
+---
+
+<!-- fonte: 10-PRONTIDAO-E-PENDENCIAS.md -->
+
+# RPGzin | Prontidão e pendências para desenvolvimento
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Diagnóstico documental
+
+Pilares, hierarquia da IA, trio inicial, primeira masmorra e contrato de iniciativa/recursos estão decididos. Esta revisão consolida o design; não fecha E0, não comprova implementação e não atribui porcentagem sem evidência. O histórico do protótipo no TDD não foi reauditado nesta atualização.
+
+| Estágio | Entrega planejada | Situação demonstrável nesta revisão |
+| --- | --- | --- |
+| E0 — alinhamento e linha de base | Decisões, parâmetros, responsáveis e referência | Decisões ampliadas; manifesto, parâmetros e responsáveis ainda pendentes |
+| E1 — núcleo de regras | Catálogo, recursos, ações, turnos e eventos verificáveis | Contrato definido parcialmente; nenhuma implementação nova aceita |
+| E2 — personagens e preparação | Perfil persistente e configurações | Planejado; sem aceite novo |
+| E3 — sessão e autoridade | Papéis, capacidade, rede e reconexão | Política de pausa definida; viabilidade técnica pendente |
+| VS — encontro integrado mínimo | Três personagens, perfil, IA básica, UI/rede e dois modos | Planejado antes do aprofundamento E4 |
+| E4 — IA dedicada | Diretor, encontro, chefe, ator e laboratório headless | Hierarquia escolhida; técnicas individuais e aceite pendentes |
+| E5 — masmorra completa | Cavernas Ígneas e integração aprofundada | Referência escolhida; conteúdo/manifesto ainda não entregues |
+| E6 — MVP validado | Sessões reais Mac/Windows, progressão e playtest | Sem validação do novo combate |
+| E7/E8 — catálogo e expansões | Pacotes incrementais e opcionais | Posteriores ao MVP |
+
+E4 mantém estágio exclusivo. Planejar sua arquitetura primeiro não dispensa E1 nem a fatia VS; visual final não bloqueia o laboratório. Estado de execução por critério pertence ao tracker, não a esta tabela de diagnóstico documental.
+
+## Pendências sem reabrir decisões fechadas
+
+| ID | Falta definir/verificar | Bloqueia | Ação e responsável |
+| --- | --- | --- | --- |
+| PEND-01 | Raças, combinações, facções, faixa/nível e kit mínimo das três classes; equipamentos e consumíveis | Catálogo jogável E1 / preparação E2 | Idealizador + regras; propor recorte sem repetir o questionário de iniciativa |
+| PEND-02 | Atributos, sorteio de iniciativa, acerto, defesa, dano, cura, movimento, diagonal, alcance, visão e ocupação | Encontro verificável E1 | Regras especifica tabela de resolução e fixtures; números não viram balanceamento aprovado por conveniência |
+| PEND-03 | Custos, regeneração, recargas seletivas, ameaça/taunt e parâmetros dos totens | Recursos/combate E1 e equilíbrio E5 | Regras propõe dados experimentais versionados e critérios de avaliação |
+| PEND-04 | Ordem dos eventos de início, turno perdido por prazo/controle, durações autor/alvo, múltiplos danos e preparação | Agendador definitivo E1 | Engenharia/regras propõe tabela de transições compatível com os relógios aceitos; idealizador decide consequências de produto |
+| PEND-05 | Entrada tardia antes da primeira ativação, saída/retorno de participantes, invocações e visibilidade filtrada dos blocos | E1/E3 | Especificar vida útil e informação autorizada sem turno extra nem vazamento |
+| PEND-06 | Ressurreição, recuperação de recursos, fuga e estado de totens/efeitos no wipe | Derrota/retomada E1/E3/E5 | Regras + persistência, preservando encontros concluídos e deduplicação |
+| PEND-07 | Comandos na borda do prazo, pausa sobreposta, autenticação, retorno e perda do host; suporte real SDK | Robustez E3 | Rede verifica versões e escreve cenários; 60 s de pausa não é garantia técnica de reconexão |
+| PEND-08 | Manifesto completo de Cavernas Ígneas, patch/fontes e adaptações topológicas/de mecânicas | CON-06 e conteúdo E5 | Conteúdo pesquisa fonte original e registra divergências; nenhum inventário validado nesta revisão |
+| PEND-09 | Técnica individual de IA, dados de percepção, contratos implementáveis e métricas PARAM-01/02/03 | Aprofundamento E4 | Regras/IA detalha proposta existente em ADR-0006 sem presumir aprovação de pesos/HSM/utility |
+| PEND-10 | Responsáveis, referência técnica atual, CI, plataformas mínimas e demais PARAM; política de faltas e de mestre | Encerramento E0 / aceite de marcos | Equipe registra decisões/evidências; não marcar critérios concluídos por aprovação do design |
+
+## Próximo incremento recomendado [PROPOSTA]
+
+Preparar E1-A: estado/recursos, comando validado, início atômico de habilidade e eventos, com fixture mínima explicitamente experimental. Pode avançar em partes independentes enquanto PEND-01 a PEND-04 são fechadas; o encontro completo e o agendador definitivo dependem delas. Não começar por IA completa nem migração visual abrangente.
+
+Antes de iniciar cada tarefa: cumprir DoR, registrar critério e responsável no tracker; antes de concluir: evidência e DoD. Não há código/build/teste funcional novo nesta revisão documental.
+
+---
+
+<!-- fonte: TRACKER-MODELO.md -->
 
 # RPGzin | Modelo de acompanhamento
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Modelo de uso [PROPOSTA]
 
@@ -2575,10 +1997,14 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 | REQ-NF-04 | [definir] | [definir conforme roadmap] | [definir] | Tamanho de build | proposto |  |  |  |
 | REQ-NF-05 | [definir] | [definir conforme roadmap] | [definir] | Taxa de quadros e estabilidade visual | proposto |  |  |  |
 | SES-06 | [definir] | [definir conforme roadmap] | [definir] | Integrar diretor e políticas de IA aprofundadas ao transporte real, mantendo papéis e projeções filtradas. | proposto |  |  |  |
-| CON-06 | [definir] | [definir conforme roadmap] | [definir] | Fixar a masmorra e a versão/patch de referência, com fontes para topologia, população e chefes. | proposto |  |  |  |
+| CON-06 | [definir] | [definir conforme roadmap] | [definir] | Completar manifesto/patch/fontes de Cavernas Ígneas Vanilla já escolhida, cobrindo topologia, população e chefes. | proposto |  |  |  |
 | CON-07 | [definir] | [definir conforme roadmap] | [definir] | Cobrir a estrutura, mobs e chefes da referência completa, com cada adaptação de representação/combate documentada. | proposto |  |  |  |
 | CON-08 | [definir] | [definir conforme roadmap] | [definir] | Preservar população, chefes e estrutura da referência durante a condução automática. | proposto |  |  |  |
 | ARQ-16 | [definir] | [definir conforme roadmap] | [definir] | Implementar responsabilidades distintas de diretor, encontro, chefe e ator sobre um executor autoritativo comum. | proposto |  |  |  |
+| REG-06 | [definir] | [definir conforme roadmap] | [definir] | Resolver iniciativa estável, desempates, blocos por rodada, seleção elegível e entrada tardia conforme contrato 09. | proposto |  |  |  |
+| REG-07 | [definir] | [definir conforme roadmap] | [definir] | Resolver mana, preparação e totens segundo os relógios e cancelamentos aprovados. | proposto |  |  |  |
+| REG-08 | [definir] | [definir conforme roadmap] | [definir] | Resolver morte a zero PV e contrato de wipe/checkpoint sem cura comum ressuscitar nem recompensa duplicada. | proposto |  |  |  |
+| SES-07 | [definir] | [definir conforme roadmap] | [definir] | Aplicar escolha confirmada, prazos, pausa limitada e projeção da iniciativa sem vantagem por duplicação de comandos ou vazamento de ocultos. | proposto |  |  |  |
 
 ## Registro de parâmetros [PROPOSTA]
 
@@ -2589,7 +2015,7 @@ Estados permitidos e definições: [06-GUIA-DE-CONTRIBUICAO.md](06-GUIA-DE-CONTR
 | PARAM-03 | [definir em E0] | [definir] | Regras/IA define teto de operações, turnos sem progresso e tentativas; separa espera legítima de travamento, com fixture para cada caso. |  |
 | PARAM-04 | [definir em E0] | [definir] | Design e playtest definem dificuldade, composição, política de recursos e faixas de duração/resultado; rever apenas por decisão registrada, nunca para esconder falha. |  |
 | PARAM-05 | [definir em E0] | [definir] | Playtest e idealizador escolhem amostra, diversidade, questionário e escala antes da coleta; manter ao menos duas rodadas da v1. |  |
-| PARAM-06 | [definir em E0] | [definir] | Rede/persistência compara suporte SDK e UX de pausa; fixa janela e prova de propriedade, com aprovação do idealizador. |  |
+| PARAM-06 | Pausa: 60 s/jogador/combate; janela técnica pendente | [definir] | Pausa de UX aprovada: 60 s por jogador por combate, saldo não renovável; rede/persistência verifica suporte SDK, janela técnica e prova de propriedade. |  |
 | PARAM-07 | [definir em E0] | [definir] | Rede define redes-alvo, RTT/jitter/perda, confirmação visível, tamanho e limites de envelopes/listas, faixa N e custos Relay. |  |
 | PARAM-08 | [definir em E0] | [definir] | Interface/engenharia mede builds e quadros; escolhe SO/arquiteturas/hardware, resolução, percentis, limites de tamanho e FPS com idealizador. |  |
 | PARAM-09 | [definir em E0] | [definir] | Interface/arte e playtest escolhem contraste, intervalo de fontes, escala e casos de foco com referência registrada; medir e testar sem cor. |  |
@@ -2601,57 +2027,1017 @@ ID com sufixo; ID pai; responsável; dependências; estimativa; critério; estad
 
 ---
 
-## Arquivo: LEIA-PRIMEIRO.md
+<!-- fonte: CHANGELOG-DO-DOCUMENTO.md -->
 
-# RPGzin | Blueprint — índice
+# RPGzin | Changelog da documentação
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
-**[DECIDIDO]** Pilares e decisões DEC-01 a DEC-12 no GDD, incluindo turnos, fidelidade e hierarquia de IA. **[PROPOSTA]** Detalhes técnicos e critérios aguardam especificação/implementação. Documentação não comprova funcionalidade nova.
+## Versão 2.4 — data da revisão: 01/12/2026
 
-1. [Resumo das mudanças](00-RESUMO-DAS-MUDANCAS.md): resposta item a item ao pedido de revisão.
-2. [GDD](01-GDD.md): produto, ciclo, identidade, MVP e catálogo Classic.
-3. [TDD](02-TDD.md): arquitetura, dados, rede, IA e persistência.
-4. [Roadmap](03-ROADMAP.md): estágios, fatia vertical, critérios, matriz e RACI.
-5. [Testes](04-PLANO-DE-TESTES.md): pirâmide, frequência, cobertura e evidências.
-6. [Riscos](05-REGISTRO-DE-RISCOS.md): produto, operação, jurídico e mitigação.
-7. [Contribuição](06-GUIA-DE-CONTRIBUICAO.md): estados, DoR/DoD e sugestões.
-8. [Glossário](07-GLOSSARIO.md): design, código e interface.
-9. [Arquitetura da IA](08-ARQUITETURA-IA.md): hierarquia, contratos, laboratório e fidelidade da masmorra.
-10. [Tracker](TRACKER-MODELO.md): estado vivo e campos para a equipe preencher.
-11. [Changelog](CHANGELOG-DO-DOCUMENTO.md): histórico, fontes e limites.
-12. [Desacordos e pendências](DESACORDOS-E-PENDENCIAS.md): ajustes técnicos e escolhas do idealizador.
+Consolidação única sobre a versão 2.1 publicada: decisões de mana, recorte e questionários de combate. As revisões intermediárias de planejamento 2.2/2.3 não constam como versões publicadas no remoto inspecionado; seu conteúdo aprovado é incorporado aqui. Fonte de aprovação: respostas expressas do idealizador nesta conversa. O texto externo do Claude serve como proposta analisada, não fonte de autoridade; mudanças contraditórias foram descartadas.
 
-ADRs (status em cada arquivo; ADR-0001/0018/0019 aceitos como direção, não como implementação):
+Incluídos DEC-13 a DEC-40, contrato 09, diagnóstico 10 e ADR-0020/0021/0022. ADR-0017 aceita o trio. Registrada substituição da ordenação individual estrita pela iniciativa por blocos. Corrigidos recorte com sacerdote/cinco personagens, primeira masmorra ainda indefinida e relógios globais por rodada. Casos ainda não definidos permanecem pendentes; números 10/60/60 s são parâmetros iniciais de teste, não resultados medidos.
 
-- [ADR-0001: Turnos ou tempo real](adr/ADR-0001-turnos-ou-tempo-real.md)
-- [ADR-0002: Autoridade, papel e controlador](adr/ADR-0002-autoridade-papel-e-controlador.md)
-- [ADR-0003: Capacidade centralizada](adr/ADR-0003-capacidade-centralizada.md)
-- [ADR-0004: Conteúdo orientado a dados](adr/ADR-0004-conteudo-orientado-a-dados.md)
-- [ADR-0005: Interface do produto](adr/ADR-0005-interface-do-produto.md)
-- [ADR-0006: Padrões de decisão da IA](adr/ADR-0006-padroes-de-decisao-da-ia.md)
-- [ADR-0007: Aleatoriedade injetável e determinismo](adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md)
-- [ADR-0008: Núcleo independente de Unity](adr/ADR-0008-nucleo-independente-de-unity.md)
-- [ADR-0009: Comandos, eventos e estado](adr/ADR-0009-comandos-eventos-e-estado.md)
-- [ADR-0010: Recompensas idempotentes](adr/ADR-0010-recompensas-idempotentes.md)
-- [ADR-0011: Validação de entradas](adr/ADR-0011-validacao-de-entradas.md)
-- [ADR-0012: Persistência versionada e recuperável](adr/ADR-0012-persistencia-versionada-e-recuperavel.md)
-- [ADR-0013: Identidade local persistente](adr/ADR-0013-identidade-local-persistente.md)
-- [ADR-0014: Reconexão e prova de propriedade](adr/ADR-0014-reconexao-e-prova-de-propriedade.md)
-- [ADR-0015: Linha de base e higiene do repositório](adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md)
-- [ADR-0016: Conteúdo desacoplado e substituível](adr/ADR-0016-conteudo-desacoplado-e-substituivel.md)
-- [ADR-0017: Tamanho de grupo e participantes ausentes](adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md)
+Revisão documental baseada no main `3b55cab066ae1e9c95ccc6a1508c19506bea6516`. Sem nova auditoria funcional da Unity, builds ou testes do motor. Progresso documental não fecha E0/E1. Publicação em branch/PR de documentação, sem mesclar automaticamente e sem alterar código/assets/configuração.
 
-- [ADR-0018: Fidelidade estrutural](adr/ADR-0018-fidelidade-estrutural-da-masmorra.md)
-- [ADR-0019: Hierarquia da IA](adr/ADR-0019-hierarquia-de-responsabilidades-da-ia.md)
+## Versão 2.1 — data da revisão: 30/11/2026
 
-O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resumo, arquivos técnicos e ADRs, desacordos e pendências. Os arquivos separados são a fonte editável; não editar somente a cópia consolidada para evitar divergência.
+Registradas as confirmações do idealizador: turnos/isometria, fidelidade estrutural e de mobs/chefes completos, manutenção da fatia integrada e direção hierárquica. Acrescentados documento 08, ADR-0018/0019 e requisitos ARQ-16/CON-06/07/08. ADR-0001 aceito; ADR-0006 permanece proposta de detalhamento. Corrigidas referências atuais a masmorra curta/dois chefes; consolidado sincronizado. Nenhuma implementação nova foi aceita por esta atualização.
+
+Arquivos de planejamento são preparados para revisão documental em branch própria, preservando as alterações locais do jogo. O PR anterior da blueprint foi mesclado; a direção nova não implica que E0 ou qualquer implementação esteja concluída.
+
+## Versão 2.0 — data da revisão: 30/11/2026
+
+Reorganização da blueprint 1.0 em documentos de função única; decisões do idealizador preservadas literalmente; recorte e arquitetura continuam propostas. Adicionados rastreabilidade, métodos/parametrização, ADRs, fatia vertical, testes, riscos, RACI, CI/DoR/DoD, observabilidade, localização e acessibilidade. Resumo item a item em 00-RESUMO-DAS-MUDANCAS.md.
+
+A reescrita usa como base o documento RPGzin-Blueprint-WoW-Revisao.md e o pedido PROMPT-GPT-RPGzin-Blueprint-v2.md. Não houve nova auditoria técnica do jogo. Fatos do repositório não foram ampliados além da fonte original. Arquitetura/SDK/licenças sem informação ficam [A VERIFICAR]; metas e pessoas ficam [definir].
+
+Referência histórica da v1: checkout local Jota0404/RPGzin-Prototipo, feature/grimoire-menu-lobby, commit 90186ba, com alterações locais em GrimoireMenu.cs, SessionMenu.cs, fontes Bitter e Assets/_Recovery. A origem registrou leitura de código/documentação sem execução de jogo/testes/builds e sem verificar coincidência com remoto. Números históricos de testes referem-se às versões antigas, não à nova proposta.
+
+A fonte consolidava README, docs/SITUACAO.md, docs/RETOMADA.md, docs/GRIMORIO-AUDITORIA.md e regras do protótipo; a situação histórica citada era anterior à revisão. Não havia blueprint independente localizado. Esses relatos de autoria foram retirados do corpo dos documentos.
+
+As propostas v2 foram produzidas em diretório de planejamento separado. Nenhuma alteração do código do jogo, commit, push, tag, branch, PR, .gitignore, licença ou CI foi executada para este pacote. Alterações locais anteriores permanecem trabalho preexistente. Isso não equivale a garantir que outros processos não modifiquem o checkout.
+
+### Mapa de fontes herdadas
+
+- README.md, docs/SITUACAO.md e docs/RETOMADA.md: visão, restrições e resultados históricos.
+- docs/GRIMORIO-AUDITORIA.md, GrimoireMenu.cs e SessionMenu.cs: interface/menu; GrimoireMotion.cs foi apenas identificado no inventário original, sem auditoria detalhada.
+- DungeonGame.cs e MonsterPlanning.cs: estado, comandos, regras e planejamento corpo a corpo descritos na origem.
+- TableSession.cs: associação host/mestre, protocolo, Relay e identidade transitória.
+- DungeonView.cs: identificadores e apresentação de classe/raça.
+- REGRAS-MARCO2.md, Packages/manifest.json e ProjectSettings/ProjectVersion.txt: regras anteriores, dependências e motor.
+
+### Referências externas presentes na origem
+
+- [Taking Your First Steps in World of Warcraft Classic](https://news.blizzard.com/en-us/article/23317716/taking-your-first-steps-in-world-of-warcraft-classic).
+- [WoW Classic Primer for New Players](https://news.blizzard.com/en-gb/article/23090134/wow-classic-primer-for-new-players).
+- [Blizzard End User License Agreement](https://www.blizzard.com/en-us/legal/2c72a35c-bf1b-4ae6-99ec-80624e1b429c/blizzard-end-user-license-agreement).
+
+São referências herdadas, não parecer jurídico nem nova verificação de documentação de SDK. Reconexão, UI, licenças e garantias de filesystem exigem investigação específica nas versões usadas. Nenhuma alegação de implementação, desempenho, correção ou segurança da nova direção é feita.
+
+## Versão 1.0 — data da revisão: 30/11/2026
+
+Proposta inicial de mudança do RPGzin para masmorras cooperativas inspiradas em Classic, com nove estágios, personagens persistentes e IA central. Sem implementação ou aceite de funcionalidades novas; referência conceitual preservada pela versão 2.0.
 
 ---
 
-# RPGzin | Desacordos e pendências
+<!-- fonte: adr/ADR-0001-turnos-ou-tempo-real.md -->
+
+# ADR-0001 | Turnos ou tempo real
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+O idealizador confirmou a adaptação da masmorra para visão isométrica e combate por turnos do RPGzin. A base anterior possui turnos; a tradução de mecânicas WoW continua exigindo contrato explícito.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Turnos sobre a base atual | Reaproveita regras, favorece leitura tática e diagnóstico | Exige converter recargas/tempo real para rodadas |
+| Tempo real | Aproxima o ritmo do MMO de referência | Amplia sincronização, UX, IA e custo; precisa de investigação própria |
+
+## Decisão
+
+[DECIDIDO; DEC-09] Manter combate por turnos e apresentação isométrica no primeiro ciclo.
+
+Direção aceita pelo idealizador em 30/11/2026. Semântica aprovada ampliada por DEC-13 a DEC-40, ADR-0020/0021/0022 e contrato 09. Fórmulas e casos ainda abertos seguem documento 10; não há aceite de implementação.
+
+## Consequências
+
+[DECIDIDO] Mecânicas em tempo real precisam de adaptação para o formato tático. [PROPOSTA] Critérios REG-02/03 verificarão ordem de turno, recargas e efeitos; UI funcional e testes acompanham a integração.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] E0-01, REG-02. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever por decisão explícita do idealizador se evidências de teste indicarem que o formato impede a experiência desejada ou torna a adaptação inviável.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0002-autoridade-papel-e-controlador.md -->
+
+# ADR-0002 | Autoridade, papel e controlador
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-01. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Autoridade = mestre | Modelo atual simples de explicar | Impede host-jogador sem privilégio e mistura permissões |
+| Autoridade, Role e IController separados | Suporta condução automática e host-jogador com validação comum | Mais contratos e testes; diferença entre transporte remoto e intenção humana deve ser explícita |
+
+## Decisão
+
+[PROPOSTA] Separar servidor autoritativo, Role = Master / Player / Spectator e IController com HumanController, RemoteController e AutomaticController. Propriedade e permissões validam DungeonCommand; ser host não concede comandos de mestre. A IA recebe capacidade explícita sobre monstros, sem fingir ser jogador.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-01; aceite em E3 por Integração de permissões. SES-01 e SES-03 passam na matriz de papéis e propriedade. Spectator é modelo de permissões; habilitá-lo no MVP é proposta opcional. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0003-capacidade-centralizada.md -->
+
+# ADR-0003 | Capacidade centralizada
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-02. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Limites distribuídos | Pouca mudança inicial | Deriva de capacidade entre núcleo/lobby/Relay |
+| SessionConfig central validada | Um contrato para limites e capacidades | Precisa mapear restrições do serviço e distinguir atores/conexões |
+
+## Decisão
+
+[PROPOSTA] Propor SessionConfig com maxPlayers, maxSpectators, maxMasters e capacidade total derivada. Validar uma vez, propagar para núcleo, lobby, entradas, aprovação e adaptador Relay. Capacidade de serviço é investigada, não presumida.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-02; aceite em E3 por Teste parametrizado + serviço real. Alterar N sem editar outros pontos de código; SES-02 passa. Um jogador com múltiplos personagens exige limites distintos de conexões e atores. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0004-conteudo-orientado-a-dados.md -->
+
+# ADR-0004 | Conteúdo orientado a dados
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-03. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Classes/habilidades em ramificações de código | Simples para catálogo muito pequeno | Toda expansão altera núcleo e testes de classes |
+| Definições serializadas e primitivas de efeitos | Conteúdo cresce sem ramos por nome de classe | Validador e executor ganham custo; primitiva inédita ainda exige código |
+| ScriptableObjects de autoria com exportação | Conveniência no editor e runtime independente | Exige pipeline de exportação/versionamento; formato final a escolher |
+
+## Decisão
+
+[PROPOSTA] Propor AbilityDefinition, EffectDefinition, StatModifier, ItemDefinition e ClassDefinition, IDs estáveis e executor genérico de efeitos/modificadores. Núcleo não contém ramos específicos para nomes de classes; dados estáticos não se confundem com estado mutável.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-03; aceite em E1 por Teste de extensão por dados. Adicionar habilidade de teste composta por primitivas existentes somente por arquivo, sem recompilar o núcleo; habilidade com primitiva inédita pode exigir código e novo teste. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0005-interface-do-produto.md -->
+
+# ADR-0005 | Interface do produto
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-04. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| UI Toolkit | Candidata para estilos/layout e separação de apresentação | Compatibilidade de runtime, entrada, recursos gráficos e acessibilidade do projeto [A VERIFICAR] |
+| uGUI | Alternativa candidata para UI runtime e fluxo de prefabs | Manutenção de hierarquias, layout e atualização precisa de avaliação |
+| Manter IMGUI | Preserva protótipo e menor custo imediato | Custo contínuo de foco/layout/localização/acessibilidade; não presumir que seja impossível fazer produto |
+
+## Decisão
+
+[PROPOSTA] Avaliar UI Toolkit e uGUI para UI do produto e MVP/MVVM para separar apresentação. Planejar antes de E2; manter grimório IMGUI como protótipo é alternativa com dívida registrada. Nenhum framework é considerado escolhido.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Preservar arte, escala e navegação aprovadas; migração tecnológica não autoriza redesenho visual sem critério.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-04; aceite em E0 por Spike comparativo + revisão. Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0006-padroes-de-decisao-da-ia.md -->
+
+# ADR-0006 | Padrões de decisão da IA
 
 **Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+A hierarquia de responsabilidades está aceita em ADR-0019. Este ADR continua Proposto para a escolha detalhada de máquinas de estados, utility AI e critérios de arbitragem; aprovação da hierarquia não aprova automaticamente técnica ou pesos. Não há evidência de implementação.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Menor PV como alvo geral | Heurística simples já descrita na base | Não respeita intenção de tanque/ameaça |
+| Hierarquia de estados + utility AI | Fluxo explícito e pontuação testável | Pesos/empates precisam de contrato e percepção restrita |
+| Árvore de comportamento alternativa | Autoria visual pode ajudar se necessária | Introduz outro sistema; só avaliar após encontro completo |
+
+## Decisão
+
+[PROPOSTA] Propor máquina de estados hierárquica para diretor e fases de chefe; utility AI para pontuar ações comuns por ameaça, distância, risco e recursos. Provocação é restrição obrigatória quando aplicável, não um peso finito que outro termo possa vencer. Exceções de chefe constam de dados e sinais.
+
+A direção hierárquica é DEC-12; a opção técnica completa deste ADR ainda não está aceita. O laboratório e os contratos de regras orientarão a decisão.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-05; aceite em E4 por Teste unitário + simulação. IA-02/04/06 passam; pesos versionados; alvo por menor PV deixa de ser regra geral. Um único pipeline é provado antes de avaliar outro sistema concorrente. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0007-aleatoriedade-injetavel-e-determinismo.md -->
+
+# ADR-0007 | Aleatoriedade injetável e determinismo
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-06. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Geração aleatória sem injeção | Pouca mudança imediata | Não oferece controle/replay determinístico |
+| IRandom injetável + inteiro/ponto fixo + ordem estável | Reprodução e simulação entre plataformas | É preciso versionar algoritmo e evitar fontes de não determinismo |
+| Somente registrar resultados | Reprodução de histórico sem sortear de novo | Não permite ressimular decisões por mesma semente; usar como complemento |
+
+## Decisão
+
+[PROPOSTA] Propor IRandom injetada, SeededRandom para testes e ProductionRandom para produção. Nenhum acesso direto a System.Random ou UnityEngine.Random dentro do núcleo. Preferir inteiros/ponto fixo, ordem estável de coleções e regras de empate. Algoritmo e versão do gerador constam do registro.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-06; aceite em E1 por Análise estática + replay multiplataforma. Fixture determinística produz eventos idênticos Mac/Windows em E1; IA-08 usa depois o mesmo contrato com a IA aprofundada. Testes de produção não presumem previsibilidade ou segurança adicionais. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0008-nucleo-independente-de-unity.md -->
+
+# ADR-0008 | Núcleo independente de Unity
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-07. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Separação apenas por pasta | Estrutura familiar | Não impede dependência de engine |
+| Assembly Definition sem engine | Integração direta com projeto Unity | Provar build CLI/testes e configuração de referências |
+| Biblioteca .NET própria | Fronteira e ferramentas independentes | Exportação/compatibilidade com Unity precisam de adaptação |
+
+## Decisão
+
+[PROPOSTA] Propor Assembly Definition com No Engine References ou biblioteca .NET e projeto de testes próprio. Adaptadores Unity, rede, armazenamento e apresentação ficam fora do núcleo.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-07; aceite em E1 por Build CLI + CI. Compilar e executar testes sem abrir o editor, com bloqueio de dependência de UnityEngine/UnityEditor e resultado publicado no CI. Implementação atual de assemblies: [A VERIFICAR]. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0009-comandos-eventos-e-estado.md -->
+
+# ADR-0009 | Comandos, eventos e estado
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-08. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Mutação livre + snapshots ocasionais | Menor infraestrutura inicial | Quatro mecanismos separados para replay/retomada/diagnóstico |
+| Comandos/eventos + checkpoints versionados | Um contrato para replay, estado e integração | Redutor, ordenação, compatibilidade e retenção têm custo |
+| Event sourcing integral de todo histórico permanente | Auditoria detalhada | Custo possivelmente excessivo; não é requisito da solução mínima proposta |
+
+## Decisão
+
+[PROPOSTA] Propor comandos validados que geram eventos imutáveis e um redutor que atualiza o estado. Log contém comandos aceitos e eventos resolvidos, semente, versões e ordem. Checkpoint contém estado serializado e posição do log; log sozinho não é checkpoint.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Checkpoint conserva estado e posição do log; retenção/compactação limitam custo. Eventos resolvidos e ressimulação por comandos têm papéis distintos.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-08; aceite em E1 por Integração de replay/checkpoint. Reconstituir estado inicial + eventos e checkpoint + eventos posteriores com o mesmo hash. Entregue o contrato em E1; armazenamento resiliente é ARQ-11, orquestração de masmorra é E4. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0010-recompensas-idempotentes.md -->
+
+# ADR-0010 | Recompensas idempotentes
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-09. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Marcar entregue antes de gravar inventário em separado | Deduplicação parece simples | Falha entre arquivos perde recompensa |
+| Transação única de inventário + deduplicação | Atomicidade lógica com registro único | Formato/granularidade e sincronização precisam ser definidos |
+| Journal Pending/Committed recuperável | Permite recuperar múltiplas gravações | Recovery e testes de fault points são obrigatórios |
+
+## Decisão
+
+[PROPOSTA] Propor rewardId derivado de instanceId, encounterInstanceId, playerId e rewardDefinitionId. Registrar intenção durável antes de exibir entrega; deduplicação, atualização de inventário e marca de conclusão precisam de transação única ou journal recuperável. Não tratar marca isolada anterior como concessão final.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Marcar somente a deduplicação antes do inventário não é solução suficiente: crash pode causar perda definitiva; a recuperação precisa completar ou reverter a operação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-09; aceite em E2 por Injeção de falha + repetição. Desconectar, repetir evento e interromper entre cada gravação; recuperação entrega exatamente uma vez, sem duplicação e sem perda. Repetir derrota do mesmo encontro não cria nova instância premiável por acidente. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0011-validacao-de-entradas.md -->
+
+# ADR-0011 | Validação de entradas
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-10. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Desserializar e aceitar campos conhecidos | Menor validador | Entrada malformada/extra pode passar silenciosamente |
+| Schema estrito + validação semântica | Limites e compatibilidade explícitos | Migração por versão e mensagens precisam de manutenção |
+
+## Decisão
+
+[PROPOSTA] Propor schema estrito antes de aceitar perfil/configuração/comando: campos obrigatórios, tipos, faixas, limites de listas/tamanho, IDs conhecidos, campos desconhecidos rejeitados na versão declarada. Verificar propriedade, revisão e permissões após validação estrutural.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-10; aceite em E3 por Teste de entradas malformadas. Corpus de campos ausentes, inesperados, valores fora de faixa, excesso e IDs inválidos rejeitado sem mutação do estado; limites [definir em E0]. Validação não prova origem legítima do inventário. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0012-persistencia-versionada-e-recuperavel.md -->
+
+# ADR-0012 | Persistência versionada e recuperável
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-11. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Sobrescrever arquivo diretamente | Implementação curta | Escrita interrompida destrói versão íntegra |
+| Temporário + validação + troca + backup | Recuperação e migração controladas | Garantias de filesystem/durabilidade por plataforma precisam de prova |
+| Banco transacional local | Transações podem simplificar certos casos | Dependência, migrações e custo extra; avaliar se justificado |
+
+## Decisão
+
+[PROPOSTA] Propor armazenamento no adaptador Unity em Application.persistentDataPath. Escrever temporário no mesmo volume, validar schema/checksum, manter .bak e substituir pelo mecanismo atômico compatível com a plataforma. schemaVersion, checksum e migrações testadas fazem parte do formato.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-11; aceite em E2 por Falha de I/O + migração + teste manual. Arquivo truncado, versão futura e checksum inválido não sobrescrevem original; oferecer recuperação explícita. Falhas entre operações e restauração de .bak verificadas em Mac/Windows; primitivas de troca/durabilidade [A VERIFICAR]. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0013-identidade-local-persistente.md -->
+
+# ADR-0013 | Identidade local persistente
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-12. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Identidade transitória de conexão | Já associada ao transporte | Não preserva perfil ao reiniciar |
+| GUID local permanente + characterId | Simples para grupo de confiança e sem conta | Perda de arquivo e cópia de identidade; GUID não autentica |
+| Conta permanente e nuvem | Recuperação entre dispositivos | Infraestrutura fora do MVP proposto |
+
+## Decisão
+
+[PROPOSTA] Propor GUID de perfil gerado uma vez e armazenado localmente; personagem tem GUID próprio. Mapear identidade lógica a conexão transitória. Perder arquivo/backup pode perder identidade; não há conta nem nuvem no recorte proposto. GUID é identificação, não segredo de autenticação.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-12; aceite em E2 por Integração de persistência. Reinícios preservam GUID; personagens distintos não colidem na suíte; alterar connectionId não recria identidade. Restituição de controle exige ARQ-13. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0014-reconexao-e-prova-de-propriedade.md -->
+
+# ADR-0014 | Reconexão e prova de propriedade
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-13. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Recursos do SDK investigados primeiro | Pode reaproveitar identidade/sessão suportadas | Suporte e limites nas versões usadas [A VERIFICAR] |
+| Token de retorno próprio após investigação | Controle de propriedade do host local | Protocolo, expiração, segurança e armazenamento adicionais |
+| GUID declarado como prova | Implementação simples | Inadequado: permite apropriação; não é opção recomendada |
+
+## Decisão
+
+[PROPOSTA] Investigar em E0/E3 suporte real de Multiplayer Services/Netcode usados: [A VERIFICAR na documentação da versão usada]. Mapear identidade estável ao GUID local e avaliar sessão/token secreto emitido pelo host ou mecanismo autenticado do SDK; não confiar no GUID enviado livremente.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Nunca enviar segredo em log ou interface de jogador; identidade lógica e credencial de retorno são separados.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-13; aceite em E3 por Investigação + teste de reconexão adversarial. Cliente legítimo recupera o mesmo ator na janela PARAM-06; outro cliente que copia apenas GUID não o assume. Se SDK não atender, comparar fallback e registrar ADR antes de implementar protocolo próprio. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md -->
+
+# ADR-0015 | Linha de base e higiene do repositório
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-14. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Branch longa e referência suja | Preserva fluxo atual sem organização | Base ambígua e integração difícil |
+| Baseline limpa/tag + branches curtas | Reprodução, revisão e atribuição de resultados | Exige preservar trabalho e autorização para operações Git |
+| Apagar recuperação sem inspecionar | Reduz arquivos imediatamente | Pode perder trabalho; não recomendado |
+
+## Decisão
+
+[PROPOSTA] Propor referência limpa com tag após preservar alterações do grimório em commit/branch próprios; branches curtas, integração frequente e revisão por pares. Inspecionar Assets/_Recovery, preservar conteúdo útil, removê-lo do versionamento se aplicável e ignorar artefatos recuperáveis. Criar THIRD_PARTY_NOTICES com licenças verificadas.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-14; aceite em E0 por Inspeção documental + inspeção Git. Comprovar referência limpa/tag e preservação do trabalho anterior; regras de recuperação/ignore, política de integração e inventário de licenças registrados, com verificações pendentes explícitas. Implementação de CI é CI-01, sem dupla contagem. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0016-conteudo-desacoplado-e-substituivel.md -->
+
+# ADR-0016 | Conteúdo desacoplado e substituível
+
+**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Proposto
+
+## Contexto
+
+O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-15. Não há evidência de implementação da solução nova.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Conteúdo acoplado ao código/motor | Atalho inicial | Substituir universo exige retrabalho e não rastreia proveniência |
+| Pacotes desacoplados e origem/licença por item | Permite conteúdo original e troca sem mudar núcleo | Autoria/validação adicionais; não equivale a licença |
+| Nomes e arte originais desde o MVP | Reduz dependência de material específico de terceiros | Pode alterar intenção literal DEC-02; escolha do idealizador |
+
+## Decisão
+
+[PROPOSTA] Propor separar motor de nomes, arte, narrativa, mapas e definições por pacotes de dados. Catalogar origem/licença e permitir pacote original. Essa separação facilita substituição; não concede direito de distribuir conteúdo de terceiros.
+
+Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+
+## Consequências
+
+[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Conteúdo desacoplado não concede direitos. Adoção de pacote original é decisão de produto pendente, não revogação automática de DEC-02.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] ARQ-15; aceite em E1 por Integração de substituição de conteúdo. Carregar pacote mínimo original e pacote de teste por mesmo contrato sem alterar núcleo; proveniência registrada. Escolher conteúdo original no MVP continua dependente do idealizador. Critérios canônicos e medição no [roadmap](03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+
+## Critério de revisão
+
+Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
+
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+
+---
+
+<!-- fonte: adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md -->
+
+# ADR-0017 | Tamanho de grupo e participantes ausentes
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+A proposta antiga de cinco personagens não é o recorte escolhido.
+
+## Opções consideradas
+
+| Opção | Benefício | Custo |
+| --- | --- | --- |
+| Cinco personagens | Composição de referência mais ampla | Mais conteúdo e participantes |
+| Três personagens no MVP | Escopo inicial menor | Exige adaptação e teste de funções |
+| Escala variável ou companheiros IA | Flexibilidade | Novo trabalho de balanceamento/IA |
+
+## Decisão
+
+[DECIDIDO; DEC-14] Três personagens no MVP: guerreiro, xamã e mago. Escala variável, IA aliada, múltiplos personagens por pessoa e política para sessão com menos de três continuam pendentes; aceitar o trio não aprova essas alternativas.
+
+Aceite de design pelo idealizador nesta conversa; consolidação em 01/12/2026. Não representa implementação aceita.
+
+## Consequências
+
+Capacidade de personagens não equivale a conexões: mestre é papel separado. Preservar risco de ausência de participantes sem exigir cinco por premissa.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] E0-01; SES-02; VS-01; IA-09. Critérios canônicos no [roadmap](03-ROADMAP.md); detalhes no [contrato](09-CONTRATO-COMBATE-E1.md).
+
+## Critério de revisão
+
+Rever quando a composição mínima não estiver disponível ou testes indicarem funções inviáveis.
+
+---
+
+<!-- fonte: adr/ADR-0018-fidelidade-estrutural-da-masmorra.md -->
+
+# ADR-0018 | Fidelidade estrutural da masmorra
+
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+O idealizador esclareceu que a masmorra deve preservar estrutura, mobs e chefes de WoW, adaptando visão isométrica e combate por turnos. Uma instância curta com elenco reduzido não atende à entrega completa, embora continue útil como marco intermediário.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Adaptação livre e curta | Menor custo inicial | Não atende ao requisito esclarecido |
+| Estrutura/elenco completos com adaptação tática | Preserva referência reconhecível e cabe no formato RPGzin | Exige levantamento, suporte de geometria e maior produção/validação |
+| Reprodução literal de apresentação e tempo real | Aproxima representação do original | Conflita com turnos/isometria escolhidos |
+
+## Decisão
+
+**[DECIDIDO; DEC-10]** Preservar estrutura, população de mobs e elenco de chefes da masmorra e versão WoW escolhidas. Traduzir representação e combate para isometria/turnos, documentando adaptações de escala, duração e números. A entrega final inclui a masmorra completa; marcos de laboratório/trechos não são apresentados como completa.
+
+Aceite da direção pelo idealizador em 30/11/2026. Escolha da masmorra e versão ainda pendente. Esta decisão não comprova implementação nem concede licença de conteúdo.
+
+## Consequências
+
+CON-06 registra referência/versão/fontes; CON-07 verifica cobertura estrutural/elenco; CON-08 impede variações novas que descaracterizem a referência. A sugestão anterior de dois chefes para a entrega final é substituída pelo elenco completo da referência. E5 cresce conforme o levantamento; estimativas precisam ser refinadas. VS permanece anterior ao aprofundamento.
+
+## Critério de aceite e estágio
+
+Direção de produto aceita em E0. Implementação só é aceita por CON-06 em E0 e CON-02/07/08 em E5, com manifesto, grafo e roteiros. Nenhum desses critérios está concluído por existir este ADR.
+
+## Critério de revisão
+
+Rever por decisão explícita do idealizador se custo, restrições técnicas ou estratégia de conteúdo inviabilizarem fidelidade. Não substituir/eliminar mobs, chefes ou salas silenciosamente.
+
+---
+
+<!-- fonte: adr/ADR-0019-hierarquia-de-responsabilidades-da-ia.md -->
+
+# ADR-0019 | Hierarquia de responsabilidades da IA
+
+**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+O idealizador aprovou organizar primeiro arquitetura/planejamento da IA por hierarquia e manter a fatia integrada anterior ao aprofundamento. A IA precisa conduzir a instância sem confundir decisão estratégica, ação individual e execução de regra.
+
+## Opções consideradas
+
+| Opção | Prós | Contras |
+| --- | --- | --- |
+| Controlador único com todas as decisões | Poucos módulos iniciais | Acoplamento de mapa, chefe, alvo, regra e rede |
+| Hierarquia por responsabilidade com executor comum | Permite teste isolado e integração incremental | Requer contratos claros e prevenção de múltiplas autoridades |
+| Framework diferente para cada inimigo/chefe | Liberdade local de autoria | Duplica execução e dificulta consistência/replay |
+
+## Decisão
+
+**[DECIDIDO; DEC-12]** Organizar IA em condução de masmorra, condução de encontro, mecânica específica de chefe e comportamento individual, com planejamento espacial e executor de regras compartilhados. Começar pelo planejamento e contratos mínimos; manter a fatia integrada antes de aprofundar o conjunto.
+
+Aceite da direção pelo idealizador em 30/11/2026. Nomes de tipos, grafos exatos de estado, pontuações, pesos e técnica de decisão individual continuam propostas; não interpretar aprovação da hierarquia como aceite de todo o ADR-0006.
+
+## Consequências
+
+Diretor não modifica arbitrariamente população fiel; chefes especializam o encontro; políticas de ator usam percepção limitada; apenas o núcleo valida/aplica efeitos. IA pode ser testada sem rede. Utility AI e máquinas de estados detalhadas serão avaliadas como especificado em ADR-0006 e no documento de arquitetura.
+
+## Critério de aceite e estágio
+
+Direção aceita em E0; contratos são detalhados em E1 e exercitados na VS. Implementação da hierarquia é ARQ-16 em E4, junto de IA-01/04/05/06/08. Uma decisão documental não encerra esses itens.
+
+## Critério de revisão
+
+Rever se testes mostrarem autoridade duplicada, vazamento de percepção, contratos difíceis de simular ou custo injustificado. Alterar a técnica interna por novo ADR sem retirar os pilares de experiência por presunção.
+
+---
+
+<!-- fonte: adr/ADR-0020-modelo-de-mana.md -->
+
+# ADR-0020 | Mana e relógios de recurso
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+O volume de habilidades desejado pede um recurso comum sem espaços de magia.
+
+## Opções consideradas
+
+| Opção | Benefício | Custo |
+| --- | --- | --- |
+| Espaços de magia | Limite discreto | Não atende ao uso frequente desejado |
+| Mana com ações e recargas seletivas | Escolha de gasto compartilhado | Exige calibrar custos e recuperação |
+
+## Decisão
+
+[DECIDIDO; DEC-13/16/17/18/20] Mana, regeneração no início do próprio turno regular, preparação e totens conforme contrato. Sem restauração total automática na vitória ou reembolso após início válido.
+
+Aceite de design pelo idealizador nesta conversa; consolidação em 01/12/2026. Não representa implementação aceita.
+
+## Consequências
+
+Valores pendentes. Tempo real de cronômetro não produz recurso. Preparação não impõe concentração contínua a efeitos já aplicados.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] REG-02/07 em E1; IA-09 em E5. Critérios canônicos no [roadmap](03-ROADMAP.md); detalhes no [contrato](09-CONTRATO-COMBATE-E1.md).
+
+## Critério de revisão
+
+Rever parâmetros por playtest; mudar o modelo exige decisão explícita.
+
+---
+
+<!-- fonte: adr/ADR-0021-recorte-e-regras-iniciais.md -->
+
+# ADR-0021 | Recorte e regras iniciais do questionário
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+O questionário anterior fechou decisões ainda ausentes da versão 2.1 publicada.
+
+## Opções consideradas
+
+| Opção | Benefício | Custo |
+| --- | --- | --- |
+| Cinco personagens e sacerdote sugeridos | Composição ampla | Maior escopo inicial |
+| Trio com xamã | Recorte aprovado e teste de totens | Requer suporte aos quatro elementos |
+
+## Decisão
+
+[DECIDIDO; DEC-14 a DEC-23] Trio guerreiro/xamã/mago, configurações iniciais, ameaça/taunt, conjuração, morte/wipe, áreas sem fogo amigo e Cavernas Ígneas Vanilla. A ordem individual estrita inicialmente escolhida foi substituída por ADR-0022 / DEC-24; economia de ações preservada.
+
+Aceite de design pelo idealizador nesta conversa; consolidação em 01/12/2026. Não representa implementação aceita.
+
+## Consequências
+
+Não escolhe raças/níveis/itens, um patch exato nem todos os coeficientes. Aprovação não valida fidelidade do conteúdo.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] E0-01; REG-01/03/07/08 em E1; CON-06 em E0 e CON-07 em E5. Critérios canônicos no [roadmap](03-ROADMAP.md); detalhes no [contrato](09-CONTRATO-COMBATE-E1.md).
+
+## Critério de revisão
+
+Rever por decisão expressa; parâmetros e lacunas no documento 10.
+
+---
+
+<!-- fonte: adr/ADR-0022-iniciativa-por-blocos.md -->
+
+# ADR-0022 | Iniciativa por blocos e cronômetros
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Status
+
+Aceito
+
+## Contexto
+
+Busca-se coordenação sem uma fase obrigatória de todos os jogadores antes dos inimigos, preservando execução legível.
+
+## Opções consideradas
+
+| Opção | Benefício | Custo |
+| --- | --- | --- |
+| Iniciativa individual estrita | Ordem simples | Pouca escolha entre aliados |
+| Equipe inteira antes dos inimigos | Coordenação livre | Concentra ações sem resposta |
+| Planejamento simultâneo | Escolha em paralelo | Planos inválidos e resolução complexa |
+| Blocos de iniciativa | Coordenação entre aliados consecutivos | Pode concentrar aliados e variar intervalo entre turnos |
+
+## Decisão
+
+[DECIDIDO; DEC-24 a DEC-40] Adotar blocos com turnos individuais e escolha do próximo elegível. Fila sorteada uma vez; recomposição na próxima rodada. Prazos, confirmação, visibilidade, preparação, ingresso e pausa conforme contrato. Substitui a ordenação individual estrita antes registrada em DEC-15, mantendo suas demais regras. ADR-0001 permanece Aceito para turnos/isometria.
+
+Aceite de design pelo idealizador nesta conversa; consolidação em 01/12/2026. Não representa implementação aceita.
+
+## Consequências
+
+Prazos iniciais 10/60 s e pausa 60 s são configuráveis para teste. Não elimina foco de ataques nem comprova redução da espera. Máquina e mestre escolhem ordem inimiga sob mesmas regras; implementação autoritativa proposta, relógio testável e regras de fronteira ainda a especificar.
+
+## Critério de aceite e estágio
+
+[PROPOSTA] REG-06/07 em E1; SES-07 em E3; playtest VS/E6. Critérios canônicos no [roadmap](03-ROADMAP.md); detalhes no [contrato](09-CONTRATO-COMBATE-E1.md).
+
+## Critério de revisão
+
+Rever se testes mostrarem espera excessiva, baixa clareza, abuso de relógios ou concentração dominante. Não substituir por preferência externa sem decisão do idealizador.
+
+---
+
+<!-- fonte: DESACORDOS-E-PENDENCIAS.md -->
+
+# RPGzin | Desacordos e pendências
+
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Desacordos e ajustes técnicos
 
@@ -2663,20 +3049,20 @@ O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resum
 6. **Item 1.7:** preservar literalmente o bloco de decisões impede inserir etiquetas dentro de cada frase original. Etiqueta [DECIDIDO] no cabeçalho governa todo o bloco; DEC-01 a DEC-08 fornecem referências por item. As frases não foram alteradas.
 7. **Item 2.3:** habilidade só por dados é verificável quando usa primitivas de efeitos já suportadas; uma mecânica inédita pode legitimamente exigir nova primitiva em código. Não prometer expressividade ilimitada sem mudanças no núcleo.
 8. **Item 3.6:** risco jurídico foi promovido a requisito arquitetural, mas não se declara conclusão jurídica sobre toda forma de compartilhamento. Conteúdo original no MVP é opção dependente do idealizador, pois não pode substituir DEC-02 silenciosamente.
-9. **Item 1.6:** grupo de cinco sem bots é risco de disponibilidade, não contradição lógica do modo sem mestre. As alternativas permanecem em aberto, inclusive aceitar grupo completo por escolha explícita.
+9. **Item 1.6:** grupo de cinco sem bots é risco de disponibilidade, não contradição lógica do modo sem mestre. DEC-14/ADR-0017 escolhem três personagens; alternativas para ausências continuam pendentes.
 10. **Item 3.9:** P/M/G/GG são novas estimativas pedidas pelo prompt, identificadas como iniciais e sem compromisso. Não são valores medidos, prazos ou nomes inventados.
 11. **Item 2.14:** baseline limpa/tag, .gitignore e remoção de recuperação foram planejados sem execução. Publicar documentação não autoriza por si só remoções de código/assets. Recovery precisa de inspeção/preservação antes de remoção.
 
 ## Decisões adicionais
 
-[DECIDIDO] DEC-09: turnos/isometria; DEC-10: estrutura/mobs/chefes completos; DEC-11: fatia integrada mantida; DEC-12: organização hierárquica da IA. Nomes/versões de masmorra, contratos finos e técnicas individuais não foram escolhidos.
+[DECIDIDO] DEC-09: turnos/isometria; DEC-10: estrutura/mobs/chefes completos; DEC-11: fatia integrada mantida; DEC-12: organização hierárquica da IA. DEC-13 a DEC-40 no GDD e contrato 09 incorporam decisões posteriores; Cavernas Ígneas Vanilla e trio escolhidos. Contratos finos, manifesto/patch e técnicas individuais continuam pendentes.
 
 ## Pendências de verificação — inventário completo
 
 | Assunto | Marcador | Local/ação |
 | --- | --- | --- |
-| Masmorra, versão/patch, grafo, elenco e fontes | [definir em E0] / [A VERIFICAR] | CON-06 e manifesto; não preencher como pesquisado antes de escolher |
-| Contratos de turno, ameaça e conversão de habilidades | [definir em E1] | REG-02/03 e documento 08 |
+| Cavernas Ígneas Vanilla escolhida; falta patch, grafo, elenco e fontes | [A VERIFICAR] | CON-06 e manifesto; não declarar conteúdo pesquisado por ter escolhido o nome |
+| Blocos e recursos aprovados; faltam fórmulas, dados e casos temporais | [definir em E1] | Contrato 09; PEND-01 a PEND-07 no documento 10 |
 | Pontuação individual, pesos e detalhes de estados | [PROPOSTA] | ADR-0006; hierarquia aceita não equivale a técnica aceita |
 | Documentação real de reconexão/identidade no Multiplayer Services 2.4.1 e Netcode 2.14.0 | [A VERIFICAR na documentação da versão usada] | ARQ-13 / ADR-0014, investigação E0/E3 |
 | Capacidade/quota/custo Relay e limites da conta | [A VERIFICAR] | ARQ-02 e RISCO-04; verificar antes de definir N |
@@ -2694,17 +3080,10 @@ O arquivo ENTREGA-COMPLETA.md reúne integralmente os documentos na ordem: resum
 | Tradução PT-BR das árvores e nomes finais de UI | [definir] | Glossário / LOC-02 |
 | Probabilidade/impacto e escala de riscos | [A AVALIAR em E0] | Registro de riscos; nenhuma pontuação simulada |
 
-## Perguntas para o idealizador
+## Questões ainda abertas
 
-1. [DECIDIDO; DEC-09] Combate por turnos e visão isométrica confirmados. Pendência: semântica e conversão de habilidades em E1.
-2. Confirmar grupo-alvo e escolher como lidar com participantes ausentes: múltiplos personagens por pessoa, escala de três a cinco, IA aliada ou grupo completo obrigatório?
-3. Aprovar ou ajustar guerreiro/sacerdote/mago, quatro árvores e três raças do recorte? Confirmar grupos mistos de facções e duplicação de classes?
-4. Escolher primeira masmorra e versão/patch/fontes? [DECIDIDO; DEC-10] Extensão estrutural e elenco completos; sugestão antiga de dois chefes substituída. Duração e números adaptados continuam pendentes.
-5. Mestre será narrador, adversário com orçamento ou modos separados? Mestre remoto e espectador entram no MVP ou depois?
-6. Aprovar configurações salvas, itens básicos, tempo livre na preparação, temporizador opcional e regras de troca durante aventura?
-7. Definir nível/faixa, saque pessoal ou compartilhado, dificuldade, normalização, derrota, descanso/recursos e checkpoint?
-8. Escolher pacote literal de referência ou conteúdo original no MVP e responsável pela análise especializada antes de distribuir?
-9. Aceitar perfil local sem conta/nuvem e suas limitações de recuperação e confiança?
-10. Definir responsáveis, plataforma/hardware-alvo, metas PARAM-01 a PARAM-10 e viabilidade do CI antes de iniciar?
+O inventário operacional canônico está em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md), PEND-01 a PEND-10. Não repetir perguntas já respondidas sobre trio, masmorra, iniciativa, mana, totens, preparação, prazos ou pausa limitada.
 
-DEC-08 permanece canônico; avaliação via BASE-01 depois do lobby funcional. A presença de um ADR Proposto ou prioridade Must não responde a nenhuma dessas perguntas por conta própria.
+Permanecem decisões de produto: raças/facções/níveis e kit mínimo; política abaixo de três personagens; papel do mestre como narrador/adversário, mestre remoto/espectador; regras de troca de configuração durante aventura; saque/dificuldade/normalização; detalhe de recuperação/ressurreição; formato de distribuição e limitações do perfil local. Técnicas e valores experimentais não viram decisões por prioridade Must.
+
+DEC-08 permanece canônico para base explorável. A existência de proposta externa ou ADR Proposto não revoga decisões aceitas. Uma contradição requer decisão explícita antes de alterar o contrato.

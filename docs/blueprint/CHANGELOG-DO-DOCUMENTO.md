@@ -1,6 +1,14 @@
 # RPGzin | Changelog da documentação
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+
+## Versão 2.4 — data da revisão: 01/12/2026
+
+Consolidação única sobre a versão 2.1 publicada: decisões de mana, recorte e questionários de combate. As revisões intermediárias de planejamento 2.2/2.3 não constam como versões publicadas no remoto inspecionado; seu conteúdo aprovado é incorporado aqui. Fonte de aprovação: respostas expressas do idealizador nesta conversa. O texto externo do Claude serve como proposta analisada, não fonte de autoridade; mudanças contraditórias foram descartadas.
+
+Incluídos DEC-13 a DEC-40, contrato 09, diagnóstico 10 e ADR-0020/0021/0022. ADR-0017 aceita o trio. Registrada substituição da ordenação individual estrita pela iniciativa por blocos. Corrigidos recorte com sacerdote/cinco personagens, primeira masmorra ainda indefinida e relógios globais por rodada. Casos ainda não definidos permanecem pendentes; números 10/60/60 s são parâmetros iniciais de teste, não resultados medidos.
+
+Revisão documental baseada no main `3b55cab066ae1e9c95ccc6a1508c19506bea6516`. Sem nova auditoria funcional da Unity, builds ou testes do motor. Progresso documental não fecha E0/E1. Publicação em branch/PR de documentação, sem mesclar automaticamente e sem alterar código/assets/configuração.
 
 ## Versão 2.1 — data da revisão: 30/11/2026
 

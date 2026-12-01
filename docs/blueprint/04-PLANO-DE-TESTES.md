@@ -1,6 +1,6 @@
 # RPGzin | Plano de testes
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Estratégia [PROPOSTA]
 
@@ -63,3 +63,25 @@ Template de execução: testRunId, criterionId, buildVersion/commit, contentVers
 Cada commit/PR proposto executa build/testes do núcleo e builds do projeto Mac/Windows com ferramentas [A DEFINIR]. Escolher runners, licença Unity, caches e credenciais em E0; se inviável, registrar bloqueio e nova decisão de estratégia antes de declarar integração autorizada. Suítes que requerem serviços reais têm custo/credenciais controlados e cobertura explícita por marco. Nenhuma falha é omitida por não caber no runner.
 
 Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilação cruzada não substitui execução real em Mac/Windows.
+
+## Suíte do contrato consolidado [PROPOSTA; sem execução nesta revisão]
+
+| Cenário | Oráculo esperado | Critério/etapa |
+| --- | --- | --- |
+| Sorteio e empate | Mesma semente/regras reproduzem fila; atributo e sorteio adicional resolvem empate sem preferência por lado | REG-06 / E1 |
+| Escolha dentro de bloco | Apenas elegíveis escolhem; turno completo individual, sem duplicação ou adiamento para fora | REG-06 / E1 |
+| Morte separando aliados | Remove morto sem juntar blocos; nova rodada recalcula sem ressorteio geral | REG-06 / E1 |
+| Entrada tardia | Entra no cenário, sem turno até a próxima rodada; sem ativação retroativa | REG-06 / E1 |
+| Troca de ordem entre rodadas | Nenhuma regeneração/recarga/pulso extra; medir intervalo de preparação e expiração | REG-06/07 / E1 |
+| Preparação e interrupção | Gasto único no início válido; Constituição por dano, movimento voluntário/forçado e controle compatível; sem reembolso após cancelamento | REG-07 / E1 |
+| Alvo inválido na conclusão | Falha e encerra sem redirecionar; ação principal do novo turno disponível | REG-07 / E1 |
+| Totens | Um por elemento; substituição, ação bônus compartilhada, alcance/destruição e pulsos no turno do xamã | REG-07 / E1 |
+| Ameaça e cura | Sobrecura não gera ameaça; provocação restringe alvo; desempate por menor PV não contorna contrato | REG-03 / E1 |
+| Morte e wipe | Zero PV não aceita cura comum como ressurreição; preserva concluídos, reinicia inacabados e não duplica recompensa | REG-08 / E1; integração E3/E5 |
+| Escolha e expiração | Indicação/aceite; sem escolha, fila original; expiração termina restante sem desfazer ação executada ou gerar ataque automático | SES-07 / E3 |
+| Tempo sem decisão | Animação/execução obrigatória não consome prazo nem produz recursos; relógio injetável permite fronteiras exatas | SES-07 / E3 |
+| Reconexões repetidas | Saldo 60 s por jogador/combate não renova; retorno retoma com propriedade validada; pausas sobrepostas seguem especificação fechada | SES-04/05/07 / E3 |
+| Informações ocultas | Fila/blocos não denunciam ocultos; conjuração revela apenas habilidade, conclusão e avisos previstos | SES-07 / E3; IA-05 / E4 |
+| Mestre e máquina | Mestre usa prazos humanos iguais; máquina usa orçamento técnico, respeita percepção/ameaça e não assume jogador desconectado | SES-07 / E3; IA-02/11 / E4 |
+
+PEND-04/05/07 exigem especificação das fronteiras antes de converter cenários em resultados esperados completos. Fixtures numéricas são dados de teste, não valores oficiais de habilidades. Em VS/E6, medir espera, estouros de prazo, clareza, concentração de ataques e relevância das funções; não adotar as estimativas de tempo ou limites de aprovação do texto do Claude como medições.

@@ -1,6 +1,6 @@
 # RPGzin | Resumo das mudanças
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Atualização 2.1
 
@@ -44,3 +44,7 @@
 34. **3.9:** RACI por etapa com nomes a definir e P/M/G/GG como estimativas iniciais sem datas.
 35. **3.10:** OBS-01 a 03 definem logs, correlação, fontes de métricas e playtest sem expor informação oculta.
 36. **3.11:** LOC-01/02 e ACC-01/02 incluem localização e acessibilidade desde E2 com Must/Could propostos.
+
+## Atualização 2.4 — decisões consolidadas
+
+DEC-13 a DEC-40 incorporam os questionários: mana, preparação, totens, ameaça, morte/wipe, trio guerreiro/xamã/mago, Cavernas Ígneas Vanilla e iniciativa por blocos com prazos. A ordem individual estrita anterior fica substituída, sem alterar a economia de ações. ADR-0017 agora aceita o trio; ADR-0020/0021/0022 registram as novas decisões. Documentos 09 e 10 distinguem contrato aprovado, valores experimentais e bloqueios. GDD, TDD, IA, riscos, roadmap, tracker, testes e consolidado sincronizados. Nenhuma alteração de código, configuração de jogo ou implementação aprovada.
