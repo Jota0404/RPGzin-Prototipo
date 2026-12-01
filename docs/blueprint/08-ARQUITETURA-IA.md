@@ -1,6 +1,6 @@
 # RPGzin | Arquitetura e planejamento da IA
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Decisões e limite de aceite
 
@@ -106,7 +106,7 @@ A primeira masmorra de conteúdo real será completa e estruturalmente equivalen
 
 **[PROPOSTA; CON-08]** Modo de fidelidade fixa não cria hordas extras, troca chefes, muda população ou altera layout para compensar desempenho. O diretor gerencia as regras da instância. Aleatoriedade já prevista na referência pode existir se documentada; variação adaptativa nova é outro modo futuro e não integra o aceite de fidelidade.
 
-Escolha da masmorra e versão/patch continuam pendentes. Não assumir que Classic Era, Vanilla de um patch específico, Hardcore e versões refeitas têm conteúdo idêntico. Nenhum inventário de mobs/chefes foi validado ainda.
+[DECIDIDO; DEC-22] Cavernas Ígneas Vanilla foi escolhida. Versão/patch exato e manifesto de fontes continuam pendentes. Não assumir que Classic Era, Vanilla de um patch específico, Hardcore e versões refeitas têm conteúdo idêntico. Nenhum inventário de mobs/chefes foi validado ainda.
 
 ### Geometria e capacidade
 
@@ -148,3 +148,7 @@ Cada execução usa parâmetros aprovados em PARAM-01 a PARAM-10. Zero violaçõ
 - [Greg Donovan, Volition — The Vertical Slice Challenge, GDC](https://www.gdcvault.com/play/1022329/Inside-Unity-5-Engine-Architecture): referência de integração antes de ampliar produção; não significa que todos os estúdios usem um processo idêntico.
 
 Hierarquia, contratos, etapas e critérios acima são aplicação de engenharia ao RPGzin, não uma alegação de que Valve ou Volition usam este desenho exato, nem de que a IA interna de WoW funciona desta forma.
+
+## Integração com o combate aprovado
+
+DEC-24/28: o controlador escolhe o próximo ator elegível dentro do bloco, não reordena livremente a fila global. Políticas respeitam ameaça/provocação e percepção. DEC-29/38: fila pública filtrada e avisos de conjuração não autorizam vazamento de inimigos ocultos nem decisões futuras. DEC-37: orçamento de CPU é separado dos prazos humanos. Contrato canônico no [documento 09](09-CONTRATO-COMBATE-E1.md); restrições temporais devem ser testadas antes de pontuar ações em E4.

@@ -1,6 +1,6 @@
 # RPGzin | Roadmap e rastreabilidade
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Leitura e governança
 
@@ -50,7 +50,7 @@ P/M/G/GG são estimativas iniciais para discussão, sem conversão em dias. Divi
 | PARAM-03 | Terminação e fallback | Regras/IA define teto de operações, turnos sem progresso e tentativas; separa espera legítima de travamento, com fixture para cada caso. | E0 | IA-03/04 |
 | PARAM-04 | Equilíbrio e duração | Design e playtest definem dificuldade, composição, política de recursos e faixas de duração/resultado; rever apenas por decisão registrada, nunca para esconder falha. | E0; instanciar cenário em E5 | REG-04, IA-09 |
 | PARAM-05 | Playtest | Playtest e idealizador escolhem amostra, diversidade, questionário e escala antes da coleta; manter ao menos duas rodadas da v1. | E0 | IA-10, OBS-03 |
-| PARAM-06 | Reconexão | Rede/persistência compara suporte SDK e UX de pausa; fixa janela e prova de propriedade, com aprovação do idealizador. | E0; verificar SDK em E3 | SES-04/05, ARQ-13 |
+| PARAM-06 | Reconexão | Pausa de UX aprovada: 60 s por jogador por combate, saldo não renovável; rede/persistência verifica suporte SDK, janela técnica e prova de propriedade sem confundir com essa tolerância. | E0; verificar SDK em E3 | SES-04/05, ARQ-13 |
 | PARAM-07 | Rede e entrada | Rede define redes-alvo, RTT/jitter/perda, confirmação visível, tamanho e limites de envelopes/listas, faixa N e custos Relay. | E0 | SES-02, ARQ-10, REQ-NF-02 |
 | PARAM-08 | Plataformas/build/renderização | Interface/engenharia mede builds e quadros; escolhe SO/arquiteturas/hardware, resolução, percentis, limites de tamanho e FPS com idealizador. | E0 | REQ-NF-03/04/05 |
 | PARAM-09 | Legibilidade/acessibilidade | Interface/arte e playtest escolhem contraste, intervalo de fontes, escala e casos de foco com referência registrada; medir e testar sem cor. | E0 | ACC-01/02 |
@@ -120,7 +120,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **Método:** Revisão de referência e inventário. **Estágio de aceite:** E0.
 
-**Medição, limite e responsável:** Idealizador escolhe masmorra/versão; conteúdo e regras registram manifesto. Referências faltantes ficam [A VERIFICAR]; E0 não encerra com a escolha em branco.
+**Medição, limite e responsável:** Cavernas Ígneas Vanilla já escolhida (DEC-22); conteúdo e regras fixam patch/fontes e registram manifesto. Referências faltantes ficam [A VERIFICAR]; E0 não encerra com a escolha em branco.
 
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
@@ -215,6 +215,30 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 **Método:** Teste de contrato + inspeção. **Estágio de aceite:** E1.
 
 **Medição, limite e responsável:** Schema e política de retenção PARAM-10 definidos em E0; sem segredos, tokens ou perfil completo nos logs.
+
+#### REG-06 [PROPOSTA]
+
+**Enunciado verificável:** Resolver iniciativa estável, desempates, blocos por rodada, seleção elegível e entrada tardia conforme contrato 09.
+
+**Método:** Teste unitário + simulação de turnos. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Cobrir ordem interna, adiamento limitado ao bloco, uma ativação regular por rodada, morte sem fusão imediata e entrada só na próxima rodada; zero ativações indevidas. Responsável de implementação/aceite: [definir antes de iniciar].
+
+#### REG-07 [PROPOSTA]
+
+**Enunciado verificável:** Resolver mana, preparação e totens segundo os relógios e cancelamentos aprovados.
+
+**Método:** Teste unitário + replay. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Cobrir início válido/gasto único, Constituição, movimento voluntário/forçado, alvo inválido sem reembolso, ação principal nova preservada, substituição por elemento e ausência de avanço em ações extras; fechar PEND-03/04 antes do aceite. Responsável de implementação/aceite: [definir antes de iniciar].
+
+#### REG-08 [PROPOSTA]
+
+**Enunciado verificável:** Resolver morte a zero PV e contrato de wipe/checkpoint sem cura comum ressuscitar nem recompensa duplicada.
+
+**Método:** Teste unitário + simulação de derrota. **Estágio de aceite:** E1.
+
+**Medição, limite e responsável:** Concluir PEND-06; cenário com encontro concluído e outro inacabado preserva/reinicia corretamente; recompensa aplicada uma única vez, inclusive ao repetir eventos. Responsável de implementação/aceite: [definir antes de iniciar].
 
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
@@ -396,6 +420,14 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **Medição, limite e responsável:** Nenhuma informação oculta de desenvolvimento aparece na interface do jogador; inspeção com papéis diferentes.
 
+#### SES-07 [PROPOSTA]
+
+**Enunciado verificável:** Aplicar escolha confirmada, prazos, pausa limitada e projeção da iniciativa sem vantagem por duplicação de comandos ou vazamento de ocultos.
+
+**Método:** Integração/rede + relógio simulado. **Estágio de aceite:** E3.
+
+**Medição, limite e responsável:** Cobrir 10/60/60 s configuráveis, aceite/fallback, execução fora do prazo, pausa de animações, desconexões repetidas/sobrepostas e autenticação de retorno. Mestre usa mesmos prazos; máquina orçamento separado. Fechar PEND-05/07 antes do aceite. Responsável de implementação/aceite: [definir antes de iniciar].
+
 **[PROPOSTA] Saída da etapa:** critérios desta subseção com evidência aceita e DoD do guia satisfeita; pendências impeditivas não equivalem a aprovação por silêncio. Para E7/E8, o aceite ocorre por pacote e não promete catálogo completo de uma vez.
 
 ### VS — Fatia vertical (Vertical Slice)
@@ -536,7 +568,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 **[PROPOSTA] Objetivo:** Criar mapa, objetivos, inimigos, chefes, recompensas e checkpoints; integrar IA/rede em SES-06; revalidar contratos no conteúdo real e medir equilíbrio.
 
-**[DECIDIDO; DEC-10]** E5 visa a masmorra completa, com estrutura, mobs e chefes da referência escolhida. **[PROPOSTA]** Minas Mortas continua apenas candidata; escolha/versão/fontes são CON-06 em E0. A entrega pode ser incremental, mas dois chefes não limitam o aceite final. Fidelidade e condução fixa são CON-07/08; sinais e equilíbrio, CON-03/IA-09.
+**[DECIDIDO; DEC-10]** E5 visa a masmorra completa, com estrutura, mobs e chefes da referência escolhida. **[DECIDIDO; DEC-22]** Cavernas Ígneas Vanilla é a primeira masmorra. Patch/fontes e manifesto são CON-06 em E0. A entrega pode ser incremental, mas dois chefes não limitam o aceite final. Fidelidade e condução fixa são CON-07/08; sinais e equilíbrio, CON-03/IA-09.
 
 #### IA-09 [PROPOSTA]
 
@@ -686,7 +718,7 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 
 ### E7 — Classic ampliado
 
-**[PROPOSTA] Objetivo:** Pacotes incrementais de raças, classes, árvores, masmorras e itens. Ajudantes, invocações, furtividade, formas e totens entram com testes próprios.
+**[PROPOSTA] Objetivo:** Pacotes incrementais de raças, classes, árvores, masmorras e itens. Ajudantes, invocações, furtividade e formas entram com testes próprios; totens mínimos do xamã já fazem parte do recorte E1/VS.
 
 #### CON-04 [PROPOSTA]
 
@@ -800,6 +832,10 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | CON-07 | E5 | Comparação de grafo/manifesto + teste manual e integração | [tracker](TRACKER-MODELO.md) |
 | CON-08 | E5 | Simulação + auditoria de eventos | [tracker](TRACKER-MODELO.md) |
 | ARQ-16 | E4 | Teste unitário + simulação headless + integração | [tracker](TRACKER-MODELO.md) |
+| REG-06 | E1 | Teste unitário + simulação de turnos | [tracker](TRACKER-MODELO.md) |
+| REG-07 | E1 | Teste unitário + replay | [tracker](TRACKER-MODELO.md) |
+| REG-08 | E1 | Teste unitário + simulação de derrota | [tracker](TRACKER-MODELO.md) |
+| SES-07 | E3 | Integração/rede + relógio simulado | [tracker](TRACKER-MODELO.md) |
 
 ### Vínculo dos pilares [DECIDIDO]
 
@@ -817,6 +853,8 @@ Cada ID abaixo é requisito e critério de aceite correspondente; decomposiçõe
 | DEC-10 | CON-06/07/08; CON-02; ADR-0018 |
 | DEC-11 | VS-01/02/03 |
 | DEC-12 | ARQ-16; IA-01/04/05/06/08; ADR-0019 |
+| DEC-13 a DEC-23 | REG-01/02/03/04/07/08; CON-06/07; ADR-0017/0020/0021 |
+| DEC-24 a DEC-40 | REG-06/07; SES-07; VS-01; IA-10; ADR-0022 |
 
 ## RACI por etapa [PROPOSTA]
 

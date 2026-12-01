@@ -1,6 +1,6 @@
 # RPGzin | Desacordos e pendências
 
-**Versão:** 2.1 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
 
 ## Desacordos e ajustes técnicos
 
@@ -12,20 +12,20 @@
 6. **Item 1.7:** preservar literalmente o bloco de decisões impede inserir etiquetas dentro de cada frase original. Etiqueta [DECIDIDO] no cabeçalho governa todo o bloco; DEC-01 a DEC-08 fornecem referências por item. As frases não foram alteradas.
 7. **Item 2.3:** habilidade só por dados é verificável quando usa primitivas de efeitos já suportadas; uma mecânica inédita pode legitimamente exigir nova primitiva em código. Não prometer expressividade ilimitada sem mudanças no núcleo.
 8. **Item 3.6:** risco jurídico foi promovido a requisito arquitetural, mas não se declara conclusão jurídica sobre toda forma de compartilhamento. Conteúdo original no MVP é opção dependente do idealizador, pois não pode substituir DEC-02 silenciosamente.
-9. **Item 1.6:** grupo de cinco sem bots é risco de disponibilidade, não contradição lógica do modo sem mestre. As alternativas permanecem em aberto, inclusive aceitar grupo completo por escolha explícita.
+9. **Item 1.6:** grupo de cinco sem bots é risco de disponibilidade, não contradição lógica do modo sem mestre. DEC-14/ADR-0017 escolhem três personagens; alternativas para ausências continuam pendentes.
 10. **Item 3.9:** P/M/G/GG são novas estimativas pedidas pelo prompt, identificadas como iniciais e sem compromisso. Não são valores medidos, prazos ou nomes inventados.
 11. **Item 2.14:** baseline limpa/tag, .gitignore e remoção de recuperação foram planejados sem execução. Publicar documentação não autoriza por si só remoções de código/assets. Recovery precisa de inspeção/preservação antes de remoção.
 
 ## Decisões adicionais
 
-[DECIDIDO] DEC-09: turnos/isometria; DEC-10: estrutura/mobs/chefes completos; DEC-11: fatia integrada mantida; DEC-12: organização hierárquica da IA. Nomes/versões de masmorra, contratos finos e técnicas individuais não foram escolhidos.
+[DECIDIDO] DEC-09: turnos/isometria; DEC-10: estrutura/mobs/chefes completos; DEC-11: fatia integrada mantida; DEC-12: organização hierárquica da IA. DEC-13 a DEC-40 no GDD e contrato 09 incorporam decisões posteriores; Cavernas Ígneas Vanilla e trio escolhidos. Contratos finos, manifesto/patch e técnicas individuais continuam pendentes.
 
 ## Pendências de verificação — inventário completo
 
 | Assunto | Marcador | Local/ação |
 | --- | --- | --- |
-| Masmorra, versão/patch, grafo, elenco e fontes | [definir em E0] / [A VERIFICAR] | CON-06 e manifesto; não preencher como pesquisado antes de escolher |
-| Contratos de turno, ameaça e conversão de habilidades | [definir em E1] | REG-02/03 e documento 08 |
+| Cavernas Ígneas Vanilla escolhida; falta patch, grafo, elenco e fontes | [A VERIFICAR] | CON-06 e manifesto; não declarar conteúdo pesquisado por ter escolhido o nome |
+| Blocos e recursos aprovados; faltam fórmulas, dados e casos temporais | [definir em E1] | Contrato 09; PEND-01 a PEND-07 no documento 10 |
 | Pontuação individual, pesos e detalhes de estados | [PROPOSTA] | ADR-0006; hierarquia aceita não equivale a técnica aceita |
 | Documentação real de reconexão/identidade no Multiplayer Services 2.4.1 e Netcode 2.14.0 | [A VERIFICAR na documentação da versão usada] | ARQ-13 / ADR-0014, investigação E0/E3 |
 | Capacidade/quota/custo Relay e limites da conta | [A VERIFICAR] | ARQ-02 e RISCO-04; verificar antes de definir N |
@@ -43,17 +43,10 @@
 | Tradução PT-BR das árvores e nomes finais de UI | [definir] | Glossário / LOC-02 |
 | Probabilidade/impacto e escala de riscos | [A AVALIAR em E0] | Registro de riscos; nenhuma pontuação simulada |
 
-## Perguntas para o idealizador
+## Questões ainda abertas
 
-1. [DECIDIDO; DEC-09] Combate por turnos e visão isométrica confirmados. Pendência: semântica e conversão de habilidades em E1.
-2. Confirmar grupo-alvo e escolher como lidar com participantes ausentes: múltiplos personagens por pessoa, escala de três a cinco, IA aliada ou grupo completo obrigatório?
-3. Aprovar ou ajustar guerreiro/sacerdote/mago, quatro árvores e três raças do recorte? Confirmar grupos mistos de facções e duplicação de classes?
-4. Escolher primeira masmorra e versão/patch/fontes? [DECIDIDO; DEC-10] Extensão estrutural e elenco completos; sugestão antiga de dois chefes substituída. Duração e números adaptados continuam pendentes.
-5. Mestre será narrador, adversário com orçamento ou modos separados? Mestre remoto e espectador entram no MVP ou depois?
-6. Aprovar configurações salvas, itens básicos, tempo livre na preparação, temporizador opcional e regras de troca durante aventura?
-7. Definir nível/faixa, saque pessoal ou compartilhado, dificuldade, normalização, derrota, descanso/recursos e checkpoint?
-8. Escolher pacote literal de referência ou conteúdo original no MVP e responsável pela análise especializada antes de distribuir?
-9. Aceitar perfil local sem conta/nuvem e suas limitações de recuperação e confiança?
-10. Definir responsáveis, plataforma/hardware-alvo, metas PARAM-01 a PARAM-10 e viabilidade do CI antes de iniciar?
+O inventário operacional canônico está em [10-PRONTIDAO-E-PENDENCIAS.md](10-PRONTIDAO-E-PENDENCIAS.md), PEND-01 a PEND-10. Não repetir perguntas já respondidas sobre trio, masmorra, iniciativa, mana, totens, preparação, prazos ou pausa limitada.
 
-DEC-08 permanece canônico; avaliação via BASE-01 depois do lobby funcional. A presença de um ADR Proposto ou prioridade Must não responde a nenhuma dessas perguntas por conta própria.
+Permanecem decisões de produto: raças/facções/níveis e kit mínimo; política abaixo de três personagens; papel do mestre como narrador/adversário, mestre remoto/espectador; regras de troca de configuração durante aventura; saque/dificuldade/normalização; detalhe de recuperação/ressurreição; formato de distribuição e limitações do perfil local. Técnicas e valores experimentais não viram decisões por prioridade Must.
+
+DEC-08 permanece canônico para base explorável. A existência de proposta externa ou ADR Proposto não revoga decisões aceitas. Uma contradição requer decisão explícita antes de alterar o contrato.
