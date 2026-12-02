@@ -124,14 +124,17 @@ namespace RPGzin.Core
 
         readonly Dictionary<E1Class, E1ClassCoefficients> coefficients = new Dictionary<E1Class, E1ClassCoefficients>();
         public string Id { get; }
+        public E1CombatRules Combat { get; }
 
-        public E1NumericProfile(string id, IReadOnlyDictionary<E1Class, E1ClassCoefficients> classOverrides = null)
+        public E1NumericProfile(string id, IReadOnlyDictionary<E1Class, E1ClassCoefficients> classOverrides = null,
+            E1CombatRules combat = null)
         {
             if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Identificador obrigatório.", nameof(id));
             Id = id;
-            if (classOverrides == null) return;
-            if (Id == ExperimentalId && classOverrides.Count > 0)
+            if (Id == ExperimentalId && (combat != null || (classOverrides != null && classOverrides.Count > 0)))
                 throw new ArgumentException("Uma calibração exige um novo identificador de perfil.", nameof(id));
+            Combat = combat ?? new E1CombatRules();
+            if (classOverrides == null) return;
             foreach (var entry in classOverrides)
             {
                 if (!Enum.IsDefined(typeof(E1Class), entry.Key) || entry.Value == null)
