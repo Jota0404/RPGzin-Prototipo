@@ -8,6 +8,7 @@ namespace RPGzin.Lab
     public sealed class E1LabView : MonoBehaviour
     {
         const int Cell = 35;
+        const float PanelWidth = 840, PanelHeight = 520, Margin = 8;
         readonly Stopwatch clock = new Stopwatch();
         E1LabSession session;
         long timeOffset;
@@ -51,7 +52,15 @@ namespace RPGzin.Lab
             if (session == null) return;
             var state = session.Board;
             var active = state.actors.Find(a => a.id == state.turnId);
-            GUILayout.BeginArea(new Rect(8, 8, Screen.width - 16, Screen.height - 16));
+            var center = new Vector2(Screen.width / 2f, Screen.height / 2f);
+            float availableWidth = Screen.width - 2 * Margin;
+            float availableHeight = Screen.height - 2 * Margin;
+            float scale = Mathf.Max(1f, Mathf.Min(availableWidth / PanelWidth, availableHeight / PanelHeight));
+            float width = Mathf.Min(PanelWidth, availableWidth / scale);
+            float height = Mathf.Min(PanelHeight, availableHeight / scale);
+            var matrix = GUI.matrix;
+            GUIUtility.ScaleAroundPivot(Vector2.one * scale, center);
+            GUILayout.BeginArea(new Rect(center.x - width / 2, center.y - height / 2, width, height));
             scroll = GUILayout.BeginScrollView(scroll);
             GUILayout.Label($"Laboratório E1 · {session.Profile.Id} · semente {E1LabSession.Seed} · fichas e habilidades sintéticas");
             GUILayout.BeginHorizontal();
@@ -79,6 +88,7 @@ namespace RPGzin.Lab
             GUILayout.EndHorizontal();
             GUILayout.EndScrollView();
             GUILayout.EndArea();
+            GUI.matrix = matrix;
         }
 
         void Identity(ulong id, string label)
