@@ -13,9 +13,8 @@ public sealed class E0UiProbe : MonoBehaviour
 {
     [SerializeField] PanelSettings panelSettings;
 
-    static readonly Color Ink = new(0.08f, 0.10f, 0.14f);
-    static readonly Color Focus = new(1f, 0.83f, 0.33f);
     static readonly Color ButtonColor = new(0.19f, 0.23f, 0.30f);
+    enum Page { Menu, Preparation, Sheet }
 
     GameObject canvas;
     UIDocument document;
@@ -28,14 +27,13 @@ public sealed class E0UiProbe : MonoBehaviour
     ToolkitButton toolkitFirst;
     ToolkitButton toolkitSecond;
     bool usesCanvas = true;
-    bool onSheet;
+    Page page;
     bool ready;
     Vector2Int lastSize;
 
     void Start()
     {
-        var events = new GameObject("Eventos", typeof(EventSystem), typeof(InputSystemUIInputModule));
-        events.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
+        new GameObject("Eventos", typeof(EventSystem), typeof(InputSystemUIInputModule));
         CreateCanvas();
         CreateToolkit();
         Show();
@@ -55,23 +53,23 @@ public sealed class E0UiProbe : MonoBehaviour
 
     void First()
     {
-        if (onSheet)
+        if (page == Page.Sheet)
         {
             ready = !ready;
             RefreshText();
         }
         else
         {
-            onSheet = true;
+            page = page == Page.Menu ? Page.Preparation : Page.Sheet;
             Show();
         }
     }
 
     void Second()
     {
-        if (onSheet)
+        if (page != Page.Menu)
         {
-            onSheet = false;
+            page = page == Page.Sheet ? Page.Preparation : Page.Menu;
             Show();
         }
         else
@@ -95,15 +93,18 @@ public sealed class E0UiProbe : MonoBehaviour
     void RefreshText()
     {
         lastSize = new Vector2Int(Screen.width, Screen.height);
-        var heading = onSheet ? "Ficha" : "Índice";
+        var (heading, first, second) = page switch
+        {
+            Page.Preparation => ("Preparação", "Abrir ficha", "Voltar ao menu"),
+            Page.Sheet => ("Ficha", "Alternar prontidão", "Voltar à preparação"),
+            _ => ("Menu", "Abrir preparação", "Repor ficha")
+        };
         var status = (ready ? "Pronta" : "Pendente") + $"   {Screen.width} × {Screen.height}";
         canvasHeading.text = "uGUI · " + heading;
         toolkitHeading.text = "UI Toolkit · " + heading;
         canvasStatus.text = toolkitStatus.text = status;
-        var first = onSheet ? "Alternar prontidão" : "Abrir ficha";
-        var second = onSheet ? "Voltar" : "Repor ficha";
-        canvasFirst.GetComponentInChildren<Text>().text = toolkitFirst.text = first;
-        canvasSecond.GetComponentInChildren<Text>().text = toolkitSecond.text = second;
+        canvasFirst.transform.Find("Rótulo").GetComponent<Text>().text = toolkitFirst.text = first;
+        canvasSecond.transform.Find("Rótulo").GetComponent<Text>().text = toolkitSecond.text = second;
     }
 
     void CreateCanvas()
@@ -160,8 +161,15 @@ public sealed class E0UiProbe : MonoBehaviour
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = rect.offsetMax = Vector2.zero;
-        AddFocusHandler(marker, EventTriggerType.Select, () => { image.color = Focus; label.color = Ink; });
-        AddFocusHandler(marker, EventTriggerType.Deselect, () => { image.color = ButtonColor; label.color = Color.white; });
+        var indicator = AddText(item.transform, "Foco", 23);
+        indicator.text = ">";
+        indicator.rectTransform.anchorMin = new Vector2(0, 0);
+        indicator.rectTransform.anchorMax = new Vector2(0, 1);
+        indicator.rectTransform.offsetMin = new Vector2(12, 0);
+        indicator.rectTransform.offsetMax = new Vector2(44, 0);
+        indicator.enabled = false;
+        AddFocusHandler(marker, EventTriggerType.Select, () => indicator.enabled = true);
+        AddFocusHandler(marker, EventTriggerType.Deselect, () => indicator.enabled = false);
         button.onClick.AddListener(() => act());
         return button;
     }
@@ -209,8 +217,16 @@ public sealed class E0UiProbe : MonoBehaviour
         button.style.fontSize = 23;
         button.style.color = Color.white;
         button.style.backgroundColor = ButtonColor;
-        button.RegisterCallback<FocusInEvent>(_ => { button.style.backgroundColor = Focus; button.style.color = Ink; });
-        button.RegisterCallback<FocusOutEvent>(_ => { button.style.backgroundColor = ButtonColor; button.style.color = Color.white; });
+        var indicator = new Label(">") { pickingMode = PickingMode.Ignore };
+        indicator.style.position = Position.Absolute;
+        indicator.style.left = 14;
+        indicator.style.top = 0;
+        indicator.style.bottom = 0;
+        indicator.style.unityTextAlign = TextAnchor.MiddleLeft;
+        indicator.style.visibility = Visibility.Hidden;
+        button.Add(indicator);
+        button.RegisterCallback<FocusInEvent>(_ => indicator.style.visibility = Visibility.Visible);
+        button.RegisterCallback<FocusOutEvent>(_ => indicator.style.visibility = Visibility.Hidden);
         root.Add(button);
         return button;
     }
