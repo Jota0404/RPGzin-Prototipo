@@ -71,7 +71,8 @@ namespace RPGzin.Core
 
         readonly SchedulerTiming timing;
         readonly object inbox = new object();
-        long issued, serving, finishedAt;
+        long issued, serving, phaseStart;
+        bool openingDeadline;
         long token;
         long? due;
         long? pendingBudget;
@@ -81,8 +82,8 @@ namespace RPGzin.Core
         long? resolutionPausedAt;
         readonly Dictionary<ulong, long> tolerance = new Dictionary<ulong, long>();
         readonly List<(int sides, int value)> rolls = new List<(int, int)>();
-        readonly List<(Input input, long at, long end, bool accepted, int revision, int rolls)> journal =
-            new List<(Input, long, long, bool, int, int)>();
+        readonly List<(Input input, long at, long start, long end, bool accepted, int revision, int rolls)> journal =
+            new List<(Input, long, long, long, bool, int, int)>();
 
         public long DeadlineToken { get { lock (commandLock) return token; } }
 
@@ -92,6 +93,7 @@ namespace RPGzin.Core
             due = null;
             choosing = choice;
             resolutionPausedAt = null;
+            openingDeadline = true;
             pendingBudget = machine ? timing.Machine : choice ? timing.Choice : timing.Decision;
         }
 
@@ -99,9 +101,24 @@ namespace RPGzin.Core
         {
             token++;
             due = pendingBudget = null;
+            openingDeadline = false;
             if (encounterEnded) tolerance.Clear();
             disconnected = null;
             resolutionPausedAt = null;
+        }
+
+        void ChangeDecisionController(bool machine, long at)
+        {
+            token++;
+            long? budget = machine ? timing.Machine : timing.Decision;
+            due = phaseStart + budget;
+            if (due.HasValue && at >= due.Value) ExpirePhase();
+        }
+
+        void SuspendFor(long elapsed)
+        {
+            due += elapsed;
+            phaseStart += elapsed;
         }
 
         public bool PollDeadline(long expectedToken) =>
@@ -130,12 +147,13 @@ namespace RPGzin.Core
                 while (ticket != serving) Monitor.Wait(commandLock);
                 try
                 {
+                    long start = timing.Now();
                     int before = revision;
                     bool accepted = Dispatch(input, at, out error);
                     long end = timing.Now();
-                    FinishTiming(input, accepted, at, end);
+                    FinishTiming(input, accepted, start, end);
                     if (timing.RecordReplay && (input.Kind != InputKind.Poll || revision != before))
-                        journal.Add((input, at, end, accepted, revision, rolls.Count));
+                        journal.Add((input, at, start, end, accepted, revision, rolls.Count));
                     return accepted;
                 }
                 finally
@@ -146,20 +164,20 @@ namespace RPGzin.Core
             }
         }
 
-        void FinishTiming(Input input, bool accepted, long at, long end)
+        void FinishTiming(Input input, bool accepted, long start, long end)
         {
             // A newly offered decision gets the entire budget after mandatory resolution finishes.
-            if (pendingBudget.HasValue)
+            if (openingDeadline)
             {
-                due = end + pendingBudget.Value;
+                phaseStart = end;
+                openingDeadline = false;
+                due = end + pendingBudget;
                 pendingBudget = null;
             }
-            else if (accepted && !choosing && (input.Kind == InputKind.Command || input.Kind == InputKind.Rule) && due.HasValue)
+            else if (accepted && !choosing && (input.Kind == InputKind.Command || input.Kind == InputKind.Rule) && turnId != 0)
             {
-                // Several receipts can accumulate while the previous resolution is still running.
-                due += end - Math.Max(at, finishedAt);
+                SuspendFor(end - start);
             }
-            finishedAt = end;
         }
 
         void EndPause(long at)
@@ -167,7 +185,7 @@ namespace RPGzin.Core
             ulong owner = disconnected.Value;
             long elapsed = Math.Min(at - disconnectedAt, tolerance[owner]);
             tolerance[owner] -= elapsed;
-            due += elapsed;
+            SuspendFor(elapsed);
             disconnected = null;
         }
 
@@ -179,7 +197,7 @@ namespace RPGzin.Core
             if (resolutionPausedAt.HasValue)
             {
                 if (input.Kind != InputKind.ResumeResolution) return Reject(out error, "Resolução em andamento.");
-                due += at - resolutionPausedAt.Value;
+                SuspendFor(at - resolutionPausedAt.Value);
                 resolutionPausedAt = null;
                 revision++;
                 return true;
@@ -212,7 +230,7 @@ namespace RPGzin.Core
             switch (input.Kind)
             {
                 case InputKind.Poll: return resumed;
-                case InputKind.Command: return ApplyCommand(input.Sender, input.Master, input.Command, out error);
+                case InputKind.Command: return ApplyCommand(input.Sender, input.Master, input.Command, at, out error);
                 case InputKind.Rule: return input.Rule(this);
                 case InputKind.PauseResolution:
                     if (phase != "combate" || choosing || !due.HasValue) return false;
@@ -245,7 +263,7 @@ namespace RPGzin.Core
                 foreach (var entry in journal)
                 {
                     bool accepted = game.Dispatch(entry.input, entry.at, out _);
-                    game.FinishTiming(entry.input, accepted, entry.at, entry.end);
+                    game.FinishTiming(entry.input, accepted, entry.start, entry.end);
                     if (game.revision != entry.revision || accepted != entry.accepted || source.Position != entry.rolls)
                         throw new InvalidOperationException("Entrada divergente no replay.");
                 }

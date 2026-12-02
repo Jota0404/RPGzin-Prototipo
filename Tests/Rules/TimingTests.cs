@@ -78,6 +78,21 @@ static class TimingTests
                 "reenvio antigo após vencimento em " + arrival);
         }
 
+        var manual = new Fixture();
+        manual.Send("turn", manual.Hero);
+        manual.Now = 3;
+        manual.Send("auto", manual.Enemy);
+        long manualToken = manual.Game.DeadlineToken;
+        manual.Now = 59;
+        check(!manual.Game.PollDeadline(manualToken), "inimigo manual recebe o orçamento humano");
+        manual.Now = 60;
+        check(manual.Game.PollDeadline(manualToken) && manual.State.turnId == manual.Hero,
+            "troca de controlador preserva tempo já usado na ativação");
+        manual.Send("turn", manual.Hero);
+        manual.Now += 6;
+        manual.Send("auto", manual.Enemy);
+        check(manual.State.turnId == manual.Hero, "assumir por máquina reavalia limite técnico já esgotado");
+
         var invalid = new Fixture();
         invalid.Now = 59;
         int revision = invalid.Game.Revision;
@@ -134,5 +149,6 @@ static class TimingTests
         paused.Now++;
         check(paused.Game.PollDeadline(active) && paused.State.turnId == paused.Enemy,
             "prazo corre automaticamente após esgotar tolerância");
+        check(!paused.Game.SetDisconnected(7, true), "trocar de ator mantém consumida a tolerância do encontro");
     }
 }

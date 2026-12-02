@@ -60,6 +60,18 @@ static class OpeningTests
 
     public static void Run(Action<bool, string> check)
     {
+        var race = new Fixture();
+        int revision = race.Game.Revision;
+        var detect = new DungeonCommand {sequence = 100, revision = revision, action = "detect", actor = race.Enemy, target = race.Hero};
+        var cast = new DungeonCommand {sequence = 100, revision = revision, commandId = "inaugural", action = "ability",
+            actor = race.Hero, target = race.Enemy, choice = "bônus"};
+        bool detected = false, started = false;
+        System.Threading.Tasks.Parallel.Invoke(() => detected = race.Game.Apply(0, true, detect, out _),
+            () => started = race.Game.Apply(7, false, cast, out _));
+        check(detected != started && race.State.encounters == 1 && race.State.revision == revision + 1 &&
+            race.State.turnId == (started ? race.Hero : race.Enemy) && race.Mana == (started ? 8 : 10),
+            "detecção e habilidade concorrentes produzem uma abertura com custo do vencedor");
+
         var poor = new Fixture(current: 1);
         var before = poor.Game.Revision;
         check(!poor.Cast("principal") && poor.State.phase == "exploração" && poor.State.encounters == 0 &&

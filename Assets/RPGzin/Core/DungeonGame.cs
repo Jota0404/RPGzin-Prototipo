@@ -112,6 +112,11 @@ namespace RPGzin.Core
         }
         public DungeonState View(ulong viewer,bool master)
         {
+            lock (commandLock) return SnapshotFor(viewer, master);
+        }
+
+        DungeonState SnapshotFor(ulong viewer, bool master)
+        {
             UpdateVision(); var visibility=map.ViewFor(viewer,master);
             var state=new DungeonState{revision=revision,phase=phase,round=round,turnId=turnId,encounters=encounters,width=map.Width,height=map.Height,editorSession=editorSession};
             if(master) foreach(var p in spawns) state.spawns.Add(new DungeonTile{x=p.x,y=p.y});
@@ -151,7 +156,7 @@ namespace RPGzin.Core
         {
             return Receive(new Input { Command = c?.Snapshot(), Sender = sender, Master = master }, out error);
         }
-        bool ApplyCommand(ulong sender,bool master,DungeonCommand c,out string error)
+        bool ApplyCommand(ulong sender,bool master,DungeonCommand c,long receivedAt,out string error)
         {
             error="";
             if(c==null || c.sequence<=0) return Reject(out error);
@@ -220,7 +225,12 @@ namespace RPGzin.Core
                     SaveEdit();
                     a=new DungeonActor{id=nextId++,x=c.x,y=c.y,name=c.choice+" "+nextId,kind=c.choice,monster=true,automatic=true,encounter=Math.Max(1,Math.Min(3,c.value)),maxHp=c.choice=="goblin"?18:20,armor=c.choice=="goblin"?13:12,dex=2,strength=1}; a.hp=a.maxHp; actors.Add(a); Log("Mestre preparou "+a.name+"."); break;
                 case "remove": if(!master || !preparation || a==null) return Reject(out error); SaveEdit(); actors.Remove(a); Log("Mestre removeu "+a.name+"."); break;
-                case "auto": if(!master || a==null || !a.monster) return Reject(out error); a.automatic=!a.automatic; Log(a.name+(a.automatic?" automático.":" manual.")); break;
+                case "auto":
+                    if (!master || a == null || !a.monster) return Reject(out error);
+                    a.automatic = !a.automatic;
+                    Log(a.name + (a.automatic ? " automático." : " manual."));
+                    if (combat && a.id == turnId) ChangeDecisionController(a.automatic, receivedAt);
+                    break;
                 case "surprise": if(!master || !preparation || a==null) return Reject(out error); a.surprised=!a.surprised; Log("Mestre ajustou surpresa de "+a.name+"."); break;
                 case "begin":
                     if(!master || !preparation || !actors.Exists(z=>!z.monster)) return Reject(out error,"Aguarde pelo menos um jogador escolher sua ficha no lobby.");

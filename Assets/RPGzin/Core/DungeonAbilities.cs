@@ -88,7 +88,6 @@ namespace RPGzin.Core
         }
 
         readonly Dictionary<int, AbilityLoadout> loadouts = new Dictionary<int, AbilityLoadout>();
-        readonly HashSet<(ulong sender, string commandId)> startedCommands = new HashSet<(ulong, string)>();
         readonly List<AbilityEvent> abilityEvents = new List<AbilityEvent>();
 
         // Authoritative rules API only. Events may identify hidden participants.
@@ -142,7 +141,6 @@ namespace RPGzin.Core
             if (string.IsNullOrWhiteSpace(command.commandId) || command.commandId.Length > 128 ||
                 string.IsNullOrWhiteSpace(command.choice) || command.target <= 0 || command.actor <= 0)
                 return Reject(out error, "Comando de habilidade incompleto.");
-            if (startedCommands.Contains((sender, command.commandId))) return Reject(out error, "Pedido repetido.");
             bool opening = phase == "exploração";
             if (!CanAct(sender, master, actor, !opening)) return Reject(out error);
             if (!loadouts.TryGetValue(actor.id, out var loadout) ||
@@ -169,7 +167,6 @@ namespace RPGzin.Core
             else actor.bonus = false;
             var start = new AbilityEvent(sender, command.commandId, command.sequence, actor.id, command.target, revision + 1,
                 ability, AbilityStage.Started, loadout.Resource);
-            startedCommands.Add((sender, command.commandId));
             abilityEvents.Add(start);
             StartCooldown(start);
             if (ability.Prepared) loadout.Pending = start;

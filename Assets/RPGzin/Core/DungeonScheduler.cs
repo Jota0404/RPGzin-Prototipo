@@ -170,7 +170,7 @@ namespace RPGzin.Core
             {
                 var eligible = Eligible();
                 if (!eligible.Exists(a => a.id == nominated)) nominated = 0;
-                if (eligible.Count <= 1) Advance();
+                if (eligible.Count <= 1 || eligible.All(a => a.monster && a.automatic)) Advance();
             }
         }
 

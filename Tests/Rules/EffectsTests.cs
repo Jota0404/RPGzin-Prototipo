@@ -9,9 +9,11 @@ static class EffectsTests
         public readonly DungeonGame Game;
         public readonly int Hero, Enemy;
         int sequence;
+        public long Now;
         public Fixture(bool extraEnemy = false, int vigor = 0)
         {
-            Game = new DungeonGame(new SequenceDice(20, 9, 1, 1, 1, 1, 1, 1, 1));
+            Game = new DungeonGame(new SequenceDice(20, 9, 1, 1, 1, 1, 1, 1, 1),
+                timing: new SchedulerTiming(() => Now, recordReplay: true));
             Send("hero", choice: "mago", sender: 7, master: false);
             Send("monster", choice: "goblin", x: 2, y: 1);
             var actors = Game.View(0, true).actors;
@@ -152,8 +154,34 @@ static class EffectsTests
         check(f.Hp(f.Enemy) == hp - 2, "primeiro pulso do novo efeito ocorre somente na próxima abertura");
     }
 
+    static void ExpiredPreparation(Action<bool, string> check)
+    {
+        var f = new Fixture(vigor: 12);
+        f.Game.ConfigureAbilityEffects(f.Enemy, "debuff", new PeriodicDamage(PulseClock.Target, 1, 1, false));
+        f.Start();
+        f.Cast(f.Hero, f.Enemy, "prep");
+        f.Pass();
+        f.Cast(f.Enemy, f.Hero, "debuff");
+        f.Pass();
+        long token = f.Game.DeadlineToken;
+        f.Now = 60000;
+        check(f.Game.PollDeadline(token) && !f.Game.PollDeadline(token) && f.Mana == 9 &&
+            f.Game.CooldownRemaining(f.Hero, "prep") == 1 && f.Game.View(0, true).turnId == f.Enemy,
+            "prazo sem ação fecha a abertura preparada uma vez");
+        var expected = new[] { "abertura", "pulso", "vigor", "preparação", "mana", "recarga", "encerramento" };
+        var replay = f.Game.Replay();
+        foreach (var game in new[] {f.Game, replay})
+        {
+            var history = game.TurnTransitions.Where(t => t.Actor == f.Hero && t.Round == 2).ToArray();
+            check(history.Select(t => t.Kind).SequenceEqual(expected) && history.Last().Reason == "prazo" &&
+                game.AbilityEvents.Count(e => e.Ability.Id == "prep" && e.Stage == AbilityStage.Completed) == 1,
+                "ordem e terminal da preparação no vencimento e no replay");
+        }
+    }
+
     public static void Run(Action<bool, string> check)
     {
+        ExpiredPreparation(check);
         PreparationAndControl(check);
         Interrupted(check);
         DependenciesAndDefeat(check);

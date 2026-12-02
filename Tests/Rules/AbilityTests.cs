@@ -12,7 +12,7 @@ static class AbilityTests
         int sequence;
 
         public Fixture(int current = 10, int targetX = 3, bool wall = false, bool secondEncounter = false,
-            IDice dice = null, string heroClass = "mago")
+            IDice dice = null, string heroClass = "mago", bool withAlly = false)
         {
             Game = new DungeonGame(dice ?? new SequenceDice(20, 1));
             Send("hero", choice: heroClass, sender: 7, master: false);
@@ -21,6 +21,7 @@ static class AbilityTests
             var actors = Game.View(0, true).actors;
             Actor = actors.Single(a => !a.monster).id;
             Target = actors.Single(a => a.monster).id;
+            if (withAlly) Send("hero", choice: "guerreiro", sender: 8, master: false);
             if (secondEncounter) Send("monster", choice: "goblin", x: 4, y: 2, value: 2);
             Game.ConfigureAbilities(Actor, new CombatResource(ResourceKind.Mana, current, 10),
                 new AbilityDefinition("prepared", ResourceKind.Mana, 3, 2, AbilityAction.Main, true, false),
@@ -81,6 +82,21 @@ static class AbilityTests
             OnlyStartedThenCancelled(f, start.commandId), "dano letal encerra o combate e cancela uma vez");
         check(!f.Apply(f.Start()) && OnlyStartedThenCancelled(f, start.commandId),
             "a derrota impede reabrir a preparação cancelada");
+
+        var party = new Fixture(targetX: 2, dice: new SequenceDice(20, 10, 1, 19, 4, 20, 20), withAlly: true);
+        party.Send("hp", actor: party.Actor, value: 1 - party.Hero.hp);
+        var prep = party.Start();
+        check(party.Apply(prep), "preparação iniciada com aliado sobrevivente");
+        party.Send("turn", actor: party.Actor);
+        party.Send("attack", actor: party.Target, target: party.Actor);
+        check(party.Game.View(0, true).phase == "combate" && OnlyStartedThenCancelled(party, prep.commandId),
+            "morte individual cancela a preparação com o encontro ainda em curso");
+        party.Send("hp", actor: party.Actor, value: 1);
+        party.Send("turn", actor: party.Target);
+        party.Send("turn", actor: party.Game.View(0, true).turnId);
+        check(party.Game.View(0, true).turnId == party.Actor && OnlyStartedThenCancelled(party, prep.commandId),
+            "preparação cancelada não reaparece no retorno do autor");
+
     }
 
     static void CheckCombatEnd(Action<bool, string> check)
