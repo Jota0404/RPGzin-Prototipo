@@ -19,6 +19,18 @@ namespace RPGzin.Core
         internal readonly int Amount, Pulses, SourceDamage;
         internal readonly bool RequiresSource;
         internal readonly TotemElement? Totem;
+        internal readonly E1CombatComponent Component, Application;
+
+        public PeriodicDamage(PulseClock clock, E1CombatComponent application, E1CombatComponent component,
+            int pulses, bool requiresSource, TotemElement? totem = null)
+            : this(clock, 1, pulses, requiresSource, totem: totem)
+        {
+            if (application == null || application.Kind != E1ImpactKind.Application ||
+                component == null || component.Delivery != E1Delivery.Pulse || component.Kind == E1ImpactKind.Healing)
+                throw new ArgumentException("Declare a aplicação hostil e o componente do pulso.");
+            Application = application;
+            Component = component;
+        }
 
         public PeriodicDamage(PulseClock clock, int amount, int pulses, bool requiresSource,
             int sourceDamage = 0, TotemElement? totem = null)
@@ -54,13 +66,15 @@ namespace RPGzin.Core
     public sealed class TurnControl : AbilityEffect
     {
         internal readonly int Duration;
-        internal readonly bool PreventsAction, InterruptsPreparation;
-        public TurnControl(int duration, bool preventsAction, bool interruptsPreparation)
+        internal readonly bool PreventsAction, InterruptsPreparation, PreventsDefense;
+        public TurnControl(int duration, bool preventsAction, bool interruptsPreparation,
+            bool preventsDefense = false)
         {
             if (duration < 1) throw new ArgumentOutOfRangeException(nameof(duration));
             Duration = duration;
             PreventsAction = preventsAction;
             InterruptsPreparation = interruptsPreparation;
+            PreventsDefense = preventsDefense;
         }
 
         internal override void Apply(DungeonGame game, AbilityEvent ability) => game.AddControl(ability, this);
@@ -144,8 +158,23 @@ namespace RPGzin.Core
         {
             var ability = ConfiguredAbility(actor, abilityId);
             if (effects.Any(effect => effect == null)) throw new ArgumentException(nameof(effects));
+            var impacts = effects.OfType<NumericImpact>().ToArray();
+            var numericPulses = effects.OfType<PeriodicDamage>().Count(pulse => pulse.Component != null);
+            if (impacts.Length + numericPulses > 1)
+                throw new ArgumentException("A fixture declara uma resolução numérica por alvo.");
+            foreach (var impact in impacts)
+            {
+                if (!HasNumericSheet(Find(actor)) || (impact.Component.Kind == E1ImpactKind.Healing) != ability.TargetsAllies)
+                    throw new ArgumentException("Componente numérico incompatível com a habilidade.");
+                E1CombatResolver.ValidateDefinition(impact.Component, NumericFighter(Find(actor)));
+            }
             foreach (var pulse in effects.OfType<PeriodicDamage>())
             {
+                if (pulse.Component != null)
+                {
+                    if (!HasNumericSheet(Find(actor))) throw new ArgumentException("Pulso requer ficha numérica.");
+                    E1CombatResolver.ValidateDefinition(pulse.Component, NumericFighter(Find(actor)));
+                }
                 if (ability.TargetsAllies) throw new ArgumentException("Dano exige um alvo hostil.");
                 if (pulse.Totem.HasValue && (ability.Action != AbilityAction.Bonus ||
                     ability.Resource != ResourceKind.Mana || ability.Cost <= 0))
@@ -176,12 +205,20 @@ namespace RPGzin.Core
 
         void ApplyAbilityEffects(AbilityEvent completed)
         {
-            if (effectsByAbility.TryGetValue((completed.Actor, completed.Ability.Id), out var effects))
-                foreach (var effect in effects) effect.Apply(this, completed);
+            if (!effectsByAbility.TryGetValue((completed.Actor, completed.Ability.Id), out var effects)) return;
+            int before = numericResults.Count;
+            var primary = effects.FirstOrDefault(effect => effect is NumericImpact ||
+                effect is PeriodicDamage pulse && pulse.Component != null);
+            primary?.Apply(this, completed);
+            if (numericResults.Count > before && !numericResults[before].Applied) return;
+            foreach (var effect in effects)
+                if (effect != primary && (primary == null || Find(completed.Target).hp > 0)) effect.Apply(this, completed);
         }
 
         internal void AddPeriodic(AbilityEvent ability, PeriodicDamage definition)
         {
+            if (definition.Application != null &&
+                !ResolveNumeric(PrepareNumeric(Find(ability.Actor), Find(ability.Target), definition.Application)).Applied) return;
             if (definition.Totem.HasValue) RemoveTotem(ability.Actor, definition.Totem.Value);
             pulses.Add(new Pulse { Source = ability.Actor, Target = ability.Target, Definition = definition,
                 Creation = abilityEvents.Count, Id = ++effectId, Remaining = definition.Pulses });
@@ -227,6 +264,7 @@ namespace RPGzin.Core
             pulses.RemoveAll(p => p.Target == actor ||
                 (p.Source == actor && p.Definition.RequiresSource && !p.Definition.Totem.HasValue));
             controls.RemoveAll(c => c.Target == actor);
+            revenge.Remove(actor);
         }
 
         void TestPreparationDamage(DungeonActor actor, int amount)
@@ -258,7 +296,8 @@ namespace RPGzin.Core
                 }
                 RecordActorEffect(target.id, "pulso", pulse.Id.ToString());
                 LogVisible("Pulso " + pulse.Id + " em " + target.name + ".", target);
-                Damage(target, data.Amount);
+                if (data.Component == null) Damage(target, data.Amount);
+                else ResolveNumeric(PrepareNumeric(source, target, data.Component));
                 if (data.SourceDamage > 0 && source.hp > 0) Damage(source, data.SourceDamage);
                 if (--pulse.Remaining == 0) pulses.Remove(pulse);
                 if (EndIfFinished()) return;
@@ -286,6 +325,7 @@ namespace RPGzin.Core
         {
             pulses.Clear();
             controls.Clear();
+            revenge.Clear();
         }
     }
 }

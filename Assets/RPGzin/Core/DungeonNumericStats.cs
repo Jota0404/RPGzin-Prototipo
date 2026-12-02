@@ -65,6 +65,19 @@ namespace RPGzin.Core
                     loadout = new AbilityLoadout { Abilities = new Dictionary<string, AbilityDefinition>(StringComparer.Ordinal) };
             }
 
+            if (phase != "preparação")
+            {
+                int previousHealth = actor.hp;
+                numericActors[id] = (actorClass, input, stats);
+                actor.hp = Math.Min(actor.hp, stats.MaxHealth);
+                try { ValidateNumericEncounter(); }
+                finally
+                {
+                    actor.hp = previousHealth;
+                    numericActors[id] = previous;
+                }
+            }
+
             numericActors[id] = (actorClass, input, stats);
             actor.maxHp = stats.MaxHealth;
             actor.hp = Math.Min(actor.hp, stats.MaxHealth);

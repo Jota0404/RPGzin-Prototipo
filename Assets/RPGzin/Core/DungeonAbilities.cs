@@ -155,7 +155,8 @@ namespace RPGzin.Core
             if (opening && (ability.TargetsAllies || encounter > 3 || (actor.monster && actor.encounter != encounter)))
                 return Reject(out error);
             if (CooldownRemaining(actor.id, ability.Id) > 0) return Reject(out error);
-            if (!AbilityTargetValid(actor, Find(command.target), ability, encounter)) return Reject(out error, "Alvo inválido.");
+            if (!AbilityTargetValid(actor, Find(command.target), ability, encounter) ||
+                !AbilityProfileValid(actor, Find(command.target), ability)) return Reject(out error, "Alvo inválido.");
             bool main = ability.Action == AbilityAction.Main;
             if (!opening && (main ? !actor.action : !actor.bonus)) return Reject(out error);
             if (ability.ReplacesBasic && !opening && actor.attackCommitted) return Reject(out error);
@@ -191,7 +192,8 @@ namespace RPGzin.Core
         {
             if (!loadouts.TryGetValue(actor.id, out var loadout) || loadout.Pending == null) return;
             var start = loadout.Pending;
-            bool valid = complete && actor.hp > 0 && AbilityTargetValid(actor, Find(start.Target), start.Ability, encounters);
+            bool valid = complete && actor.hp > 0 && AbilityTargetValid(actor, Find(start.Target), start.Ability, encounters) &&
+                AbilityProfileValid(actor, Find(start.Target), start.Ability);
             FinishAbility(loadout, start, valid ? AbilityStage.Completed : AbilityStage.Cancelled);
         }
     }

@@ -200,16 +200,20 @@ static class NumericStatsTests
 
     static void TurnClocks(Action<bool, string> check)
     {
-        var table = new Table(new SequenceDice(20, 1, 9));
+        var table = new Table(new SequenceDice(20, 1, 1, 3, 9));
         var game = table.Game;
         int hero = table.Hero, enemy = table.Enemy;
         game.SetE1Attributes(hero, E1Class.Mage, new E1AttributeInput(0, 0, 10, 20, 0));
         check(table.Mana.Current == 0 && table.Mana.Maximum == 50, "N1 cria saldo sem reposição implícita");
         game.ConfigureAbilities(hero, new CombatResource(ResourceKind.Mana, 10, 50),
             new AbilityDefinition("prep", ResourceKind.Mana, 3, 4, AbilityAction.Main, true, false));
+        game.SetE1Attributes(enemy, E1Class.Npc, new E1AttributeInput(0, 0, 0, 0, 0), npcUsesMana: true);
         game.ConfigureAbilities(enemy, new CombatResource(ResourceKind.Mana, 10, 10),
             new AbilityDefinition("pulse", ResourceKind.Mana, 3, 4, AbilityAction.Main, false, false));
-        game.ConfigureAbilityEffects(enemy, "pulse", new PeriodicDamage(PulseClock.Target, 25, 1, false));
+        game.ConfigureAbilityEffects(enemy, "pulse", new PeriodicDamage(PulseClock.Target,
+            new E1CombatComponent(E1ImpactKind.Application, false),
+            new E1CombatComponent(E1ImpactKind.Physical, false, new E1Magnitude(new E1Amount(25)), E1Delivery.Pulse),
+            1, false));
         table.Start();
         table.Send("ability", hero, "prep", enemy);
         game.SetE1Attributes(hero, E1Class.Mage, new E1AttributeInput(0, 0, 35, 20, 40));

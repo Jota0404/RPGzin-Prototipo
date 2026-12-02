@@ -82,8 +82,8 @@ namespace RPGzin.Core
         long? resolutionPausedAt;
         readonly Dictionary<ulong, long> tolerance = new Dictionary<ulong, long>();
         readonly List<(int sides, int value)> rolls = new List<(int, int)>();
-        readonly List<(Input input, long at, long start, long end, bool accepted, int revision, int rolls)> journal =
-            new List<(Input, long, long, long, bool, int, int)>();
+        readonly List<(Input input, long at, long start, long end, bool accepted, int revision, int rolls, int impacts)> journal =
+            new List<(Input, long, long, long, bool, int, int, int)>();
 
         public long DeadlineToken { get { lock (commandLock) return token; } }
 
@@ -153,7 +153,7 @@ namespace RPGzin.Core
                     long end = timing.Now();
                     FinishTiming(input, accepted, start, end);
                     if (timing.RecordReplay && (input.Kind != InputKind.Poll || revision != before))
-                        journal.Add((input, at, start, end, accepted, revision, rolls.Count));
+                        journal.Add((input, at, start, end, accepted, revision, rolls.Count, numericResults.Count));
                     return accepted;
                 }
                 finally
@@ -264,7 +264,8 @@ namespace RPGzin.Core
                 {
                     bool accepted = game.Dispatch(entry.input, entry.at, out _);
                     game.FinishTiming(entry.input, accepted, entry.start, entry.end);
-                    if (game.revision != entry.revision || accepted != entry.accepted || source.Position != entry.rolls)
+                    if (game.revision != entry.revision || accepted != entry.accepted || source.Position != entry.rolls ||
+                        game.numericResults.Count != entry.impacts)
                         throw new InvalidOperationException("Entrada divergente no replay.");
                 }
                 return game;

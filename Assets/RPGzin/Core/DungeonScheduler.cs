@@ -132,7 +132,12 @@ namespace RPGzin.Core
         void CloseActivation(string reason)
         {
             if (turnId == 0) return;
-            if (!Exceptional) CloseDurations(turnId);
+            if (!Exceptional)
+            {
+                CloseDurations(turnId);
+                if (revenge.TryGetValue(turnId, out long triggered) && triggered < Activation)
+                    revenge.Remove(turnId);
+            }
             var actor = Find(turnId);
             actor.movement = actor.attacks = 0;
             actor.action = actor.bonus = false;

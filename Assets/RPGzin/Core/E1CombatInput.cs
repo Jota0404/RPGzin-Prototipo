@@ -39,6 +39,7 @@ namespace RPGzin.Core
 
         readonly E1Magnitude magnitude;
         readonly E1Amount? weaponDps;
+        internal bool IsWeaponBasic => weaponDps.HasValue;
 
         public E1CombatComponent(E1ImpactKind kind, bool canCrit, E1Magnitude magnitude = default,
             E1Delivery delivery = E1Delivery.Direct, E1School school = E1School.None,

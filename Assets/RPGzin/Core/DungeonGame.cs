@@ -235,6 +235,9 @@ namespace RPGzin.Core
                 case "surprise": if(!master || !preparation || a==null) return Reject(out error); a.surprised=!a.surprised; Log("Mestre ajustou surpresa de "+a.name+"."); break;
                 case "begin":
                     if(!master || !preparation || !actors.Exists(z=>!z.monster)) return Reject(out error,"Aguarde pelo menos um jogador escolher sua ficha no lobby.");
+                    try { ValidateNumericEncounter(); }
+                    catch (OverflowException) { return Reject(out error,"A configuração numérica excede os limites."); }
+                    catch (ArgumentException ex) { return Reject(out error,ex.Message); }
                     if(editorSession) {
                         var heroes=actors.FindAll(z=>!z.monster);
                         if(spawns.Count<heroes.Count) return Reject(out error,"Defina uma entrada livre para cada jogador.");
@@ -305,29 +308,30 @@ namespace RPGzin.Core
                     break;
                 case "attack":
                     var target=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>(a.kind=="ranger"?10:1)) return Reject(out error);
-                    ConsumeBasic(a); Strike(a,target); break;
+                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
+                        !TryPrepareBasic(a,target,out var basic)) return Reject(out error);
+                    ConsumeBasic(a); ExecuteBasic(a,target,basic); break;
                 case "fireball":
-                    if(!CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.fireballs<1 || !map.Inside(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)>30 || !CanSeeCell(a,c.x,c.y)) return Reject(out error);
+                    if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.fireballs<1 || !map.Inside(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)>30 || !CanSeeCell(a,c.x,c.y)) return Reject(out error);
                     var damage=CombatMath.Roll(dice,8,6); a.fireballs--; a.action=false; Animate("fogo",a.x,a.y,c.x,c.y); LogVisible(a.name+" Bola de Fogo: "+damage,a);
-                    foreach(var victim in actors) if(victim.hp>0 && (c.x-victim.x)*(c.x-victim.x)+(c.y-victim.y)*(c.y-victim.y)<=16 && map.HasLineOfSight(c.x,c.y,victim.x,victim.y)) { var save=CombatMath.Save(dice,victim.dex,14,damage.total); Damage(victim,save.damage); LogVisible(victim.name+" resistência "+save.roll+", dano "+save.damage+".",a,victim); } break;
+                    foreach(var victim in actors) if(!HasNumericSheet(victim) && victim.hp>0 && (c.x-victim.x)*(c.x-victim.x)+(c.y-victim.y)*(c.y-victim.y)<=16 && map.HasLineOfSight(c.x,c.y,victim.x,victim.y)) { var save=CombatMath.Save(dice,victim.dex,14,damage.total); Damage(victim,save.damage); LogVisible(victim.name+" resistência "+save.roll+", dano "+save.damage+".",a,victim); } break;
                 case "missiles":
                     var missileTarget=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.shieldSlots<1 || missileTarget==null || missileTarget.hp<=0 || missileTarget.monster==a.monster || !CanSee(a,missileTarget) || Distance(a.x,a.y,missileTarget.x,missileTarget.y)>12) return Reject(out error);
+                    if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.shieldSlots<1 || HasNumericSheet(missileTarget) || missileTarget==null || missileTarget.hp<=0 || missileTarget.monster==a.monster || !CanSee(a,missileTarget) || Distance(a.x,a.y,missileTarget.x,missileTarget.y)>12) return Reject(out error);
                     var missiles=CombatMath.Roll(dice,3,4,3); a.shieldSlots--; a.action=false; Animate("misseis",a.x,a.y,missileTarget.x,missileTarget.y); Damage(missileTarget,missiles.total); LogVisible(a.name+" Mísseis Mágicos: "+missiles,a,missileTarget); break;
                 case "shield":
-                    if(a==null || a.hp<=0 || a.kind!="mago" || (!master && a.owner!=sender)) return Reject(out error);
+                    if(HasNumericSheet(a) || a==null || a.hp<=0 || a.kind!="mago" || (!master && a.owner!=sender)) return Reject(out error);
                     a.shieldReady=!a.shieldReady; LogVisible(a.name+(a.shieldReady?" prepara Escudo.":" deixa de preparar Escudo."),a); break;
                 case "surge":
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="guerreiro" || a.surge<=0 || a.action) return Reject(out error);
                     a.surge--; a.action=true; LogVisible(a.name+" usa Surto de Ação.",a); break;
                 case "mark":
                     var marked=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || a.kind!="ranger" || !a.bonus || a.marks<=0 || marked==null || marked.hp<=0 || !marked.monster || !CanSee(a,marked)) return Reject(out error);
+                    if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="ranger" || !a.bonus || a.marks<=0 || HasNumericSheet(marked) || marked==null || marked.hp<=0 || !marked.monster || !CanSee(a,marked)) return Reject(out error);
                     a.markTarget=marked.id; a.marks--; a.bonus=false; LogVisible(a.name+" marca "+marked.name+".",a,marked); break;
                 case "cure":
                     var patient=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || a.kind!="ranger" || !a.action || a.cureSlots<=0 || patient==null || patient.monster || patient.hp>=patient.maxHp || Distance(a.x,a.y,patient.x,patient.y)>1 || !CanSee(a,patient)) return Reject(out error);
+                    if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="ranger" || !a.action || a.cureSlots<=0 || HasNumericSheet(patient) || patient==null || patient.hp<=0 || patient.monster || patient.hp>=patient.maxHp || Distance(a.x,a.y,patient.x,patient.y)>1 || !CanSee(a,patient)) return Reject(out error);
                     var cure=CombatMath.Roll(dice,2,8,3); a.cureSlots--; a.action=false; patient.hp=(int)Math.Min(patient.maxHp,(long)patient.hp+cure.total); Animate("cura",a.x,a.y,patient.x,patient.y); LogVisible(a.name+" cura "+patient.name+": "+cure,a,patient); break;
                 case "disengage":
                     if(!CanAct(sender,master,a,true) || !combat || !a.action) return Reject(out error);
@@ -336,7 +340,7 @@ namespace RPGzin.Core
                     if(!CanAct(sender,master,a,combat) || !a.prone || (combat && a.movement<3)) return Reject(out error);
                     a.prone=false; if(combat) a.movement-=3; LogVisible(a.name+" levantou.",a); break;
                 case "heal":
-                    if(!CanAct(sender,master,a,true) || !combat || a.kind!="guerreiro" || !a.bonus || a.healing<=0 || a.hp>=a.maxHp) return Reject(out error);
+                    if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="guerreiro" || !a.bonus || a.healing<=0 || a.hp>=a.maxHp) return Reject(out error);
                     var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=(int)Math.Min(a.maxHp,(long)a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
@@ -346,10 +350,11 @@ namespace RPGzin.Core
                     if(plan!=null)
                     {
                         foreach(int step in plan.path) { if(a.movement<=0) break; int nx=step%map.Width,ny=step/map.Width; Opportunity(a,nx,ny); a.movement--; if(a.hp==0) break; MoveActor(a,nx,ny); }
-                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && Distance(a.x,a.y,prey.x,prey.y)==1 && CanSee(a,prey))
+                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
+                            TryPrepareBasic(a,prey,out var automaticBasic))
                         {
                             ConsumeBasic(a);
-                            Strike(a,prey);
+                            ExecuteBasic(a,prey,automaticBasic);
                         }
                     }
                     NextTurn("máquina"); break;
@@ -368,7 +373,18 @@ namespace RPGzin.Core
             int radius=a.monster?12:a.species=="anão"?24:a.species=="elfo"?12:5;
             return Distance(a.x,a.y,x,y)<=radius && map.HasLineOfSight(a.x,a.y,x,y);
         }
-        void Strike(DungeonActor a,DungeonActor b,bool opportunity=false)
+        void ExecuteBasic(DungeonActor actor, DungeonActor target, E1PreparedImpact impact)
+        {
+            if (impact == null) LegacyStrike(actor, target);
+            else
+            {
+                Animate(impact.Component.Kind == E1ImpactKind.RangedWeapon ? "flecha" : "espada",
+                    actor.x, actor.y, target.x, target.y);
+                ResolveNumeric(impact);
+            }
+        }
+
+        void LegacyStrike(DungeonActor a,DungeonActor b,bool opportunity=false)
         {
             int bonus=a.monster?4:6, mod=a.monster?1:3, sides=a.monster?6:8, advantage=0;
             bool disadvantage=a.prone || (b.prone && a.kind=="ranger" && !opportunity);
@@ -417,8 +433,8 @@ namespace RPGzin.Core
         }
         void Opportunity(DungeonActor mover,int nx,int ny)
         {
-            if(mover.disengaged) return;
-            foreach(var enemy in actors) if(enemy.hp>0 && (!enemy.monster || enemy.encounter==encounters) && enemy.monster!=mover.monster && enemy.reaction && Distance(enemy.x,enemy.y,mover.x,mover.y)==1 && Distance(enemy.x,enemy.y,nx,ny)>1 && CanSee(enemy,mover)) { enemy.reaction=false; Strike(enemy,mover,true); if(mover.hp==0) break; }
+            if(mover.disengaged || HasNumericSheet(mover)) return;
+            foreach(var enemy in actors) if(!HasNumericSheet(enemy) && enemy.hp>0 && (!enemy.monster || enemy.encounter==encounters) && enemy.monster!=mover.monster && enemy.reaction && Distance(enemy.x,enemy.y,mover.x,mover.y)==1 && Distance(enemy.x,enemy.y,nx,ny)>1 && CanSee(enemy,mover)) { enemy.reaction=false; LegacyStrike(enemy,mover,true); if(mover.hp==0) break; }
         }
     }
 }
