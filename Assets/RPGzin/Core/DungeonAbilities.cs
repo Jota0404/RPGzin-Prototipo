@@ -32,10 +32,10 @@ namespace RPGzin.Core
         public readonly ResourceKind Resource;
         public readonly int Cost, Range;
         public readonly AbilityAction Action;
-        public readonly bool Prepared, TargetsAllies;
+        public readonly bool Prepared, TargetsAllies, ReplacesBasic;
 
         public AbilityDefinition(string id, ResourceKind resource, int cost, int range,
-            AbilityAction action, bool prepared, bool targetsAllies)
+            AbilityAction action, bool prepared, bool targetsAllies, bool replacesBasic = false)
         {
             if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException(nameof(id));
             if (!Enum.IsDefined(typeof(ResourceKind), resource)) throw new ArgumentOutOfRangeException(nameof(resource));
@@ -50,6 +50,7 @@ namespace RPGzin.Core
             Action = action;
             Prepared = prepared;
             TargetsAllies = targetsAllies;
+            ReplacesBasic = replacesBasic;
         }
     }
 
@@ -95,12 +96,20 @@ namespace RPGzin.Core
 
         public void ConfigureAbilities(int actor, CombatResource resource, params AbilityDefinition[] abilities)
         {
+            var copy = (AbilityDefinition[])abilities.Clone();
+            if (!ApplyRuleInput(game => game.SetAbilities(actor, resource, copy)))
+                throw new InvalidOperationException("Configuração de habilidades fora da preparação.");
+        }
+
+        bool SetAbilities(int actor, CombatResource resource, AbilityDefinition[] abilities)
+        {
             if (phase != "preparação" || Find(actor) == null)
                 throw new InvalidOperationException("Configure um participante existente durante a preparação.");
             var definitions = abilities.ToDictionary(a => a.Id, StringComparer.Ordinal);
             if (definitions.Values.Any(a => a.Resource != resource.Kind))
                 throw new ArgumentException("Habilidade incompatível com o recurso do participante.", nameof(abilities));
             loadouts[actor] = new AbilityLoadout { Resource = resource, Abilities = definitions };
+            return true;
         }
 
         public bool TryGetResource(int actor, out CombatResource resource)
@@ -110,11 +119,21 @@ namespace RPGzin.Core
             return found;
         }
 
-        bool AbilityTargetValid(DungeonActor actor, DungeonActor target, AbilityDefinition ability)
+        bool AbilityTargetValid(DungeonActor actor, DungeonActor target, AbilityDefinition ability, int encounter)
         {
-            return target != null && target.hp > 0 && (!target.monster || target.encounter == encounters)
+            return target != null && target.hp > 0 && (!target.monster || target.encounter == encounter)
                 && (actor.monster == target.monster) == ability.TargetsAllies
                 && Distance(actor.x, actor.y, target.x, target.y) <= ability.Range && CanSee(actor, target);
+        }
+
+        bool CanUseBasic(DungeonActor actor) => BasicAvailable &&
+            (!loadouts.TryGetValue(actor.id, out var loadout) || loadout.Pending == null);
+
+        void ConsumeBasic(DungeonActor actor)
+        {
+            BasicAvailable = false;
+            actor.attacks = 0;
+            actor.attackCommitted = true;
         }
 
         bool StartAbility(ulong sender, bool master, DungeonActor actor, DungeonCommand command, out string error)
@@ -124,24 +143,35 @@ namespace RPGzin.Core
                 string.IsNullOrWhiteSpace(command.choice) || command.target <= 0 || command.actor <= 0)
                 return Reject(out error, "Comando de habilidade incompleto.");
             if (startedCommands.Contains((sender, command.commandId))) return Reject(out error, "Pedido repetido.");
-            if (!CanAct(sender, master, actor, true)) return Reject(out error);
+            bool opening = phase == "exploração";
+            if (!CanAct(sender, master, actor, !opening)) return Reject(out error);
             if (!loadouts.TryGetValue(actor.id, out var loadout) ||
                 !loadout.Abilities.TryGetValue(command.choice, out var ability))
                 return Reject(out error, "Habilidade indisponível.");
             if (ability.Prepared && loadout.Pending != null) return Reject(out error);
-            if (!AbilityTargetValid(actor, Find(command.target), ability)) return Reject(out error, "Alvo inválido.");
+            int encounter = opening ? NextEncounterNumber() : encounters;
+            if (opening && (ability.TargetsAllies || encounter > 3 || (actor.monster && actor.encounter != encounter)))
+                return Reject(out error);
+            if (CooldownRemaining(actor.id, ability.Id) > 0) return Reject(out error);
+            if (!AbilityTargetValid(actor, Find(command.target), ability, encounter)) return Reject(out error, "Alvo inválido.");
             bool main = ability.Action == AbilityAction.Main;
-            if (main ? !actor.action || actor.attackCommitted : !actor.bonus) return Reject(out error);
+            if (!opening && (main ? !actor.action : !actor.bonus)) return Reject(out error);
+            if (ability.ReplacesBasic && !opening && actor.attackCommitted) return Reject(out error);
+            if (ability.ReplacesBasic && loadout.Pending != null) return Reject(out error);
             var balance = loadout.Resource;
             if (balance.Current < ability.Cost) return Reject(out error, "Saldo insuficiente.");
 
+            // All fallible checks precede initiative rolls and the exceptional activation.
+            if (opening) BeginEncounter(actor);
+            if (ability.ReplacesBasic) ConsumeBasic(actor);
             loadout.Resource = new CombatResource(balance.Kind, balance.Current - ability.Cost, balance.Maximum);
-            if (main) { actor.action = false; actor.attacks = 0; }
+            if (main) actor.action = false;
             else actor.bonus = false;
             var start = new AbilityEvent(sender, command.commandId, command.sequence, actor.id, command.target, revision + 1,
                 ability, AbilityStage.Started, loadout.Resource);
             startedCommands.Add((sender, command.commandId));
             abilityEvents.Add(start);
+            StartCooldown(start);
             if (ability.Prepared) loadout.Pending = start;
             else FinishAbility(loadout, start, AbilityStage.Completed);
             return true;
@@ -149,16 +179,18 @@ namespace RPGzin.Core
 
         void FinishAbility(AbilityLoadout loadout, AbilityEvent start, AbilityStage stage)
         {
-            loadout.Pending = null;
+            if (loadout.Pending == start) loadout.Pending = null;
             abilityEvents.Add(new AbilityEvent(start.Sender, start.CommandId, start.Sequence, start.Actor, start.Target,
                 revision + 1, start.Ability, stage, loadout.Resource));
+            if (start.Ability.Prepared) RecordActorEffect(start.Actor, "preparação", start.CommandId + " " + stage);
+            if (stage == AbilityStage.Completed) ApplyAbilityEffects(start);
         }
 
         void ResolvePreparation(DungeonActor actor, bool complete = false)
         {
             if (!loadouts.TryGetValue(actor.id, out var loadout) || loadout.Pending == null) return;
             var start = loadout.Pending;
-            bool valid = complete && actor.hp > 0 && AbilityTargetValid(actor, Find(start.Target), start.Ability);
+            bool valid = complete && actor.hp > 0 && AbilityTargetValid(actor, Find(start.Target), start.Ability, encounters);
             FinishAbility(loadout, start, valid ? AbilityStage.Completed : AbilityStage.Cancelled);
         }
     }
