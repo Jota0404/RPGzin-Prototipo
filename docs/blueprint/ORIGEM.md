@@ -1,0 +1,7 @@
+# Origem da blueprint local
+
+Em 02/12/2026, a `main` de `Jota0404/RPGzin-Prototipo` apontava para [`6ca5e88ca03e25f640a64d1c04848ca80384ed62`](https://github.com/Jota0404/RPGzin-Prototipo/commit/6ca5e88ca03e25f640a64d1c04848ca80384ed62), merge do PR #14 da blueprint v2.5. Os 40 arquivos importados de `docs/blueprint` incluem o índice, os documentos 00–12, o modelo de tracker, os registros de decisões e mudanças e os 22 ADRs. Cada cópia foi conferida pelo hash do blob no GitHub. A [compilação integral](https://github.com/Jota0404/RPGzin-Prototipo/blob/6ca5e88ca03e25f640a64d1c04848ca80384ed62/docs/blueprint/ENTREGA-COMPLETA.md) duplica os arquivos consultáveis individualmente.
+
+O [roadmap](03-ROADMAP.md) define etapas, dependências e critérios. Os links do roadmap e do índice para [TRACKER-MODELO.md](TRACKER-MODELO.md) apontam para o modelo publicado. O estado vivo está em [ACOMPANHAMENTO.md](../ACOMPANHAMENTO.md).
+
+As especificações locais [AGENDADOR-E1.md](AGENDADOR-E1.md), introduzida em `9679e58`, e [CONTRATO-RESOLUCAO-E1.md](CONTRATO-RESOLUCAO-E1.md), introduzida em `2abc00e` e atualizada nas entregas numéricas, foram preservadas. Para as fronteiras já aprovadas de E1, consulte D1–D4 e N1–N4 nesses documentos junto às decisões da blueprint. Em REG-07, use **Vigor** conforme DEC-50 e os contratos de combate e resolução. A menção a “Constituição” na linha do roadmap é uma divergência editorial.

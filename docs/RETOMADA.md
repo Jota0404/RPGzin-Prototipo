@@ -1,5 +1,7 @@
 # Guia de retomada do RPGzin
 
+> Documento histórico do protótipo. Para retomar o trabalho em E1-A, use as [instruções locais](../AGENTS.md), o [acompanhamento atual](ACOMPANHAMENTO.md) e o [roteiro do laboratório](LABORATORIO-E1.md).
+
 Use [Situação](SITUACAO.md) para saber o que está em cada versão, a cobertura dos testes e os limites de escopo. O repositório oficial é `/Users/joao.barcelos/Documents/Projetos/RPG dos crias/RPGzin-Prototipo`, com remoto privado no [GitHub](https://github.com/Jota0404/RPGzin-Prototipo). A pasta `/Users/joao.barcelos/Documents/ChatGPT/RPG Jogo` guarda materiais e contexto de trabalho. Revise a branch ativa e preserve as mudanças de outros responsáveis antes de editar o checkout compartilhado.
 
 ## Abrir, executar e gerar builds

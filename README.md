@@ -1,14 +1,14 @@
 # RPGzin pros crias
 
-Mesa virtual tática 2D em Unity para um Mestre e até dois jogadores. A versão interna reúne a mesa isométrica, o editor de masmorra e o lobby por papel. A última prévia privada publicada, 0.2.2, usa o fluxo anterior. As demos seguem acessíveis pelo menu.
+RPG tático 2D em Unity. Esta cópia de trabalho acompanha o núcleo de regras e o laboratório local de E1. O protótipo anterior inclui a mesa isométrica, o editor de masmorra e o lobby por papel para um mestre e até dois jogadores.
 
 ## Documentação
 
-- [Situação do projeto](docs/SITUACAO.md) — estágio em 14/11/2026, branches e PRs, requisitos, implementação, evidências e limites.
-- [Guia de retomada](docs/RETOMADA.md) — ambiente, arquitetura, builds, comandos, prioridades e critérios de aceite.
-- [Testes](TESTES.md), [checklist visual e histórico](CHECKLIST-VISUAL.md), [regras e atribuição](REGRAS-MARCO2.md) e [simulações de combate](PLAYTEST-MARCO2.md).
+- [Acompanhamento](docs/ACOMPANHAMENTO.md), [roadmap canônico](docs/blueprint/03-ROADMAP.md) e [origem da blueprint](docs/blueprint/ORIGEM.md).
+- [Laboratório E1 e roteiro de teste](docs/LABORATORIO-E1.md) e [instruções de trabalho](AGENTS.md).
+- Histórico do protótipo em [Situação](docs/SITUACAO.md), [Retomada](docs/RETOMADA.md), [Testes](TESTES.md), [Checklist visual](CHECKLIST-VISUAL.md), [Regras e atribuição](REGRAS-MARCO2.md) e [Simulações de combate](PLAYTEST-MARCO2.md).
 
-## Jogar — editor e lobby atualizados
+## Jogar no protótipo anterior — editor e lobby
 
 A versão corrigida está nas builds locais `Builds/Visual-Interna/Mac/RPGzin.app` e `Builds/Visual-Interna/Windows/RPGzin.exe`. A release 0.2.2 é anterior a esta interface. Use a mesma build em todos os computadores; o protocolo mudou para impedir conexão de versões incompatíveis. No Windows mantenha toda a pasta da build junto do executável.
 
