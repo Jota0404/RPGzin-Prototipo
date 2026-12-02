@@ -14,5 +14,5 @@ No Unity Hub, abra `/Users/joao.barcelos/Documents/Projetos/RPG dos crias/RPGzin
 
 - **Interrupção.** Reinicie, indique e aceite J1, prepare contra I1 e use **Passo** até **(1,3)**. Confira `Cancelled` e o custo de três pontos de mana mantido.
 - **Morte.** Reinicie, passe os três turnos do bloco aliado sem atacar, escolha I1 como **Mestre** e use **Letal** em J1. A habilidade sintética resolve o dano pelo perfil; o quadrado de J1 fica preto ao chegar a zero PV.
-- **Prazo.** Após reiniciar, aguarde 30 s ou clique em **Vencer prazo de escolha** e veja o núcleo abrir o primeiro candidato da fila. Durante a decisão, aguarde 60 s ou clique em **Vencer prazo de decisão** e confira `encerramento · prazo`. Os botões adiantam o relógio local usado pelo agendador.
+- **Prazo.** A cena abre com **Tempo real** desligado, inclusive após **Reiniciar**. Clique em **Vencer prazo de escolha** para abrir o primeiro candidato da fila e em **Vencer prazo de decisão** para conferir `encerramento · prazo`. Esses botões adiantam o relógio local do agendador. Para testar a espera, ligue **Tempo real** no início da fase e aguarde 30 s durante a escolha ou 60 s durante a decisão.
 - **Reinício.** Clique em **Reiniciar** e confira a rodada 1, os mesmos candidatos e posições, PV e mana iniciais e o histórico de combate vazio.

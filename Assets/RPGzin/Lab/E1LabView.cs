@@ -28,14 +28,17 @@ namespace RPGzin.Lab
         void Restart()
         {
             timeOffset = 0;
-            clock.Restart();
+            clock.Reset();
             session = new E1LabSession(() => clock.ElapsedMilliseconds + timeOffset);
             identity = 1;
             x = y = target = 0;
             feedback = "Encontro reiniciado.";
         }
 
-        void Update() => Poll();
+        void Update()
+        {
+            if (clock.IsRunning) Poll();
+        }
 
         void Poll()
         {
@@ -145,7 +148,15 @@ namespace RPGzin.Lab
         void DrawControls(DungeonState state, DungeonActor active)
         {
             if (state.phase != "combate") return;
-            if (GUILayout.Button(active == null ? "Vencer prazo de escolha (30 s)" : "Vencer prazo de decisão (60 s)"))
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Toggle(clock.IsRunning, "Tempo real", GUILayout.ExpandWidth(false)))
+                clock.Start();
+            else
+                clock.Stop();
+            bool expire = GUILayout.Button(active == null ? "Vencer prazo de escolha (30 s)" : "Vencer prazo de decisão (60 s)");
+            GUILayout.EndHorizontal();
+
+            if (expire)
             {
                 timeOffset += active == null ? E1LabSession.ChoiceMilliseconds : E1LabSession.DecisionMilliseconds;
                 Poll();
