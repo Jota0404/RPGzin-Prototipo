@@ -35,6 +35,17 @@ Use uma exportação temporária do mesmo commit, o editor **6000.3.28f1** e mó
 
 Para cada alvo, confira o código de saída, a mensagem `RPGzin build concluída` no log e o artefato em `Builds/Mac/RPGzin.app` ou `Builds/Windows/RPGzin.exe`, dentro da exportação. O método existente compila apenas `SampleScene.unity`, a cena do protótipo. A cena experimental tem o [roteiro local do laboratório](LABORATORIO-E1.md). Compile e execute o jogador como verificações distintas. Para conferir o jogador, abra a build no sistema correspondente e registre se o menu aparece e permite iniciar uma sessão local e voltar ao menu.
 
+### Execução automatizada no macOS
+
+Use o [script de build e conferência](../Tests/CI/unity-build.sh) para exportar uma revisão em uma pasta temporária, gerar os dois alvos com logs separados e conferir versão do editor, mensagens de sucesso, formato dos executáveis e presença dos dados do jogador. O script emite o SHA-256 de cada executável. Defina `UNITY_EDITOR` se o editor estiver fora do caminho padrão do Unity Hub.
+
+```sh
+bash Tests/CI/unity-build.sh build baseline-e0-20261202
+bash Tests/CI/unity-build.sh verify "$BASELINE_DIR" "$BASELINE_DIR/unity-build.log"
+```
+
+O segundo comando é para artefatos existentes com log combinado, como o produzido por `BuildGame.Both`. Para logs separados, passe os caminhos macOS e Windows nessa ordem. A conferência passou nos artefatos reais já gerados em `295a870` e rejeitou log incompleto, versão divergente e pacote Windows sem os dados do jogador. O despacho dos dois alvos e a interrupção após falha foram testados com um editor simulado. Os builds Unity existentes foram reaproveitados.
+
 ### Resultados observados em 02/12/2026
 
 - **Núcleo.** Roteiro executado sobre a revisão acima com código zero e 396 verificações aprovadas.
@@ -82,4 +93,4 @@ Com Docker ativo, execute a partir da raiz. O contêiner recebe apenas a exporta
 )
 ```
 
-Para os jobs Unity, a rota com evidência local é um runner macOS com o editor 6000.3.28f1 e os dois módulos instalados. Já foram gerados ambos os alvos nessa configuração. Registrar revisão, editor, alvo e resultado, falhar se o método falhar ou se faltar o artefato, e manter logs por plataforma. Execução real do jogador permanece uma verificação separada. Antes de ativar, confirmar um ambiente licenciado dedicado, pessoa responsável pelo runner, acesso e retenção de artefatos.
+Para os jobs Unity, a rota com evidência local é um runner macOS com o editor 6000.3.28f1 e os dois módulos instalados. O script acima prepara a exportação, os logs por plataforma e a conferência final para esse job. Execução real do jogador permanece uma verificação separada. Antes de ativar, confirmar um ambiente licenciado dedicado, pessoa responsável pelo runner, acesso e retenção de artefatos.
