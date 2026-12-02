@@ -59,7 +59,8 @@ O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para W
 ## Histórico e higiene
 
 - O trabalho do grimório está preservado em `4b09d11012fa12e97c5b0a9d4409e575a8db617b` e ancestrais, incorporados a `e22b542`, base histórica de implementação. Confirme com `git merge-base --is-ancestor 4b09d11 295a870`. A exportação usada aqui preserva a branch e a árvore de trabalho.
-- A inspeção da cópia e dos arquivos versionados em `Assets/_Recovery` encontrou zero arquivos. A regra de ignore atual cobre caches e saídas como `Library`, `Temp`, `Logs`, `UserSettings` e `Builds`. Para eventual recuperação futura, o [ADR-0015](blueprint/adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md) propõe inspecionar, resguardar o que for útil e então deliberar sobre ignore. A decisão de integração continua aberta nesse ADR. O fluxo autorizado nesta cópia usa commits locais e exige autorização para push, merge ou publicação.
+- A inspeção da cópia e dos arquivos versionados em `Assets/_Recovery` encontrou zero arquivos. `git check-ignore -v` confirmou as regras para `Library`, `Temp`, `Logs`, `UserSettings` e `Builds`. Se aparecer material em `Assets/_Recovery`, o [ADR-0015](blueprint/adr/ADR-0015-linha-de-base-e-higiene-do-repositorio.md) propõe inspecionar, resguardar o que for útil e deliberar sobre ignore após examinar o caso.
+- O fluxo vigente nesta cópia usa revisão do diff, verificação local e commits focados em `feature/e1-a`. A tag anotada preserva a referência técnica e trabalho posterior fica na branch. Push, merge e publicação exigem autorização. Para eventual integração, a proposta do ADR-0015 prevê uma revisão por pares. O fluxo local fica registrado independentemente dessa decisão.
 - O [inventário de terceiros](../THIRD_PARTY_NOTICES.md) registra as licenças e origens verificadas no material local e as lacunas de proveniência.
 
 ## Entrada para CI-01
