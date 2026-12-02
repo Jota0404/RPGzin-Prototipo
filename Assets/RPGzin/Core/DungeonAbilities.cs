@@ -104,6 +104,10 @@ namespace RPGzin.Core
         {
             if (phase != "preparação" || Find(actor) == null)
                 throw new InvalidOperationException("Configure um participante existente durante a preparação.");
+            if (numericActors.TryGetValue(actor, out var sheet) &&
+                (sheet.stats.UsesMana != (resource.Kind == ResourceKind.Mana) ||
+                    (sheet.stats.UsesMana && resource.Maximum != sheet.stats.MaxMana)))
+                throw new ArgumentException("Recurso incompatível com a ficha numérica.", nameof(resource));
             var definitions = abilities.ToDictionary(a => a.Id, StringComparer.Ordinal);
             if (definitions.Values.Any(a => a.Resource != resource.Kind))
                 throw new ArgumentException("Habilidade incompatível com o recurso do participante.", nameof(abilities));

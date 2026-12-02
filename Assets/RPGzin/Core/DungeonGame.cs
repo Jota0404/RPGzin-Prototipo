@@ -62,9 +62,10 @@ namespace RPGzin.Core
         int revision, nextId=1, round, turnId, animation, fromX, fromY, toX, toY, encounters;
         string phase="preparação", effect="";
         public int Revision => revision;
-        public DungeonGame(IDice dice=null,bool editorSession=false, SchedulerTiming timing=null)
+        public DungeonGame(IDice dice=null,bool editorSession=false, SchedulerTiming timing=null, E1NumericProfile numericProfile=null)
         {
             this.timing = timing ?? new SchedulerTiming();
+            this.numericProfile = numericProfile ?? E1NumericProfile.Experimental;
             this.dice = this.timing.RecordReplay ? new JournalDice(dice ?? new SecureDice(), rolls) : dice ?? new SecureDice();
             this.editorSession = editorSession;
             map=new DungeonMap(editorSession?32:Width,editorSession?24:Height);
@@ -148,7 +149,7 @@ namespace RPGzin.Core
             }
             return state;
         }
-        static string HealthLabel(DungeonActor a) => a.hp<=0?"caído":a.hp*3<=a.maxHp?"muito ferido":a.hp*3<=a.maxHp*2?"ferido":"saudável";
+        static string HealthLabel(DungeonActor a) => a.hp<=0?"caído":a.hp*3L<=a.maxHp?"muito ferido":a.hp*3L<=a.maxHp*2L?"ferido":"saudável";
         static DungeonActor Copy(DungeonActor a) => new DungeonActor{id=a.id,x=a.x,y=a.y,hp=a.hp,maxHp=a.maxHp,armor=a.armor,dex=a.dex,strength=a.strength,initiative=a.initiative,movement=a.movement,attacks=a.attacks,fireballs=a.fireballs,healing=a.healing,surge=a.surge,marks=a.marks,markTarget=a.markTarget,shieldSlots=a.shieldSlots,cureSlots=a.cureSlots,encounter=a.encounter,shieldReady=a.shieldReady,attackCommitted=a.attackCommitted,shieldActive=a.shieldActive,disengaged=a.disengaged,prone=a.prone,owner=a.owner,name=a.name,kind=a.kind,species=a.species,monster=a.monster,automatic=a.automatic,surprised=a.surprised,reaction=a.reaction,action=a.action,bonus=a.bonus};
         readonly HashSet<(ulong sender, string id)> acceptedIds = new HashSet<(ulong, string)>();
         readonly object commandLock = new object();
@@ -266,7 +267,7 @@ namespace RPGzin.Core
                     break;
                 case "hp":
                     if(!master || a==null || c.value==0 || (c.value < -100 || c.value > 100)) return Reject(out error);
-                    int before=a.hp; a.hp=Math.Max(0,Math.Min(a.maxHp,a.hp+c.value));
+                    int before=a.hp; a.hp=(int)Math.Max(0L,Math.Min(a.maxHp,(long)a.hp+c.value));
                     if (a.hp == 0) { ResolvePreparation(a); ForgetDeadEffectTarget(a.id); }
                     if(a.monster) Log($"Mestre ajustou PV de {a.name}: {before} → {a.hp}."); else LogVisible($"Mestre ajustou PV de {a.name}: {before} → {a.hp}.",a); break;
                 case "move":
@@ -327,7 +328,7 @@ namespace RPGzin.Core
                 case "cure":
                     var patient=Find(c.target);
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="ranger" || !a.action || a.cureSlots<=0 || patient==null || patient.monster || patient.hp>=patient.maxHp || Distance(a.x,a.y,patient.x,patient.y)>1 || !CanSee(a,patient)) return Reject(out error);
-                    var cure=CombatMath.Roll(dice,2,8,3); a.cureSlots--; a.action=false; patient.hp=Math.Min(patient.maxHp,patient.hp+cure.total); Animate("cura",a.x,a.y,patient.x,patient.y); LogVisible(a.name+" cura "+patient.name+": "+cure,a,patient); break;
+                    var cure=CombatMath.Roll(dice,2,8,3); a.cureSlots--; a.action=false; patient.hp=(int)Math.Min(patient.maxHp,(long)patient.hp+cure.total); Animate("cura",a.x,a.y,patient.x,patient.y); LogVisible(a.name+" cura "+patient.name+": "+cure,a,patient); break;
                 case "disengage":
                     if(!CanAct(sender,master,a,true) || !combat || !a.action) return Reject(out error);
                     a.action=false; a.disengaged=true; LogVisible(a.name+" desengaja.",a); break;
@@ -336,7 +337,7 @@ namespace RPGzin.Core
                     a.prone=false; if(combat) a.movement-=3; LogVisible(a.name+" levantou.",a); break;
                 case "heal":
                     if(!CanAct(sender,master,a,true) || !combat || a.kind!="guerreiro" || !a.bonus || a.healing<=0 || a.hp>=a.maxHp) return Reject(out error);
-                    var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=Math.Min(a.maxHp,a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
+                    var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=(int)Math.Min(a.maxHp,(long)a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;

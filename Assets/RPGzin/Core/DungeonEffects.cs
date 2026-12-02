@@ -116,7 +116,8 @@ namespace RPGzin.Core
 
         void SetTurnStats(int actor, int vigorBonus, int manaPerRegularTurn)
         {
-            if (phase != "preparação" || Find(actor) == null) throw new InvalidOperationException();
+            if (phase != "preparação" || Find(actor) == null || numericActors.ContainsKey(actor))
+                throw new InvalidOperationException();
             if (manaPerRegularTurn < 0) throw new ArgumentOutOfRangeException(nameof(manaPerRegularTurn));
             clockStats[actor] = (vigorBonus, manaPerRegularTurn);
         }
@@ -231,7 +232,7 @@ namespace RPGzin.Core
         void TestPreparationDamage(DungeonActor actor, int amount)
         {
             if (!loadouts.TryGetValue(actor.id, out var loadout) || loadout.Pending == null) return;
-            clockStats.TryGetValue(actor.id, out var stats);
+            var stats = TurnStats(actor.id);
             int dc = Math.Min(30, Math.Max(10, amount / 2));
             var roll = CombatMath.D20(dice, stats.vigor);
             RecordActorEffect(actor.id, "vigor", roll + ", CD " + dc);
@@ -265,7 +266,7 @@ namespace RPGzin.Core
             if (actor.hp <= 0) return;
             ResolvePreparation(actor, complete: true);
             if (EndIfFinished() || actor.hp <= 0) return;
-            clockStats.TryGetValue(actor.id, out var stats);
+            var stats = TurnStats(actor.id);
             if (loadouts.TryGetValue(actor.id, out var loadout) && loadout.Resource.Kind == ResourceKind.Mana)
             {
                 var balance = loadout.Resource;

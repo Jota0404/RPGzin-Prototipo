@@ -22,6 +22,7 @@ namespace RPGzin.Core
     public sealed partial class DungeonGame
     {
         readonly List<TurnTransition> transitions = new List<TurnTransition>();
+        readonly Dictionary<int, int> initiativeTieBreak = new Dictionary<int, int>();
         readonly List<DungeonActor> initiative = new List<DungeonActor>();
         readonly List<List<DungeonActor>> blocks = new List<List<DungeonActor>>();
         readonly HashSet<int> used = new HashSet<int>();
@@ -54,6 +55,9 @@ namespace RPGzin.Core
             round = 1;
             phase = "combate";
             initiative.Clear();
+            initiativeTieBreak.Clear();
+            if (actors.Exists(a => numericActors.ContainsKey(a.id)))
+                combatNumericProfiles.Add(next, numericProfile);
             BuildRound();
             if (opener != null) OpenActivation(opener, true);
             else Advance();
@@ -63,14 +67,18 @@ namespace RPGzin.Core
         // Existing participants retain their relative order, including across rounds.
         void InsertInitiative(DungeonActor unit)
         {
-            var roll = CombatMath.D20(dice, unit.dex, unit.surprised ? -1 : 0);
+            bool useNumeric = numericActors.TryGetValue(unit.id, out var sheet);
+            int tieBreak = useNumeric ? sheet.input.Agility : unit.dex;
+            var roll = CombatMath.D20(dice, useNumeric ? sheet.stats.InitiativeBonus : unit.dex,
+                !useNumeric && unit.surprised ? -1 : 0);
+            initiativeTieBreak[unit.id] = tieBreak;
             unit.initiative = roll.total;
             LogVisible(unit.name + " iniciativa " + roll, unit);
             int first = initiative.FindIndex(other => other.initiative < unit.initiative ||
-                (other.initiative == unit.initiative && other.dex <= unit.dex));
+                (other.initiative == unit.initiative && initiativeTieBreak[other.id] <= tieBreak));
             if (first < 0) first = initiative.Count;
             int end = first;
-            while (end < initiative.Count && initiative[end].initiative == unit.initiative && initiative[end].dex == unit.dex) end++;
+            while (end < initiative.Count && initiative[end].initiative == unit.initiative && initiativeTieBreak[initiative[end].id] == tieBreak) end++;
             if (end > first)
             {
                 var tie = CombatMath.Roll(dice, 1, end - first + 1);
