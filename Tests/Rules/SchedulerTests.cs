@@ -69,6 +69,8 @@ static class SchedulerTests
         check(!team.Send("accept", 8, team.First) && !team.Send("accept", 7, team.Second) &&
             !team.Send("choose", actor: team.First), "dono aceita apenas a indicação vigente");
         team.Must("accept", 7, team.First);
+        check(!team.Send("accept", 7, team.First) && team.Game.Activation == 1 && team.State.nominated == 0,
+            "aceite abre uma ativação e limpa a indicação; novo aceite é recusado");
         team.Must("turn", 7, team.First);
         team.Must("turn", 8, team.Second);
         team.Must("turn", actor: team.Enemy);
@@ -79,9 +81,24 @@ static class SchedulerTests
         team.Now = 10000;
         check(team.Game.PollDeadline(token) && team.State.turnId == team.Second &&
             !team.Game.PollDeadline(token), "igualdade sem aceite abre somente o primeiro elegível original");
+        check(!team.Send("accept", 7, team.First) && team.State.turnId == team.Second,
+            "aceite depois da expiração preserva a ativação aberta pelo fallback");
         var openings = team.Game.TurnTransitions.Where(e => e.Kind == "abertura").ToArray();
         check(openings.Select(e => (e.Round, e.Actor)).Distinct().Count() == openings.Length &&
             openings.Count(e => e.Round == 1) == 3, "cada participante abre exatamente uma vaga na primeira rodada");
+
+        var separated = new Table(new SequenceDice(16, 15, 1));
+        separated.Must("move", 8, separated.Second, x: 3, y: 2);
+        for (int x = 4; x <= 7; x++)
+            separated.Must("move", 8, separated.Second, x: x, y: 2);
+        separated.Must("combat");
+        separated.Must("nominate", 8, separated.Second);
+        var firstView = separated.Game.View(7, false);
+        var ownerView = separated.Game.View(8, false);
+        check(firstView.eligible.SequenceEqual(new[]{separated.First}) && firstView.nominated == 0 &&
+            firstView.actors.All(a => a.id != separated.Second) &&
+            ownerView.eligible.SequenceEqual(new[]{separated.Second}) && ownerView.nominated == separated.Second,
+            "snapshot de escolha entrega apenas candidatos visíveis e oculta a indicação fora da visão");
 
         var enemies = new Table(new SequenceDice(3, 1, 18, 19));
         enemies.Must("auto", actor: enemies.Enemy);

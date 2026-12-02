@@ -17,7 +17,7 @@ namespace RPGzin.Online
         readonly System.Collections.Generic.Dictionary<ulong,System.Collections.Generic.Dictionary<int,DungeonTile>> remembered = new System.Collections.Generic.Dictionary<ulong,System.Collections.Generic.Dictionary<int,DungeonTile>>();
         string animationEffect;
         int animFromX,animFromY,animToX,animToY;
-        Vector2 scroll,sideScroll;
+        Vector2 scroll,sideScroll,initiativeScroll;
         DungeonAudio audio;
         readonly ActionPreview preview=new ActionPreview(); System.Collections.Generic.List<int> previewPath;
         Texture2D diamond;
@@ -466,6 +466,80 @@ namespace RPGzin.Online
             GUI.Box(new Rect(10,5,1100,38),GUIContent.none); GUI.Box(new Rect(10,598,1100,132),GUIContent.none);
             GUI.Label(new Rect(20,10,90,28),"INICIATIVA"); float ix=110;
             if(s.phase=="combate") foreach(var a in s.actors) { if(ix>800) break; bool active=a.id==s.turnId; var tint=GUI.backgroundColor; if(active) GUI.backgroundColor=new Color(1f,.82f,.48f); GUI.Box(new Rect(ix,7,120,30),(active?"▶  ":"")+a.name); GUI.backgroundColor=tint; ix+=124; }
+            if(s.eligible.Count>0 && (Session.Master || s.actors.Exists(a=>!a.monster && s.eligible.Contains(a.id))))
+                DrawInitiativeChoice(s);
+            else
+            {
+                initiativeScroll=Vector2.zero;
+                DrawTurnActions(s,current,actor,canAct);
+            }
+            if(!Session.Master && GUI.Button(new Rect(960,6,135,34),following?"Seguindo":"Seguir")) following=true;
+            if(GUI.Button(new Rect(960,55,135,40),"Ficha / ações")) showSheet=!showSheet;
+            if(GUI.Button(new Rect(960,100,135,40),"Histórico")) showHistory=!showHistory;
+            if(showSheet || showHistory) {
+                GUILayout.BeginArea(new Rect(815,150,280,430),GUI.skin.box); sideScroll=GUILayout.BeginScrollView(sideScroll);
+                if(showSheet) {
+                    GUILayout.Label("FICHA / AÇÕES",new GUIStyle(GUI.skin.label){fontSize=17,fontStyle=FontStyle.Bold});
+                    if(actor!=null) {
+                        GUILayout.Label(actor.name+" · "+(actor.maxHp>0?$"PV {actor.hp}/{actor.maxHp} · CA {actor.armor}":actor.health??"visível"));
+                        if(actor.kind=="mago") { GUILayout.Label($"Bolas de Fogo {actor.fireballs} · espaços {actor.shieldSlots}"); GUI.enabled=mine && actor.hp>0; if(GUILayout.Button("Alternar Escudo (confirme)")) Immediate("shield"); GUI.enabled=true; }
+                        if(actor.kind=="guerreiro") { GUI.enabled=canAct && s.phase=="combate" && !actor.action && actor.surge>0; if(GUILayout.Button("Surto (confirme)")) Immediate("surge"); GUI.enabled=canAct && s.phase=="combate" && actor.bonus && actor.healing>0 && actor.hp<actor.maxHp; if(GUILayout.Button("Segundo Fôlego (confirme)")) Immediate("heal"); GUI.enabled=true; }
+                        GUI.enabled=canAct && (s.phase!="combate" || actor.movement>=3); if(actor.prone && GUILayout.Button("Levantar (confirme)")) Immediate("stand"); GUI.enabled=true;
+                        GUI.enabled=canAct && actor.action && !actor.attackCommitted; if(s.phase=="combate" && GUILayout.Button("Desengajar (confirme)")) Immediate("disengage"); GUI.enabled=true;
+                        if(Session.Master && actor.monster && GUILayout.Button("Alternar controle automático")) Session.SendDungeon("auto",actor:selected);
+                        if(Session.Master) { GUILayout.BeginHorizontal(); if(GUILayout.Button("−1 PV")) Session.SendDungeon("hp",actor:selected,value:-1); if(GUILayout.Button("+1 PV")) Session.SendDungeon("hp",actor:selected,value:1); GUILayout.EndHorizontal(); }
+                    }
+                    if(tool=="door") { GUILayout.Label("Destrancar usando:"); string oldDoor=door; door=GUILayout.Toolbar(door=="destreza"?0:1,new[]{"Destreza","Força"})==0?"destreza":"força"; if(oldDoor!=door) preview.Cancel(); }
+                    if(Session.Master && s.phase=="exploração" && GUILayout.Button("Rolar iniciativa")) Session.SendDungeon("combat");
+                    if(Session.Master && s.phase=="combate" && GUILayout.Button("Encerrar combate")) Session.SendDungeon("endcombat");
+                }
+                if(showHistory) { GUILayout.Label("HISTÓRICO"); foreach(var line in s.history) GUILayout.Label(line); }
+                GUILayout.EndScrollView(); GUILayout.EndArea();
+            }
+            if(!string.IsNullOrEmpty(GUI.tooltip)) GUI.Label(new Rect(305,704,600,22),GUI.tooltip);
+        }
+        void DrawInitiativeChoice(DungeonState s)
+        {
+            ulong localId=Session.LocalId;
+            bool canNominate=s.actors.Exists(a=>!a.monster && a.hp>0 && a.owner==localId);
+            GUI.Label(new Rect(20,610,275,25),"Próximo turno do bloco");
+            if(canNominate && s.actors.Exists(a=>!a.monster && s.eligible.Contains(a.id)))
+                GUI.Label(new Rect(20,638,275,60),"Indique um aliado. O dono aceita a indicação.");
+
+            GUILayout.BeginArea(new Rect(300,605,795,118));
+            initiativeScroll=GUILayout.BeginScrollView(initiativeScroll);
+            foreach(int id in s.eligible)
+            {
+                var candidate=s.actors.Find(a=>a.id==id);
+                if(candidate==null || (candidate.monster && !Session.Master)) continue;
+
+                bool own=!candidate.monster && candidate.owner==localId;
+                bool indicated=s.nominated==id;
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(candidate.name+(own?" (você)":"")+(indicated?" · indicado":""));
+                if(candidate.monster)
+                {
+                    if(GUILayout.Button("Escolher",GUILayout.Width(125)))
+                        Session.SendDungeon("choose",actor:id);
+                }
+                else if(canNominate)
+                {
+                    GUI.enabled=!indicated;
+                    if(GUILayout.Button("Indicar",GUILayout.Width(125)))
+                        Session.SendDungeon("nominate",actor:id);
+                    GUI.enabled=own && indicated;
+                    if(own && GUILayout.Button("Aceitar",GUILayout.Width(125)))
+                        Session.SendDungeon("accept",actor:id);
+                    GUI.enabled=true;
+                }
+                GUILayout.EndHorizontal();
+            }
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+        }
+
+        void DrawTurnActions(DungeonState s,DungeonActor current,DungeonActor actor,bool canAct)
+        {
             bool myTurn=current!=null && ((!current.monster && current.owner==Session.LocalId) || (Session.Master && current.monster && current.id==selected));
             GUI.Label(new Rect(20,610,230,25),s.phase=="combate" && myTurn?"✦ SUA VEZ":s.phase=="combate"?"Turno: "+(current?.name??"—"):"EXPLORAÇÃO");
             GUI.Label(new Rect(20,638,275,60),preview.Pending?("Prévia de "+ToolName(preview.Action)+" · "+(preview.Action=="move" && actor!=null && previewPath!=null?(previewPath.Count*(actor.prone?2:1))+" de movimento":PreviewCost(preview.Action))+". Clique novamente para confirmar; Esc cancela."):"Selecione uma peça, depois escolha uma ação. Roda: zoom · Shift + arrastar: câmera.");
@@ -494,31 +568,8 @@ namespace RPGzin.Online
             ActionIcon(new Rect(405,615,100,42),"flecha"); ActionIcon(new Rect(510,615,100,42),"espada"); ActionIcon(new Rect(615,615,100,42),"porta");
             if(actor!=null && actor.kind=="mago") { ActionIcon(new Rect(720,615,115,42),"misseis"); ActionIcon(new Rect(840,615,120,42),"fogo"); }
             if(actor!=null && actor.kind=="ranger") { ActionIcon(new Rect(720,615,115,42),"flecha"); ActionIcon(new Rect(840,615,120,42),"cura"); }
-            if(!Session.Master && GUI.Button(new Rect(960,6,135,34),following?"Seguindo":"Seguir")) following=true;
-            if(GUI.Button(new Rect(960,55,135,40),"Ficha / ações")) showSheet=!showSheet;
-            if(GUI.Button(new Rect(960,100,135,40),"Histórico")) showHistory=!showHistory;
-            if(showSheet || showHistory) {
-                GUILayout.BeginArea(new Rect(815,150,280,430),GUI.skin.box); sideScroll=GUILayout.BeginScrollView(sideScroll);
-                if(showSheet) {
-                    GUILayout.Label("FICHA / AÇÕES",new GUIStyle(GUI.skin.label){fontSize=17,fontStyle=FontStyle.Bold});
-                    if(actor!=null) {
-                        GUILayout.Label(actor.name+" · "+(actor.maxHp>0?$"PV {actor.hp}/{actor.maxHp} · CA {actor.armor}":actor.health??"visível"));
-                        if(actor.kind=="mago") { GUILayout.Label($"Bolas de Fogo {actor.fireballs} · espaços {actor.shieldSlots}"); GUI.enabled=mine && actor.hp>0; if(GUILayout.Button("Alternar Escudo (confirme)")) Immediate("shield"); GUI.enabled=true; }
-                        if(actor.kind=="guerreiro") { GUI.enabled=canAct && s.phase=="combate" && !actor.action && actor.surge>0; if(GUILayout.Button("Surto (confirme)")) Immediate("surge"); GUI.enabled=canAct && s.phase=="combate" && actor.bonus && actor.healing>0 && actor.hp<actor.maxHp; if(GUILayout.Button("Segundo Fôlego (confirme)")) Immediate("heal"); GUI.enabled=true; }
-                        GUI.enabled=canAct && (s.phase!="combate" || actor.movement>=3); if(actor.prone && GUILayout.Button("Levantar (confirme)")) Immediate("stand"); GUI.enabled=true;
-                        GUI.enabled=canAct && actor.action && !actor.attackCommitted; if(s.phase=="combate" && GUILayout.Button("Desengajar (confirme)")) Immediate("disengage"); GUI.enabled=true;
-                        if(Session.Master && actor.monster && GUILayout.Button("Alternar controle automático")) Session.SendDungeon("auto",actor:selected);
-                        if(Session.Master) { GUILayout.BeginHorizontal(); if(GUILayout.Button("−1 PV")) Session.SendDungeon("hp",actor:selected,value:-1); if(GUILayout.Button("+1 PV")) Session.SendDungeon("hp",actor:selected,value:1); GUILayout.EndHorizontal(); }
-                    }
-                    if(tool=="door") { GUILayout.Label("Destrancar usando:"); string oldDoor=door; door=GUILayout.Toolbar(door=="destreza"?0:1,new[]{"Destreza","Força"})==0?"destreza":"força"; if(oldDoor!=door) preview.Cancel(); }
-                    if(Session.Master && s.phase=="exploração" && GUILayout.Button("Rolar iniciativa")) Session.SendDungeon("combat");
-                    if(Session.Master && s.phase=="combate" && GUILayout.Button("Encerrar combate")) Session.SendDungeon("endcombat");
-                }
-                if(showHistory) { GUILayout.Label("HISTÓRICO"); foreach(var line in s.history) GUILayout.Label(line); }
-                GUILayout.EndScrollView(); GUILayout.EndArea();
-            }
-            if(!string.IsNullOrEmpty(GUI.tooltip)) GUI.Label(new Rect(305,704,600,22),GUI.tooltip);
         }
+
         static string ToolName(string value)
         {
             switch(value)
