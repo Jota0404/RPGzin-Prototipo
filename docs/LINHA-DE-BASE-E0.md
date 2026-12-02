@@ -1,6 +1,6 @@
 # Linha de base técnica de E0
 
-O commit `295a8704d2a0977b9325581c5540864639668485` é a referência técnica reproduzida de `feature/e1-a`. A referência de produto e sua tag dependem de escolha e autorização específicas. O [roadmap](blueprint/03-ROADMAP.md) define o aceite de E0-02, ARQ-14 e CI-01.
+O commit `295a8704d2a0977b9325581c5540864639668485` foi adotado como referência técnica inicial de E0 em 02/12/2026. A tag anotada local `baseline-e0-20261202` aponta para esse commit. Consulte seu destino com `git rev-parse 'baseline-e0-20261202^{commit}'`. Já `git rev-parse HEAD` mostra a revisão de trabalho de `feature/e1-a`, que inclui a documentação posterior. O HEAD era `e6013b9` no momento da criação da tag. O [roadmap](blueprint/03-ROADMAP.md) define o aceite de E0-02, ARQ-14 e CI-01.
 
 ## Reproduzir o núcleo
 
@@ -41,6 +41,9 @@ Para cada alvo, confira o código de saída, a mensagem `RPGzin build concluída
 - **Build macOS.** O Unity registrou `RPGzin build concluída: Builds/Mac/RPGzin.app`. O binário do aplicativo foi confirmado como Mach-O universal para arm64 e x86_64.
 - **Inicialização macOS.** O jogador foi iniciado com `-batchmode -nographics` por 8 s e encerrado pelo teste. O log confirmou inicialização do Unity 6000.3.28f1 e carregamento dos assemblies. O primeiro lançamento dentro da sandbox abortou no registro de aplicativo do macOS. O teste fora da sandbox usou dispositivo gráfico nulo, e a interação com menu e sessão local ainda precisa de teste gráfico.
 - **Build Windows.** O Unity registrou `RPGzin build concluída: Builds/Windows/RPGzin.exe`. O binário foi confirmado como PE32+ x86-64. Os dois builds foram gerados no macOS usando `RPGzin.Editor.BuildGame.Both`, que encerrou com código zero. A execução do jogador no Windows permanece pendente.
+- **Interação gráfica macOS.** Na build existente de `295a870`, abri **Jogar → Jogo local → Jogar como Mestre**, observei a mesa em preparação e voltei ao menu com **Sair da mesa**. Em **Jogar como jogador**, a seleção de raça foi exibida. Foi um teste do protótipo empacotado. A validação gráfica da cena do laboratório E1, a execução em Windows real e a rede nesta revisão continuam pendentes.
+
+O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para Windows no mesmo Mac, em sequência. São duas medições do build do jogador, com etapas e cache distintos. Servem para estimar o custo do job inicial. PARAM-08 ainda precisa de amostras comparáveis, plataformas de aceite e medições em execução.
 
 ## Histórico e higiene
 
@@ -50,4 +53,6 @@ Para cada alvo, confira o código de saída, a mensagem `RPGzin build concluída
 
 ## Entrada para CI-01
 
-Proposta para revisão. Cada commit ou PR executaria a suíte CLI; os jobs de build usariam o editor e os métodos pelos alvos acima, com logs e caminhos de saída distintos. Registrar revisão, SDK/editor, alvo, status e artefato em cada job. Separar execução real dos jogadores da compilação e exigir revisão antes da integração. Faltam aprovação de plataforma e responsáveis, runners, configuração/licenças do editor e política de retenção e de acesso aos artefatos. O roteiro pode ser executado localmente enquanto essas decisões estão abertas.
+**Recomendação técnica.** Começar por um job de núcleo em GitHub Actions no runner hospedado `ubuntu-24.04`, com .NET 11.0.100, permissões do repositório apenas de leitura e `dotnet run --project Tests/Rules/Rules.csproj` como verificação por commit ou PR. O repositório usa GitHub, e o projeto CLI tem o código compilado explicitamente, sem dependências NuGet externas no `NuGet.Config`. A execução em Linux ainda precisa ser verificada. O cliente Docker local estava instalado, com o daemon indisponível na checagem. [Runners hospedados do GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+
+Para os jobs Unity, a rota com evidência local é um runner macOS com o editor 6000.3.28f1 e os dois módulos instalados. Já foram gerados ambos os alvos nessa configuração. Registrar revisão, editor, alvo e resultado, falhar se o método falhar ou se faltar o artefato, e manter logs por plataforma. Execução real do jogador permanece uma verificação separada. Antes de ativar, confirmar um ambiente licenciado dedicado, pessoa responsável pelo runner, acesso e retenção de artefatos. Nenhum job foi configurado ou executado no serviço.
