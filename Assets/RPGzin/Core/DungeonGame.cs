@@ -63,9 +63,14 @@ namespace RPGzin.Core
         bool IsSpawn(int x,int y) => spawns.Exists(p=>p.x==x && p.y==y);
         int revision, nextId=1, round, turnId, animation, fromX, fromY, toX, toY, encounters;
         string phase="preparação", effect="";
+        readonly int heroLimit;
         public int Revision => revision;
         public DungeonGame(IDice dice=null,bool editorSession=false, SchedulerTiming timing=null, E1NumericProfile numericProfile=null)
+            : this(dice, editorSession, timing, numericProfile, 2) { }
+
+        internal DungeonGame(IDice dice, bool editorSession, SchedulerTiming timing, E1NumericProfile numericProfile, int heroLimit)
         {
+            this.heroLimit = heroLimit;
             this.timing = timing ?? new SchedulerTiming();
             this.numericProfile = numericProfile ?? E1NumericProfile.Experimental;
             this.dice = this.timing.RecordReplay ? new JournalDice(dice ?? new SecureDice(), rolls) : dice ?? new SecureDice();
@@ -217,7 +222,7 @@ namespace RPGzin.Core
                     for(int yy=0;yy<map.Height;yy++) for(int xx=0;xx<map.Width;xx++) map.Set(xx,yy,edit.tiles[xx,yy]);
                     actors.RemoveAll(z=>z.monster); actors.AddRange(edit.monsters); spawns.Clear(); spawns.AddRange(edit.spawns); break;
                 case "hero":
-                    if(!preparation || (c.choice!="guerreiro" && c.choice!="mago" && c.choice!="ranger") || (c.species!="humano" && c.species!="elfo" && c.species!="anão") || actors.Exists(z=>!z.monster && z.owner==sender) || actors.FindAll(z=>!z.monster).Count>=2) return Reject(out error);
+                    if(!preparation || (c.choice!="guerreiro" && c.choice!="mago" && c.choice!="ranger") || (c.species!="humano" && c.species!="elfo" && c.species!="anão") || actors.Exists(z=>!z.monster && z.owner==sender) || actors.FindAll(z=>!z.monster).Count>=heroLimit) return Reject(out error);
                     if(editorSession && master) return Reject(out error,"Crie a ficha na visão de jogador.");
                     int hx=c.x, hy=c.y;
                     if(editorSession) { hx=hy=-1; }

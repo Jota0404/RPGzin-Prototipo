@@ -52,7 +52,7 @@ namespace RPGzin.Online
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if(Current!=null) return;
+            if(Current!=null || FindFirstObjectByType<RPGzin.Lab.E1LabView>() != null) return;
             var go=new GameObject("RPGzin · Sessão"); go.AddComponent<TableSession>(); go.AddComponent<SessionMenu>();
         }
         void Awake() { Current=this; Application.runInBackground=true; }

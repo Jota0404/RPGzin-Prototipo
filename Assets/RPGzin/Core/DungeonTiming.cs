@@ -259,7 +259,7 @@ namespace RPGzin.Core
                 if (!timing.RecordReplay) throw new InvalidOperationException("Gravação desabilitada.");
                 var source = new ReplayDice(rolls);
                 var virtualTime = new SchedulerTiming(() => 0, timing.Choice, timing.Decision, timing.Machine, timing.Disconnect);
-                var game = new DungeonGame(source, editorSession, virtualTime, numericProfile);
+                var game = new DungeonGame(source, editorSession, virtualTime, numericProfile, heroLimit);
                 foreach (var entry in journal)
                 {
                     bool accepted = game.Dispatch(entry.input, entry.at, out _);
