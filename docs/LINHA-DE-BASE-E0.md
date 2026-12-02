@@ -53,6 +53,33 @@ O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para W
 
 ## Entrada para CI-01
 
-**Recomendação técnica.** Começar por um job de núcleo em GitHub Actions no runner hospedado `ubuntu-24.04`, com .NET 11.0.100, permissões do repositório apenas de leitura e `dotnet run --project Tests/Rules/Rules.csproj` como verificação por commit ou PR. O repositório usa GitHub, e o projeto CLI tem o código compilado explicitamente, sem dependências NuGet externas no `NuGet.Config`. A execução em Linux ainda precisa ser verificada. O cliente Docker local estava instalado, com o daemon indisponível na checagem. [Runners hospedados do GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+O [workflow do núcleo](../.github/workflows/core.yml) foi preparado localmente para PRs destinados a `main`, pushes em `main` e execução manual. Usa permissões de leitura, runner hospedado `ubuntu-24.04-arm` e a imagem oficial .NET SDK 11.0.100 fixada por digest. A arquitetura do runner coincide com a prova local. A imagem define o ambiente Ubuntu 26.04.1 do job. A execução no GitHub ainda precisa ser verificada após autorização para publicar. [Runners hospedados do GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Imagens SDK da Microsoft](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)
 
-Para os jobs Unity, a rota com evidência local é um runner macOS com o editor 6000.3.28f1 e os dois módulos instalados. Já foram gerados ambos os alvos nessa configuração. Registrar revisão, editor, alvo e resultado, falhar se o método falhar ou se faltar o artefato, e manter logs por plataforma. Execução real do jogador permanece uma verificação separada. Antes de ativar, confirmar um ambiente licenciado dedicado, pessoa responsável pelo runner, acesso e retenção de artefatos. Nenhum job foi configurado ou executado no serviço.
+### Evidência Linux local
+
+Em 02/12/2026, uma exportação de `baseline-e0-20261202` passou com **396 verificações** e código zero em Linux arm64, Ubuntu 26.04.1, SDK 11.0.100. A tentativa inicial em amd64 emulado parou na extração do arquivo, antes da suíte. Em arm64 foi necessário fornecer um diretório pessoal gravável ao usuário isolado do contêiner. Os arquivos compilados pela suíte permanecem iguais aos da referência.
+
+Com Docker ativo, execute a partir da raiz. O contêiner recebe apenas a exportação dos arquivos da suíte e é removido ao terminar.
+
+```sh
+(
+  set -e
+  set -o pipefail
+  image=mcr.microsoft.com/dotnet/sdk@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112
+  docker pull --platform linux/arm64 "$image"
+  git archive baseline-e0-20261202 Assets/RPGzin/Core Assets/RPGzin/Lab/E1LabSession.cs Tests/Rules |
+    docker run --rm --pull=never --platform linux/arm64 --network none --cap-drop ALL \
+      --security-opt no-new-privileges --user 10001:10001 --interactive \
+      --env DOTNET_CLI_TELEMETRY_OPTOUT=1 --env DOTNET_NOLOGO=1 "$image" sh -ec '
+        work=$(mktemp -d)
+        export HOME="$work" DOTNET_CLI_HOME="$work"
+        cd "$work"
+        tar -xf -
+        uname -sm
+        dotnet --version
+        dotnet run --project Tests/Rules/Rules.csproj
+      '
+)
+```
+
+Para os jobs Unity, a rota com evidência local é um runner macOS com o editor 6000.3.28f1 e os dois módulos instalados. Já foram gerados ambos os alvos nessa configuração. Registrar revisão, editor, alvo e resultado, falhar se o método falhar ou se faltar o artefato, e manter logs por plataforma. Execução real do jogador permanece uma verificação separada. Antes de ativar, confirmar um ambiente licenciado dedicado, pessoa responsável pelo runner, acesso e retenção de artefatos.
