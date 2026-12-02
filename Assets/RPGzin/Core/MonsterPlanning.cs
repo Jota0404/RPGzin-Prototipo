@@ -26,6 +26,16 @@ namespace RPGzin.Core
             var risk=new int[movement+1,size]; var previous=new int[movement+1,size];
             for(int k=0;k<=movement;k++) for(int i=0;i<size;i++) { risk[k,i]=int.MaxValue; previous[k,i]=-1; }
             risk[0,start]=0;
+            var occupied = new HashSet<int>();
+            var hostile = new HashSet<int>();
+            foreach (var unit in units)
+            {
+                if (!unit.alive || unit == actor || !map.Inside(unit.x, unit.y)) continue;
+                int cell = unit.x + unit.y * map.Width;
+                occupied.Add(cell);
+                if (unit.monster != actor.monster) hostile.Add(cell);
+            }
+            bool Traversable(int x, int y) => !Blocked(map, x, y) && !hostile.Contains(x + y * map.Width);
             for(int k=0;k<movement;k++) for(int current=0;current<size;current++)
             {
                 if(risk[k,current]==int.MaxValue) continue;
@@ -34,13 +44,7 @@ namespace RPGzin.Core
                 {
                     if(dx==0 && dy==0) continue;
                     int nx=x+dx, ny=y+dy;
-                    if(!map.Inside(nx,ny)) continue;
-                    var cell=map.Get(nx,ny);
-                    if(cell!=Terrain.Floor && cell!=Terrain.OpenDoor) continue;
-                    bool occupied=false;
-                    foreach(var u in units) if(u.alive && u!=actor && u.x==nx && u.y==ny) { occupied=true; break; }
-                    if(occupied) continue;
-                    if(dx!=0 && dy!=0 && (Blocked(map,x+dx,y) || Blocked(map,x,y+dy))) continue;
+                    if (!GridMovement.CanStep(x, y, nx, ny, Traversable)) continue;
                     int nextRisk=risk[k,current];
                     foreach(var enemy in units)
                         if(enemy.alive && !enemy.monster && enemy.reaction && Adjacent(x,y,enemy.x,enemy.y) && !Adjacent(nx,ny,enemy.x,enemy.y)) nextRisk++;
@@ -56,7 +60,7 @@ namespace RPGzin.Core
                 foreach(var other in units) if(other.alive && other.active && other.monster && other!=actor && Adjacent(other.x,other.y,candidate.x,candidate.y)) adjacentAllies++;
                 for(int k=0;k<=movement;k++) for(int i=0;i<size;i++)
                 {
-                    if(risk[k,i]==int.MaxValue || !Adjacent(i%map.Width,i/map.Width,candidate.x,candidate.y) || !map.HasLineOfSight(i%map.Width,i/map.Width,candidate.x,candidate.y)) continue;
+                    if(risk[k,i]==int.MaxValue || occupied.Contains(i) || !Adjacent(i%map.Width,i/map.Width,candidate.x,candidate.y) || !map.HasLineOfSight(i%map.Width,i/map.Width,candidate.x,candidate.y)) continue;
                     bool better=end<0 || Better(risk[k,i],k,risk[endStep,end],endStep);
                     if(!better && end>=0 && risk[k,i]==risk[endStep,end] && k==endStep)
                         better=candidate.hp<target.hp || (candidate.hp==target.hp && adjacentAllies>allies) || (candidate.hp==target.hp && adjacentAllies==allies && candidate.id<target.id);

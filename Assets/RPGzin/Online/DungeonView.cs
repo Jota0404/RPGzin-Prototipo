@@ -87,8 +87,8 @@ namespace RPGzin.Online
             if(actor==null) return false; int radius=actor.monster?12:actor.species=="anão"?24:actor.species=="elfo"?12:5;
             return Mathf.Max(Mathf.Abs(actor.x-x),Mathf.Abs(actor.y-y))<=radius && map.HasLineOfSight(actor.x,actor.y,x,y);
         }
-        bool CanPreviewMove(DungeonState s,DungeonActor a) => a!=null && a.hp>0 && (Session.Master || (!a.monster && a.owner==Session.LocalId)) && (s.phase!="combate" || s.turnId==a.id);
-        static int PreviewSteps(DungeonState s,DungeonActor a) => s.phase=="combate"?Mathf.Max(0,a.movement/(a.prone?2:1)):6;
+        bool CanPreviewMove(DungeonState s,DungeonActor a) => a!=null && a.hp>0 && !a.rooted && (Session.Master || (!a.monster && a.owner==Session.LocalId)) && (s.phase!="combate" || s.turnId==a.id);
+        static int PreviewSteps(DungeonState s,DungeonActor a) => s.phase=="combate"?Mathf.Max(0,a.movement/Mathf.Max(1,a.movementStepCost)):6;
         static string PreviewCost(string action) { switch(action) { case "move": return "1 casa de movimento"; case "attack": return "1 ataque"; case "fireball": return "1 ação e 1 Bola de Fogo · raio 4"; case "missiles": return "1 ação e 1 espaço de magia"; case "cure": return "1 ação e 1 espaço de cura"; case "mark": return "ação bônus e 1 marca"; case "door": return "interação ou ação para destrancar"; case "heal": return "ação bônus e 1 uso"; case "surge": return "1 uso de Surto"; case "stand": return "3 casas de movimento"; case "disengage": return "1 ação"; case "shield": return "alternar reação"; default: return "confirme a ação"; } }
         bool Confirm(string action,int x=0,int y=0,int target=0) => preview.Confirm(action,selected,x,y,target,Session.DungeonState.revision);
         void Immediate(string action) { if(Confirm(action)) Session.SendDungeon(action,actor:selected); }

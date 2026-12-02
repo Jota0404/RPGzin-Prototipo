@@ -66,15 +66,21 @@ namespace RPGzin.Core
     public sealed class TurnControl : AbilityEffect
     {
         internal readonly int Duration;
-        internal readonly bool PreventsAction, InterruptsPreparation, PreventsDefense;
+        internal readonly bool PreventsAction, InterruptsPreparation, PreventsDefense, Roots;
+        internal readonly int MovementCost;
         public TurnControl(int duration, bool preventsAction, bool interruptsPreparation,
-            bool preventsDefense = false)
+            bool preventsDefense = false, bool roots = false, E1Amount? movementCostMultiplier = null)
         {
             if (duration < 1) throw new ArgumentOutOfRangeException(nameof(duration));
             Duration = duration;
             PreventsAction = preventsAction;
             InterruptsPreparation = interruptsPreparation;
             PreventsDefense = preventsDefense;
+            Roots = roots;
+            var multiplier = movementCostMultiplier ?? new E1Amount(1);
+            if (multiplier.Numerator == 0) throw new ArgumentOutOfRangeException(nameof(movementCostMultiplier));
+            MovementCost = checked((int)(multiplier.Numerator / multiplier.Denominator +
+                (multiplier.Numerator % multiplier.Denominator == 0 ? 0 : 1)));
         }
 
         internal override void Apply(DungeonGame game, AbilityEvent ability) => game.AddControl(ability, this);
@@ -238,8 +244,8 @@ namespace RPGzin.Core
         {
             var actor = Find(id);
             int x = actor.x + dx, y = actor.y + dy;
-            if (!Open(x, y) || Occupied(x, y)) return;
-            if (dx != 0 && dy != 0 && (!Open(x, actor.y) || !Open(actor.x, y))) return;
+            if (!FreeDestination(actor, x, y) ||
+                !GridMovement.CanStep(actor.x, actor.y, x, y, (nx, ny) => Traversable(actor, nx, ny))) return;
             MoveActor(actor, x, y);
         }
 

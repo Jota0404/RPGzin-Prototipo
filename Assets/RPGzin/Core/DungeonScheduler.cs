@@ -26,6 +26,7 @@ namespace RPGzin.Core
         readonly List<DungeonActor> initiative = new List<DungeonActor>();
         readonly List<List<DungeonActor>> blocks = new List<List<DungeonActor>>();
         readonly HashSet<int> used = new HashSet<int>();
+        const int ExceptionalMovementPoints = 6;
         int block, nominated;
         public IReadOnlyList<TurnTransition> TurnTransitions => transitions.AsReadOnly();
         public long Activation { get; private set; }
@@ -118,7 +119,7 @@ namespace RPGzin.Core
             Activation++;
             Exceptional = exceptional;
             BasicAvailable = !exceptional;
-            actor.movement = 6;
+            actor.movement = exceptional ? ExceptionalMovementPoints : numericProfile.MovementPoints;
             actor.attackCommitted = actor.shieldActive = actor.disengaged = false;
             actor.action = actor.bonus = actor.reaction = true;
             actor.attacks = BasicAvailable ? 1 : 0;

@@ -6,6 +6,8 @@ namespace RPGzin.Core
     [Serializable] public sealed class DungeonActor
     {
         public int id, x, y, hp, maxHp, armor, dex, strength, initiative, movement, attacks, fireballs=2, healing=3, surge=1, marks=2, markTarget, shieldSlots=4, cureSlots=4, encounter=1;
+        public int movementStepCost = 1;
+        public bool rooted;
         public ulong owner;
         public string name, kind, species, health;
         public bool monster, automatic, surprised, reaction=true, action, bonus, shieldReady, shieldActive, disengaged, prone, attackCommitted;
@@ -130,7 +132,13 @@ namespace RPGzin.Core
             {
                 if(!master && !(a.owner==viewer && !a.monster) && !visibility.cells.Exists(c=>c.x==a.x && c.y==a.y)) continue;
                 // Enemy statistics and ownership remain on the host.
-                if(master || (!a.monster && a.owner==viewer)) state.actors.Add(Copy(a));
+                if(master || (!a.monster && a.owner==viewer))
+                {
+                    var visible = Copy(a);
+                    visible.movementStepCost = MovementCost(a);
+                    visible.rooted = Rooted(a.id);
+                    state.actors.Add(visible);
+                }
                 else state.actors.Add(new DungeonActor{id=a.id,x=a.x,y=a.y,name=a.name,kind=a.kind,species=a.species,monster=a.monster,hp=a.hp>0?1:0,health=a.monster?HealthLabel(a):null});
             }
             if(master) { foreach(var e in damageEvents) state.damageEvents.Add(e.damage); state.history.AddRange(history); state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
@@ -274,25 +282,10 @@ namespace RPGzin.Core
                     if (a.hp == 0) { ResolvePreparation(a); ForgetDeadEffectTarget(a.id); }
                     if(a.monster) Log($"Mestre ajustou PV de {a.name}: {before} → {a.hp}."); else LogVisible($"Mestre ajustou PV de {a.name}: {before} → {a.hp}.",a); break;
                 case "move":
-                    if(!CanAct(sender,master,a,combat) || !Open(c.x,c.y) || Occupied(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)!=1 || (combat && a.movement<1)) return Reject(out error);
-                    if(c.x!=a.x && c.y!=a.y && (!Open(c.x,a.y) || !Open(a.x,c.y))) return Reject(out error);
-                    int cost=a.prone?2:1; if(combat && a.movement<cost) return Reject(out error);
-                    if(combat) { Opportunity(a,c.x,c.y); a.movement-=cost; }
-                    if(a.hp>0) MoveActor(a,c.x,c.y); Log(a.name+" moveu."); break;
                 case "path":
-                    if(!CanAct(sender,master,a,combat) || string.IsNullOrEmpty(c.choice) || c.choice.Length>100) return Reject(out error);
-                    var pathParts=c.choice.Split(';'); int stepCost=a.prone?2:1;
-                    if(pathParts.Length<1 || pathParts.Length>6 || (combat && pathParts.Length*stepCost>a.movement)) return Reject(out error);
-                    var route=new List<(int x,int y)>(); int px=a.x,py=a.y; UpdateVision(); var known=master?null:map.ViewFor(sender,false);
-                    foreach(string part in pathParts) {
-                        var xy=part.Split(',');
-                        if(xy.Length!=2 || !int.TryParse(xy[0],out int nx) || !int.TryParse(xy[1],out int ny) || !Open(nx,ny) || Distance(px,py,nx,ny)!=1 || actors.Exists(z=>z.id!=a.id && z.hp>0 && z.x==nx && z.y==ny) || (!master && !known.cells.Exists(z=>z.x==nx && z.y==ny))) return Reject(out error);
-                        if(nx!=px && ny!=py && ((!master && (!known.cells.Exists(z=>z.x==nx && z.y==py) || !known.cells.Exists(z=>z.x==px && z.y==ny))) || !Open(nx,py) || !Open(px,ny))) return Reject(out error);
-                        route.Add((nx,ny)); px=nx; py=ny;
-                    }
-                    if(px!=c.x || py!=c.y) return Reject(out error);
-                    foreach(var step in route) { if(combat) { Opportunity(a,step.x,step.y); a.movement-=stepCost; } if(a.hp<=0) break; MoveActor(a,step.x,step.y); }
-                    Log(a.name+" moveu."); break;
+                    if (!CanAct(sender, master, a, combat) || !ReadRoute(c, out var route) ||
+                        !Walk(a, route, combat, sender, master)) return Reject(out error);
+                    break;
                 case "door":
                     if(!CanAct(sender,master,a,combat) || Distance(a.x,a.y,c.x,c.y)!=1 || !map.Inside(c.x,c.y)) return Reject(out error);
                     var door=map.Get(c.x,c.y);
@@ -345,11 +338,19 @@ namespace RPGzin.Core
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;
-                    foreach(var unit in actors) { var u=new TacticalUnit{id=unit.id,x=unit.x,y=unit.y,hp=unit.hp,alive=unit.hp>0,monster=unit.monster,reaction=unit.reaction,active=!unit.monster || unit.encounter==encounters}; units.Add(u); if(unit.id==a.id) active=u; }
+                    bool usesLegacyReactions = !a.disengaged && !HasNumericSheet(a);
+                    foreach (var unit in actors)
+                    {
+                        var u = new TacticalUnit { id = unit.id, x = unit.x, y = unit.y, hp = unit.hp,
+                            alive = unit.hp > 0, monster = unit.monster, active = !unit.monster || unit.encounter == encounters,
+                            reaction = usesLegacyReactions && unit.reaction && !HasNumericSheet(unit) };
+                        units.Add(u);
+                        if (unit.id == a.id) active = u;
+                    }
                     var plan=MonsterPlanning.FindMeleePlan(map,units,active,Math.Min(768,map.Width*map.Height));
                     if(plan!=null)
                     {
-                        foreach(int step in plan.path) { if(a.movement<=0) break; int nx=step%map.Width,ny=step/map.Width; Opportunity(a,nx,ny); a.movement--; if(a.hp==0) break; MoveActor(a,nx,ny); }
+                        WalkMachine(a, plan.path);
                         var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
                             TryPrepareBasic(a,prey,out var automaticBasic))
                         {
@@ -431,10 +432,18 @@ namespace RPGzin.Core
             actor.x = x;
             actor.y = y;
         }
-        void Opportunity(DungeonActor mover,int nx,int ny)
+        void Opportunity(DungeonActor mover, int x, int y, int nx, int ny)
         {
-            if(mover.disengaged || HasNumericSheet(mover)) return;
-            foreach(var enemy in actors) if(!HasNumericSheet(enemy) && enemy.hp>0 && (!enemy.monster || enemy.encounter==encounters) && enemy.monster!=mover.monster && enemy.reaction && Distance(enemy.x,enemy.y,mover.x,mover.y)==1 && Distance(enemy.x,enemy.y,nx,ny)>1 && CanSee(enemy,mover)) { enemy.reaction=false; LegacyStrike(enemy,mover,true); if(mover.hp==0) break; }
+            if (mover.disengaged || HasNumericSheet(mover)) return;
+            foreach (var enemy in actors)
+            {
+                if (HasNumericSheet(enemy) || enemy.hp <= 0 || (enemy.monster && enemy.encounter != encounters) ||
+                    enemy.monster == mover.monster || !enemy.reaction || Distance(enemy.x, enemy.y, x, y) != 1 ||
+                    Distance(enemy.x, enemy.y, nx, ny) <= 1 || !CanSeeCell(enemy, x, y)) continue;
+                enemy.reaction = false;
+                LegacyStrike(enemy, mover, true);
+                if (mover.hp <= 0) break;
+            }
         }
     }
 }

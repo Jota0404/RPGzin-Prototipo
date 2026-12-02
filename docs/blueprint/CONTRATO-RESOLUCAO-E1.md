@@ -138,6 +138,8 @@ Não foi confirmada em fonte primária acessível uma tabela completa de convers
 - N2 exige que o componente declare explicitamente a elegibilidade ao crítico.
 - N4 preserva as consequências já aplicadas durante a travessia de aliado. Uma interrupção volta à última casa livre sem desfazer ou duplicar consequências de passos já percorridos.
 
-A implementação cobre N1 e o resolvedor independente de N2/N3. A autoridade pode validar os pares fonte/componente com `E1CombatResolver.ValidateDefinition` antes do encontro e usar `Prepare` para congelar as entradas vigentes e validar a aritmética por alvo antes de gastar recursos. `Resolve` produz os deltas de PV e absorção e registra as rolagens por etapa. `Replay` reproduz o resultado a partir das mesmas entradas e da fita gravada. Para Vigor, o executor deve consumir `DamageFinal` positivo, inclusive em excesso de dano letal. Para Revanche, deve consumir `EnablesRevenge` conforme as regras do agendador.
+A autoridade instala as fichas com `SetE1Attributes`, equipamento e básico com `ConfigureNumericCombat`, e efeitos de laboratório com `ConfigureAbilityEffects`. O comando `attack` usa o básico equipado. `ability` aceita uma resolução numérica por alvo na fixture, incluindo impacto imediato, impacto preparado, cura ou aplicação hostil de periódico com pulso explícito. A mesma autoridade executa seus custos e consequências e grava o perfil, os impactos e as rolagens no diário em memória. `Replay` reaplica os comandos, o tempo e as rolagens gravadas.
 
-A integração de N2/N3 ao executor e ao diário da partida, o catálogo e N4 permanecem pendentes.
+N4 usa o saldo do perfil nas ativações regulares e preserva seis pontos na abertura excepcional. Se houver vários controles de movimento, usa o maior custo por aresta. Os comandos `move`, `path` e `runauto` passam pela mesma validação de passos e pela mesma execução. As simulações com fichas legadas continuam disponíveis e usam as regras de combate legadas com a grade N4. Reações de oportunidade legadas continuam restritas a essas fichas.
+
+O catálogo, as fórmulas de ameaça e raiva, o balanceamento e a integração com rede e reconexão seguem pendentes.
