@@ -71,20 +71,16 @@ static class AbilityTests
 
     static void CheckCasterDeath(Action<bool, string> check)
     {
-        var f = new Fixture(targetX: 2, dice: new SequenceDice(20, 1, 19, 4));
+        var f = new Fixture(targetX: 2, dice: new SequenceDice(20, 1, 19, 4, 20));
         f.Send("hp", actor: f.Actor, value: 1 - f.Hero.hp);
         var start = f.Start();
         check(f.Apply(start), "morte: inicia preparação");
         f.Send("turn", actor: f.Actor);
         f.Send("attack", actor: f.Target, target: f.Actor);
-        check(f.Hero.hp == 0 && f.Game.View(0, true).phase == "combate" &&
-            OnlyStartedThenCancelled(f, start.commandId), "dano letal cancela uma vez durante o combate");
-
-        // Restore HP through the existing GM control solely to exercise the next caster turn.
-        f.Send("hp", actor: f.Actor, value: 1);
-        f.Send("turn", actor: f.Target);
-        check(f.Game.View(0, true).turnId == f.Actor && OnlyStartedThenCancelled(f, start.commandId),
-            "preparação cancelada pela morte não conclui no próximo turno do autor");
+        check(f.Hero.hp == 0 && f.Game.View(0, true).phase == "derrota" &&
+            OnlyStartedThenCancelled(f, start.commandId), "dano letal encerra o combate e cancela uma vez");
+        check(!f.Apply(f.Start()) && OnlyStartedThenCancelled(f, start.commandId),
+            "a derrota impede reabrir a preparação cancelada");
     }
 
     static void CheckCombatEnd(Action<bool, string> check)
