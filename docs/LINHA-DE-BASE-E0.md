@@ -65,7 +65,7 @@ O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para W
 
 ## Entrada para CI-01
 
-O [workflow do núcleo](../.github/workflows/core.yml) foi preparado localmente para PRs destinados a `main`, pushes em `main` e execução manual. Usa permissões de leitura, runner hospedado `ubuntu-24.04-arm` e a imagem oficial .NET SDK 11.0.100 fixada por digest. A arquitetura do runner coincide com a prova local. A imagem define o ambiente Ubuntu 26.04.1 do job. A execução no GitHub ainda precisa ser verificada após autorização para publicar. [Runners hospedados do GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Imagens SDK da Microsoft](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)
+O [workflow do núcleo](../.github/workflows/core.yml) atende PRs destinados a `main`, pushes em `main` e execução manual. Usa permissões de leitura, runner hospedado `ubuntu-24.04-arm` e a imagem oficial .NET SDK 11.0.100 fixada por digest. A arquitetura do runner coincide com a prova local. A imagem define o ambiente Ubuntu 26.04.1 do job. O GitHub registrou sucesso para o evento `push` na `main` em `85a5c65`, merge do PR #15 em 03/12/2026. [Execução hospedada do núcleo](https://github.com/Jota0404/RPGzin-Prototipo/actions/runs/47026032533)
 
 ### Evidência Linux local
 
@@ -106,4 +106,4 @@ Em 03/12/2026, a conferência passou no Mac local com Unity 6000.3.28f1 em `3868
 
 Para a configuração futura, o job do núcleo usa a revisão do PR ou commit. O job Unity deve usar a mesma revisão no runner macOS licenciado, executar `check` e `build` e registrar, por plataforma, o log, o resultado e o SHA-256 antes da revisão de integração. A revisão do PR e a ativação dos jobs e das regras de integração dependem de autorização. O script mantém os logs e artefatos na exportação temporária local.
 
-**Decisão pendente de infraestrutura.** A recomendação é manter a conferência local enquanto a publicação estiver restrita. Para ativar a execução automatizada depois, confirmar um runner macOS dedicado com licença, módulos e responsável nominal, além de quem acessa os artefatos e por quanto tempo. Até lá, ficam pendentes o despacho hospedado do núcleo, o job real de Unity e a retenção de artefatos.
+**Decisão pendente de infraestrutura.** A recomendação é manter a conferência Unity local até confirmar um runner macOS dedicado com licença, módulos e responsável nominal, além de quem acessa os artefatos e por quanto tempo. Até lá, ficam pendentes o job hospedado de Unity e a retenção de seus artefatos.
