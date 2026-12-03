@@ -118,6 +118,15 @@ No tabuleiro, colocar um totem usa bônus e mana. O totem nasce na casa do xamã
 - Em 02/12/2026, no macOS com SDK .NET 11.0.100, `dotnet run --project Tests/Rules/Rules.csproj` passou com 396 verificações sobre uma exportação limpa de `295a870`. Exemplos conferidos na saída: escolha pelo dono, quina e visão por parede, movimento e básico numérico da máquina, pulso e preparo concluído com nova principal, replay de recepções e dados gravados. A suíte compila `E1LabSession`; a cena e os controles renderizados exigem execução no Unity.
 - Evidências em [docs/evidence](evidence), simulações em [PLAYTEST-MARCO2.md](PLAYTEST-MARCO2.md) e os resultados de rede e prévia do protótipo atestam as respectivas versões históricas. Para `e1-num-0`, use as fixtures e revisões acima. Esta revisão não executou roteiro manual no Unity, Windows, CI ou rede.
 
+### O que falta para a saída de E1
+
+- ARQ-08. O diário atual reaplica entradas e rolagens, e o checkpoint de REG-08 recupera a derrota. A prova canônica ainda exige a reconstrução do estado autoritativo por eventos resolvidos a partir do estado inicial e de um checkpoint, com hash idêntico.
+- ARQ-06/07. Comparar a assinatura no Windows x64 e verificar a execução hospedada do workflow da revisão.
+- Regras e laboratório. Revisar REG-06 e a matriz representativa, exercitar o roteiro gráfico de E1 e validar os recortes experimentais de regras com o idealizador.
+- E0. O comparativo gráfico ARQ-04 ainda depende do Windows x64, que segue indisponível. A saída integral de E1 continua condicionada ao encerramento de E0 e ao aceite dos critérios de E1.
+
+Na conferência desta revisão, uma exportação limpa expôs a ausência do arquivo de teste no diretório de execução. A suíte agora copia explicitamente os dois pacotes. Na nova exportação passaram **555 verificações**, e a assinatura da fixture permaneceu igual à da prova de ARQ-06. O Unity 6000.3.28f1 também compilou o núcleo atualizado e produziu o aplicativo macOS da cena `SampleScene`.
+
 ### Próximas verificações
 
 Em E1, revisar a simulação de iniciativa de REG-06. Em E0, executar o comparativo de ARQ-04 quando a máquina Windows x64 estiver disponível (João confirmou a indisponibilidade em 03/12/2026) e revisar a decisão de interface e o inventário de CON-06. As medições de quadros de PARAM-08 exigem um encontro representativo.

@@ -4,13 +4,15 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="Core/Core.csproj" />
     <Compile Include="../../Assets/RPGzin/Lab/E1LabSession.cs" />
     <Compile Include="*.cs" />
-    <None Include="../../Assets/RPGzin/Resources/E1/brasas-da-vigia.xml" Link="Content/brasas-da-vigia.xml"
-          CopyToOutputDirectory="PreserveNewest" />
-    <None Update="Content/brasa-de-bancada.xml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../Assets/RPGzin/Resources/E1/brasas-da-vigia.xml" TargetPath="Content/brasas-da-vigia.xml"
+             CopyToOutputDirectory="Always" />
+    <Content Include="Content/brasa-de-bancada.xml" TargetPath="Content/brasa-de-bancada.xml"
+             CopyToOutputDirectory="Always" />
   </ItemGroup>
 </Project>
