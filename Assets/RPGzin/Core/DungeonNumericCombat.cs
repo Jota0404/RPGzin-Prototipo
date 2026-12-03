@@ -19,6 +19,19 @@ namespace RPGzin.Core
             => game.ResolveNumericAbility(ability, Component);
     }
 
+    public sealed class GrantAbsorption : AbilityEffect
+    {
+        readonly int points;
+
+        public GrantAbsorption(int points)
+        {
+            if (points <= 0) throw new ArgumentOutOfRangeException(nameof(points));
+            this.points = points;
+        }
+
+        internal override void Apply(DungeonGame game, AbilityEvent ability) => game.AddTemporaryAbsorption(ability.Target, points);
+    }
+
     public sealed partial class DungeonGame
     {
         sealed class NumericEquipment
@@ -33,6 +46,7 @@ namespace RPGzin.Core
 
         readonly Dictionary<int, NumericEquipment> numericEquipment = new Dictionary<int, NumericEquipment>();
         readonly Dictionary<int, List<E1Absorption>> absorptions = new Dictionary<int, List<E1Absorption>>();
+        readonly HashSet<(int target, long shield)> temporaryAbsorptions = new HashSet<(int target, long shield)>();
         readonly Dictionary<int, long> revenge = new Dictionary<int, long>();
         readonly List<E1CombatResult> numericResults = new List<E1CombatResult>();
 
@@ -164,7 +178,11 @@ namespace RPGzin.Core
                 foreach (var use in result.Absorptions)
                 {
                     int index = shields.FindIndex(shield => shield.Id == use.Before.Id);
-                    if (use.Remaining.Numerator == 0) shields.RemoveAt(index);
+                    if (use.Remaining.Numerator == 0)
+                    {
+                        shields.RemoveAt(index);
+                        temporaryAbsorptions.Remove((target.id, use.Before.Id));
+                    }
                     else shields[index] = new E1Absorption(use.Before.Id, use.Before.ApplicationOrder, use.Remaining);
                 }
             }
@@ -176,6 +194,25 @@ namespace RPGzin.Core
             if (!result.Component.IsApplication)
                 LogVisible($"{source.name} → {target.name}: {result.Outcome}, {result.Final}.", source, target);
             return result;
+        }
+
+        internal void AddTemporaryAbsorption(int target, int points)
+        {
+            if (!absorptions.TryGetValue(target, out var shields))
+                absorptions.Add(target, shields = new List<E1Absorption>());
+            long id;
+            do id = ++effectId; while (shields.Any(shield => shield.Id == id));
+            long previous = shields.Select(shield => shield.ApplicationOrder).DefaultIfEmpty().Max();
+            long order = previous == long.MaxValue ? previous : previous + 1;
+            shields.Add(new E1Absorption(id, order, new E1Amount(points)));
+            temporaryAbsorptions.Add((target, id));
+        }
+
+        void DiscardTemporaryAbsorptions()
+        {
+            foreach (var (target, id) in temporaryAbsorptions)
+                absorptions[target].RemoveAll(shield => shield.Id == id);
+            temporaryAbsorptions.Clear();
         }
 
         internal void ResolveNumericAbility(AbilityEvent ability, E1CombatComponent component)

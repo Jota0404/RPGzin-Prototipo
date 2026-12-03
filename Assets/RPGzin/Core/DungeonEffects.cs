@@ -172,6 +172,8 @@ namespace RPGzin.Core
             if (effects.Any(effect => effect == null)) throw new ArgumentException(nameof(effects));
             if (effects.OfType<TurnTaunt>().Any() && (!experimentalThreat || Find(actor).monster || ability.TargetsAllies))
                 throw new ArgumentException("Provocação exige o perfil de ameaça, um personagem e um alvo hostil.");
+            if (effects.OfType<GrantAbsorption>().Any() && (!ability.TargetsAllies || !HasNumericSheet(Find(actor))))
+                throw new ArgumentException("Absorção exige ficha numérica e alvo aliado.");
             var impacts = effects.OfType<NumericImpact>().ToArray();
             var numericPulses = effects.OfType<PeriodicDamage>().Count(pulse => pulse.Component != null);
             if (impacts.Length + numericPulses > 1)
@@ -339,6 +341,7 @@ namespace RPGzin.Core
             pulses.Clear();
             controls.Clear();
             revenge.Clear();
+            DiscardTemporaryAbsorptions();
         }
     }
 }

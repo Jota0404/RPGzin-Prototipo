@@ -53,6 +53,7 @@ namespace RPGzin.Core
                 return;
             }
             encounters = next;
+            diagnostics?.StartEncounter();
             round = 1;
             phase = "combate";
             initiative.Clear();
@@ -238,6 +239,7 @@ namespace RPGzin.Core
 
         void ExpirePhase()
         {
+            diagnostics?.Add("Info", "deadline.expired", turnId);
             if (turnId != 0) NextTurn("prazo");
             else
             {

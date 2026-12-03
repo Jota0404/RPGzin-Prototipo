@@ -9,6 +9,9 @@
   <ability id="luz-da-vigia" class="Paladin" role="Tank" resource="Mana" cost="3" range="3" action="Main" allies="true">
     <impact kind="Healing" power="4" />
   </ability>
+  <ability id="guarda-da-vigia" class="Paladin" role="Tank" resource="Mana" cost="2" range="2" action="Main" allies="true">
+    <absorption points="3" />
+  </ability>
   <ability id="corte-do-braseiro" class="Warrior" role="Damage" resource="Rage" cost="3" range="1" action="Main" replacesBasic="true">
     <impact kind="Physical" power="7" />
   </ability>

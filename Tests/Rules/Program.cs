@@ -26,6 +26,8 @@ class Program
   AbilityPackageTests.Run(Check);
   ThreatTests.Run(Check);
   RecoveryTests.Run(Check);
+  EncounterOutcomeTests.Run(Check);
+  DiagnosticsTests.Run(Check);
   MovementCommandTests.Run(Check);
   E1LabTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {

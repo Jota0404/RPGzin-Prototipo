@@ -152,6 +152,9 @@ namespace RPGzin.Core
                     bool accepted = Dispatch(input, at, out error);
                     long end = timing.Now();
                     FinishTiming(input, accepted, start, end);
+                    if (input.Kind == InputKind.Command)
+                        diagnostics?.Add(accepted ? "Info" : "Warning", accepted ? "command.accepted" : "command.rejected",
+                            Find(input.Command?.actor ?? 0)?.id ?? 0);
                     if (timing.RecordReplay && (input.Kind != InputKind.Poll || revision != before))
                         journal.Add((input, at, start, end, accepted, revision, rolls.Count, numericResults.Count));
                     return accepted;
