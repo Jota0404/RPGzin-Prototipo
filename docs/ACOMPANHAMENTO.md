@@ -67,7 +67,7 @@ A escolha fixa e o prazo curto pertencem à bancada. A evidência cobre REG-02 e
 Em 03/12/2026, João autorizou definir regras experimentais versionadas para o catálogo mínimo, ameaça, provocação, totens e retomada da derrota de E1, sujeitas ao aceite final do recorte. Os critérios do roadmap continuam valendo para a saída de E1.
 
 - ARQ-07. A biblioteca [CLI](../Tests/Rules/Core/Core.csproj) compila as fontes de [RPGzin.Core](../Assets/RPGzin/Core/RPGzin.Core.asmdef) em C# 9 sem referências ao Unity. A suíte consome a biblioteca. No macOS, 493 verificações passaram. Em uma cópia temporária, a compilação recusou separadamente `using UnityEngine;` e `using UnityEditor;` com CS0246. O workflow Linux da revisão inclui o resultado no resumo. Sua execução hospedada ainda precisa ser verificada.
-- ARQ-06. A opção `--arq-06` grava em JSON versionado (UTF-8) os eventos, resultados, rolagens e saldos dos dois caminhos determinísticos de E1-A.06, incluindo a conferência com o diário. Duas execuções no macOS produziram arquivos idênticos. SHA-256 observado: `ebcea47720a91c551cd2bf9ff0e6e93082e0e5582c1ec9b23ce68939d5dd20c4`. Falta comparar com a mesma revisão executada no Windows x64.
+- ARQ-06. A opção `--arq-06` grava em JSON versionado (UTF-8) os eventos, resultados, rolagens e saldos dos dois caminhos determinísticos de E1-A.06, incluindo a conferência com o diário. A revisão `db6dc1a` produziu a mesma assinatura em macOS arm64 e Linux arm64 local sem rede. SHA-256 observado: `ebcea47720a91c551cd2bf9ff0e6e93082e0e5582c1ec9b23ce68939d5dd20c4`. Falta comparar com a mesma revisão executada no Windows x64.
 
 ```sh
 dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --arq-06 arq-06.json
@@ -125,7 +125,7 @@ No tabuleiro, colocar um totem usa bônus e mana. O totem nasce na casa do xamã
 - Regras e laboratório. Revisar REG-06 e a matriz representativa, exercitar o roteiro gráfico de E1 e validar os recortes experimentais de regras com o idealizador.
 - E0. O comparativo gráfico ARQ-04 ainda depende do Windows x64, que segue indisponível. A saída integral de E1 continua condicionada ao encerramento de E0 e ao aceite dos critérios de E1.
 
-Na conferência desta revisão, uma exportação limpa expôs a ausência do arquivo de teste no diretório de execução. A suíte agora copia explicitamente os dois pacotes. Na nova exportação passaram **555 verificações**, e a assinatura da fixture permaneceu igual à da prova de ARQ-06. O Unity 6000.3.28f1 também compilou o núcleo atualizado e produziu o aplicativo macOS da cena `SampleScene`.
+Na conferência desta revisão, uma exportação limpa expôs a ausência do arquivo de teste no diretório de execução. A suíte agora copia explicitamente os dois pacotes. Na nova exportação passaram **555 verificações**, e a assinatura da fixture permaneceu igual à da prova de ARQ-06. A revisão `db6dc1a` passou com essas mesmas 555 verificações em Linux arm64 local e SDK .NET 11.0.100, com a mesma assinatura do macOS. O Unity 6000.3.28f1 compilou o núcleo atualizado e produziu o aplicativo macOS da `SampleScene`. Uma segunda compilação executou `E1Laboratorio.unity` sem gráficos. A prova confirmou `e1-num-0`, cinco atores, indicação de turno, rejeição do aceite por outro jogador e aceite pelo dono. O roteiro interativo fica pendente.
 
 ### Próximas verificações
 
