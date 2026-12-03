@@ -97,10 +97,8 @@ namespace RPGzin.Lab
             if (GUILayout.Toggle(identity == id, label, GUI.skin.button) && identity != id)
             {
                 identity = id;
-                var view = session.Game.View(id, id == 0);
-                if (!view.tiles.Exists(tile => tile.x == x && tile.y == y)) x = y = 0;
-                if (!view.actors.Exists(actor => actor.id == target) && !view.totems.Exists(totem => totem.id == target))
-                    target = 0;
+                x = y = target = 0;
+                feedback = "";
             }
         }
 
@@ -201,7 +199,7 @@ namespace RPGzin.Lab
             {
                 GUILayout.BeginHorizontal();
                 Button("Indicar", "nominate", target);
-                Button("Aceitar", "accept", target);
+                Button("Aceitar", "accept", state.nominated == 0 ? target : state.nominated);
                 if (identity == 0) Button("Escolher inimigo", "choose", target);
                 GUILayout.EndHorizontal();
                 return;
