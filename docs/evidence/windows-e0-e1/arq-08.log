@@ -1,0 +1,13 @@
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 docs/evidence/windows-e0-e1/arq-08.bin
+exit=0 elapsed_ms=2185
+
+PASS ARQ-08 reconstitui grade de preparação e histórico autoritativo de desfazer
+PASS ARQ-08 checkpoint conserva iniciativa, orçamento, recarga e mana sem importar apresentação
+PASS ARQ-08 restaura pausa lógica e conserva o prazo depois da retomada
+PASS ARQ-08 preserva deduplicação e o último milissegundo do relógio
+PASS ARQ-08 prazo restaurado vence na igualdade e invalida callback anterior
+PASS ARQ-08 continuidade conclui preparo uma vez, recupera mana e preserva a nova principal
+PASS ARQ-08 execução, eventos completos e checkpoint com sufixo chegam aos mesmos valores e hash
+PASS ARQ-08 rejeita lacuna, ordem incorreta, prefixo antigo, evento corrompido e checkpoint truncado
+PASS ARQ-08 valida conteúdo, perfil, versão, duplicata conflitante e hash final
+ARQ-08 estado=7c3906d9e66299b92c1c49e5229acfdb65b8cf6068eaf16781c4e38dbfd9ef05 eventos=16 checkpoint=14

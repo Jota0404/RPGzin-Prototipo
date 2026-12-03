@@ -1,0 +1,2 @@
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --arq-06 docs/evidence/windows-e0-e1/arq-06.json
+exit=0 elapsed_ms=4904
