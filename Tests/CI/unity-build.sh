@@ -51,18 +51,58 @@ verify_builds() {
     shasum -a 256 "$mac_binary" "$windows_binary"
 }
 
+revision_commit() {
+    git -C "$root" rev-parse --verify --end-of-options "$1^{commit}"
+}
+
+project_version() {
+    local version
+    version=$(git -C "$root" show "$1:ProjectSettings/ProjectVersion.txt" |
+        sed -n 's/^m_EditorVersion: //p')
+    [[ -n "$version" ]] || fail "Versão do editor ausente na revisão $1."
+    printf '%s\n' "$version"
+}
+
+editor_path() {
+    printf '%s\n' "${UNITY_EDITOR:-/Applications/Unity/Hub/Editor/$1/Unity.app/Contents/MacOS/Unity}"
+}
+
+check_environment() {
+    local revision=$1 commit version editor contents installed module_dir have_mac=0 have_windows=0
+    [[ "$(uname -s)" == Darwin ]] || fail "A conferência do runner Unity requer macOS."
+    commit=$(revision_commit "$revision")
+    version=$(project_version "$commit")
+    editor=$(editor_path "$version")
+    [[ -x "$editor" ]] || fail "Editor Unity $version indisponível: $editor"
+    contents=$(cd "$(dirname "$editor")/.." && pwd -P)
+    installed=$(plutil -extract CFBundleShortVersionString raw -o - "$contents/Info.plist") ||
+        fail "Versão do Unity ausente no Info.plist: $contents"
+    [[ "${installed#Unity version }" == "$version" ]] ||
+        fail "A revisão $commit requer Unity $version. Editor encontrado: $installed."
+
+    for module_dir in "$contents/PlaybackEngines" "$contents/../../PlaybackEngines"; do
+        if [[ -d "$module_dir/MacStandaloneSupport/Variations/macos_x64arm64_player_nondevelopment_mono" ]]; then
+            have_mac=1
+        fi
+        if [[ -s "$module_dir/WindowsStandaloneSupport/Variations/win64_player_nondevelopment_mono/UnityPlayer.dll" ]]; then
+            have_windows=1
+        fi
+    done
+    [[ $have_mac == 1 ]] || fail "Módulo de jogador macOS universal (Mono) indisponível: Unity $version."
+    [[ $have_windows == 1 ]] || fail "Módulo de jogador Windows x64 (Mono) indisponível: Unity $version."
+    printf 'Revisão %s | Unity %s | módulos macOS universal e Windows x64 presentes\n' "$commit" "$version"
+}
+
 build_revision() {
     local revision=$1
-    local root commit project version editor
-    root=$(cd "$(dirname "$0")/../.." && pwd)
-    commit=$(git -C "$root" rev-parse --verify --end-of-options "$revision^{commit}")
+    local commit project version editor
+    commit=$(revision_commit "$revision")
+    version=$(project_version "$commit")
+    editor=$(editor_path "$version")
+    [[ -x "$editor" ]] || fail "Editor Unity $version indisponível: $editor"
     project=$(mktemp -d "${TMPDIR:-/tmp}/rpgzin-unity.XXXXXX")
     printf 'Revisão %s | Projeto temporário: %s\n' "$commit" "$project"
     git -C "$root" archive "$commit" Assets Packages ProjectSettings | tar -xf - -C "$project"
-    version=$(sed -n 's/^m_EditorVersion: //p' "$project/ProjectSettings/ProjectVersion.txt")
-    [[ -n "$version" ]] || fail "Versão do editor ausente na revisão $commit."
-    editor="${UNITY_EDITOR:-/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity}"
-    [[ -x "$editor" ]] || fail "Editor Unity $version indisponível: $editor"
     "$editor" -batchmode -nographics -quit -projectPath "$project" \
         -executeMethod RPGzin.Editor.BuildGame.Mac -logFile "$project/unity-mac.log"
     "$editor" -batchmode -nographics -quit -projectPath "$project" \
@@ -70,7 +110,13 @@ build_revision() {
     verify_builds "$project" "$project/unity-mac.log" "$project/unity-windows.log"
 }
 
+root=$(cd "$(dirname "$0")/../.." && pwd)
+
 case "${1:-}" in
+    check)
+        [[ $# -le 2 ]] || fail "Uso: $0 check [revisão]"
+        check_environment "${2:-HEAD}"
+        ;;
     build)
         [[ $# -le 2 ]] || fail "Uso: $0 build [revisão]"
         build_revision "${2:-HEAD}"
@@ -79,5 +125,5 @@ case "${1:-}" in
         [[ $# -eq 3 || $# -eq 4 ]] || fail "Uso: $0 verify <projeto> <log-mac> [log-windows]"
         verify_builds "$2" "$3" "${4:-$3}"
         ;;
-    *) fail "Uso: $0 build [revisão] | verify <projeto> <log-mac> [log-windows]" ;;
+    *) fail "Uso: $0 check [revisão] | build [revisão] | verify <projeto> <log-mac> [log-windows]" ;;
 esac

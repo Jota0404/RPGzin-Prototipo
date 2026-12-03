@@ -94,4 +94,16 @@ Com Docker ativo, execute a partir da raiz. O contêiner recebe apenas a exporta
 )
 ```
 
-Para os jobs Unity, a rota com evidência local é um runner macOS com o editor 6000.3.28f1 e os dois módulos instalados. O script acima prepara a exportação, os logs por plataforma e a conferência final para esse job. Execução real do jogador permanece uma verificação separada. Antes de ativar, confirmar um ambiente licenciado dedicado, pessoa responsável pelo runner, acesso e retenção de artefatos.
+### Preparação do runner Unity
+
+Use a conferência abaixo antes de reservar tempo de build. Ela resolve o commit, lê a versão fixada em `ProjectSettings/ProjectVersion.txt` e verifica a versão do editor e os módulos Mono para macOS universal e Windows x64. A verificação lê arquivos locais e termina sem abrir o Unity. Licença, permissões da conta do runner e execução do jogador exigem verificações próprias.
+
+```sh
+bash Tests/CI/unity-build.sh check HEAD
+```
+
+Em 03/12/2026, a conferência passou no Mac local com Unity 6000.3.28f1 em `3868057` e em `baseline-e0-20261202`. Ela rejeitou revisão inválida, editor ausente, versão divergente e módulo Windows ausente. O comando de build preservou o código de falha de um editor simulado. Foram reaproveitados a suíte do núcleo e os builds reais registrados acima.
+
+Para a configuração futura, o job do núcleo usa a revisão do PR ou commit. O job Unity deve usar a mesma revisão no runner macOS licenciado, executar `check` e `build` e registrar, por plataforma, o log, o resultado e o SHA-256 antes da revisão de integração. A revisão do PR e a ativação dos jobs e das regras de integração dependem de autorização. O script mantém os logs e artefatos na exportação temporária local.
+
+**Decisão pendente de infraestrutura.** A recomendação é manter a conferência local enquanto a publicação estiver restrita. Para ativar a execução automatizada depois, confirmar um runner macOS dedicado com licença, módulos e responsável nominal, além de quem acessa os artefatos e por quanto tempo. Até lá, ficam pendentes o despacho hospedado do núcleo, o job real de Unity e a retenção de artefatos.
