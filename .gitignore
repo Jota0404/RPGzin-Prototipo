@@ -24,3 +24,6 @@
 !Tests/Rules/Rules.csproj
 
 !Tests/Playtest/Playtest.csproj
+
+!Tests/Benchmarks/Planner/Planner.csproj
+!Tests/Benchmarks/LabPair/LabPair.csproj

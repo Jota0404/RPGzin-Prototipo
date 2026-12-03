@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RestoreConfigFile>$(MSBuildProjectDirectory)/../../Rules/NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Assets/RPGzin/Core/*.cs" />
+  </ItemGroup>
+</Project>

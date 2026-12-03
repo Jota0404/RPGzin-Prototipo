@@ -52,7 +52,7 @@ namespace RPGzin.Online
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if(Current!=null) return;
+            if(Current!=null || FindFirstObjectByType<RPGzin.Lab.E1LabView>() != null) return;
             var go=new GameObject("RPGzin · Sessão"); go.AddComponent<TableSession>(); go.AddComponent<SessionMenu>();
         }
         void Awake() { Current=this; Application.runInBackground=true; }
@@ -147,6 +147,8 @@ namespace RPGzin.Online
         }
         void Update()
         {
+            if (dungeon != null && DungeonState?.phase == "combate" && dungeon.PollDeadline(dungeon.DeadlineToken))
+                PublishDungeon();
             // A simulação local continua sendo host mesmo quando a interface mostra o jogador.
             if(Local && localPlayer && dungeon!=null && DungeonState?.phase=="combate") {
                 var full=dungeon.View(0,true); var current=full.actors.Find(a=>a.id==full.turnId);
@@ -210,9 +212,14 @@ namespace RPGzin.Online
         }
         void ExecuteDungeon(ulong sender,DungeonCommand command)
         {
+            int previousRevision = dungeon.Revision;
             if(dungeon.Apply(sender,sender==0,command,out string error)) { Status=Local?(Master?"Local · Mestre":"Local · Jogador"):"Online · Mestre"; PublishDungeon(); }
-            else if(Local || sender==0) Status=error;
-            else SendJson(DungeonMessage,sender,JsonUtility.ToJson(new DungeonSnapshot {state=dungeon.View(sender,false),error=error}));
+            else
+            {
+                if (previousRevision != dungeon.Revision) PublishDungeon();
+                if(Local || sender==0) Status=error;
+                else SendJson(DungeonMessage,sender,JsonUtility.ToJson(new DungeonSnapshot {state=dungeon.View(sender,false),error=error}));
+            }
         }
         void ReceiveDungeonRequest(ulong sender,FastBufferReader reader)
         {

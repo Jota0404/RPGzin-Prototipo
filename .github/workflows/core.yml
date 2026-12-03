@@ -1,0 +1,31 @@
+name: Regras do núcleo
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: Suíte CLI no Linux arm64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/dotnet/sdk@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - name: Obter a revisão
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verificar regras
+        run: |
+          dotnet --version
+          dotnet run --project Tests/Rules/Rules.csproj

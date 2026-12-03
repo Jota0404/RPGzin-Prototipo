@@ -1,5 +1,7 @@
 # Situação do RPGzin em 14/11/2026
 
+> Documento histórico do protótipo. Consulte o [acompanhamento atual](ACOMPANHAMENTO.md) e o [roadmap canônico](blueprint/03-ROADMAP.md).
+
 Protótipo funcional de mesa tática 2D em Unity, para um Mestre e até dois jogadores. O checkout auditado tem masmorra isométrica, editor, lobby separado por papel e combate com três classes. O próximo marco é validar essa versão integrada em jogo real, primeiro corrigindo regressões reproduzíveis da interface e conferindo a experiência de rede e Windows.
 
 ## Código, integração e publicação

@@ -21,6 +21,15 @@ class Playtest
    for(int turn=0;turn<90;turn++)
    {
     var s=g.View(0,true); if(s.phase!="combate") { totalRounds+=s.round; break; }
+    if (s.eligible.Count > 0)
+    {
+     int first = s.eligible[0];
+     var owner = s.actors.Single(v => v.id == first).owner;
+     foreach (string command in new[] { "nominate", "accept" })
+      if (!g.Apply(owner,false,new DungeonCommand { actor=first, action=command, sequence=++seq + 1, revision=g.Revision },out var error))
+       throw new Exception(error);
+     s=g.View(0,true);
+    }
     var a=s.actors.Find(v=>v.id==s.turnId); if(a==null) throw new Exception("turn");
     if(a.monster) { if(!Go("runauto",actor:a.id)) throw new Exception("auto"); continue; }
     if(a.prone) Go("stand",actor:a.id);

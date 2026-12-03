@@ -1,6 +1,6 @@
 using System;
 using RPGzin.Core;
-class FixedDice : IDice { public int Calls; public int Roll(int sides) { Calls++; return Calls%2==1?3:4; } }
+class FixedDice : IDice { public int Calls; public int Roll(int sides) { Calls++; return Math.Min(sides, Calls%2==1?3:4); } }
 class SequenceDice : IDice { readonly int[] values; int i; public SequenceDice(params int[] values) { this.values=values; } public int Roll(int sides) => values[i++]; }
 class Program
 {
@@ -8,6 +8,16 @@ class Program
  static void Check(bool value,string name) { if(!value) throw new Exception(name); checks++; Console.WriteLine("PASS "+name); }
  static void Main()
  {
+  AbilityTests.Run(Check);
+  SchedulerTests.Run(Check);
+  OpeningTests.Run(Check);
+  EffectsTests.Run(Check);
+  TimingTests.Run(Check);
+  NumericStatsTests.Run(Check);
+  NumericCombatTests.Run(Check);
+  NumericCommandTests.Run(Check);
+  MovementCommandTests.Run(Check);
+  E1LabTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {
    float angle=(float)(rotation*Math.PI/4); CameraGrid.Rotate(3,7,angle,out float x,out float y); CameraGrid.Unrotate(x,y,angle,out float xx,out float yy);
    Check(Math.Abs(xx-3)<.0001f && Math.Abs(yy-7)<.0001f,"rotação e seleção inversa da grade "+rotation);
@@ -134,7 +144,7 @@ class Program
   Check(Ability("hero",x:1,y:1,choice:"guerreiro",species:"anão") && Ability("monster",x:2,y:1,choice:"goblin"),"ficha anã e inimigo");
   var ab=abilities.View(0,true); int fighter=ab.actors.Find(z=>!z.monster).id, enemy=ab.actors.Find(z=>z.monster).id;
   Check(ab.actors.Find(z=>z.id==fighter).hp==49 && Ability("surprise",actor:enemy) && Ability("begin") && Ability("combat"),"anão recebe PV e inicia combate");
-  Check(Ability("attack",actor:fighter,target:enemy) && Ability("attack",actor:fighter,target:enemy) && Ability("surge",actor:fighter),"ataque extra e surto de ação");
+  Check(Ability("attack",actor:fighter,target:enemy) && !Ability("attack",actor:fighter,target:enemy) && Ability("disengage",actor:fighter) && Ability("surge",actor:fighter) && !Ability("attack",actor:fighter,target:enemy),"surto repõe principal sem renovar o básico");
   Check(Ability("hp",actor:fighter,value:-5) && Ability("heal",actor:fighter) && abilities.View(0,true).actors.Find(z=>z.id==fighter).hp==49,"segundo fôlego restaura PV");
   var shieldGame=new DungeonGame(new SequenceDice(1,20,12)); int shseq=0;
   bool Shield(string action,int actor=0,int x=0,int y=0,string choice="",string species="") => shieldGame.Apply(0,true,new DungeonCommand{sequence=++shseq,revision=shieldGame.Revision,action=action,actor=actor,x=x,y=y,choice=choice,species=species},out _);
@@ -159,26 +169,26 @@ class Program
   {
       Check(Three("combat") && three.View(0,true).encounters==group,"inicia encontro "+group);
       var unit=three.View(0,true).actors.Find(z=>z.monster && z.encounter==group);
-      Check(Three("hp",actor:unit.id,value:-100) && Three("turn",actor:h3) && (group==3?three.View(0,true).phase=="concluída":three.View(0,true).phase=="exploração"),"encerra encontro "+group);
+      Check(Three("hp",actor:unit.id,value:-100) && !Three("turn",actor:h3) && (group==3?three.View(0,true).phase=="concluída":three.View(0,true).phase=="exploração"),"encerra encontro "+group);
   }
   Check(!Three("combat"),"impede quarto encontro");
-  var actions=new DungeonGame(new SequenceDice(20,1,2,1)); int acseq=0;
+  var actions=new DungeonGame(new SequenceDice(20,1,2,1,1)); int acseq=0;
   bool Action(string act,int actor=0,int x=0,int y=0,int target=0,int value=0,string choice="",string species="") => actions.Apply(0,true,new DungeonCommand{sequence=++acseq,revision=actions.Revision,action=act,actor=actor,x=x,y=y,target=target,value=value,choice=choice,species=species},out _);
   Check(Action("hero",x:1,y:1,choice:"ranger",species:"humano") && Action("tile",x:2,y:1,choice:"LockedDoor") && Action("monster",x:2,y:2,choice:"goblin"),"prepara porta em combate");
   var ac=actions.View(0,true); int ar=ac.actors.Find(z=>!z.monster).id, am=ac.actors.Find(z=>z.monster).id;
   Check(Action("surprise",actor:am) && Action("begin") && Action("combat") && Action("door",actor:ar,x:2,y:1,choice:"destreza"),"falha ao destrancar gasta ação");
-  Check(!Action("attack",actor:ar,target:am),"não pode atacar após usar ação na porta");
+  Check(Action("attack",actor:ar,target:am),"ação na porta preserva o básico disponível");
   var partial=new DungeonGame(new SequenceDice(20,1,2,2,2)); int partseq=0;
   bool Part(string act,int actor=0,int x=0,int y=0,int target=0,string choice="",string species="") => partial.Apply(0,true,new DungeonCommand{sequence=++partseq,revision=partial.Revision,action=act,actor=actor,x=x,y=y,target=target,choice=choice,species=species},out _);
   Check(Part("hero",x:1,y:1,choice:"guerreiro",species:"humano") && Part("monster",x:2,y:1,choice:"goblin"),"prepara ataque extra");
   var pt=partial.View(0,true); int ph=pt.actors.Find(z=>!z.monster).id, pm=pt.actors.Find(z=>z.monster).id;
-  Check(Part("surprise",actor:pm) && Part("begin") && Part("combat") && Part("attack",actor:ph,target:pm),"primeiro ataque compromete ação");
-  Check(!Part("disengage",actor:ph) && Part("attack",actor:ph,target:pm),"não troca metade do ataque por outra ação");
+  Check(Part("surprise",actor:pm) && Part("begin") && Part("combat") && Part("attack",actor:ph,target:pm),"básico possui oportunidade própria");
+  Check(Part("disengage",actor:ph) && !Part("attack",actor:ph,target:pm),"básico preserva principal e só pode ser usado uma vez");
   var skip=new DungeonGame(new FixedDice()); int skseq=0;
   bool Skip(string act,int actor=0,int x=0,int y=0,int value=0,string choice="",string species="") => skip.Apply(0,true,new DungeonCommand{sequence=++skseq,revision=skip.Revision,action=act,actor=actor,x=x,y=y,value=value,choice=choice,species=species},out _);
   Check(Skip("hero",x:1,y:1,choice:"ranger",species:"humano") && Skip("monster",x:3,y:1,value:1,choice:"goblin") && Skip("monster",x:6,y:1,value:3,choice:"lobo"),"prepara grupos com segundo vazio");
   var sp=skip.View(0,true); int sph=sp.actors.Find(z=>!z.monster).id, spm=sp.actors.Find(z=>z.monster && z.encounter==1).id;
-  Check(Skip("surprise",actor:spm) && Skip("begin") && Skip("combat") && Skip("hp",actor:spm,value:-100) && Skip("turn",actor:sph),"primeiro encontro concluído");
+  Check(Skip("surprise",actor:spm) && Skip("begin") && Skip("combat") && Skip("hp",actor:spm,value:-100) && !Skip("turn",actor:sph),"primeiro encontro concluído");
   Check(Skip("combat") && skip.View(0,true).encounters==3,"grupo vazio não bloqueia o terceiro encontro");
   var secrecy=new DungeonGame(new FixedDice()); var secSeq=new System.Collections.Generic.Dictionary<ulong,int>();
   bool Sec(ulong id,string action,int actor=0,int x=0,int y=0,int target=0,string choice="",string species="") { secSeq.TryGetValue(id,out int n); secSeq[id]=++n; return secrecy.Apply(id,id==0,new DungeonCommand{sequence=n,revision=secrecy.Revision,action=action,actor=actor,x=x,y=y,target=target,choice=choice,species=species},out _); }
