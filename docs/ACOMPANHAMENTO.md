@@ -24,6 +24,8 @@ O trabalho atual é E0. A implementação anterior de E1 fica registrada para re
 
 **Direção do idealizador para a interface.** O grimório e o menu legados ficam como referência histórica. A interface futura será redesenhada com identidade própria e inspiração no estilo de WoW. Em ARQ-04, a referência ao grimório orienta os testes de navegação, foco, escala e atualização de estado no protótipo do novo menu. A apresentação visual fica para depois do aceite funcional do escopo da versão.
 
+**E0-03 · Reprodução pelo idealizador em 03/12/2026.** João executou o piloto do commit `c5f0d9f` no terminal do VS Code em macOS, apontando explicitamente para o projeto em `RPGzin-E1-A`. A saída relatada coincide com as [tabelas de dano, cura e proteção](PARAM-E0.md#piloto-pareado-no-perfil-numérico). O aceite do registro de parâmetros e bloqueios segue pendente.
+
 Para CON-06, o patch **1.12 — Drums of War** é candidato a referência histórica, sujeito à escolha do idealizador. A Blizzard registra que o adotou como base de dados de WoW Classic. Essa fonte sustenta a identificação do patch. Topologia, população e chefes ainda precisam de fontes específicas. [Publicação técnica da Blizzard](https://worldofwarcraft.blizzard.com/en-us/news/21881587)
 
 ## E1 · Blocos funcionais
