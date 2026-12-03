@@ -11,12 +11,12 @@ namespace RPGzin.Core
 {
     public sealed partial class DungeonGame
     {
-        const int ResolvedVersion = 1;
+        const int ResolvedVersion = 2;
         const int CheckpointMagic = 0x43504752; // RGPC on disk.
         const int EventMagic = 0x45504752; // RGPE on disk.
         const int HashLength = 32;
 
-        // v1 field order is part of the file format. References into the actor roster are
+        // Field order is part of the file format. References into the actor roster are
         // encoded separately as IDs, since the scheduler uses reference identity.
         static readonly FieldInfo[] AuthorityFields = new[]
         {
@@ -28,7 +28,7 @@ namespace RPGzin.Core
             "loadouts", "automaticAbilities", "pulses", "controls", "effectsByAbility", "clockStats",
             "cooldownLengths", "cooldowns", "effectId", "numericActors", "numericEquipment",
             "absorptions", "temporaryAbsorptions", "revenge", "playableProfiles",
-            "experimentalThreat", "tauntImmune", "threat", "taunts", "experimentalMartial", "stances",
+            "threatRules", "tauntImmune", "threat", "taunts", "experimentalMartial", "stances",
             "fieldTotems", "experimentalRecovery", "recoveryCheckpoint", "rewardedEncounters"
         }.Select(name => typeof(DungeonGame).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("Campo ausente no esquema ARQ-08: " + name)).ToArray();

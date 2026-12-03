@@ -394,7 +394,7 @@ namespace RPGzin.Core
                     {
                         var u = new TacticalUnit { id = unit.id, x = unit.x, y = unit.y, hp = unit.hp,
                             alive = unit.hp > 0, monster = unit.monster, active = !unit.monster || unit.encounter == encounters,
-                            targetable = !experimentalThreat || !unit.monster && CanSee(a, unit) && (focus == null || unit == focus),
+                            targetable = threatRules == null || !unit.monster && CanSee(a, unit) && (focus == null || unit == focus),
                             reaction = usesLegacyReactions && unit.reaction && !HasNumericSheet(unit) };
                         units.Add(u);
                         if (unit.id == a.id) active = u;

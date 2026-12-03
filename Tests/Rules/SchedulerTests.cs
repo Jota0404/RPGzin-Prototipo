@@ -144,9 +144,11 @@ static class SchedulerTests
     static void NumericDeathBetweenBlocks(Action<bool, string> check)
     {
         var table = NumericTable(new SequenceDice(3, 18, 11, 1));
+        var resolved = new ResolvedJournalTests.Proof(table.Game);
         check(table.State.turnId == table.Second && table.State.actors.Single(a => a.id == table.Late).initiative == 0,
             "perfil numérico preserva a abertura e deixa o ingressante fora da rodada atual");
         table.Must("hp", actor: table.Enemy, value: -100);
+        var checkpoint = resolved.Checkpoint();
         table.Must("turn", sender: 8, actor: table.Second);
         check(table.State.round == 1 && table.State.turnId == table.First && table.Game.Activation == 2,
             "morte no bloco intermediário não cria ativação nem antecipa o ingressante no perfil numérico");
@@ -154,6 +156,11 @@ static class SchedulerTests
         check(table.State.round == 2 && table.State.eligible.SequenceEqual(new[] { table.Second, table.First }) &&
             table.State.actors.Single(a => a.id == table.Late).initiative > 0,
             "perfil numérico recompõe os blocos e sorteia a iniciativa do ingressante na rodada seguinte");
+        resolved.Verify(checkpoint, fork => fork.View(0, true).round == 2 &&
+            fork.View(0, true).eligible.SequenceEqual(new[] { table.Second, table.First }) &&
+            fork.View(0, true).actors.Single(a => a.id == table.Enemy).hp == 0 &&
+            fork.View(0, true).actors.Single(a => a.id == table.Late).initiative == 1,
+            check, "morte intermediária, inscrição tardia e blocos recomputados");
     }
 
     static void SimulateNumericRounds(Action<bool, string> check)

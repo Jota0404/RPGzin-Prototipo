@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.IO;
+using System.Text;
 using RPGzin.Core;
 
 static class ThreatTests
@@ -23,13 +25,13 @@ static class ThreatTests
         public readonly DungeonGame Game = new DungeonGame(new Tape(), timing: new SchedulerTiming(() => 0, recordReplay: true));
         int sequence;
 
-        public Table(bool immune = false)
+        public Table(E1ThreatRules rules, bool immune = false)
         {
             Send("hero", choice: "mago", sender: 7);
             Send("hero", choice: "guerreiro", sender: 8);
             Send("monster", choice: "lobo", x: 3, y: 1);
             Send("monster", choice: "lobo", x: 4, y: 1);
-            Game.ConfigureExperimentalThreat(immune ? new[] { Enemy } : Array.Empty<int>());
+            Game.ConfigureThreat(rules, immune ? new[] { Enemy } : Array.Empty<int>());
             var attributes = new E1AttributeInput(0, 0, 0, 0, 0);
             Game.SetE1Attributes(Healer, E1Class.Shaman, attributes);
             Game.SetE1Attributes(Tank, E1Class.Warrior, attributes);
@@ -73,7 +75,14 @@ static class ThreatTests
     public static void Run(Action<bool, string> check)
     {
         const int healer = Table.Healer, tank = Table.Tank, enemy = Table.Enemy, other = Table.OtherEnemy;
-        var table = new Table();
+        string content = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Content", "brasas-da-vigia.xml"));
+        E1ThreatRules ReadRules(string data)
+        {
+            using var source = new MemoryStream(Encoding.UTF8.GetBytes(data));
+            return E1AbilityPackage.Read(source).ThreatRules;
+        }
+        var rules = ReadRules(content);
+        var table = new Table(rules);
         var game = table.Game;
         var resolved = new ResolvedJournalTests.Proof(game);
         int damage = game.NumericResults.First().HealthLost;
@@ -106,12 +115,19 @@ static class ThreatTests
             replay.ThreatFor(enemy, healer) == game.ThreatFor(enemy, healer) && replay.NumericResults.Last().TargetId == tank,
             "REG-03 diário reproduz ameaça, alvo forçado e expiração");
 
-        var immune = new Table(immune: true);
+        var immune = new Table(rules, immune: true);
         immune.Send("ability", tank, enemy, "provocar", sender: 8);
         check(immune.Game.ThreatFor(enemy, tank) == (0L, false), "REG-03 imunidade conserva ameaça e impede alvo forçado");
         immune.Send("turn", tank, sender: 8);
         immune.Send("runauto", enemy);
         check(immune.Game.NumericResults.Last().TargetId == healer,
             "REG-03 máquina segue a maior ameaça quando não há provocação");
+
+        var changed = new Table(ReadRules(content.Replace("e1-ameaca-0", "e1-ameaca-fixture")
+            .Replace("damagePerHealth=\"1\"", "damagePerHealth=\"2\"")
+            .Replace("healingPerPoint=\"2\"", "healingPerPoint=\"1\"")));
+        check(rules.Id == "e1-ameaca-0" && changed.Game.ThreatFor(enemy, healer).Score == damage * 2L + 3 &&
+            changed.Game.ThreatFor(other, healer).Score == 2,
+            "REG-03 pesos de dano e cura vêm do perfil versionado e sobras seguem ordem estável");
     }
 }

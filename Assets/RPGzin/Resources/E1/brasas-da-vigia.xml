@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <abilities schema="1" id="brasas-da-vigia" provenance="RPGzin: criação original para o laboratório E1, 03/12/2026">
+  <threat profile="e1-ameaca-0" damagePerHealth="1" healingPerPoint="2" />
   <ability id="toque-de-fuligem" class="Mage" role="Damage" resource="Mana" cost="2" range="4" action="Main">
     <impact kind="Physical" power="5" />
   </ability>

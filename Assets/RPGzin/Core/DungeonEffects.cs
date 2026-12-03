@@ -170,7 +170,7 @@ namespace RPGzin.Core
         void ValidateAbilityEffects(int actor, AbilityDefinition ability, AbilityEffect[] effects)
         {
             if (effects.Any(effect => effect == null)) throw new ArgumentException(nameof(effects));
-            if (effects.OfType<TurnTaunt>().Any() && (!experimentalThreat || Find(actor).monster || ability.TargetsAllies))
+            if (effects.OfType<TurnTaunt>().Any() && (threatRules == null || Find(actor).monster || ability.TargetsAllies))
                 throw new ArgumentException("Provocação exige o perfil de ameaça, um personagem e um alvo hostil.");
             if (effects.OfType<GrantAbsorption>().Any() && (!ability.TargetsAllies || !HasNumericSheet(Find(actor))))
                 throw new ArgumentException("Absorção exige ficha numérica e alvo aliado.");

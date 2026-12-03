@@ -17,26 +17,49 @@ namespace RPGzin.Core
         internal override void Apply(DungeonGame game, AbilityEvent ability) => game.ApplyTaunt(ability, Turns);
     }
 
+    public sealed class E1ThreatRules
+    {
+        const string ExperimentalId = "e1-ameaca-0";
+        public readonly string Id;
+        public readonly int DamagePerHealth, HealingPerPoint;
+        public static E1ThreatRules Experimental { get; } = new E1ThreatRules(ExperimentalId, 1, 2);
+
+        public E1ThreatRules(string id, int damagePerHealth, int healingPerPoint)
+        {
+            if (string.IsNullOrWhiteSpace(id) || damagePerHealth <= 0 || healingPerPoint <= 0 ||
+                (id == ExperimentalId && (damagePerHealth != 1 || healingPerPoint != 2)))
+                throw new ArgumentException("Regras de ameaça inválidas.");
+            Id = id;
+            DamagePerHealth = damagePerHealth;
+            HealingPerPoint = healingPerPoint;
+        }
+    }
+
     public sealed partial class DungeonGame
     {
-        bool experimentalThreat;
+        E1ThreatRules threatRules;
         readonly HashSet<int> tauntImmune = new HashSet<int>();
         readonly Dictionary<(int enemy, int hero), long> threat = new Dictionary<(int enemy, int hero), long>();
         readonly Dictionary<int, (int source, long activation, int remaining)> taunts =
             new Dictionary<int, (int source, long activation, int remaining)>();
 
-        // Host-only setup. This version's values belong to the E1 experiment.
-        public void ConfigureExperimentalThreat(params int[] immuneEnemies)
+        public void ConfigureExperimentalThreat(params int[] immuneEnemies) =>
+            ConfigureThreat(E1ThreatRules.Experimental, immuneEnemies);
+
+        // Host-only setup. Immunities are declared by the encounter and values by its content profile.
+        public void ConfigureThreat(E1ThreatRules rules, params int[] immuneEnemies)
         {
+            if (rules == null) throw new ArgumentNullException(nameof(rules));
+            if (immuneEnemies == null) throw new ArgumentNullException(nameof(immuneEnemies));
             var immune = (int[])immuneEnemies.Clone();
-            if (!ApplyRuleInput(game => game.SetExperimentalThreat(immune)))
+            if (!ApplyRuleInput(game => game.SetThreatRules(rules, immune)))
                 throw new InvalidOperationException("Configure a ameaça e as imunidades durante a preparação.");
         }
 
-        bool SetExperimentalThreat(int[] immune)
+        bool SetThreatRules(E1ThreatRules rules, int[] immune)
         {
             if (phase != "preparação" || immune.Any(id => Find(id)?.monster != true)) return false;
-            experimentalThreat = true;
+            threatRules = rules;
             tauntImmune.Clear();
             tauntImmune.UnionWith(immune);
             return true;
@@ -52,7 +75,7 @@ namespace RPGzin.Core
             }
         }
 
-        void AddThreat(int enemy, int hero, int amount)
+        void AddThreat(int enemy, int hero, long amount)
         {
             if (amount <= 0) return;
             var key = (enemy, hero);
@@ -62,14 +85,14 @@ namespace RPGzin.Core
 
         void RecordImpactThreat(DungeonActor source, DungeonActor target, E1CombatResult result)
         {
-            if (!experimentalThreat || phase != "combate" || source.monster) return;
+            if (threatRules == null || phase != "combate" || source.monster) return;
             if (target.monster)
             {
-                if (target.encounter == encounters && target.hp > 0) AddThreat(target.id, source.id, result.HealthLost);
+                if (target.encounter == encounters && target.hp > 0) AddThreat(target.id, source.id, (long)result.HealthLost * threatRules.DamagePerHealth);
                 return;
             }
 
-            int healingThreat = result.HealthRestored / 2;
+            int healingThreat = result.HealthRestored / threatRules.HealingPerPoint;
             if (healingThreat == 0) return;
             var enemies = actors.Where(a => a.monster && a.encounter == encounters && a.hp > 0 && CanSee(a, target))
                 .OrderBy(a => a.id).ToArray();
@@ -80,7 +103,7 @@ namespace RPGzin.Core
 
         internal void ApplyTaunt(AbilityEvent ability, int turns)
         {
-            if (!experimentalThreat || tauntImmune.Contains(ability.Target)) return;
+            if (threatRules == null || tauntImmune.Contains(ability.Target)) return;
             long highest = threat.Where(entry => entry.Key.enemy == ability.Target &&
                     Find(entry.Key.hero)?.hp > 0)
                 .Select(entry => entry.Value).DefaultIfEmpty().Max();
@@ -102,7 +125,7 @@ namespace RPGzin.Core
 
         DungeonActor ThreatFocus(DungeonActor enemy)
         {
-            if (!experimentalThreat || !enemy.monster) return null;
+            if (threatRules == null || !enemy.monster) return null;
             if (taunts.TryGetValue(enemy.id, out var taunt))
             {
                 var source = Find(taunt.source);

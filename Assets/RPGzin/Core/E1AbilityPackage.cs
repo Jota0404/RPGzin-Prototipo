@@ -35,12 +35,14 @@ namespace RPGzin.Core
 
         public string Id { get; }
         public string Provenance { get; }
+        public E1ThreatRules ThreatRules { get; }
 
-        E1AbilityPackage(string id, string provenance, Dictionary<string, Entry> entries)
+        E1AbilityPackage(string id, string provenance, Dictionary<string, Entry> entries, E1ThreatRules threatRules)
         {
             Id = id;
             Provenance = provenance;
             this.entries = entries;
+            ThreatRules = threatRules;
         }
 
         public static E1AbilityPackage Read(Stream source)
@@ -55,8 +57,17 @@ namespace RPGzin.Core
             RequireShape(root, "abilities", true, "schema", "id", "provenance");
             if (Required(root, "schema") != "1") throw Invalid(root, "versão incompatível");
             var definitions = new Dictionary<string, Entry>(StringComparer.Ordinal);
+            E1ThreatRules threatRules = null;
             foreach (var node in root.Elements())
             {
+                if (node.Name == "threat")
+                {
+                    RequireShape(node, "threat", false, "profile", "damagePerHealth", "healingPerPoint");
+                    if (threatRules != null) throw Invalid(node, "perfil de ameaça repetido");
+                    threatRules = new E1ThreatRules(Required(node, "profile"), Number(node, "damagePerHealth"),
+                        Number(node, "healingPerPoint"));
+                    continue;
+                }
                 RequireShape(node, "ability", true, "id", "resource", "cost", "range", "action", "allies",
                     "prepared", "replacesBasic", "cooldown", "class", "role", "stance");
                 E1Stance? stance = node.Attribute("stance") != null ? Choice<E1Stance>(node, "stance") : null;
@@ -72,7 +83,7 @@ namespace RPGzin.Core
                     throw Invalid(node, "habilidade repetida ou sem efeitos");
             }
             if (definitions.Count == 0) throw Invalid(root, "pacote vazio");
-            return new E1AbilityPackage(Required(root, "id"), Required(root, "provenance"), definitions);
+            return new E1AbilityPackage(Required(root, "id"), Required(root, "provenance"), definitions, threatRules);
         }
 
         Entry Select(string id)

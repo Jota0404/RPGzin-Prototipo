@@ -35,7 +35,8 @@ jobs:
         shell: bash
         run: |
           dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-06 arq-06.json
-          sha256sum arq-06.json | tee arq-06.sha256
+          dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 arq-08.bin
+          sha256sum arq-06.json arq-08.bin | tee fixtures.sha256
 
       - name: Resumir o resultado
         if: always()
@@ -48,8 +49,8 @@ jobs:
           else
             printf 'A suíte não iniciou. Consulte o log do job.\n' >> "$GITHUB_STEP_SUMMARY"
           fi
-          if [[ -s arq-06.sha256 ]]; then
-            printf '\n### SHA-256 da fixture ARQ-06\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
-            cat arq-06.sha256 >> "$GITHUB_STEP_SUMMARY"
+          if [[ -s fixtures.sha256 ]]; then
+            printf '\n### SHA-256 das fixtures ARQ-06 e ARQ-08\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
+            cat fixtures.sha256 >> "$GITHUB_STEP_SUMMARY"
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
           fi

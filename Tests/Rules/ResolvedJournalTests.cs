@@ -126,6 +126,20 @@ static class ResolvedJournalTests
             fork.View(0, true).history.Count == 0 && fork.NumericResults.Count == 0,
             "ARQ-08 checkpoint conserva iniciativa, orçamento, recarga e mana sem importar apresentação");
 
+        long pauseClock = 2000, resumedClock = 3000;
+        var paused = DungeonGame.RestoreResolved(checkpoint, Array.Empty<byte[]>(), Content, now: () => pauseClock,
+            dice: new ForbiddenDice());
+        bool disconnected = paused.SetDisconnected(7, true);
+        pauseClock += 10;
+        var resumed = DungeonGame.RestoreResolved(paused.CaptureResolvedCheckpoint(), Array.Empty<byte[]>(), Content,
+            now: () => resumedClock, dice: new ForbiddenDice());
+        resumedClock += 20;
+        bool stayedPaused = !resumed.PollDeadline(heroDeadline) && resumed.View(0, true).turnId == hero;
+        bool reconnected = resumed.SetDisconnected(7, false) && !resumed.PollDeadline(heroDeadline);
+        resumedClock++;
+        check(disconnected && stayedPaused && reconnected && resumed.PollDeadline(heroDeadline) &&
+            resumed.View(0, true).turnId == foe, "ARQ-08 restaura pausa lógica e conserva o prazo depois da retomada");
+
         var duplicate = Command(game, "ability", hero, foe, skill);
         duplicate.commandId = prepare.commandId;
         int before = fork.Revision;
@@ -167,7 +181,7 @@ static class ResolvedJournalTests
             "ARQ-08 rejeita lacuna, ordem incorreta, prefixo antigo, evento corrompido e checkpoint truncado");
         check(Invalid(() => DungeonGame.RestoreResolved(initial, events, new string('a', 64))) &&
             Invalid(() => DungeonGame.RestoreResolved(initial, events, Content, new E1NumericProfile("incompatível"))) &&
-            Invalid(() => DungeonGame.RestoreResolved(Reseal(initial, bytes => bytes[4] = 2), events, Content)) &&
+            Invalid(() => DungeonGame.RestoreResolved(Reseal(initial, bytes => bytes[4] = 255), events, Content)) &&
             Invalid(() => DungeonGame.RestoreResolved(initial, events.Append(Reseal(events.Last(), bytes => bytes[48] ^= 1)), Content)) &&
             Invalid(() => DungeonGame.RestoreResolved(initial, events.Take(events.Length - 1)
                 .Append(Reseal(events.Last(), bytes => bytes[88] ^= 1)), Content)),
