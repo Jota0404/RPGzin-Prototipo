@@ -16,6 +16,7 @@ class Program
   NumericStatsTests.Run(Check);
   NumericCombatTests.Run(Check);
   NumericCommandTests.Run(Check);
+  AutomaticAbilityTests.Run(Check);
   MovementCommandTests.Run(Check);
   E1LabTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {

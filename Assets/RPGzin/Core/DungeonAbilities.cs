@@ -88,6 +88,8 @@ namespace RPGzin.Core
         }
 
         readonly Dictionary<int, AbilityLoadout> loadouts = new Dictionary<int, AbilityLoadout>();
+        readonly Dictionary<int, (string ability, int target)> automaticAbilities =
+            new Dictionary<int, (string ability, int target)>();
         readonly List<AbilityEvent> abilityEvents = new List<AbilityEvent>();
 
         // Authoritative rules API only. Events may identify hidden participants.
@@ -98,6 +100,25 @@ namespace RPGzin.Core
             var copy = (AbilityDefinition[])abilities.Clone();
             if (!ApplyRuleInput(game => game.SetAbilities(actor, resource, copy)))
                 throw new InvalidOperationException("Configuração de habilidades fora da preparação.");
+        }
+
+        // The deterministic fixture selects one intent during setup. The executor still validates
+        // its target and costs at execution time. Recording setup also restores the intent on replay.
+        internal void ConfigureAutomaticAbility(int actor, string ability, int target)
+        {
+            if (!ApplyRuleInput(game => game.SetAutomaticAbility(actor, ability, target)))
+                throw new InvalidOperationException("Configure a escolha automática na preparação, com uma habilidade equipada.");
+        }
+
+        bool SetAutomaticAbility(int actor, string ability, int target)
+        {
+            var unit = Find(actor);
+            if (phase != "preparação" || unit?.monster != true || !HasNumericSheet(unit) ||
+                ability == null || !loadouts.TryGetValue(actor, out var loadout) ||
+                !loadout.Abilities.ContainsKey(ability) || Find(target) == null)
+                return false;
+            automaticAbilities[actor] = (ability, target);
+            return true;
         }
 
         bool SetAbilities(int actor, CombatResource resource, AbilityDefinition[] abilities)

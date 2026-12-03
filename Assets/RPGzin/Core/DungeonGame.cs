@@ -342,6 +342,16 @@ namespace RPGzin.Core
                     var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=(int)Math.Min(a.maxHp,(long)a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
+                    if (automaticAbilities.TryGetValue(a.id, out var selected))
+                    {
+                        var abilityCommand = c.Snapshot();
+                        abilityCommand.action = "ability";
+                        abilityCommand.choice = selected.ability;
+                        abilityCommand.target = selected.target;
+                        if (!StartAbility(sender, master, a, abilityCommand, out error)) return false;
+                        NextTurn("máquina");
+                        break;
+                    }
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;
                     bool usesLegacyReactions = !a.disengaged && !HasNumericSheet(a);
                     foreach (var unit in actors)
