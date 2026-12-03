@@ -98,7 +98,7 @@ namespace RPGzin.Core
         public void ConfigureAbilities(int actor, CombatResource resource, params AbilityDefinition[] abilities)
         {
             var copy = (AbilityDefinition[])abilities.Clone();
-            if (!ApplyRuleInput(game => game.SetAbilities(actor, resource, copy)))
+            if (!ApplyRuleInput(game => !game.playableProfiles.ContainsKey(actor) && game.SetAbilities(actor, resource, copy)))
                 throw new InvalidOperationException("Configuração de habilidades fora da preparação.");
         }
 

@@ -14,13 +14,21 @@ namespace RPGzin.Core
             public readonly AbilityDefinition Ability;
             public readonly AbilityEffect[] Effects;
             public readonly int Cooldown;
+            readonly E1Class? requiredClass;
+            readonly E1Role? requiredRole;
 
-            public Entry(AbilityDefinition ability, AbilityEffect[] effects, int cooldown)
+            public Entry(AbilityDefinition ability, AbilityEffect[] effects, int cooldown, E1Class? requiredClass, E1Role? requiredRole)
             {
                 Ability = ability;
                 Effects = effects;
                 Cooldown = cooldown;
+                this.requiredClass = requiredClass;
+                this.requiredRole = requiredRole;
             }
+
+            public bool Matches(E1PlayableProfile profile) => requiredClass == profile.Class && requiredRole == profile.Role;
+
+            public Entry Snapshot() => new Entry(Ability, (AbilityEffect[])Effects.Clone(), Cooldown, requiredClass, requiredRole);
         }
 
         readonly Dictionary<string, Entry> entries;
@@ -50,23 +58,34 @@ namespace RPGzin.Core
             foreach (var node in root.Elements())
             {
                 RequireShape(node, "ability", true, "id", "resource", "cost", "range", "action", "allies",
-                    "prepared", "replacesBasic", "cooldown");
+                    "prepared", "replacesBasic", "cooldown", "class", "role");
                 var ability = new AbilityDefinition(Required(node, "id"), Choice<ResourceKind>(node, "resource"),
                     Number(node, "cost"), Number(node, "range"), Choice<AbilityAction>(node, "action"),
                     Flag(node, "prepared"), Flag(node, "allies"), Flag(node, "replacesBasic"));
+                E1Class? actorClass = node.Attribute("class") != null ? Choice<E1Class>(node, "class") : null;
+                E1Role? role = node.Attribute("role") != null ? Choice<E1Role>(node, "role") : null;
+                if (actorClass.HasValue != role.HasValue) throw Invalid(node, "declare classe e papel juntos");
                 var effects = node.Elements().Select(ReadEffect).ToArray();
-                if (effects.Length == 0 || !definitions.TryAdd(ability.Id, new Entry(ability, effects, Number(node, "cooldown", 0))))
+                var entry = new Entry(ability, effects, Number(node, "cooldown", 0), actorClass, role);
+                if (effects.Length == 0 || !definitions.TryAdd(ability.Id, entry))
                     throw Invalid(node, "habilidade repetida ou sem efeitos");
             }
             if (definitions.Count == 0) throw Invalid(root, "pacote vazio");
             return new E1AbilityPackage(Required(root, "id"), Required(root, "provenance"), definitions);
         }
 
-        internal Entry Select(string id)
+        Entry Select(string id)
         {
             if (id == null || !entries.TryGetValue(id, out var entry))
                 throw new ArgumentException("Habilidade ausente do pacote.", nameof(id));
-            return new Entry(entry.Ability, (AbilityEffect[])entry.Effects.Clone(), entry.Cooldown);
+            return entry.Snapshot();
+        }
+
+        internal Entry[] SelectLoadout(string[] abilities)
+        {
+            if (abilities == null) throw new ArgumentNullException(nameof(abilities));
+            if (abilities.Length == 0) throw new ArgumentException("Selecione pelo menos uma habilidade.", nameof(abilities));
+            return abilities.Select(Select).ToArray();
         }
 
         static AbilityEffect ReadEffect(XElement node)
@@ -136,9 +155,8 @@ namespace RPGzin.Core
         public void InstallAbilityPackage(int actor, CombatResource resource, E1AbilityPackage package, params string[] abilities)
         {
             if (package == null) throw new ArgumentNullException(nameof(package));
-            var selected = abilities.Select(package.Select).ToArray();
-            if (selected.Length == 0) throw new ArgumentException("Selecione pelo menos uma habilidade.", nameof(abilities));
-            if (!ApplyRuleInput(game => game.SetPackageAbilities(actor, resource, selected)))
+            var selected = package.SelectLoadout(abilities);
+            if (!ApplyRuleInput(game => !game.playableProfiles.ContainsKey(actor) && game.SetPackageAbilities(actor, resource, selected)))
                 throw new InvalidOperationException("Instale o pacote em uma ficha existente durante a preparação.");
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -13,11 +14,11 @@ static class AbilityPackageTests
             timing: new SchedulerTiming(() => 0, recordReplay: true));
         int sequence;
 
-        public Table()
+        public Table(E1Class actorClass = E1Class.Mage)
         {
-            Send("hero", choice: "mago", sender: 7);
+            Send("hero", choice: actorClass == E1Class.Warrior ? "guerreiro" : "mago", sender: 7);
             Send("monster", choice: "lobo", x: 3, y: 1);
-            Game.SetE1Attributes(1, E1Class.Mage, new E1AttributeInput(0, 0, 0, 0, 0));
+            Game.SetE1Attributes(1, actorClass, new E1AttributeInput(0, 0, 0, 0, 0));
             Game.SetE1Attributes(2, E1Class.Npc, new E1AttributeInput(0, 0, 0, 0, 0));
         }
 
@@ -61,10 +62,72 @@ static class AbilityPackageTests
         catch (T) { return true; }
     }
 
+    static void PlayableProfiles(E1AbilityPackage package, Action<bool, string> check)
+    {
+        var allowedRaces = new Dictionary<E1Class, E1Race[]>
+        {
+            [E1Class.Paladin] = new[] { E1Race.Human, E1Race.Dwarf },
+            [E1Class.Shaman] = new[] { E1Race.Orc, E1Race.Tauren, E1Race.Troll },
+            [E1Class.Mage] = new[] { E1Race.Human, E1Race.Gnome, E1Race.Troll, E1Race.Undead },
+            [E1Class.Warrior] = Enum.GetValues<E1Race>()
+        };
+        var sets = new[]
+        {
+            (E1Class.Paladin, E1Role.Tank, E1Gear.WeaponAndShield, "luz-da-vigia"),
+            (E1Class.Shaman, E1Role.Healer, E1Gear.CasterFocus, "curativo-da-vigia"),
+            (E1Class.Mage, E1Role.Damage, E1Gear.CasterFocus, "toque-de-fuligem"),
+            (E1Class.Warrior, E1Role.Damage, E1Gear.TwoHandedWeapon, "corte-do-braseiro"),
+            (E1Class.Warrior, E1Role.Tank, E1Gear.WeaponAndShield, "repelir-da-vigia")
+        };
+        var candidates =
+            from race in Enum.GetValues<E1Race>()
+            from actorClass in Enum.GetValues<E1Class>()
+            from role in Enum.GetValues<E1Role>()
+            from gear in Enum.GetValues<E1Gear>()
+            select new E1PlayableProfile(race, actorClass, role, gear);
+        check(candidates.All(p => p.IsCompatible == (allowedRaces.TryGetValue(p.Class, out var races) &&
+            races.Contains(p.Race) && sets.Any(s => (s.Item1, s.Item2, s.Item3) == (p.Class, p.Role, p.Gear)))) &&
+            !new E1PlayableProfile((E1Race)42, E1Class.Warrior, E1Role.Tank, E1Gear.WeaponAndShield).IsCompatible,
+            "REG-01 tabela completa de raça, classe, papel e equipamento do recorte experimental");
+
+        foreach (var (actorClass, role, gear, ability) in sets)
+        {
+            var table = new Table(actorClass);
+            var profile = new E1PlayableProfile(allowedRaces[actorClass][0], actorClass, role, gear);
+            var resource = actorClass == E1Class.Warrior ? new CombatResource(ResourceKind.Rage, 0, 100) :
+                new CombatResource(ResourceKind.Mana, 10, 10);
+            string incompatible = actorClass == E1Class.Mage ? "curativo-da-vigia" : "toque-de-fuligem";
+            int before = table.Game.Revision;
+            check(Rejects<InvalidOperationException>(() => table.Game.ConfigurePlayableProfile(1, profile, resource, package,
+                    ability, incompatible)) && !table.Game.TryGetPlayableProfile(1, out _) && table.Game.Revision == before,
+                $"REG-01 {actorClass}/{role}: rejeita seleção incompatível sem aceitar parte da ficha");
+            table.Game.ConfigurePlayableProfile(1, profile, resource, package, ability);
+            table.Start();
+            var replay = table.Game.Replay();
+            check(Rejects<InvalidOperationException>(() => table.Game.ConfigurePlayableProfile(1, profile, resource, package, ability)) &&
+                table.Game.TryGetPlayableProfile(1, out var actual) && actual.Equals(profile) &&
+                replay.TryGetPlayableProfile(1, out var restored) && restored.Equals(profile),
+                $"REG-05 {actorClass}/{role}: congela a ficha instalada e a preserva no diário");
+            if (actorClass == E1Class.Mage)
+            {
+                table.Cast(ability);
+                check(table.Game.NumericResults.Single().HealthLost == 5,
+                    "REG-01 habilidade elegível da ficha ativa usa o executor autoritativo");
+            }
+        }
+
+        var warrior = new Table(E1Class.Warrior);
+        var tank = new E1PlayableProfile(E1Race.Human, E1Class.Warrior, E1Role.Tank, E1Gear.WeaponAndShield);
+        check(Rejects<InvalidOperationException>(() => warrior.Game.ConfigurePlayableProfile(1, tank,
+                new CombatResource(ResourceKind.Rage, 0, 100), package, "corte-do-braseiro")),
+            "REG-01 guerreiro tanque recusa habilidade reservada a dano");
+    }
+
     public static void Run(Action<bool, string> check)
     {
         var original = LoadFile(Content("brasas-da-vigia"));
         var fixture = LoadFile(Content("brasa-de-bancada"));
+        PlayableProfiles(original, check);
         check(original.Id == "brasas-da-vigia" && original.Provenance.Contains("criação original") &&
             fixture.Id == "brasa-de-bancada" && fixture.Provenance.Contains("sintéticos"),
             "ARQ-15 mesma leitura conserva origem e identidade de dois pacotes");

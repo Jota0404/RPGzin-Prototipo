@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <abilities schema="1" id="brasas-da-vigia" provenance="RPGzin: criação original para o laboratório E1, 03/12/2026">
-  <ability id="toque-de-fuligem" resource="Mana" cost="2" range="4" action="Main">
+  <ability id="toque-de-fuligem" class="Mage" role="Damage" resource="Mana" cost="2" range="4" action="Main">
     <impact kind="Physical" power="5" />
   </ability>
-  <ability id="curativo-da-vigia" resource="Mana" cost="2" range="4" action="Main" allies="true">
+  <ability id="curativo-da-vigia" class="Shaman" role="Healer" resource="Mana" cost="2" range="4" action="Main" allies="true">
     <impact kind="Healing" power="6" />
+  </ability>
+  <ability id="luz-da-vigia" class="Paladin" role="Tank" resource="Mana" cost="3" range="3" action="Main" allies="true">
+    <impact kind="Healing" power="4" />
+  </ability>
+  <ability id="corte-do-braseiro" class="Warrior" role="Damage" resource="Rage" cost="3" range="1" action="Main" replacesBasic="true">
+    <impact kind="Physical" power="7" />
+  </ability>
+  <ability id="repelir-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="2" range="1" action="Main">
+    <impact kind="Physical" power="3" />
+    <control turns="1" roots="true" />
   </ability>
 </abilities>
