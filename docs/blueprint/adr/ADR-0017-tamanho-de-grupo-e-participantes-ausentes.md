@@ -1,6 +1,6 @@
 # ADR-0017 | Tamanho de grupo e participantes ausentes
 
-**Versão:** 2.4 | **Data da revisão:** 01/12/2026 | **Natureza:** planejamento
+**Versão:** 2.4 | **Data da revisão:** 03/12/2026 | **Natureza:** planejamento
 
 ## Status
 
@@ -20,9 +20,9 @@ A proposta antiga de cinco personagens não é o recorte escolhido.
 
 ## Decisão
 
-[DECIDIDO; DEC-14] Três personagens no MVP: guerreiro, xamã e mago. Escala variável, IA aliada, múltiplos personagens por pessoa e política para sessão com menos de três continuam pendentes; aceitar o trio não aprova essas alternativas.
+[DECIDIDO; DEC-51 e DEC-56] Três personagens no MVP. O trio padrão é paladino, xamã e mago. O grupo pode autorizar controle múltiplo para preencher os três personagens com menos de três jogadores. Se faltar o mestre em uma sessão com mestre, a sessão pausa e preserva o estado.
 
-Aceite de design pelo idealizador nesta conversa; consolidação em 01/12/2026. Não representa implementação aceita.
+João aprovou a política de ausências em 03/12/2026. Escala variável e IA para completar vagas permanecem propostas. A implementação, a reassociação de controle e a retomada serão verificadas nos critérios de sessão.
 
 ## Consequências
 
