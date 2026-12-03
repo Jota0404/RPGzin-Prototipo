@@ -26,3 +26,7 @@ O responsável pela integração deverá registrar posteriormente a entrega e se
 ## Reprodução local
 
 Na raiz deste clone, execute `node docs/conteudo/cavernas-igneas/validar.cjs`. O validador usa apenas módulos nativos do Node.js e verifica consistência documental; não prova fidelidade histórica. O diff deve permanecer exclusivamente nesta pasta.
+
+## Continuação 0.3
+
+[Questões e hipóteses IV01–IV12](QUESTOES-VERIFICAVEIS.md) cobrem L01–L08 e D01–D14. [Planta documental PL01](PLANTA-DOCUMENTAL.svg) e [limites para mapa técnico](PLANTA-E-MAPA-TECNICO.md) separam forma macro, altura relativa e nuvem RD02. Nenhum patch, dataset ou adaptação foi aprovado nesta rodada.

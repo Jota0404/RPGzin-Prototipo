@@ -45,3 +45,15 @@ Estado: **revisão documental ampliada; aceite integral continua bloqueado por L
 Ao retomar: conferir branch, `git status`, HEAD e este arquivo. Preservar o commit documental e os IDs; acrescentar evidência por registro. Não reiniciar por outra base nem misturar trabalho local de E0/E1. Validações deste bloco usam somente biblioteca padrão e Git; nenhuma suíte de E0/E1, Unity, build ou rede de jogo.
 
 Commits são locais e limitados à pasta autorizada. Sem push, merge, PR ou publicação. O acompanhamento canônico deverá ser atualizado pelo responsável pela integração após revisão e aceite.
+
+## Continuação 0.3 — planta e bloqueios verificáveis
+
+HEAD de entrada conferido: `dff0c422cce7641f73137975abc24402f1f8a3a0`; branch correta, sem alterações posteriores locais. Checkout isolado preservado. Busca de decisão expressa não encontrou aprovação; 1.12 continua provisório.
+
+- Fontes ampliadas a F48; observações a O12; IV01–IV12 cobrem todas as lacunas e divergências com hipóteses e ações.
+- Resolvidas somente subquestões documentais: marcador 1 não fixa Oggleflint; numeração não prova ordem; nomes de spells não autorizam normalização (3616→744 no dado Classic consultado). Isso não encerra L01–L07.
+- [PL01](PLANTA-DOCUMENTAL.svg) entregue como planta documental não métrica, com camadas relativas e painel RD02 separado; [conversão técnica](PLANTA-E-MAPA-TECNICO.md) ainda bloqueada por registro espacial, superfícies/colisão/LoS e decisões de referência/base.
+- Fontes acessíveis desta rodada deixaram de discriminar as hipóteses restantes: pacote 2006 indisponível, mapas sem calibração, vídeos sem build legível/ciclos completos. Não prolongadas tentativas equivalentes. Fontes futuras podem reabrir testes.
+- Próximas decisões mínimas: referência histórica expressa; manter prova pendente ou selecionar RD01/CMaNGOS ou RD02/vMaNGOS como base identificada. Adaptações pontuais exigem aprovação separada e não estão implícitas.
+
+Aceite integral continua bloqueado por L01–L07 e pelo aceite do idealizador. L08 aberta. CON-06/07/08 e E5 não encerrados. Sem mapa técnico, cena, implementação, testes E0/E1, push ou merge. Validação desta rodada: VERIFICACAO.md.

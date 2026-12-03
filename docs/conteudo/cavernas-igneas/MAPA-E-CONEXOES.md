@@ -56,3 +56,7 @@ Alturas, largura, distâncias, casas, oclusão, bordas caminháveis e geometria 
 F22 permitiu acrescentar A14/C16 e C17, além de qualificar A08 (O03). São indícios sem patch certificado. C17 tem risco e ponto de aterrissagem desconhecidos; a seta documental não aprova sua adaptação tática.
 
 As [reconstruções extraídas](reconstrucoes.json) fornecem posições XYZ e caminhos de criaturas, com GUIDs por namespace. O [aprofundamento](APROFUNDAMENTO.md) explica a leitura. Esses pontos não são planta de colisão e não autorizam deduzir paredes, largura de ponte, atalhos ou LoS. A projeção espacial dos dados de emulador não substitui geometria de cliente identificado.
+
+## Revisão espacial 0.3 — sem substituir o grafo
+
+[PL01](PLANTA-DOCUMENTAL.svg) e [análise por área](PLANTA-E-MAPA-TECNICO.md) preservam A00–A14/C01–C17. IV02/IV03 distinguem marcador de setor de spawn e numeração de ordem. C09/C10 representam adjacência macro, não duas bocas físicas certificadas. C15/C17 carecem de aterrissagem/colisão. Nenhuma coordenada, escala ou dimensão histórica foi preenchida.

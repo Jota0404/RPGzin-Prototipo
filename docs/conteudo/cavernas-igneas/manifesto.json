@@ -1,5 +1,5 @@
 {
-  "manifest_version": "0.2.0",
+  "manifest_version": "0.3.0",
   "inventory_kind": "pesquisa_descritiva",
   "reference": {
     "game": "World of Warcraft Vanilla",
@@ -458,6 +458,150 @@
       "locator": "HTML JSON-LD datePublished/dateModified; parágrafo Item stats and drop rates; seções General rules e Bosses",
       "claims": "Distinguir data original de publicação e revisão recente; não autentica texto de 2006",
       "limitations": "Ferramenta web falhou; HTTP direto recuperou texto atual. Nenhuma nova mecânica ou spawn histórico importado desta variante."
+    },
+    {
+      "id": "F37",
+      "title": "Atlas 1.8.1 — catálogo e tentativa de pacote",
+      "url": "https://www.moddb.com/games/world-of-warcraft/downloads/atlas-1-81",
+      "publisher": "GameWatcher / ModDB; autoria do pacote não verificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "catálogo de 2006; compatibilidade TOC 11200 declarada",
+      "nature": "catálogo e changelog",
+      "locator": "Arquivo atlas_v1.8.1.zip; entrada 2006-09-06; changelog TOC 11200",
+      "claims": "Distingue catálogo contemporâneo de binário efetivamente inspecionado",
+      "limitations": "Download público retornou 403; nenhum binário autenticado. MD5 anunciado 8146e2fa8b58148ef05a38809780e9fe, não calculado. Alternativa GameFront, mesmo pacote, redirecionou ao catálogo."
+    },
+    {
+      "id": "F38",
+      "title": "Videos of retail sources for vanilla wow dungeons",
+      "url": "https://progression-annexe.blogspot.com/2016/02/videos-of-retail-sources-for-vanilla.html",
+      "publisher": "Progression annexe; autor individual não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": "índice publicado 2016-02-08; vídeos associados a 2006",
+      "nature": "índice retrospectivo",
+      "locator": "Tabela Ragefire Chasm; links atro9Qa9A7s, mPwlxa55JaI e 6F1EPe9UqKE",
+      "claims": "Localiza registros visuais consultados separadamente em F39–F41",
+      "limitations": "Não é registro primário de combate. Descreve F41 como warlock enslave; descrição do próprio vídeo menciona priest mind control. Nenhuma das descrições resolve o mecanismo."
+    },
+    {
+      "id": "F39",
+      "title": "RFC Agro Everything Run",
+      "url": "https://www.youtube.com/watch?v=atro9Qa9A7s",
+      "publisher": "Eidibye / YouTube",
+      "consulted_at": "2026-12-03",
+      "represented_version": "publicação exibida 2006-09-08; build e data da gravação não exibidos",
+      "nature": "registro visual primário de uma execução",
+      "locator": "Duração 5:19; amostras 0:15, 1:08, 2:13 e 3:14; data na descrição expandida",
+      "claims": "Corredor rochoso e massa de inimigos em perseguição; mensagem de reset no chat em 1:08",
+      "limitations": "Amostragem descontínua, baixa resolução, execução deliberadamente mass pull. Não permite censo, identificação de todos os inimigos, vínculos sociais ou cronômetro de respawn. Publicação compatível com época de 1.12 não comprova build/servidor."
+    },
+    {
+      "id": "F40",
+      "title": "RFC Cloth 3-man",
+      "url": "https://www.youtube.com/watch?v=mPwlxa55JaI",
+      "publisher": "kontingency / YouTube",
+      "consulted_at": "2026-12-03",
+      "represented_version": "publicação exibida 2006-10-25; build não exibido",
+      "nature": "registro visual primário de uma execução",
+      "locator": "Duração 3:03; amostras 0:08 e 1:37; data na descrição expandida",
+      "claims": "Cultista identificado em tooltip inicial e cultista hostil presente no combate posterior; piso rochoso inclinado",
+      "limitations": "Não estabelece composição inicial completa, quantidade de acompanhantes, elo de aggro, rank de veneno ou ligação exata com A13. Identificação do alvo posterior limitada pela resolução."
+    },
+    {
+      "id": "F41",
+      "title": "Taragaman the Hungerer",
+      "url": "https://www.youtube.com/watch?v=6F1EPe9UqKE",
+      "publisher": "mojoslinger / YouTube",
+      "consulted_at": "2026-12-03",
+      "represented_version": "publicação exibida 2006-10-03; build não exibido",
+      "nature": "registro visual primário de uma execução",
+      "locator": "Duração 4:07; amostras 0:53 e 2:54; data na descrição expandida",
+      "claims": "Borda de rocha junto à lava e bacia de lava entre superfícies rochosas",
+      "limitations": "Não mede largura/altura/dano, não confirma segurança de travessia, elegibilidade de controle ou identidade de feitiço. Descrição e índice F38 divergem; interface ilegível não arbitra o conflito."
+    },
+    {
+      "id": "F42",
+      "title": "Atlas — mapa RagefireChasm e legenda do port",
+      "url": "https://github.com/laytya/Atlas/blob/5e308f755a530e26e6073d4a969456921de70441/Atlas/Images/Maps/RagefireChasm.blp",
+      "publisher": "Atlas; crédito visual Map: Niflheim / Addon: Dan Gilbert; port laytya e colaboradores",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Atlas.toc Version 1.13.0; X-Date 01.04.2017; Interface 11200",
+      "nature": "cartografia de addon posterior para cliente Vanilla",
+      "locator": "Commit 5e308f755a530e26e6073d4a969456921de70441; Atlas/Atlas.toc, Atlas/AtlasMaps.lua e imagem 512×512",
+      "claims": "Legenda A entrada; 1 Maur e Oggleflint subordinado; 2 Taragaman; 3 Jergosh; 4 Bazzalan. Forma geral comparável a F01 p.3",
+      "limitations": "TOC 11200 não data o desenho em 2006. Origem comum com F01 desconhecida; concordância não conta como confirmação independente. Marcador 1 não é coordenada de Oggleflint. BLP SHA256 3d6b66f355d65187ff25860c228781a8bd179e841744cb86b6084bfb6610ee41; blob f603f0507195cf693326450f75eb50929757d069."
+    },
+    {
+      "id": "F43",
+      "title": "Cleave — spell 5532",
+      "url": "https://classicdb.ch/?spell=5532",
+      "publisher": "ClassicDB; base comunitária",
+      "consulted_at": "2026-12-03",
+      "represented_version": "base para Vanilla sem proveniência de build demonstrada nesta consulta",
+      "nature": "descritor de feitiço em base derivada",
+      "locator": "Spell 5532; tooltip e propriedades",
+      "claims": "Descritor instantâneo, dano normal +10 ao inimigo e aliado próximo",
+      "limitations": "Não prova uso por Oggleflint em servidor 1.12; não é equivalente automático a outro spell com mesmo nome."
+    },
+    {
+      "id": "F44",
+      "title": "Cleave — spell 15584",
+      "url": "https://www.wowhead.com/classic/spell=15584/cleave",
+      "publisher": "Wowhead Classic",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; não Vanilla 1.12 certificado",
+      "nature": "descritor de feitiço posterior",
+      "locator": "Spell 15584; tooltip",
+      "claims": "Descritor de próximo ataque corpo a corpo, +30 e até três alvos; difere de F43",
+      "limitations": "Usar para discriminar candidatos de dados, não importar números, ranks ou associação histórica ao chefe."
+    },
+    {
+      "id": "F45",
+      "title": "Poison Proc — spell 3616",
+      "url": "https://www.wowhead.com/classic/spell=3616/poison-proc",
+      "publisher": "Wowhead Classic",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; não Vanilla 1.12 certificado",
+      "nature": "descritor de feitiço posterior",
+      "locator": "Spell 3616; Effects / Apply Aura Proc Trigger Spell e link Poison",
+      "claims": "Aura passiva em si mesmo que aponta para Poison 744",
+      "limitations": "Não comprova chance/frequência/uso histórico por Bazzalan; nome não estabelece equivalência com Deadly Poison 2818."
+    },
+    {
+      "id": "F46",
+      "title": "Poison — spell 744",
+      "url": "https://www.wowhead.com/classic/spell=744/poison",
+      "publisher": "Wowhead Classic",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; não Vanilla 1.12 certificado",
+      "nature": "descritor de feitiço posterior",
+      "locator": "Destino do link Poison no efeito de 3616; efeito periódico Nature",
+      "claims": "Identifica a cadeia consultada 3616 → 744",
+      "limitations": "Não certifica rank ou associação a Bazzalan no patch de referência; não substitui M07 silenciosamente."
+    },
+    {
+      "id": "F47",
+      "title": "Pally Stole my Totem",
+      "url": "https://www.youtube.com/watch?v=OrYIsItq9VY",
+      "publisher": "Darren Goodwin / YouTube",
+      "consulted_at": "2026-12-03",
+      "represented_version": "publicação exibida 2006-11-21; build não exibido",
+      "nature": "registro visual primário de uma execução",
+      "locator": "Duração 6:51; descrição expandida; amostras 1:25, 3:27 e 5:34",
+      "claims": "Rocha junto à lava e combate contra alvo Searing Blade Warlock em 5:34; busca de travessia discriminante",
+      "limitations": "3:27 ficou pixelado e não sustenta identificação de ponte/junção. Amostras descontínuas não demonstram ciclo de patrulha, pull isolado ou retorno/respawn. Minimap e publicação não certificam build ou registro no grafo. Descrição anuncia grupo de cinco shamans; isso não é composição de encontro."
+    },
+    {
+      "id": "F48",
+      "title": "Vídeo qUHpAq8G7e4 — referência indisponível do índice F38",
+      "url": "https://www.youtube.com/watch?v=qUHpAq8G7e4",
+      "publisher": "Autor não recuperado / YouTube; descoberta em F38",
+      "consulted_at": "2026-12-03",
+      "represented_version": "F38 associa outubro de 2006; não verificado na página original",
+      "nature": "tentativa de registro visual indisponível",
+      "locator": "Página do vídeo; aviso de indisponibilidade na interface",
+      "claims": "Limite de acesso documentado, sem alegações sobre o conteúdo",
+      "limitations": "Ferramenta web falhou; navegador exibiu Este vídeo não está mais disponível. Não recuperados título, autoria, data ou conteúdo originais. Outros registros independentes do mesmo índice foram consultados como alternativas pertinentes; não substituem este vídeo."
     }
   ],
   "areas": [
@@ -2510,7 +2654,8 @@
           "source_id": "F26",
           "locator": "creature_ai_scripts.creature_id=11519; dados extraídos, sem promover patch"
         }
-      ]
+      ],
+      "revision_note": "Nome anterior preservado. O11/IV07: candidato proc 3616 aponta a Poison 744 nos dados Classic consultados; não equivale automaticamente a Deadly Poison 2818 e não resolve uso histórico."
     },
     {
       "id": "M08",
@@ -3161,7 +3306,14 @@
         "T04",
         "T06"
       ],
-      "resolution": "Preservar ambos os totais; reference_total permanece null."
+      "resolution": "Preservar ambos os totais; reference_total permanece null.",
+      "follow_up": [
+        {
+          "investigation_id": "IV05",
+          "date": "2026-12-03",
+          "permitted_conclusion": "Manter RD01, RD02 e RD03 separados; nenhum censo ou posição sobe de classificação."
+        }
+      ]
     },
     {
       "id": "D02",
@@ -3184,7 +3336,14 @@
       "affected_ids": [
         "M01"
       ],
-      "resolution": "F04 liga 15496; ACID usa 15584. Nenhum rank aprovado. Terceiro candidato no vMaNGOS: 5532; nenhum rank eleito."
+      "resolution": "F04 liga 15496; ACID usa 15584. Nenhum rank aprovado. Terceiro candidato no vMaNGOS: 5532; nenhum rank eleito.",
+      "follow_up": [
+        {
+          "investigation_id": "IV07",
+          "date": "2026-12-03",
+          "permitted_conclusion": "M07 e conclusões anteriores preservados como candidatos com nota de revisão. D04 Fire Shield e D09 Wrath/Lightning Bolt/Strike continuam sem árbitro de patch."
+        }
+      ]
     },
     {
       "id": "D03",
@@ -3203,7 +3362,14 @@
       "affected_ids": [
         "M07"
       ],
-      "resolution": "Guia liga 2818; ACID aplica proc 3616. Não equiparar configuração a cast original."
+      "resolution": "Guia liga 2818; ACID aplica proc 3616. Não equiparar configuração a cast original.",
+      "follow_up": [
+        {
+          "investigation_id": "IV07",
+          "date": "2026-12-03",
+          "permitted_conclusion": "M07 e conclusões anteriores preservados como candidatos com nota de revisão. D04 Fire Shield e D09 Wrath/Lightning Bolt/Strike continuam sem árbitro de patch."
+        }
+      ]
     },
     {
       "id": "D04",
@@ -3223,7 +3389,14 @@
         "T02",
         "M12"
       ],
-      "resolution": "Fire Shield em ACID; afirmação melee-only de F01 insuficiente."
+      "resolution": "Fire Shield em ACID; afirmação melee-only de F01 insuficiente.",
+      "follow_up": [
+        {
+          "investigation_id": "IV07",
+          "date": "2026-12-03",
+          "permitted_conclusion": "M07 e conclusões anteriores preservados como candidatos com nota de revisão. D04 Fire Shield e D09 Wrath/Lightning Bolt/Strike continuam sem árbitro de patch."
+        }
+      ]
     },
     {
       "id": "D05",
@@ -3242,7 +3415,14 @@
       "affected_ids": [
         "Q02"
       ],
-      "resolution": "F01 traz criaturas de outra masmorra; rejeitar essa linha."
+      "resolution": "F01 traz criaturas de outra masmorra; rejeitar essa linha.",
+      "follow_up": [
+        {
+          "investigation_id": "IV09",
+          "date": "2026-12-03",
+          "permitted_conclusion": "I01–I03 preservados com limites; nenhum objeto novo criado."
+        }
+      ]
     },
     {
       "id": "D06",
@@ -3264,7 +3444,14 @@
         "C12",
         "C13"
       ],
-      "resolution": "Roteiro de guia não estabelece trava ou sequência obrigatória."
+      "resolution": "Roteiro de guia não estabelece trava ou sequência obrigatória.",
+      "follow_up": [
+        {
+          "investigation_id": "IV03",
+          "date": "2026-12-03",
+          "permitted_conclusion": "C09/C10 são adjacências macro preservadas, não prova de duas aberturas físicas. C15/C17 continuam alternativas relatadas, sem landing/collision certificados."
+        }
+      ]
     },
     {
       "id": "D07",
@@ -3292,7 +3479,19 @@
         "T08",
         "I01"
       ],
-      "resolution": "Lista sem servo não prova ausência; elite e localização exata continuam pendentes."
+      "resolution": "Lista sem servo não prova ausência; elite e localização exata continuam pendentes.",
+      "follow_up": [
+        {
+          "investigation_id": "IV02",
+          "date": "2026-12-03",
+          "permitted_conclusion": "Rejeitar uso de 1 como ponto de controle de Oggleflint. Não resolve posição histórica de Maur nem elite do voidwalker."
+        },
+        {
+          "investigation_id": "IV09",
+          "date": "2026-12-03",
+          "permitted_conclusion": "I01–I03 preservados com limites; nenhum objeto novo criado."
+        }
+      ]
     },
     {
       "id": "D08",
@@ -3316,7 +3515,14 @@
         "G05",
         "B01"
       ],
-      "resolution": "Manter leitura inicial e alternativas; não converter dois troggs em dois exemplares de T04 sem conferir o xamã."
+      "resolution": "Manter leitura inicial e alternativas; não converter dois troggs em dois exemplares de T04 sem conferir o xamã.",
+      "follow_up": [
+        {
+          "investigation_id": "IV06",
+          "date": "2026-12-03",
+          "permitted_conclusion": "D08/D11 e trajetos históricos permanecem abertos; caminhos configurados no inset são RD02, não observação de percurso."
+        }
+      ]
     },
     {
       "id": "D09",
@@ -3336,7 +3542,14 @@
         "M08",
         "M10"
       ],
-      "resolution": "Relato omite especiais do trogg e nomeia Wrath; emuladores usam Strike/Lightning Bolt. Omissão não prova inexistência."
+      "resolution": "Relato omite especiais do trogg e nomeia Wrath; emuladores usam Strike/Lightning Bolt. Omissão não prova inexistência.",
+      "follow_up": [
+        {
+          "investigation_id": "IV07",
+          "date": "2026-12-03",
+          "permitted_conclusion": "M07 e conclusões anteriores preservados como candidatos com nota de revisão. D04 Fire Shield e D09 Wrath/Lightning Bolt/Strike continuam sem árbitro de patch."
+        }
+      ]
     },
     {
       "id": "D10",
@@ -3364,7 +3577,14 @@
         "L02",
         "D01"
       ],
-      "resolution": "F05 depende de vMaNGOS. CMaNGOS base e delta têm 133 linhas; vMaNGOS tem 136. Não somar nem tratar como três censos independentes."
+      "resolution": "F05 depende de vMaNGOS. CMaNGOS base e delta têm 133 linhas; vMaNGOS tem 136. Não somar nem tratar como três censos independentes.",
+      "follow_up": [
+        {
+          "investigation_id": "IV05",
+          "date": "2026-12-03",
+          "permitted_conclusion": "Manter RD01, RD02 e RD03 separados; nenhum censo ou posição sobe de classificação."
+        }
+      ]
     },
     {
       "id": "D11",
@@ -3392,7 +3612,14 @@
         "L03",
         "G05"
       ],
-      "resolution": "Vínculos configurados são explícitos, porém diferem de relatos de pulls separáveis. Não preencher aggro histórico com flags de emulador."
+      "resolution": "Vínculos configurados são explícitos, porém diferem de relatos de pulls separáveis. Não preencher aggro histórico com flags de emulador.",
+      "follow_up": [
+        {
+          "investigation_id": "IV06",
+          "date": "2026-12-03",
+          "permitted_conclusion": "D08/D11 e trajetos históricos permanecem abertos; caminhos configurados no inset são RD02, não observação de percurso."
+        }
+      ]
     },
     {
       "id": "D12",
@@ -3415,7 +3642,14 @@
       "affected_ids": [
         "L06"
       ],
-      "resolution": "Data e versão do relato de repop importam; valores configurados não provam respawn efetivo de chefes nem regra 1.12."
+      "resolution": "Data e versão do relato de repop importam; valores configurados não provam respawn efetivo de chefes nem regra 1.12.",
+      "follow_up": [
+        {
+          "investigation_id": "IV08",
+          "date": "2026-12-03",
+          "permitted_conclusion": "Nenhum número de respawn ou regra de retorno histórica pode ser aprovado com esse registro."
+        }
+      ]
     },
     {
       "id": "D13",
@@ -3435,7 +3669,14 @@
         "L05",
         "L07"
       ],
-      "resolution": "Dumps incluem placas/braseiros fora do envelope das criaturas selecionadas. Não há prova de que compartilhem o espaço navegável. Auditar sem inventar colisão ou novos interativos."
+      "resolution": "Dumps incluem placas/braseiros fora do envelope das criaturas selecionadas. Não há prova de que compartilhem o espaço navegável. Auditar sem inventar colisão ou novos interativos.",
+      "follow_up": [
+        {
+          "investigation_id": "IV04",
+          "date": "2026-12-03",
+          "permitted_conclusion": "É permitido representar lava e superfícies candidatas com bordas aproximadas; não afirmar LoS nem dano/queda em todo contorno."
+        }
+      ]
     },
     {
       "id": "D14",
@@ -3452,7 +3693,19 @@
         "L05",
         "L06"
       ],
-      "resolution": "Não tratar a variante atual do guia como registro original de 2006. Snippet e data editorial antiga não autenticam patch ou texto."
+      "resolution": "Não tratar a variante atual do guia como registro original de 2006. Snippet e data editorial antiga não autenticam patch ou texto.",
+      "follow_up": [
+        {
+          "investigation_id": "IV10",
+          "date": "2026-12-03",
+          "permitted_conclusion": "Mapa F42 é reconstrução posterior; vídeos são registros publicados em 2006, sem comprovação do patch exato. Nenhum controle de acesso contornado."
+        },
+        {
+          "investigation_id": "IV12",
+          "date": "2026-12-03",
+          "permitted_conclusion": "Não preencher lacunas com a descrição do grupo de jogadores ou com quadros ilegíveis. Quatro vídeos acessíveis amostrados; um indisponível."
+        }
+      ]
     }
   ],
   "adaptations": [
@@ -3539,6 +3792,14 @@
       "preexisting_changes": "nenhuma; HEAD coincidia com o commit solicitado",
       "scope": "somente pasta do dossiê",
       "approval": "patch e aceite integral continuam pendentes"
+    },
+    {
+      "date": "2026-12-03",
+      "resumed_from_sha": "dff0c422cce7641f73137975abc24402f1f8a3a0",
+      "preexisting_changes": "nenhuma; HEAD coincidia com último commit relatado",
+      "scope": "somente pasta do dossiê",
+      "approval": "nenhum patch, base ou adaptação aprovado",
+      "conclusion_changes": "Subquestões de legenda/registro espacial e equivalência de spells discriminadas em O09/O11 e IV02/IV07; conclusões anteriores preservadas em seus campos originais."
     }
   ],
   "reconstruction_datasets": [
@@ -3775,6 +4036,676 @@
         "L06"
       ],
       "claim": "Campos de spawn: 7200 s para comuns/Maur e 36000 s para chefes. São parâmetros dos dumps, não promessa de repop em instância ativa nem cooldown adaptado."
+    },
+    {
+      "id": "O09",
+      "name": "Semântica do marcador Atlas",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "AtlasMaps.lua e imagem; marcador 1"
+        }
+      ],
+      "affected_ids": [
+        "L02",
+        "L05",
+        "D07"
+      ],
+      "claim": "Marcador 1 agrega Maur e Oggleflint; não fornece ponto de controle individual do chefe para registrar planta em XYZ."
+    },
+    {
+      "id": "O10",
+      "name": "Amostras visuais publicadas em 2006",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F39",
+          "locator": "1:08, 2:13, 3:14"
+        },
+        {
+          "source_id": "F40",
+          "locator": "0:08, 1:37"
+        },
+        {
+          "source_id": "F41",
+          "locator": "0:53, 2:54"
+        }
+      ],
+      "affected_ids": [
+        "L02",
+        "L03",
+        "L05",
+        "L06"
+      ],
+      "claim": "Rocha/lava, cultista e perseguição observados nos registros; sem censo, trajetória completa, aggro causal ou ciclo de respawn comprovados."
+    },
+    {
+      "id": "O11",
+      "name": "IDs e cadeia de veneno não normalizáveis por nome",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F43",
+          "locator": "5532"
+        },
+        {
+          "source_id": "F44",
+          "locator": "15584"
+        },
+        {
+          "source_id": "F45",
+          "locator": "3616 → Poison"
+        },
+        {
+          "source_id": "F46",
+          "locator": "744"
+        }
+      ],
+      "affected_ids": [
+        "D02",
+        "D03",
+        "L04"
+      ],
+      "claim": "Nos dados consultados, 3616 dispara 744; 5532 e 15584 têm descritores distintos. Não certifica associação Vanilla 1.12."
+    },
+    {
+      "id": "O12",
+      "name": "Limite dos links RFC restantes do índice",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F47",
+          "locator": "1:25, 3:27 e 5:34; descrição expandida"
+        },
+        {
+          "source_id": "F48",
+          "locator": "aviso de indisponibilidade"
+        },
+        {
+          "source_id": "F38",
+          "locator": "tabela RFC; dois links restantes"
+        }
+      ],
+      "affected_ids": [
+        "L03",
+        "L05",
+        "L06",
+        "D14"
+      ],
+      "claim": "Não preencher lacunas com a descrição do grupo de jogadores ou com quadros ilegíveis. Quatro vídeos acessíveis amostrados; um indisponível."
+    }
+  ],
+  "investigations": [
+    {
+      "id": "IV01",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F37",
+          "locator": "catálogo/changelog; compatibilidade de cliente não é decisão do idealizador"
+        },
+        {
+          "source_id": "F42",
+          "locator": "Atlas.toc; versão e data do port"
+        }
+      ],
+      "affected_ids": [
+        "L01"
+      ],
+      "question": "Há decisão expressa aprovando 1.12 para este bloco?",
+      "favorable": [
+        "1.12 já estava indicado como candidato no estado anterior e no acompanhamento consultado."
+      ],
+      "contrary": [
+        "Pedido atual exclui aprovação automática; nenhum aceite expresso encontrado nos documentos disponíveis."
+      ],
+      "hypotheses": [
+        "Patch aprovado em documento disponível.",
+        "Patch continua apenas candidato."
+      ],
+      "investigation": "Revisão dos documentos disponíveis, STATUS, referência e pedido atual, sem inferir aprovação a partir da seleção de fontes.",
+      "result": "Não localizado aceite expresso; permanece provisoria_sem_aceite.",
+      "permitted_conclusion": "Pesquisar época compatível é autorizado; certificar a reconstrução como 1.12 não é.",
+      "impact": "Toda geometria, população e mecânica continuam sem certificação de patch.",
+      "next_action": "Idealizador aprovar expressamente 1.12 ou escolher outra referência; manter pendente não impede pesquisa documental.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV02",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "AtlasMaps.lua, RagefireChasm; marcador 1"
+        },
+        {
+          "source_id": "F01",
+          "locator": "p.3; Maur no mapa"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature 48644; coordenadas de Oggleflint"
+        }
+      ],
+      "affected_ids": [
+        "L02",
+        "L05",
+        "D07"
+      ],
+      "question": "O marcador 1 do Atlas permite registrar as coordenadas de Oggleflint no desenho?",
+      "favorable": [
+        "F42 agrega Maur e Oggleflint sob a mesma entrada de legenda. F01 usa marcador de Maur no ramal."
+      ],
+      "contrary": [
+        "Uma etiqueta de setor não individualiza o ponto de nascimento do chefe; nenhum par de pontos de controle visual/XYZ foi certificado."
+      ],
+      "hypotheses": [
+        "Marcador 1 representa ponto exato de Oggleflint.",
+        "Marcador 1 é referência de setor/objetivo com subentrada do chefe."
+      ],
+      "investigation": "Leitura conjunta da imagem BLP, AtlasMaps.lua e Atlas.toc no mesmo commit identificado; comparação com F01 p.3.",
+      "result": "A legenda sustenta a segunda hipótese; marcador isolado não fornece correspondência geométrica.",
+      "permitted_conclusion": "Rejeitar uso de 1 como ponto de controle de Oggleflint. Não resolve posição histórica de Maur nem elite do voidwalker.",
+      "impact": "Planta principal e nuvem RD02 ficam em painéis separados, sem sobreposição de spawns.",
+      "next_action": "Obter pares verificáveis de marcos visuais e coordenadas da mesma versão; até lá manter registro espacial pendente.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV03",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e legenda"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem e AtlasMaps.lua; numeração 1–4"
+        }
+      ],
+      "affected_ids": [
+        "L05",
+        "D06"
+      ],
+      "question": "As duas rotas A07/A08 chegam a A09 por bocas distintas e a numeração impõe ordem?",
+      "favorable": [
+        "F01 e F42 mostram curvas, ramificações e rede rochosa em torno da lava; grafo conserva alternativa macro."
+      ],
+      "contrary": [
+        "Legendas diferem: F01 3 é rampa e 5 Jergosh; F42 3 é Jergosh. Numeração não é gatilho nem percurso obrigatório. Não há registro contínuo datado da junção do laço."
+      ],
+      "hypotheses": [
+        "Laço volta ao setor elemental antes da transição para lava.",
+        "Rotas chegam por junções separadas no setor das pontes."
+      ],
+      "investigation": "Confronto da semântica das legendas com C09/C10, procurando evidência de duas bocas, não apenas concordância do elenco.",
+      "result": "Numeração descartada como prova de ordem. Geometria da junção continua indeterminada.",
+      "permitted_conclusion": "C09/C10 são adjacências macro preservadas, não prova de duas aberturas físicas. C15/C17 continuam alternativas relatadas, sem landing/collision certificados.",
+      "impact": "SVG usa conectores descontínuos, junção desconhecida e não transforma cada aresta em corredor medido.",
+      "next_action": "Registrar travessia contínua do laço com marcos comuns; ou aprovar uma das topologias como adaptação explícita.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV04",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F41",
+          "locator": "0:53 e 2:54; borda de lava"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem BLP; rede rochosa"
+        },
+        {
+          "source_id": "F01",
+          "locator": "p.3; rampa e mapa"
+        },
+        {
+          "source_id": "F26",
+          "locator": "gameobject; não prova colisão"
+        }
+      ],
+      "affected_ids": [
+        "L05",
+        "D13"
+      ],
+      "question": "Quais bordas, níveis e obstáculos são sustentados sem inventar colisão ou LoS?",
+      "favorable": [
+        "F41 0:53/2:54 mostra rocha adjacente à lava; F42 representa ilhas/braços rochosos; F01 descreve rampa e saliências."
+      ],
+      "contrary": [
+        "Imagem zenital não resolve espessura, teto, alcance de salto ou bloqueio de visão. Gameobjects fora do envelope de criaturas não comprovam erro ou bloqueio."
+      ],
+      "hypotheses": [
+        "Contorno cartográfico coincide com superfície e colisão.",
+        "Contorno simplifica projeção e níveis; colisão deve ser medida separadamente."
+      ],
+      "investigation": "Amostragem visual datável de borda, confronto de mapas e separação dos níveis finais por relação, sem converter XYZ em escala gráfica.",
+      "result": "Confirmada apenas a presença de interface rocha/lava no registro visual; extensão completa e efeitos continuam desconhecidos.",
+      "permitted_conclusion": "É permitido representar lava e superfícies candidatas com bordas aproximadas; não afirmar LoS nem dano/queda em todo contorno.",
+      "impact": "Planta sem unidades, casas, escala de movimento, malha caminhável ou paredes de colisão; alturas relacionais.",
+      "next_action": "Levantamento de superfícies/arestas em versão escolhida, com amostras de colisão e LoS; alternativa é adaptação específica dos limites.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV05",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F25",
+          "locator": "proveniência TheWoWDB"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature; RD01"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature; RD02"
+        },
+        {
+          "source_id": "F34",
+          "locator": "creature; RD03"
+        },
+        {
+          "source_id": "F39",
+          "locator": "2:13 e 3:14; massa não censitária"
+        }
+      ],
+      "affected_ids": [
+        "L02",
+        "D01",
+        "D10"
+      ],
+      "question": "133 e 136 criaturas e 121 coincidências demonstram censo histórico independente?",
+      "favorable": [
+        "RD01/RD03 têm 133; RD02 tem 136; há 121 coincidências exatas de entry/XYZ no pareamento anterior."
+      ],
+      "contrary": [
+        "F25 identifica derivação de TheWoWDB de vMaNGOS; bases podem compartilhar ancestral. Vídeos parciais não permitem contagem de população original."
+      ],
+      "hypotheses": [
+        "Concordância resulta de preservação independente de 1.12.",
+        "Concordância deriva de dados compartilhados e revisões posteriores."
+      ],
+      "investigation": "Procurado registro visual datável capaz de diferenciar censos; F39 é mass pull, F40 é final de combate e F41 é parcial.",
+      "result": "Nenhum dos vídeos discrimina 133 de 136 nem valida 121 posições. Nuvem RD02 identifica somente configuração do conjunto.",
+      "permitted_conclusion": "Manter RD01, RD02 e RD03 separados; nenhum censo ou posição sobe de classificação.",
+      "impact": "Não povoar planta histórica com união ou seleção das linhas; painel RD02 separado e rotulado.",
+      "next_action": "Manter pendente ou escolher RD01/CMaNGOS ou RD02/vMaNGOS como base identificada; a escolha assume fidelidade não comprovada, sem misturar variantes.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV06",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F40",
+          "locator": "0:08 e 1:37"
+        },
+        {
+          "source_id": "F39",
+          "locator": "2:13 e 3:14"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_linking e creature_movement"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_groups e creature_movement"
+        }
+      ],
+      "affected_ids": [
+        "L03",
+        "D08",
+        "D11"
+      ],
+      "question": "Acompanhantes e perseguições observadas comprovam grupos sociais ou patrulhas do patch?",
+      "favorable": [
+        "F40 registra cultista presente no combate; RD01/RD02 configuram acompanhantes e vínculos; F39 registra perseguição."
+      ],
+      "contrary": [
+        "Mass pull mistura encontros; presença não revela quem iniciou aggro. F40 não mostra população inicial completa. G05 diverge entre relato e configuração shaman+trogg."
+      ],
+      "hypotheses": [
+        "Grupos vinculados seguem chefe/líder de forma obrigatória.",
+        "Proximidade e sucessão de pulls explicam o grupo observado sem vínculo fixo."
+      ],
+      "investigation": "Comparação de amostras 2006 com hipóteses de presença, quantidade e vínculo; não contar inimigos em tela como grupo de spawn.",
+      "result": "Presença de cultista observada, mas quantidade inicial e elo causal não discriminados. Nenhuma patrulha completa observada.",
+      "permitted_conclusion": "D08/D11 e trajetos históricos permanecem abertos; caminhos configurados no inset são RD02, não observação de percurso.",
+      "impact": "Não desenhar círculos de aggro ou formações históricas; não transformar linhas de waypoint em largura de corredor.",
+      "next_action": "Observar pull isolado e ciclo completo com retorno; ou selecionar comportamento de uma reconstrução por decisão expressa.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV07",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F43",
+          "locator": "5532; tooltip"
+        },
+        {
+          "source_id": "F44",
+          "locator": "15584; tooltip"
+        },
+        {
+          "source_id": "F45",
+          "locator": "3616; Effects → Poison"
+        },
+        {
+          "source_id": "F46",
+          "locator": "744; destino do efeito"
+        },
+        {
+          "source_id": "F41",
+          "locator": "0:53/2:54; controle não legível"
+        }
+      ],
+      "affected_ids": [
+        "L04",
+        "D02",
+        "D03",
+        "D04",
+        "D09"
+      ],
+      "question": "Os IDs de Cleave e a cadeia de veneno são equivalentes e qual variante pertence a 1.12?",
+      "favorable": [
+        "F43/F44 mostram efeitos distintos para 5532/15584. F45 liga 3616 a 744, confirmado no destino F46."
+      ],
+      "contrary": [
+        "Fontes Classic não certificam uso Vanilla. Guia cita Deadly Poison 2818; emuladores registram 3616. Vídeos amostrados não permitem ler rank, spell ou efeito de controle."
+      ],
+      "hypotheses": [
+        "Nomes iguais justificam normalizar candidatos.",
+        "IDs e cadeia de disparo representam mecânicas potencialmente diferentes."
+      ],
+      "investigation": "Consulta dirigida a tooltip e efeito disparado, buscando discriminar equivalência; alternativas Classic usadas após consultas indisponíveis no ClassicDB.",
+      "result": "Equivalência automática rejeitada: 3616→744 no conjunto consultado, não 2818; 5532/15584 diferem em descritor. Não arbitrado 15496 nem rank histórico.",
+      "permitted_conclusion": "M07 e conclusões anteriores preservados como candidatos com nota de revisão. D04 Fire Shield e D09 Wrath/Lightning Bolt/Strike continuam sem árbitro de patch.",
+      "impact": "Adiar parâmetros de mecânicas; não copiar dano, alvos ou intervalo de base Classic para regra final.",
+      "next_action": "Manter candidatos; escolher dataset identificado para protótipo futuro; ou aprovar adaptação de uma habilidade por vez, explicitando efeito na fidelidade.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV08",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F39",
+          "locator": "1:08; chat"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature.spawntimesecsmin/max"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature.spawntimesecsmin/max"
+        }
+      ],
+      "affected_ids": [
+        "L06",
+        "D12"
+      ],
+      "question": "Mensagem de reset e timers configurados comprovam retorno/respawn em instância ativa?",
+      "favorable": [
+        "F39 1:08 mostra mensagem de reset no chat. RD01/RD02 configuram 7200 s comuns/Maur e 36000 s chefes."
+      ],
+      "contrary": [
+        "Mensagem não exibe causa, estado anterior ou morte seguida de reaparecimento; timers não determinam sozinho o ciclo do servidor. Relato de repop antecipado continua divergente."
+      ],
+      "hypotheses": [
+        "Reset explícito da instância.",
+        "Reaparecimento natural ou respawn condicionado ao estado da instância."
+      ],
+      "investigation": "Procurado registro datável de retorno; mensagem observada separada de evidência de ciclo temporal. Sem observação contínua morte→repop.",
+      "result": "A mensagem não discrimina condições de reset nem valida os timers como duração efetiva. Leash/evade/HP restaurado não observados.",
+      "permitted_conclusion": "Nenhum número de respawn ou regra de retorno histórica pode ser aprovado com esse registro.",
+      "impact": "Não converter timers crus em regra; mapa técnico deve prever pontos de retorno apenas após evidência ou decisão de base.",
+      "next_action": "Manter pendente ou aprovar comportamento da reconstrução escolhida com rótulo explícito; cronômetro controlado é necessário para confirmação histórica.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV09",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp.1–3; missão e Maur"
+        },
+        {
+          "source_id": "F42",
+          "locator": "AtlasMaps.lua; marcador 1"
+        },
+        {
+          "source_id": "F27",
+          "locator": "gameobject e templates"
+        },
+        {
+          "source_id": "F40",
+          "locator": "amostras sem estado de missão"
+        }
+      ],
+      "affected_ids": [
+        "L07",
+        "D05",
+        "D07"
+      ],
+      "question": "Quais interativos são condicionais e a planta pode fixar Maur/objetos sem estado de missão?",
+      "favorable": [
+        "Mapas localizam setor de Maur; dados de reconstrução contêm gameobjects e relações de missões."
+      ],
+      "contrary": [
+        "Marcador é setorial; F01 tem erro de missão já rejeitado em D05. Vídeos consultados não documentam condição de missão/coleta/baú."
+      ],
+      "hypotheses": [
+        "Objeto estático sempre presente.",
+        "Objeto ou interação depende de missão/estado/pool."
+      ],
+      "investigation": "Confronto da legenda setorial e escopo dos vídeos com necessidade de observação de estado; nenhuma nova evidência de condição obtida.",
+      "result": "Não há base para promover interativo condicional nem marcador para posição exata. D05 continua rejeitado, sem reintroduzir missão de outra masmorra.",
+      "permitted_conclusion": "I01–I03 preservados com limites; nenhum objeto novo criado.",
+      "impact": "Setor de Maur pode ser anotado; posição caminhável/objeto interativo não está fixada.",
+      "next_action": "Obter observação com quest log/estado identificado; ou adotar regras de missão de um dataset selecionado, como reconstrução.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV10",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F37",
+          "locator": "catálogo e download público"
+        },
+        {
+          "source_id": "F42",
+          "locator": "Atlas.toc; X-Date e Version"
+        },
+        {
+          "source_id": "F36",
+          "locator": "dateModified"
+        },
+        {
+          "source_id": "F39",
+          "locator": "data expandida"
+        },
+        {
+          "source_id": "F40",
+          "locator": "data expandida"
+        },
+        {
+          "source_id": "F41",
+          "locator": "data expandida"
+        }
+      ],
+      "affected_ids": [
+        "L01",
+        "D14"
+      ],
+      "question": "Uma data antiga ou TOC 11200 autentica o mapa/texto como registro contemporâneo?",
+      "favorable": [
+        "F37 anuncia pacote 1.8.1 em 2006; F42 declara Interface 11200. F39–F41 exibem publicação em 2006."
+      ],
+      "contrary": [
+        "F42 declara versão e data de 2017. F36 sofreu revisão em 2026. Pacote original F37 não foi obtido. Data de publicação não mostra build da gravação."
+      ],
+      "hypotheses": [
+        "Compatibilidade de cliente ou data de catálogo basta para atribuir versão.",
+        "Proveniência deve identificar o conteúdo efetivamente consultado e seu período."
+      ],
+      "investigation": "Tentativa de pacote contemporâneo no ModDB (403) e alternativa GameFront (redirecionamento); inspeção do port fixado e datas de publicação dos vídeos.",
+      "result": "Port é posterior; pacote 2006 não autenticado. Limite de acesso registrado e tentativas equivalentes interrompidas.",
+      "permitted_conclusion": "Mapa F42 é reconstrução posterior; vídeos são registros publicados em 2006, sem comprovação do patch exato. Nenhum controle de acesso contornado.",
+      "impact": "Legenda distingue confirmado no registro de confirmado no patch; não há elementos promovidos a confirmado_referencia.",
+      "next_action": "Versão arquivada identificada do pacote pode permitir comparação futura; até lá manter atribuição histórica pendente.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV11",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "guia e objetivos; sem aprovação de adaptação"
+        },
+        {
+          "source_id": "F27",
+          "locator": "configuração de reconstrução; não regra adaptada"
+        }
+      ],
+      "affected_ids": [
+        "L08"
+      ],
+      "question": "A documentação já permite converter progressão e recompensas em regras de jogo?",
+      "favorable": [
+        "Elenco e objetivos documentados fornecem candidatos para futura adaptação."
+      ],
+      "contrary": [
+        "Patch, superfície, população, ranks e retorno permanecem pendentes; nenhuma aprovação de adaptação foi encontrada."
+      ],
+      "hypotheses": [
+        "Adaptar já a progressão com parâmetros escolhidos.",
+        "Aguardar decisões mínimas de referência e base antes de projetar regras."
+      ],
+      "investigation": "Revisão dos pré-requisitos espaciais e históricos após esta rodada, sem criar conteúdo ou regras.",
+      "result": "Sem nova evidência de progressão; frente delimitada para não simular fechamento por preenchimento.",
+      "permitted_conclusion": "L08 permanece aberta; AD01–AD04 continuam propostas.",
+      "impact": "Nenhuma escala de casas, recompensa, cena ou contrato técnico gerado.",
+      "next_action": "Decidir patch e base; aprovar adaptações específicas separadamente quando forem concretamente propostas.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV12",
+      "classification": "desconhecido_conflitante",
+      "affected_ids": [
+        "L03",
+        "L05",
+        "L06",
+        "D14"
+      ],
+      "evidence": [
+        {
+          "source_id": "F47",
+          "locator": "1:25, 3:27 e 5:34; descrição expandida"
+        },
+        {
+          "source_id": "F48",
+          "locator": "aviso de indisponibilidade"
+        },
+        {
+          "source_id": "F38",
+          "locator": "tabela RFC; dois links restantes"
+        }
+      ],
+      "question": "Os dois registros restantes do índice permitem localizar a junção do laço ou observar um ciclo de aggro/retorno?",
+      "favorable": [
+        "F47 é acessível e tem publicação exibida 2006-11-21; apresenta combate no setor de lava."
+      ],
+      "contrary": [
+        "F48 indisponível; F47 parcial/pixelado não registra travessia contínua identificável nem ciclo temporal de retorno."
+      ],
+      "hypotheses": [
+        "A travessia registrada diferencia as junções concorrentes.",
+        "As amostras só confirmam aspectos gerais, sem discriminar a junção ou o comportamento."
+      ],
+      "investigation": "Aberto F47 após falha da ferramenta web; conferidos descrição/data e três trechos. F48 aberto no navegador após falha web, com aviso explícito de indisponibilidade. Alternativas visuais independentes F39–F41 já consultadas.",
+      "result": "Nenhuma nova ligação, patrulha ou regra de retorno certificada; limite do conjunto de cinco links RFC do índice registrado.",
+      "permitted_conclusion": "Não preencher lacunas com a descrição do grupo de jogadores ou com quadros ilegíveis. Quatro vídeos acessíveis amostrados; um indisponível.",
+      "impact": "Sem mudança de arestas, colisão, população ou regras. PL01 permanece documental.",
+      "next_action": "Manter pendente até registro contínuo legível com marcos comuns ou decidir base de reconstrução identificada; não repetir tentativas equivalentes do vídeo indisponível.",
+      "status": "aberta_com_subquestoes_delimitadas"
+    }
+  ],
+  "plans": [
+    {
+      "id": "PL01",
+      "name": "Planta documental não métrica",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; forma macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem e legenda"
+        },
+        {
+          "source_id": "F41",
+          "locator": "0:53/2:54; rocha e lava"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature e creature_movement; painel separado"
+        }
+      ],
+      "area_ids": [
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "connection_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "files": [
+        "PLANTA-DOCUMENTAL.svg",
+        "planta-documental.json",
+        "gerar-planta.cjs"
+      ],
+      "reference_certified": false
     }
   ]
 }

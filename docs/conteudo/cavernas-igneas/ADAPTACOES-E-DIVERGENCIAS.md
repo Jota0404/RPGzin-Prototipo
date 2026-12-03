@@ -29,3 +29,7 @@ Vanilla original, Classic 2019/Era/Anniversary, Season of Discovery, expansões 
 2. Avaliar se aceita esta entrega documental **parcial**, com L02–L07 bloqueados. Aceite parcial não certifica conteúdo completo nem libera implementação fiel integral.
 
 Censo, patrulha, geometria, mecânica e interativos são trabalho de evidência, não perguntas para o usuário preencher. Próxima pesquisa: registro primário datável da referência aprovada, comparação espacial completa e auditoria de reconstruções identificadas. Se indisponível, a limitação exige aceite expresso e registrado, nunca presumido.
+
+## Seguimento 0.3 — conclusões anteriores preservadas
+
+Todas as divergências D01–D14 têm seguimento em [IV01–IV11](QUESTOES-VERIFICAVEIS.md) e no manifesto. D02/D03: O11 distingue descritores 5532/15584 e cadeia 3616→744 no dado consultado; não arbitra uso Vanilla. D06: números de legenda não impõem ordem. D07: marcador 1 agrega Maur/Oggleflint, não é spawn exato. D14: Interface 11200 em port de 2017 não prova mapa de 2006. Nenhuma dessas restrições encerra as lacunas históricas nem altera silenciosamente a resolução anterior. Alternativas concretas de decisão estão no documento IV; nenhuma aprovada.

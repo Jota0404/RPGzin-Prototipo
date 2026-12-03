@@ -28,3 +28,7 @@ M08–M17 são reconstrução auxiliar para mobs comuns. L04 bloqueia fidelidade
 As mecânicas anteriores ganharam `reconstruction_evidence`, sem substituir a evidência inicial. M17 registra um comportamento adicional configurado em F27. A nova comparação expõe um terceiro ID candidato para M01 e rastreia as auras dos templates; D02/D03 continuam abertos. Consulte as tabelas `creature_spells`, `creature_ai_events`, `creature_ai_scripts`, `creature_template` e `creature_template_addon` no [extrato auxiliar](reconstrucoes.json).
 
 Os parâmetros crus preservam seu contexto de emulador. Probabilidade de tentativa, alvo configurado e intervalo de repetição não equivalem a um cooldown histórico, tampouco a valores em turnos. Máscaras cruas de imunidade não foram decodificadas em uma política de imunidade Vanilla aprovada. F24 acrescenta testemunho datado ao elenco, mas não à IA de cada chefe.
+
+## Nota de revisão 0.3 — M07, D02 e D03
+
+Preserva-se o nome/candidato anterior de M07. O11/IV07 registra que F45/F46 (Classic) mostram 3616→Poison 744; não é prova de Deadly Poison 2818 nem de associação 1.12. F43/F44 distinguem Cleave 5532 e 15584 por descritor; nenhum foi escolhido como histórico. F41 não permite ler o controle para arbitrar descrição priest mind control versus índice warlock enslave. Nenhum parâmetro foi implementado.

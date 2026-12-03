@@ -40,3 +40,7 @@ A nova evidência de configuração acrescenta M17 e os registros O01–O08. Os 
 `objectives` registra Q01–Q06; `interactives`, I01–I03. São contexto histórico e elementos pertinentes à estrutura/encontros, sem importar toda a economia ou cadeia externa. Requisitos de matar criaturas não demonstram quantos spawns existiam. Não se criou objeto de chão para itens de drop.
 
 Adaptação de recompensas, experiência e progressão está pendente. Loot genérico foi deixado fora do inventário estrutural; isso não afirma que não existia. Baús, coleta e interativos condicionais não estão certificados (L07). Nenhum objeto de missão de expansão foi incluído.
+
+## Seguimento visual 0.3
+
+F39 é mass pull e não discrimina vínculos ou censo; F40 registra cultista presente, sem quantidade inicial ou composição completa. IV05/IV06 mantêm conjuntos separados. PL01 tem painel RD02 exclusivo com todos os 136 spawns e 147 waypoints; não registra esses pontos no desenho principal nem os chama de históricos. Não se infere retorno a partir de caminho configurado.

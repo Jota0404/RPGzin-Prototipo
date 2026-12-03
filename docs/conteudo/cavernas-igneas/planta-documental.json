@@ -1,0 +1,534 @@
+{
+  "plan_id": "PL01",
+  "metric": false,
+  "units": null,
+  "scale": null,
+  "reference_certified": false,
+  "legend": {
+    "C": "Confirmado somente no registro indicado, não no patch 1.12",
+    "R": "Reconstruído/esquematizado de fonte identificada",
+    "U": "Desconhecido; posição gráfica apenas editorial"
+  },
+  "areas": [
+    {
+      "area_id": "A00",
+      "label": "Exterior: Cleft of Shadow",
+      "anchor": [
+        900,
+        70
+      ],
+      "certainty": "U",
+      "form": "Exterior esquemático; ligação de entrada, sem contorno levantado.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A01",
+      "label": "Entrada",
+      "anchor": [
+        850,
+        145
+      ],
+      "certainty": "R",
+      "form": "Entrada sinuosa; orientação relativa reconstruída dos mapas.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A02",
+      "label": "Aproximação",
+      "anchor": [
+        860,
+        235
+      ],
+      "certainty": "R",
+      "form": "Aproximação estreita entre faces de rocha; larguras e teto desconhecidos.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A03",
+      "label": "Encruzilhada",
+      "anchor": [
+        830,
+        350
+      ],
+      "certainty": "R",
+      "form": "Junção do setor trogg; número e posição exata de bocas não medidos.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A04",
+      "label": "Ramal de Maur",
+      "anchor": [
+        970,
+        410
+      ],
+      "certainty": "R",
+      "form": "Ramal de Maur com subida relatada; marcador setorial, não posição exata.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A05",
+      "label": "Câmara de Oggleflint",
+      "anchor": [
+        990,
+        510
+      ],
+      "certainty": "R",
+      "form": "Câmara de Oggleflint; perímetro e acompanhantes sem confirmação histórica.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A06",
+      "label": "Setor elemental",
+      "anchor": [
+        610,
+        340
+      ],
+      "certainty": "R",
+      "form": "Setor elemental com ramificação; não fixar a boca do laço pelo grafo macro.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A07",
+      "label": "Via direta",
+      "anchor": [
+        540,
+        470
+      ],
+      "certainty": "R",
+      "form": "Via direta candidata; superfície aproximada, não corredor medido.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A08",
+      "label": "Via elevada",
+      "anchor": [
+        455,
+        330
+      ],
+      "certainty": "R",
+      "form": "Laço/via elevada; separação vertical e ponto de reunião desconhecidos.",
+      "height_relation": "via elevada relatada; cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A09",
+      "label": "Pontes de lava",
+      "anchor": [
+        470,
+        625
+      ],
+      "certainty": "R",
+      "form": "Rede de braços rochosos e pontes entre lava; contornos aproximados.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A10",
+      "label": "Plataforma de Taragaman",
+      "anchor": [
+        420,
+        650
+      ],
+      "certainty": "R",
+      "form": "Plataforma de Taragaman no setor de lava; bordas expostas observadas no registro, não perímetro completo.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A11",
+      "label": "Piso de Jergosh",
+      "anchor": [
+        410,
+        855
+      ],
+      "certainty": "R",
+      "form": "Piso final de Jergosh; nível inferior relativo ao acesso da saliência, sem cota.",
+      "height_relation": "piso final inferior relativo",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A12",
+      "label": "Rampa final",
+      "anchor": [
+        610,
+        830
+      ],
+      "certainty": "R",
+      "form": "Rampa final; ligação inclinada candidata, sem inclinação ou comprimento medido.",
+      "height_relation": "transição por rampa",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A13",
+      "label": "Patamar de Bazzalan",
+      "anchor": [
+        650,
+        950
+      ],
+      "certainty": "R",
+      "form": "Saliência de Bazzalan; nível superior relativo, aterrissagem de C17 desconhecida.",
+      "height_relation": "saliência superior relativa",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    },
+    {
+      "area_id": "A14",
+      "label": "Ramal sem saída dos troggs",
+      "anchor": [
+        1010,
+        300
+      ],
+      "certainty": "U",
+      "form": "Cul-de-sac de troggs relatado; forma e registro espacial desconhecidos.",
+      "height_relation": "cota desconhecida",
+      "walkability": "candidata, sem malha ou colisão validada",
+      "line_of_sight": "desconhecida",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; mapa e descrição macro"
+        },
+        {
+          "source_id": "F42",
+          "locator": "imagem; cartografia posterior"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "C01",
+      "from_id": "A00",
+      "to_id": "A01",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C02",
+      "from_id": "A01",
+      "to_id": "A02",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C03",
+      "from_id": "A02",
+      "to_id": "A03",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C04",
+      "from_id": "A03",
+      "to_id": "A04",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C05",
+      "from_id": "A04",
+      "to_id": "A05",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C06",
+      "from_id": "A03",
+      "to_id": "A06",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C07",
+      "from_id": "A06",
+      "to_id": "A07",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C08",
+      "from_id": "A06",
+      "to_id": "A08",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C09",
+      "from_id": "A07",
+      "to_id": "A09",
+      "direction": "bidirectional",
+      "certainty": "U",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": "junção física não localizada"
+    },
+    {
+      "connection_id": "C10",
+      "from_id": "A08",
+      "to_id": "A09",
+      "direction": "bidirectional",
+      "certainty": "U",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": "junção física não localizada"
+    },
+    {
+      "connection_id": "C11",
+      "from_id": "A09",
+      "to_id": "A10",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C12",
+      "from_id": "A09",
+      "to_id": "A11",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C13",
+      "from_id": "A09",
+      "to_id": "A12",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C14",
+      "from_id": "A12",
+      "to_id": "A13",
+      "direction": "bidirectional",
+      "certainty": "R",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C15",
+      "from_id": "A04",
+      "to_id": "A03",
+      "direction": "forward",
+      "certainty": "U",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": "queda/salto sem aterrissagem validada"
+    },
+    {
+      "connection_id": "C16",
+      "from_id": "A03",
+      "to_id": "A14",
+      "direction": "bidirectional",
+      "certainty": "U",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": ""
+    },
+    {
+      "connection_id": "C17",
+      "from_id": "A13",
+      "to_id": "A11",
+      "direction": "forward",
+      "certainty": "U",
+      "geometry": "ligação macro; traçado editorial, não eixo levantado",
+      "note": "queda/salto sem aterrissagem validada"
+    }
+  ],
+  "dataset_inset": {
+    "dataset_id": "RD02",
+    "source_id": "F27",
+    "transform": "screen_x = -position_y; screen_y = -position_x; ajuste uniforme somente dentro do painel; sem registro na planta",
+    "historical_certification": false
+  },
+  "visual_features": [
+    {
+      "label": "C: rocha adjacente à lava",
+      "source_id": "F41",
+      "locator": "0:53 e 2:54",
+      "registered_position": null
+    },
+    {
+      "label": "R: lava entre braços de rocha",
+      "source_id": "F42",
+      "locator": "imagem BLP",
+      "registered_position": null
+    }
+  ]
+}

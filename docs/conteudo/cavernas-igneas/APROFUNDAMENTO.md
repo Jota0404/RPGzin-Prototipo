@@ -120,3 +120,7 @@ Os extratos são dados auxiliares atribuídos aos projetos de origem. Código do
 As frentes acessíveis identificadas foram percorridas até esses limites; não se afirma exaustão universal da internet. Novas evidências úteis dependem de registro original datável, geometria de cliente legalmente disponível ou material ainda não recuperado. Não se repetiu a abertura dos guias gerais da primeira rodada nem se contou sua reprodução como progresso. F36 demonstra por que data de publicação antiga, sozinha, não autentica a versão do texto.
 
 O idealizador ainda precisa confirmar o patch e avaliar o aceite do dossiê com suas limitações. Aceitar esta revisão documental não encerra L02–L07, CON-06/07/08 ou E5. Nenhuma implementação ou alteração/teste de E0/E1 foi iniciado.
+
+## Continuação 0.3 — investigação discriminante
+
+[IV01–IV12](QUESTOES-VERIFICAVEIS.md) registram pergunta, hipóteses, evidência favorável/contrária, investigação, conclusão permitida, impacto e decisão. [PL01 e limites](PLANTA-E-MAPA-TECNICO.md) confrontam mapas e registros publicados em 2006. RD01–RD03 e os 1020 registros crus permanecem intactos. F37–F48 não certificam 1.12.

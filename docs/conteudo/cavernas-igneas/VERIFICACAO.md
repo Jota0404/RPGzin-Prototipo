@@ -50,3 +50,30 @@ O extrator foi executado com biblioteca padrão: gzip lido como texto, SQLite ab
 Revisão manual: campos históricos nulos preservados; metadados de versão e ancestralidade registrados; nenhuma fonte promovida a `confirmado_referencia`; ramal/salto rastreados no grafo; conflitos G05/D08 e ranks concorrentes explícitos. A leitura HTTP de F36 distinguiu publicação antiga de revisão recente, sem importar o texto atual como evidência de 2006.
 
 `git diff --check` passou. A revisão do diff ficou limitada ao dossiê; os downloads globais e scripts temporários foram removidos após verificar o caminho absoluto da pasta criada nesta rodada. Nenhum build, teste Unity, rede de jogo ou suíte de E0/E1 foi executado. A integridade estrutural passou; fidelidade histórica integral continua **NOT_PROVEN**, e L01–L07 continuam bloqueando o aceite integral.
+# Registro da continuação 0.3
+
+Data: 2026-12-03. Entrada: `dff0c422cce7641f73137975abc24402f1f8a3a0`, na branch documental, sem alterações locais posteriores. Este registro acrescenta a validação da rodada; registros anteriores deste arquivo são mantidos.
+
+## Validador documental
+
+`node docs/conteudo/cavernas-igneas/validar.cjs`: **PASS**. São 189 IDs, 764 referências resolvidas, 15 áreas, 17 conexões e 42 links locais. IV01–IV12 cobrem as oito lacunas e as 14 divergências. Referências, colunas de tabelas, relações do grafo, conjunto de chefes e correspondências com os dados crus são verificados. Fontes F01–F48 permanecem com versão/localizador/limitação; `full_historical_fidelity: NOT_PROVEN`.
+
+## Planta e geração
+
+`node docs/conteudo/cavernas-igneas/gerar-planta.cjs --check`: **PASS**. SVG corresponde ao JSON/gerador; contém exatamente A00–A14/C01–C17, 136 posições e nove sequências de waypoint de RD02. As 147 linhas de waypoint pertencem somente a F27. Painel próprio, sem registro no desenho macro. Nenhuma escala, unidade, coordenada histórica ou classificação `confirmado_referencia` acrescentada.
+
+XML do SVG analisado com `xml.etree.ElementTree`: **PASS**. Renderização local com a biblioteca `sharp` disponível, seguida de inspeção visual: **PASS**, incluindo ajuste de rótulo C11 e conferência de legenda/limites. Prévia raster e downloads de pesquisa eram temporários e foram removidos; o artefato entregue é o SVG autônomo. `node --check` em ambos os arquivos CJS: **PASS**.
+
+## Preservação e isolamento
+
+Comparação recursiva com o manifesto do HEAD de entrada: **2206 campos anteriores preservados**, exceto a versão do manifesto deliberadamente atualizada para 0.3.0. Novas notas e seguimentos não substituem as resoluções anteriores. `reconstrucoes.json` permanece idêntico ao commit de entrada, com 1020 tuplas nos três conjuntos separados. O validador também restringe arquivos alterados à pasta deste dossiê e confere a branch. Nenhum teste de E0/E1 executado; nenhum arquivo externo ao dossiê alterado por esta rodada.
+
+## Verificação de whitespace
+
+`git diff --check`: **PASS**. O validador executa adicionalmente a verificação desde a base documental. O commit local pode ser consultado por `git log -1`; seu SHA não é inserido no próprio conteúdo. Sem push ou merge.
+
+## Alcance da validação
+
+Validação estrutural e visual não certifica patch, posição no mundo, colisão, LoS, aggro ou respawn. L01–L07 continuam bloqueando aceite integral; nenhum CON-06/07/08 ou E5 encerrado, e nenhum aceite presumido.
+
+---

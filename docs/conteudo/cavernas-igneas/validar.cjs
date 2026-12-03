@@ -10,11 +10,12 @@ const prefix = 'docs/conteudo/cavernas-igneas/';
 const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifesto.json'), 'utf8'));
 const keys = ['sources', 'areas', 'connections', 'creature_types', 'spawns',
   'groups', 'patrols', 'bosses', 'mechanics', 'interactives', 'objectives',
-  'gaps', 'divergences', 'adaptations', 'reconstruction_datasets', 'observations'];
+  'gaps', 'divergences', 'adaptations', 'reconstruction_datasets', 'observations',
+  'investigations', 'plans'];
 const classes = new Set(['confirmado_referencia', 'indicio_sem_patch',
   'reconstrucao', 'desconhecido_conflitante', 'adaptacao_proposta']);
 const ids = new Map();
-assert.equal(m.manifest_version, '0.2.0');
+assert.equal(m.manifest_version, '0.3.0');
 assert.match(m.base.documentation_sha, /^[a-f0-9]{40}$/);
 assert.equal(m.reference.approval, 'provisoria_sem_aceite');
 assert.equal(m.reference.exact_patch_confirmed, false);
@@ -207,6 +208,13 @@ const markdown = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
 let localLinks = 0;
 for (const f of markdown) {
   const text = fs.readFileSync(path.join(dir, f), 'utf8');
+  let tableColumns = null;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.startsWith('|')) { tableColumns = null; continue; }
+    const columns = (line.match(/(?<!\\)\|/g) || []).length - 1;
+    if (tableColumns === null) tableColumns = columns;
+    assert.equal(columns, tableColumns, f + ': colunas da tabela: ' + line);
+  }
   for (const match of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
     const target = match[1];
     if (/^https?:/.test(target) || target.startsWith('#')) continue;
@@ -229,6 +237,43 @@ for (const c of m.connections) {
   diagramEdges++;
 }
 assert.equal(diagram.trim().split('\n').length - 1, diagramEdges, 'Aresta extra no diagrama');
+// Cobertura de perguntas discriminantes, sem encerrar lacunas por preenchimento.
+const questions = fs.readFileSync(path.join(dir, 'QUESTOES-VERIFICAVEIS.md'), 'utf8');
+const covered = new Set(m.investigations.flatMap(i => i.affected_ids));
+for (const r of [...m.gaps, ...m.divergences]) assert(covered.has(r.id), 'Sem investigação: ' + r.id);
+for (const i of m.investigations) {
+  for (const k of ['question', 'investigation', 'result', 'permitted_conclusion', 'impact', 'next_action']) {
+    assert(typeof i[k] === 'string' && i[k].length > 0, i.id + '.' + k);
+    assert(questions.includes(i[k]), i.id + ': texto não reconciliado ' + k);
+  }
+  for (const k of ['favorable', 'contrary', 'hypotheses']) assert(i[k].length >= (k === 'hypotheses' ? 2 : 1), i.id + '.' + k);
+  assert(questions.includes('## ' + i.id + ' —'), i.id + ': ausente do documento');
+}
+const plan = JSON.parse(fs.readFileSync(path.join(dir, 'planta-documental.json'), 'utf8'));
+visit(plan, 'planta');
+assert.equal(plan.plan_id, 'PL01');
+assert.equal(plan.metric, false);
+assert.equal(plan.scale, null);
+assert.equal(plan.units, null);
+assert.equal(plan.reference_certified, false);
+assert.equal(plan.dataset_inset.dataset_id, 'RD02');
+const svg = fs.readFileSync(path.join(dir, 'PLANTA-DOCUMENTAL.svg'), 'utf8').replace(/\r\n/g, '\n');
+assert.equal(svg, require('./gerar-planta.cjs').generate(), 'SVG não corresponde ao gerador/dados');
+const svgValues = attr => [...svg.matchAll(new RegExp('data-' + attr + '="([^"]+)"', 'g'))].map(x => x[1]);
+assert.deepEqual(plan.areas.map(a => a.area_id).sort(), m.areas.map(a => a.id).sort());
+assert.deepEqual(svgValues('area').sort(), m.areas.map(a => a.id).sort());
+assert.deepEqual(plan.connections.map(c => c.connection_id).sort(), m.connections.map(c => c.id).sort());
+assert.deepEqual(svgValues('connection').sort(), m.connections.map(c => c.id).sort());
+for (const c of plan.connections) {
+  const original = m.connections.find(x => x.id === c.connection_id);
+  for (const k of ['from_id', 'to_id', 'direction']) assert.equal(c[k], original[k], c.connection_id + ':' + k);
+}
+for (const a of plan.areas) assert(a.form && a.height_relation && a.line_of_sight === 'desconhecida');
+assert.deepEqual(svgValues('spawn').map(Number).sort((a,b) => a-b), vmData.creature.map(r => r.guid).sort((a,b) => a-b));
+assert.deepEqual(svgValues('route').map(Number).sort((a,b) => a-b), [...new Set(vmData.creature_movement.map(r => r.id))].sort((a,b) => a-b));
+for (const k of ['C', 'R', 'U']) assert(plan.legend[k]);
+assert(!svg.includes('<image') && !svg.includes('<script') && !svg.includes('href='), 'SVG deve permanecer autônomo');
+for (const f of m.plans[0].files) assert(fs.existsSync(path.join(dir, f)), 'Arquivo da planta ausente: ' + f);
 function git(args) { return cp.execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trim(); }
 assert.equal(git(['branch', '--show-current']), m.base.branch);
 assert.equal(git(['rev-parse', m.base.documentation_sha + '^{commit}']), m.base.documentation_sha);
@@ -247,4 +292,8 @@ console.log(JSON.stringify({result: 'PASS', ids: ids.size, references,
   raw_records: recordKeys.size, raw_spawn_rows: rawSpawns,
   raw_waypoints: rawWaypoints, raw_guid_links: rawLinks,
   exact_cm_vm_coordinate_matches: exactMatches,
+  investigations: m.investigations.length, covered_gaps: m.gaps.filter(g => covered.has(g.id)).length,
+  covered_divergences: m.divergences.filter(d => covered.has(d.id)).length,
+  plan_areas: plan.areas.length, plan_connections: plan.connections.length,
+  plan_dataset_spawns: svgValues('spawn').length, plan_dataset_routes: svgValues('route').length,
   full_historical_fidelity: 'NOT_PROVEN'}, null, 2));

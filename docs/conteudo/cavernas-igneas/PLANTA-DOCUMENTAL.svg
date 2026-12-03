@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1400" viewBox="0 0 1800 1400" role="img" aria-labelledby="title desc" data-plan="PL01">
+<title id="title">Cavernas Ígneas — PL01, planta documental sem escala</title>
+<desc id="desc">Áreas e conexões macro em painel editorial. Lava e rocha aproximadas. Alturas relativas. Painel RD02 separado: posições e patrulhas configuradas, sem registro com a planta. Não é mapa técnico nem Vanilla 1.12 certificado.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#576274"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17263c} .title{font-size:30px;font-weight:bold}.subtitle{font-size:18px}.label{font-size:18px;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.small{font-size:15px}.tiny{font-size:13px}.edge{stroke:#307fa5;stroke-width:3;fill:none;stroke-dasharray:9 6}.unknown{stroke:#677280;stroke-dasharray:4 7}.floor{fill:#dcecf4;stroke:#3981a4;stroke-width:2}.uarea{fill:#f2f3f5;stroke:#677280;stroke-width:2;stroke-dasharray:5 6}</style>
+<rect width="1800" height="1400" fill="#fff"/>
+<text class="title" x="40" y="48">Cavernas Ígneas · PL01</text>
+<text class="subtitle" x="40" y="80">Planta documental não métrica · referência 1.12 provisória · nenhum aceite implícito</text>
+<rect x="30" y="104" width="1045" height="970" rx="12" fill="#fafcfd" stroke="#b5c3d1"/>
+<text x="50" y="135" class="subtitle">R · organização macro confrontada com F01 p.3 / F42 (port de 2017)</text>
+<text x="50" y="160" class="small">Traçados editoriais; sem largura, escala, colisão ou LoS. Posição do conjunto não calibrada.</text>
+<g transform="translate(0 100) scale(1 .88)">
+<path d="M335 540 Q370 475 470 510 L565 550 620 630 575 740 440 790 320 725 300 630 Z" fill="#ffe3bb" stroke="#d29b4d" stroke-dasharray="7 5"/>
+<text x="305" y="780" class="small">R · lava aproximada</text>
+<path d="M610 340 Q620 250 530 225 Q435 210 415 280 Q400 350 455 330" class="floor"/>
+<path d="M470 625 L365 580 350 620 420 650 440 710 480 700 505 647 550 600 530 575 Z" class="floor"/>
+<path d="M410 855 Q350 800 340 865 Q320 935 410 945 L650 1000 700 940 650 910 620 795 590 800 585 875 Z" class="floor"/>
+<g data-area="A00"><title>Exterior: Cleft of Shadow: Exterior esquemático; ligação de entrada, sem contorno levantado. Altura: cota desconhecida</title><ellipse cx="900" cy="70" rx="46" ry="32" class="uarea"/></g>
+<g data-area="A01"><title>Entrada: Entrada sinuosa; orientação relativa reconstruída dos mapas. Altura: cota desconhecida</title><ellipse cx="850" cy="145" rx="46" ry="32" class="floor"/></g>
+<g data-area="A02"><title>Aproximação: Aproximação estreita entre faces de rocha; larguras e teto desconhecidos. Altura: cota desconhecida</title><ellipse cx="860" cy="235" rx="46" ry="32" class="floor"/></g>
+<g data-area="A03"><title>Encruzilhada: Junção do setor trogg; número e posição exata de bocas não medidos. Altura: cota desconhecida</title><ellipse cx="830" cy="350" rx="46" ry="32" class="floor"/></g>
+<g data-area="A04"><title>Ramal de Maur: Ramal de Maur com subida relatada; marcador setorial, não posição exata. Altura: cota desconhecida</title><ellipse cx="970" cy="410" rx="46" ry="32" class="floor"/></g>
+<g data-area="A05"><title>Câmara de Oggleflint: Câmara de Oggleflint; perímetro e acompanhantes sem confirmação histórica. Altura: cota desconhecida</title><ellipse cx="990" cy="510" rx="46" ry="32" class="floor"/></g>
+<g data-area="A06"><title>Setor elemental: Setor elemental com ramificação; não fixar a boca do laço pelo grafo macro. Altura: cota desconhecida</title><ellipse cx="610" cy="340" rx="46" ry="32" class="floor"/></g>
+<g data-area="A07"><title>Via direta: Via direta candidata; superfície aproximada, não corredor medido. Altura: cota desconhecida</title><ellipse cx="540" cy="470" rx="46" ry="32" class="floor"/></g>
+<g data-area="A08"><title>Via elevada: Laço/via elevada; separação vertical e ponto de reunião desconhecidos. Altura: via elevada relatada; cota desconhecida</title><ellipse cx="455" cy="330" rx="46" ry="32" class="floor"/></g>
+<g data-area="A09"><title>Pontes de lava: Rede de braços rochosos e pontes entre lava; contornos aproximados. Altura: cota desconhecida</title><ellipse cx="470" cy="625" rx="40" ry="32" class="floor"/></g>
+<g data-area="A10"><title>Plataforma de Taragaman: Plataforma de Taragaman no setor de lava; bordas expostas observadas no registro, não perímetro completo. Altura: cota desconhecida</title><ellipse cx="420" cy="650" rx="46" ry="32" class="floor"/></g>
+<g data-area="A11"><title>Piso de Jergosh: Piso final de Jergosh; nível inferior relativo ao acesso da saliência, sem cota. Altura: piso final inferior relativo</title><ellipse cx="410" cy="855" rx="46" ry="32" class="floor"/></g>
+<g data-area="A12"><title>Rampa final: Rampa final; ligação inclinada candidata, sem inclinação ou comprimento medido. Altura: transição por rampa</title><ellipse cx="610" cy="830" rx="46" ry="32" class="floor"/></g>
+<g data-area="A13"><title>Patamar de Bazzalan: Saliência de Bazzalan; nível superior relativo, aterrissagem de C17 desconhecida. Altura: saliência superior relativa</title><ellipse cx="650" cy="950" rx="46" ry="32" class="floor"/></g>
+<g data-area="A14"><title>Ramal sem saída dos troggs: Cul-de-sac de troggs relatado; forma e registro espacial desconhecidos. Altura: cota desconhecida</title><ellipse cx="1010" cy="300" rx="46" ry="32" class="uarea"/></g>
+<g data-connection="C01"><title>C01 A00 / A01: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M900 70 Q875 107.5 850 145"/><text x="881" y="102.5" class="tiny">C01</text></g>
+<g data-connection="C02"><title>C02 A01 / A02: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M850 145 Q855 190 860 235"/><text x="861" y="185" class="tiny">C02</text></g>
+<g data-connection="C03"><title>C03 A02 / A03: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M860 235 Q845 292.5 830 350"/><text x="851" y="287.5" class="tiny">C03</text></g>
+<g data-connection="C04"><title>C04 A03 / A04: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M830 350 Q900 380 970 410"/><text x="906" y="375" class="tiny">C04</text></g>
+<g data-connection="C05"><title>C05 A04 / A05: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M970 410 Q980 460 990 510"/><text x="986" y="455" class="tiny">C05</text></g>
+<g data-connection="C06"><title>C06 A03 / A06: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M830 350 Q720 345 610 340"/><text x="726" y="340" class="tiny">C06</text></g>
+<g data-connection="C07"><title>C07 A06 / A07: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M610 340 Q575 405 540 470"/><text x="581" y="400" class="tiny">C07</text></g>
+<g data-connection="C08"><title>C08 A06 / A08: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M610 340 Q532.5 335 455 330"/><text x="538.5" y="330" class="tiny">C08</text></g>
+<g data-connection="C09"><title>C09 A07 / A09: ligação macro; traçado editorial, não eixo levantado; junção física não localizada</title><path class="edge unknown" d="M540 470 Q505 547.5 470 625"/><text x="511" y="542.5" class="tiny">C09</text></g>
+<g data-connection="C10"><title>C10 A08 / A09: ligação macro; traçado editorial, não eixo levantado; junção física não localizada</title><path class="edge unknown" d="M455 330 Q402.5 477.5 470 625"/><text x="408.5" y="472.5" class="tiny">C10</text></g>
+<g data-connection="C11"><title>C11 A09 / A10: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M470 625 Q445 637.5 420 650"/><text x="350" y="665" class="tiny">C11</text></g>
+<g data-connection="C12"><title>C12 A09 / A11: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M470 625 Q440 740 410 855"/><text x="446" y="735" class="tiny">C12</text></g>
+<g data-connection="C13"><title>C13 A09 / A12: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M470 625 Q540 727.5 610 830"/><text x="546" y="722.5" class="tiny">C13</text></g>
+<g data-connection="C14"><title>C14 A12 / A13: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge " d="M610 830 Q630 890 650 950"/><text x="636" y="885" class="tiny">C14</text></g>
+<g data-connection="C15"><title>C15 A04 / A03: ligação macro; traçado editorial, não eixo levantado; queda/salto sem aterrissagem validada</title><path class="edge unknown" d="M970 410 Q830 380 830 350" marker-end="url(#arrow)"/><text x="836" y="375" class="tiny">C15</text></g>
+<g data-connection="C16"><title>C16 A03 / A14: ligação macro; traçado editorial, não eixo levantado; </title><path class="edge unknown" d="M830 350 Q920 325 1010 300"/><text x="926" y="320" class="tiny">C16</text></g>
+<g data-connection="C17"><title>C17 A13 / A11: ligação macro; traçado editorial, não eixo levantado; queda/salto sem aterrissagem validada</title><path class="edge unknown" d="M650 950 Q530 987.5 410 855" marker-end="url(#arrow)"/><text x="536" y="982.5" class="tiny">C17</text></g>
+<text x="900" y="75" text-anchor="middle" class="label">A00</text>
+<text x="850" y="150" text-anchor="middle" class="label">A01</text>
+<text x="860" y="240" text-anchor="middle" class="label">A02</text>
+<text x="830" y="355" text-anchor="middle" class="label">A03</text>
+<text x="970" y="415" text-anchor="middle" class="label">A04</text>
+<text x="990" y="515" text-anchor="middle" class="label">A05</text>
+<text x="610" y="345" text-anchor="middle" class="label">A06</text>
+<text x="540" y="475" text-anchor="middle" class="label">A07</text>
+<text x="455" y="335" text-anchor="middle" class="label">A08</text>
+<text x="470" y="630" text-anchor="middle" class="label">A09</text>
+<text x="420" y="655" text-anchor="middle" class="label">A10</text>
+<text x="410" y="860" text-anchor="middle" class="label">A11</text>
+<text x="610" y="835" text-anchor="middle" class="label">A12</text>
+<text x="650" y="955" text-anchor="middle" class="label">A13</text>
+<text x="1010" y="305" text-anchor="middle" class="label">A14</text>
+</g>
+<text x="55" y="340" class="small">U · reunião A07/A08</text>
+<text x="55" y="362" class="small">antes da lava ou em A09?</text>
+<path d="M280 353 L445 470" stroke="#677280" stroke-dasharray="4 6" fill="none"/>
+<text x="55" y="980" class="small">Camadas relacionais: A11 piso / A12 rampa / A13 saliência</text>
+<text x="55" y="1005" class="small">C15/C17: queda/salto relatado, sem altura ou aterrissagem validada.</text>
+<text x="55" y="1030" class="small">U · A14 sem registro espacial; colocação apenas editorial.</text>
+<text x="55" y="205" class="small" fill="#247a59">C · F41 0:53 e 2:54: rocha junto à lava, sem posição registrada aqui.</text>
+<rect x="1095" y="104" width="675" height="970" rx="12" fill="#fbfcff" stroke="#b5c3d1"/>
+<text x="1115" y="135" class="subtitle">R · RD02 / F27 — referencial próprio</text>
+<text x="1115" y="161" class="small">136 posições; 147 waypoints; 9 trajetos configurados.</text>
+<text x="1115" y="184" class="small">Sem sobreposição nem registro com a planta à esquerda.</text>
+<polyline data-route="1754" points="1544.0209963986351,449.2690490756917 1539.0302993989317,463.85968552705435 1544.4342388253622,486.14298869133586 1552.1427994777705,525.5281707463214 1544.4342388253622,486.14298869133586 1539.0302993989317,463.85968552705435" stroke="#7c3fa0" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 1754; 6 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="1756" points="1499.746679617284,369.3829304135578 1471.6072544480955,359.8338515682651 1446.750245662279,373.79190922794555 1433.3189131572806,389.1661168961407 1428.8231534332801,407.7000397348487 1406.8121134524538,409.22267913794303 1390.6174606278105,400.57796544960297 1387.3671500022074,387.39235324911226 1384.41087725716,365.39673038959074 1391.6430965430682,341.7173035805514 1415.7240042636124,313.6635467452113 1391.6430965430682,341.7173035805514 1384.41087725716,365.39673038959074 1387.3671500022074,387.39235324911226 1390.6174606278105,400.57796544960297 1406.8121134524538,409.22267913794303 1428.8231534332801,407.7000397348487 1433.3189131572806,389.1661168961407 1446.750245662279,373.79190922794555 1471.6072544480955,359.8338515682651" stroke="#217f72" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 1756; 20 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48640" points="1653.450769783855,455.0862309288494 1653.355406146918,436.0135035414472 1638.0654363580172,434.20159443964405 1628.4972847853373,442.4028672162269 1620.4390574641598,455.5312612345555 1605.3716028281121,456.8345642726946 1586.044572408878,453.78292789071025 1580.4022238901048,437.23733688213883 1571.2314208046623,425.82548832867656 1580.4022238901048,437.23733688213883 1586.044572408878,453.78292789071025 1605.3716028281121,456.8345642726946 1620.4390574641598,455.5312612345555 1628.4972847853373,442.4028672162269 1638.0654363580172,434.20159443964405 1653.355406146918,436.0135035414472 1653.450769783855,455.0862309288494 1656.0573758601333,487.3350341530485 1662.764618324703,526.624852571097 1656.2481031340074,554.9160648624102 1662.764618324703,526.624852571097 1656.0573758601333,487.3350341530485" stroke="#b34a40" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48640; 22 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48642" points="1531.4196454137787,480.53560683943965 1532.630286784694,501.83984333116786 1537.5478875566853,534.3938101935655 1535.6601484695775,566.3946679617284 1537.4900812987619,608.837843974494 1536.859171370726,640.9181714401045 1537.8265083159363,655.4611260729987 1541.6375730206685,674.2747822467219 1549.8255155502015,682.6334050242509 1537.9840331502166,666.2753625016558 1535.6967522122218,645.9946957130513 1535.1743978908994,620.8806819256895 1536.2850822763653,592.502052967184 1536.6235278238548,570.4619270770919 1539.511710932129,543.0925632761698 1537.4589927531206,524.5347995282275 1533.3804807285983,506.0549160837838 1527.3105852375577,474.462532560501 1526.4540608384684,456.43721578545706 1531.7335507186963,433.9917944383826 1536.1550380634621,415.60250644902897 1532.6066048148546,397.01772300395453 1526.0697453816122,384.944686567729 1510.44139362098,377.0120213685186 1491.849775781925,372.69999558501684 1515.9747097148552,381.58152897175046 1527.3274328134166,388.5383062863053 1536.0444957143127,409.11777913731225 1535.4099619680733,429.6002989574332 1530.2339575278618,455.93019911574197 1528.2979167586454,469.7960719263833" stroke="#a56b0a" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48642; 31 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48648" points="1601.027948105026,488.08363870300406 1605.1565578268192,551.1952936279179 1607.8617063279323,572.1053604203064 1616.8347888061255,637.1656123266332 1636.096177255268,653.0039230279217 1608.5090664833397,578.9524695523837 1606.201425408859,507.7094751846409 1603.9018902435178,437.13243688150817 1597.2472567186583,478.9732325876216" stroke="#3655a3" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48648; 9 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48655" points="1575.3867323447976,542.0197223606284 1568.6901388196857,545.5672496546852 1564.25089794451,640.7274441662305 1587.711369843142,656.3702594117981 1560.105138662008,619.7601591916796 1567.7964226021911,544.1892451009454" stroke="#5d8130" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48655; 6 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48669" points="1667.5684025960102,656.9297260818287 1695.2658173079953,651.6100245346923 1696.9879256516829,614.2131743098435 1648.9674073326564,603.6135060642948 1647.229722928269,569.2158422211149 1642.61841426418,581.6957635082717 1652.283677807141,605.5907121367889 1697.6910735346987,614.1082743092129 1698.1205277797048,648.20713208999" stroke="#923c70" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48669; 9 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48696" points="1403.0929316119104,529.3586101632914 1403.2658576735562,553.6588542487906 1401.3320420558684,583.0785362438585 1401.158480236643,611.1647167157571 1396.3628018744757,626.1018410479909 1393.8342350410908,653.6206078801142 1375.7629847809221,674.6387534610315 1350.5901634174493,686.2063626214908 1335.0697315059508,687.5319171749154 1324.0949662884498,682.1168519908422 1299.904390385428,672.8411489047688 1282.6594660393187,670.8877837415091 1267.0706901880153,669.1219670642254 1241.201714274902,666.1927140163102 1211.9060050078524,662.8756488448512 1214.4474459322237,640.4334062856747 1215.8238610920146,628.2729531822567 1218.9549671714465,600.636571197911 1222.4850111320648,569.4606088892533 1212.4511671323423,547.2567754224193 1208.9036398382855,532.0907783615366 1218.1094095906049,513.4328827948104 1229.8057596609292,498.14609179380767 1247.808824920688,487.7180780947455 1265.2651386620078,487.1093402122976 1286.057590302174,486.3829871776274 1301.4000100913902,489.6555493185158 1323.796160226047,499.2538993762259 1342.9181588258668,507.450403970962 1364.4433210764992,514.2879767393456 1390.952822751039,522.7069964869347 1400.244260837207,527.2542525748813" stroke="#267d9a" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48696; 32 pontos, ordem configurada; não observada</title></polyline>
+<polyline data-route="48707" points="1326.893889032551,592.759534786914 1378.2313135836418,615.6468076517965 1326.893889032551,592.759534786914 1307.7257980082118,570.0629891959054 1302.1629191868863,513.035534307573 1306.1046161802826,571.3027164760865 1292.4994039772691,583.1913832142338 1236.8865097035023,570.2696104092689 1292.4994039772691,583.1913832142338 1306.1046161802826,571.3027164760865 1302.1629191868863,513.035534307573 1307.7257980082118,570.0470952564159" stroke="#655542" stroke-width="1.8" fill="none"><title>RD02 creature_movement GUID 48707; 12 pontos, ordem configurada; não observada</title></polyline>
+<circle data-spawn="568" cx="1654.70" cy="488.32" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/568; entry 11318; Z -59.5157</title></circle>
+<circle data-spawn="642" cx="1206.70" cy="730.88" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/642; entry 11323; Z -20.5413</title></circle>
+<circle data-spawn="1449" cx="1662.10" cy="655.38" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/1449; entry 11319; Z -60.4778</title></circle>
+<circle data-spawn="1754" cx="1544.02" cy="449.27" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/1754; entry 11318; Z -42.94</title></circle>
+<circle data-spawn="1756" cx="1499.75" cy="369.38" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/1756; entry 11321; Z -18.0723</title></circle>
+<circle data-spawn="38041" cx="1594.19" cy="271.16" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38041; entry 11320; Z -21.2917</title></circle>
+<circle data-spawn="38042" cx="1616.95" cy="257.54" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38042; entry 11321; Z -21.773</title></circle>
+<circle data-spawn="38043" cx="1629.80" cy="225.00" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38043; entry 11320; Z -21.7804</title></circle>
+<circle data-spawn="38044" cx="1602.77" cy="310.99" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38044; entry 11320; Z -18.2917</title></circle>
+<circle data-spawn="38045" cx="1647.58" cy="236.47" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38045; entry 11320; Z -21.2882</title></circle>
+<circle data-spawn="38046" cx="1609.91" cy="368.58" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38046; entry 11320; Z -30.0448</title></circle>
+<circle data-spawn="38047" cx="1605.94" cy="404.84" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38047; entry 11320; Z -33.2627</title></circle>
+<circle data-spawn="38048" cx="1477.99" cy="351.86" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38048; entry 11320; Z -17.4092</title></circle>
+<circle data-spawn="38049" cx="1556.18" cy="417.03" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38049; entry 11319; Z -53.0579</title></circle>
+<circle data-spawn="38050" cx="1584.59" cy="449.55" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/38050; entry 11318; Z -57.2708</title></circle>
+<circle data-spawn="42629" cx="1641.90" cy="431.23" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/42629; entry 11319; Z -58.4145</title></circle>
+<circle data-spawn="43579" cx="1633.44" cy="435.11" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/43579; entry 11318; Z -57.7852</title></circle>
+<circle data-spawn="43580" cx="1580.86" cy="425.61" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/43580; entry 11319; Z -54.859</title></circle>
+<circle data-spawn="43581" cx="1559.89" cy="425.76" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/43581; entry 11318; Z -53.1894</title></circle>
+<circle data-spawn="43582" cx="1549.36" cy="434.31" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/43582; entry 11319; Z -39.1503</title></circle>
+<circle data-spawn="43583" cx="1543.85" cy="441.90" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/43583; entry 11318; Z -40.59</title></circle>
+<circle data-spawn="44184" cx="1463.93" cy="349.95" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/44184; entry 11321; Z -17.9829</title></circle>
+<circle data-spawn="48637" cx="1592.72" cy="457.95" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48637; entry 11319; Z -57.8494</title></circle>
+<circle data-spawn="48638" cx="1619.21" cy="457.28" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48638; entry 11318; Z -59.124</title></circle>
+<circle data-spawn="48639" cx="1654.01" cy="476.81" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48639; entry 11319; Z -57.8333</title></circle>
+<circle data-spawn="48640" cx="1653.45" cy="455.09" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48640; entry 11318; Z -59.4342</title></circle>
+<circle data-spawn="48641" cx="1512.59" cy="434.94" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48641; entry 11834; Z -38.6318</title></circle>
+<circle data-spawn="48642" cx="1531.42" cy="480.54" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48642; entry 11320; Z -31.6117</title></circle>
+<circle data-spawn="48643" cx="1506.84" cy="434.89" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48643; entry 11319; Z -38.8538</title></circle>
+<circle data-spawn="48644" cx="1488.53" cy="434.10" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48644; entry 11517; Z -38.8039</title></circle>
+<circle data-spawn="48645" cx="1505.61" cy="444.42" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48645; entry 11318; Z -38.5669</title></circle>
+<circle data-spawn="48646" cx="1467.33" cy="376.56" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48646; entry 11321; Z -18.6906</title></circle>
+<circle data-spawn="48647" cx="1661.00" cy="518.12" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48647; entry 11318; Z -63.2233</title></circle>
+<circle data-spawn="48648" cx="1601.03" cy="488.08" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48648; entry 11318; Z -44.4307</title></circle>
+<circle data-spawn="48649" cx="1552.04" cy="524.98" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48649; entry 11318; Z -61.6764</title></circle>
+<circle data-spawn="48650" cx="1545.61" cy="491.07" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48650; entry 11318; Z -56.8092</title></circle>
+<circle data-spawn="48651" cx="1645.08" cy="564.01" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48651; entry 11318; Z -61.3117</title></circle>
+<circle data-spawn="48652" cx="1561.58" cy="535.06" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48652; entry 11319; Z -61.8044</title></circle>
+<circle data-spawn="48653" cx="1614.19" cy="577.84" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48653; entry 11318; Z -56.2706</title></circle>
+<circle data-spawn="48654" cx="1600.23" cy="578.91" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48654; entry 11318; Z -56.6214</title></circle>
+<circle data-spawn="48655" cx="1575.39" cy="542.02" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48655; entry 11318; Z -61.8032</title></circle>
+<circle data-spawn="48656" cx="1558.19" cy="545.55" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48656; entry 11318; Z -61.7999</title></circle>
+<circle data-spawn="48657" cx="1594.61" cy="623.53" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48657; entry 11319; Z -60.6085</title></circle>
+<circle data-spawn="48658" cx="1620.63" cy="623.34" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48658; entry 11318; Z -60.8488</title></circle>
+<circle data-spawn="48659" cx="1559.22" cy="615.66" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48659; entry 11318; Z -63.9288</title></circle>
+<circle data-spawn="48660" cx="1597.57" cy="616.36" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48660; entry 11318; Z -60.6085</title></circle>
+<circle data-spawn="48661" cx="1562.83" cy="582.18" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48661; entry 11318; Z -61.5235</title></circle>
+<circle data-spawn="48662" cx="1611.86" cy="603.12" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48662; entry 11319; Z -60.4593</title></circle>
+<circle data-spawn="48664" cx="1538.68" cy="600.26" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48664; entry 11321; Z -50.0273</title></circle>
+<circle data-spawn="48665" cx="1650.72" cy="639.74" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48665; entry 11318; Z -60.3566</title></circle>
+<circle data-spawn="48666" cx="1600.73" cy="628.93" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48666; entry 11318; Z -60.6085</title></circle>
+<circle data-spawn="48667" cx="1645.43" cy="627.58" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48667; entry 11318; Z -60.3566</title></circle>
+<circle data-spawn="48668" cx="1704.05" cy="628.87" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48668; entry 11319; Z -61.9013</title></circle>
+<circle data-spawn="48669" cx="1667.57" cy="656.93" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48669; entry 11318; Z -60.5234</title></circle>
+<circle data-spawn="48670" cx="1628.23" cy="646.06" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48670; entry 11319; Z -60.9322</title></circle>
+<circle data-spawn="48671" cx="1652.42" cy="631.63" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48671; entry 11319; Z -60.3566</title></circle>
+<circle data-spawn="48672" cx="1583.25" cy="653.40" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48672; entry 11318; Z -60.4145</title></circle>
+<circle data-spawn="48673" cx="1624.89" cy="661.81" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48673; entry 11318; Z -60.89</title></circle>
+<circle data-spawn="48674" cx="1697.19" cy="619.50" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48674; entry 11318; Z -61.7963</title></circle>
+<circle data-spawn="48675" cx="1536.30" cy="632.73" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48675; entry 11320; Z -49.9972</title></circle>
+<circle data-spawn="48676" cx="1461.28" cy="531.07" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48676; entry 11321; Z -13.9447</title></circle>
+<circle data-spawn="48677" cx="1595.21" cy="677.22" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48677; entry 11318; Z -60.4574</title></circle>
+<circle data-spawn="48678" cx="1596.36" cy="686.44" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48678; entry 11318; Z -60.1744</title></circle>
+<circle data-spawn="48679" cx="1538.06" cy="670.95" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48679; entry 11320; Z -47.5269</title></circle>
+<circle data-spawn="48680" cx="1448.40" cy="396.93" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48680; entry 11321; Z -21.2143</title></circle>
+<circle data-spawn="48681" cx="1430.39" cy="480.36" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48681; entry 11321; Z -21.8957</title></circle>
+<circle data-spawn="48682" cx="1454.43" cy="515.28" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48682; entry 11321; Z -13.8611</title></circle>
+<circle data-spawn="48683" cx="1424.26" cy="429.96" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48683; entry 11321; Z -20.9783</title></circle>
+<circle data-spawn="48684" cx="1422.76" cy="398.44" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48684; entry 11320; Z -21.3202</title></circle>
+<circle data-spawn="48685" cx="1428.69" cy="376.34" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48685; entry 11321; Z -20.1425</title></circle>
+<circle data-spawn="48686" cx="1429.99" cy="402.88" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48686; entry 11321; Z -21.8833</title></circle>
+<circle data-spawn="48687" cx="1408.41" cy="520.71" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48687; entry 11322; Z -25.0507</title></circle>
+<circle data-spawn="48688" cx="1411.33" cy="554.75" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48688; entry 11323; Z -24.9351</title></circle>
+<circle data-spawn="48689" cx="1400.31" cy="507.75" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48689; entry 11322; Z -24.6305</title></circle>
+<circle data-spawn="48690" cx="1392.48" cy="523.71" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48690; entry 11323; Z -25.4809</title></circle>
+<circle data-spawn="48691" cx="1377.60" cy="510.07" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48691; entry 11323; Z -24.2915</title></circle>
+<circle data-spawn="48692" cx="1403.85" cy="627.54" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48692; entry 11322; Z -24.9291</title></circle>
+<circle data-spawn="48693" cx="1399.24" cy="615.10" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48693; entry 11324; Z -24.9335</title></circle>
+<circle data-spawn="48694" cx="1399.79" cy="548.15" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48694; entry 11323; Z -24.9351</title></circle>
+<circle data-spawn="48695" cx="1379.38" cy="522.58" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48695; entry 11323; Z -25</title></circle>
+<circle data-spawn="48696" cx="1398.50" cy="530.28" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48696; entry 11323; Z -25.3951</title></circle>
+<circle data-spawn="48697" cx="1395.31" cy="335.87" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48697; entry 11321; Z -7.39686</title></circle>
+<circle data-spawn="48698" cx="1407.08" cy="318.32" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48698; entry 11321; Z -7.32838</title></circle>
+<circle data-spawn="48699" cx="1309.70" cy="515.82" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48699; entry 11323; Z -25.1366</title></circle>
+<circle data-spawn="48700" cx="1297.32" cy="516.19" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48700; entry 11323; Z -25.1366</title></circle>
+<circle data-spawn="48701" cx="1306.53" cy="497.64" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48701; entry 11322; Z -25.1366</title></circle>
+<circle data-spawn="48702" cx="1295.52" cy="491.48" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48702; entry 11324; Z -25.2199</title></circle>
+<circle data-spawn="48703" cx="1381.29" cy="608.79" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48703; entry 11323; Z -24.9368</title></circle>
+<circle data-spawn="48704" cx="1374.02" cy="624.54" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48704; entry 11323; Z -24.9361</title></circle>
+<circle data-spawn="48705" cx="1390.17" cy="621.11" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48705; entry 11322; Z -24.9443</title></circle>
+<circle data-spawn="48706" cx="1311.52" cy="588.58" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48706; entry 11520; Z -18.7494</title></circle>
+<circle data-spawn="48707" cx="1326.89" cy="592.76" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48707; entry 11323; Z -18.69</title></circle>
+<circle data-spawn="48708" cx="1321.42" cy="650.32" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48708; entry 11323; Z -25.2988</title></circle>
+<circle data-spawn="48709" cx="1305.25" cy="671.75" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48709; entry 11324; Z -25.1295</title></circle>
+<circle data-spawn="48710" cx="1316.49" cy="671.49" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48710; entry 11322; Z -25.0033</title></circle>
+<circle data-spawn="48711" cx="1307.68" cy="650.60" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48711; entry 11323; Z -25.3249</title></circle>
+<circle data-spawn="48712" cx="1243.54" cy="576.94" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48712; entry 11323; Z -24.3585</title></circle>
+<circle data-spawn="48713" cx="1246.35" cy="565.36" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48713; entry 11323; Z -24.9191</title></circle>
+<circle data-spawn="48714" cx="1224.34" cy="676.64" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48714; entry 11322; Z -25.1219</title></circle>
+<circle data-spawn="48715" cx="1206.64" cy="652.43" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48715; entry 11324; Z -25.0184</title></circle>
+<circle data-spawn="48716" cx="1233.61" cy="675.09" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48716; entry 11324; Z -24.7852</title></circle>
+<circle data-spawn="48717" cx="1215.82" cy="643.95" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48717; entry 11322; Z -25.0184</title></circle>
+<circle data-spawn="48718" cx="1237.17" cy="667.88" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48718; entry 11322; Z -25.415</title></circle>
+<circle data-spawn="48719" cx="1211.23" cy="556.24" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48719; entry 11322; Z -24.9818</title></circle>
+<circle data-spawn="48720" cx="1221.70" cy="564.19" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48720; entry 11322; Z -24.7948</title></circle>
+<circle data-spawn="48721" cx="1213.01" cy="567.01" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48721; entry 11324; Z -24.9235</title></circle>
+<circle data-spawn="48722" cx="1200.68" cy="637.98" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48722; entry 11322; Z -25.0184</title></circle>
+<circle data-spawn="48723" cx="1193.67" cy="690.95" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48723; entry 11322; Z -23.7467</title></circle>
+<circle data-spawn="48724" cx="1196.21" cy="702.72" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48724; entry 11324; Z -22.1718</title></circle>
+<circle data-spawn="48725" cx="1215.28" cy="723.74" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48725; entry 11323; Z -19.9161</title></circle>
+<circle data-spawn="48726" cx="1150.98" cy="678.38" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48726; entry 11322; Z -13.0535</title></circle>
+<circle data-spawn="48727" cx="1142.22" cy="665.75" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48727; entry 11322; Z -14.8024</title></circle>
+<circle data-spawn="48728" cx="1220.31" cy="740.28" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48728; entry 11322; Z -21.4877</title></circle>
+<circle data-spawn="48729" cx="1156.59" cy="711.18" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48729; entry 11323; Z -11.5076</title></circle>
+<circle data-spawn="48730" cx="1142.16" cy="706.53" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48730; entry 11323; Z -11.5058</title></circle>
+<circle data-spawn="48731" cx="1193.63" cy="734.20" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48731; entry 11323; Z -20.2678</title></circle>
+<circle data-spawn="48732" cx="1209.94" cy="750.54" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48732; entry 11322; Z -21.3899</title></circle>
+<circle data-spawn="48733" cx="1142.50" cy="743.66" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48733; entry 11322; Z -7.97652</title></circle>
+<circle data-spawn="48734" cx="1135.00" cy="786.96" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48734; entry 11322; Z -4.97183</title></circle>
+<circle data-spawn="48735" cx="1145.96" cy="783.83" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48735; entry 11322; Z -5.0474</title></circle>
+<circle data-spawn="48736" cx="1142.73" cy="796.88" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48736; entry 11324; Z -4.84658</title></circle>
+<circle data-spawn="48737" cx="1214.43" cy="786.64" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48737; entry 11322; Z -21.801</title></circle>
+<circle data-spawn="48738" cx="1169.21" cy="811.70" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48738; entry 11324; Z -4.84661</title></circle>
+<circle data-spawn="48739" cx="1265.46" cy="773.26" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48739; entry 11322; Z -22.1946</title></circle>
+<circle data-spawn="48740" cx="1217.52" cy="798.49" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48740; entry 11518; Z -21.801</title></circle>
+<circle data-spawn="48741" cx="1230.21" cy="794.23" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48741; entry 11322; Z -21.801</title></circle>
+<circle data-spawn="48742" cx="1206.47" cy="836.04" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48742; entry 11322; Z -1.01054</title></circle>
+<circle data-spawn="48743" cx="1137.25" cy="814.75" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48743; entry 11322; Z -4.84658</title></circle>
+<circle data-spawn="48744" cx="1263.28" cy="783.20" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48744; entry 11324; Z -22.1573</title></circle>
+<circle data-spawn="48745" cx="1273.99" cy="782.99" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48745; entry 11322; Z -22.0076</title></circle>
+<circle data-spawn="48746" cx="1161.83" cy="822.67" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48746; entry 11322; Z -4.84661</title></circle>
+<circle data-spawn="48747" cx="1261.77" cy="843.18" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48747; entry 11323; Z 6.57811</title></circle>
+<circle data-spawn="48748" cx="1268.19" cy="855.00" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48748; entry 11323; Z 6.70869</title></circle>
+<circle data-spawn="48749" cx="1301.16" cy="811.76" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48749; entry 11322; Z 7.7385</title></circle>
+<circle data-spawn="48750" cx="1317.94" cy="811.30" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48750; entry 11519; Z 7.82184</title></circle>
+<circle data-spawn="48751" cx="1310.34" cy="829.48" r="3.4" fill="#718499" stroke="#fff" stroke-width=".5"><title>F27/creature/48751; entry 11322; Z 7.82184</title></circle>
+<circle cx="1488.5309622771222" cy="434.1030520148091" r="7" fill="#b33741"/><text x="1498.5309622771222" y="426.1030520148091" class="label">B01</text>
+<circle cx="1311.5165025764582" cy="588.5841968830218" r="7" fill="#b33741"/><text x="1321.5165025764582" y="580.5841968830218" class="label">B02</text>
+<circle cx="1217.5213338294934" cy="798.4922769329743" r="7" fill="#b33741"/><text x="1227.5213338294934" y="790.4922769329743" class="label">B03</text>
+<circle cx="1317.9376541302167" cy="811.296434585717" r="7" fill="#b33741"/><text x="1327.9376541302167" y="803.296434585717" class="label">B04</text>
+<text x="1115" y="900" class="small">Pontos = posição configurada. Linhas = sequência de waypoint.</text>
+<text x="1115" y="925" class="small">Não são piso, patrulha observada, vínculo de aggro ou leash.</text>
+<text x="1115" y="950" class="small">Projeção: tela X = −Y; tela Y = −X; ajuste uniforme do painel.</text>
+<text x="1115" y="980" class="tiny">B01 Oggleflint · Z cru RD02: -38.8039</text>
+<text x="1115" y="1001" class="tiny">B02 Taragaman the Hungerer · Z cru RD02: -18.7494</text>
+<text x="1115" y="1022" class="tiny">B03 Jergosh the Invoker · Z cru RD02: -21.801</text>
+<text x="1115" y="1043" class="tiny">B04 Bazzalan · Z cru RD02: 7.82184</text>
+<text x="40" y="1110" class="subtitle">Legenda de certeza (não equivale a autenticação do patch)</text>
+<text x="40" y="1138" class="small">C · confirmado no registro citado | R · reconstruído/esquematizado | U · desconhecido / posição editorial</text>
+<text x="40" y="1165" class="small">Azul = superfície candidata aproximada; laranja = lava aproximada; tracejado = ligação macro ou limite incerto.</text>
+<text x="40" y="1205" class="small">A00 · Exterior: Cleft of Shadow</text>
+<text x="40" y="1231" class="small">A01 · Entrada</text>
+<text x="40" y="1257" class="small">A02 · Aproximação</text>
+<text x="40" y="1283" class="small">A03 · Encruzilhada</text>
+<text x="40" y="1309" class="small">A04 · Ramal de Maur</text>
+<text x="615" y="1205" class="small">A05 · Câmara de Oggleflint</text>
+<text x="615" y="1231" class="small">A06 · Setor elemental</text>
+<text x="615" y="1257" class="small">A07 · Via direta</text>
+<text x="615" y="1283" class="small">A08 · Via elevada</text>
+<text x="615" y="1309" class="small">A09 · Pontes de lava</text>
+<text x="1190" y="1205" class="small">A10 · Plataforma de Taragaman</text>
+<text x="1190" y="1231" class="small">A11 · Piso de Jergosh</text>
+<text x="1190" y="1257" class="small">A12 · Rampa final</text>
+<text x="1190" y="1283" class="small">A13 · Patamar de Bazzalan</text>
+<text x="1190" y="1309" class="small">A14 · Ramal sem saída dos troggs</text>
+<text x="40" y="1365" class="small">PL01 · fontes, hipóteses e decisões: QUESTOES-VERIFICAVEIS.md / PLANTA-E-MAPA-TECNICO.md · Sem mapa técnico ou implementação</text>
+</svg>
