@@ -1,0 +1,24 @@
+# Cavernas Ígneas: dossiê preparatório
+
+Data: 03/12/2026. Estado: **entrega documental para revisão; reconstrução integral bloqueada por evidências faltantes**. Aceite do idealizador pendente.
+
+Referência de pesquisa: Vanilla **1.12 — Drums of War**, provisória. A documentação publicada não contém aprovação expressa do patch. Nenhum registro deste bloco certifica equivalência integral de Classic com 1.12.
+
+## Como revisar
+
+1. Leia [referência e fontes](REFERENCIA-E-FONTES.md), inclusive as limitações de versão.
+2. Confira [mapa e conexões](MAPA-E-CONEXOES.md), [população e encontros](POPULACAO-E-ENCONTROS.md) e [chefes e mecânicas](CHEFES-E-MECANICAS.md). Os registros detalhados e sua proveniência estão no [manifesto](manifesto.json).
+3. Avalie [adaptações e divergências](ADAPTACOES-E-DIVERGENCIAS.md). Propostas não são dados históricos nem decisões aprovadas.
+4. Consulte [verificação](VERIFICACAO.md) e [status](STATUS.md). Confirme o patch e registre se aceita apenas esta entrega parcial delimitada, mantendo as lacunas impeditivas abertas.
+
+O manifesto é um inventário descritivo, sem compromisso com formato executável. IDs são documentais; referências externas têm namespace separado. `null` significa desconhecido, não ausência. Não há contagem certificada da população inteira.
+
+## Limite de integração
+
+Este bloco fornece evidências para CON-06/07/08 e prepara conteúdo de E5. Não encerra esses requisitos, E5, E0 ou E1; não testa nem altera o núcleo. Implementação, números táticos, balanceamento para três personagens e contratos executáveis dependem de trabalho posterior autorizado.
+
+O responsável pela integração deverá registrar posteriormente a entrega e seu aceite no acompanhamento canônico. Nenhum documento compartilhado foi alterado aqui.
+
+## Reprodução local
+
+Na raiz deste clone, execute `node docs/conteudo/cavernas-igneas/validar.cjs`. O validador usa apenas módulos nativos do Node.js e verifica consistência documental; não prova fidelidade histórica. O diff deve permanecer exclusivamente nesta pasta.

@@ -1,0 +1,2685 @@
+{
+  "manifest_version": "0.1.0",
+  "inventory_kind": "pesquisa_descritiva",
+  "reference": {
+    "game": "World of Warcraft Vanilla",
+    "dungeon": "Ragefire Chasm / Cavernas Ígneas",
+    "patch": "1.12 — Drums of War",
+    "approval": "provisoria_sem_aceite",
+    "decision_origin": "docs/ACOMPANHAMENTO.md, parágrafo CON-06; instrução do idealizador desta tarefa",
+    "exact_patch_confirmed": false
+  },
+  "base": {
+    "repository": "Jota0404/RPGzin-Prototipo",
+    "branch": "docs/cavernas-igneas-inventario",
+    "documentation_sha": "85a5c654ad4c11795bf219147ea96b5cb24e983c",
+    "published_main_sha_at_clone": "85a5c654ad4c11795bf219147ea96b5cb24e983c",
+    "local_main_divergence": "nenhuma no clone novo",
+    "date": "2026-12-03"
+  },
+  "coverage": {
+    "full_spawn_census": false,
+    "full_patrol_paths": false,
+    "full_microtopology": false,
+    "full_reference_mechanics": false,
+    "boss_roster_reconciled": true,
+    "reference_population_total": null,
+    "inventory_state": "parcial; aceite integral bloqueado"
+  },
+  "sources": [
+    {
+      "id": "F01",
+      "title": "Ragefire Chasm — guia de quatro páginas",
+      "url": "https://ptgmedia.pearsoncmg.com/imprint_downloads/brady/wow/ragefirechasm/ragefire_chasm_hrgs.pdf",
+      "publisher": "BradyGames / Pearson; autor individual não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "guia de época",
+      "locator": "pp. 1–4; mapa p. 3",
+      "claims": "Topologia e observações parciais de distribuição",
+      "limitations": "Patch/data editorial não certificados; erros internos de missões. SHA256 40717c50d48f0f3a94e8a4e7440b12c347aec663b91cf0c9bb8af7b56996455c"
+    },
+    {
+      "id": "F02",
+      "title": "Ragefire Chasm Dungeon Guide",
+      "url": "https://www.icy-veins.com/wow-classic/ragefire-chasm-dungeon-guide",
+      "publisher": "Abide / Icy Veins",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic Anniversary; atualização 2024-11-18",
+      "nature": "guia comunitário",
+      "locator": "§1, §3, §4.1–4.4; changelog",
+      "claims": "Localização e encontros",
+      "limitations": "Não 1.12; redação semelhante a F04; linearidade simplificada"
+    },
+    {
+      "id": "F03",
+      "title": "Ragefire Chasm Quests Guide",
+      "url": "https://www.icy-veins.com/wow-classic/ragefire-chasm-quests-guide",
+      "publisher": "Abide / Icy Veins",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic Anniversary; atualização 2024-11-18",
+      "nature": "guia comunitário",
+      "locator": "§1.1–1.5; §2.1",
+      "claims": "Objetivos e interativos de missões",
+      "limitations": "Não 1.12; posição de Maur descrita de modo diferente de F01"
+    },
+    {
+      "id": "F04",
+      "title": "Ragefire Chasm Dungeon Strategy Guide",
+      "url": "https://www.wowhead.com/classic/guide/ragefire-chasm-dungeon-strategy-wow-classic",
+      "publisher": "tipsoutbaby / Wowhead",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; cabeçalho 1.15.8; atualização 2024-11-20",
+      "nature": "guia comunitário",
+      "locator": "Bosses; Abilities; Dungeon Overview",
+      "claims": "Elenco e habilidades dos quatro chefes",
+      "limitations": "Não 1.12; composição não prova vínculo; lado de add de Bazzalan depende da orientação"
+    },
+    {
+      "id": "F05",
+      "title": "Ragefire Chasm NPCs",
+      "url": "https://thewowdb.com/classic/npcs/by-zone/ragefire-chasm/",
+      "publisher": "TheWoWDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic Era / Hardcore / Anniversary; 1.15.9.70576",
+      "nature": "base comunitária",
+      "locator": "tabela NPCs (12), cabeçalho de build",
+      "claims": "Elenco e totais alegados pela base",
+      "limitations": "Proveniência dos spawns não exposta; omite servo no resumo; não censo Vanilla"
+    },
+    {
+      "id": "F06",
+      "title": "Ragefire Shaman",
+      "url": "https://classicdb.ch/?npc=11319",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11319; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F07",
+      "title": "Ragefire Trogg",
+      "url": "https://classicdb.ch/?npc=11318",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11318; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F08",
+      "title": "Earthborer",
+      "url": "https://classicdb.ch/?npc=11320",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11320; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F09",
+      "title": "Molten Elemental",
+      "url": "https://classicdb.ch/?npc=11321",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11321; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F10",
+      "title": "Searing Blade Cultist",
+      "url": "https://classicdb.ch/?npc=11322",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11322; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F11",
+      "title": "Searing Blade Enforcer",
+      "url": "https://classicdb.ch/?npc=11323",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11323; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F12",
+      "title": "Searing Blade Warlock",
+      "url": "https://classicdb.ch/?npc=11324",
+      "publisher": "ClassicDB; autor não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "base comunitária",
+      "locator": "entidade NPC 11324; This NPC can be found",
+      "claims": "Identidade externa e contagem de marcadores",
+      "limitations": "Sem patch exato, coordenadas ou vínculos demonstrados no texto; origem possivelmente compartilhada"
+    },
+    {
+      "id": "F13",
+      "title": "ACID — Ragefire Chasm",
+      "url": "https://github.com/cmangos/classic-db/blob/04bc47631b680b99cdfeee88488dafb5e871c207/ACID/acid_classic.sql",
+      "publisher": "Equipe CMaNGOS/ACID",
+      "consulted_at": "2026-12-03",
+      "represented_version": "reconstrução consultada no commit 04bc47631b680b99cdfeee88488dafb5e871c207; 2026-11-27",
+      "nature": "dados de emulador; fonte primária apenas de sua configuração",
+      "locator": "acid_classic.sql, linhas 15576–15609; eventos por entry",
+      "claims": "Candidatos de habilidades e divergências",
+      "limitations": "Comentários 3.3.5a Official Data NÃO comprovam servidor original nem patch 1.12; sem importar timers"
+    },
+    {
+      "id": "F14",
+      "title": "Cleave",
+      "url": "https://www.wowhead.com/classic/spell=15496",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Nome e semântica do tooltip acessível",
+      "limitations": "Rank e uso por criatura precisam de prova independente; não confundir cooldown do feitiço com agendamento da IA"
+    },
+    {
+      "id": "F15",
+      "title": "Uppercut",
+      "url": "https://www.wowhead.com/classic/spell=18072",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Somente destino do link de habilidade",
+      "limitations": "Anti-bot impediu ler o conteúdo; não sustenta parâmetros"
+    },
+    {
+      "id": "F16",
+      "title": "Fire Nova",
+      "url": "https://www.wowhead.com/classic/spell=11970",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Nome e semântica do tooltip acessível",
+      "limitations": "Rank e uso por criatura precisam de prova independente; não confundir cooldown do feitiço com agendamento da IA"
+    },
+    {
+      "id": "F17",
+      "title": "Immolate",
+      "url": "https://www.wowhead.com/classic/spell=20800",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Nome e semântica do tooltip acessível",
+      "limitations": "Rank e uso por criatura precisam de prova independente; não confundir cooldown do feitiço com agendamento da IA"
+    },
+    {
+      "id": "F18",
+      "title": "Curse of Weakness",
+      "url": "https://www.wowhead.com/classic/spell=18267",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Nome e semântica do tooltip acessível",
+      "limitations": "Rank e uso por criatura precisam de prova independente; não confundir cooldown do feitiço com agendamento da IA"
+    },
+    {
+      "id": "F19",
+      "title": "Sinister Strike",
+      "url": "https://www.wowhead.com/classic/spell=14873",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Nome e semântica do tooltip acessível",
+      "limitations": "Rank e uso por criatura precisam de prova independente; não confundir cooldown do feitiço com agendamento da IA"
+    },
+    {
+      "id": "F20",
+      "title": "Deadly Poison",
+      "url": "https://www.wowhead.com/classic/spell=2818",
+      "publisher": "Wowhead; autoria do registro não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic; patch histórico não certificado",
+      "nature": "base de feitiços",
+      "locator": "Spell Details; link a partir de F04",
+      "claims": "Nome e semântica do tooltip acessível",
+      "limitations": "Rank e uso por criatura precisam de prova independente; não confundir cooldown do feitiço com agendamento da IA"
+    },
+    {
+      "id": "F21",
+      "title": "Searing Blade Warlock — comentário 9505",
+      "url": "https://www.wowhead.com/classic/npc=11324/searing-blade-warlock",
+      "publisher": "Usuário 9505 / Wowhead",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "testemunho comunitário",
+      "locator": "Comments, comentário 9505",
+      "claims": "Associação a Voidwalker Minion",
+      "limitations": "Sem data/patch verificáveis; nível e elite divergem do guia de época"
+    }
+  ],
+  "areas": [
+    {
+      "id": "A00",
+      "name": "Exterior: Cleft of Shadow",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§1"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": "portal; Orgrimmar"
+    },
+    {
+      "id": "A01",
+      "name": "Entrada",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, mapa e início"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A02",
+      "name": "Aproximação",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, início"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A03",
+      "name": "Encruzilhada",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, crossroads"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A04",
+      "name": "Ramal de Maur",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, caminho direito"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": "rampa"
+    },
+    {
+      "id": "A05",
+      "name": "Câmara de Oggleflint",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.1"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A06",
+      "name": "Setor elemental",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, centro e bifurcação"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A07",
+      "name": "Via direta",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, straight ahead"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A08",
+      "name": "Via elevada",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, right path"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A09",
+      "name": "Pontes de lava",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.2"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": "desníveis; lava; visibilidade não medida"
+    },
+    {
+      "id": "A10",
+      "name": "Plataforma de Taragaman",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Taragaman"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A11",
+      "name": "Piso de Jergosh",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.3"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A12",
+      "name": "Rampa final",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, marcador 3; p. 4"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A13",
+      "name": "Patamar de Bazzalan",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.4"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    }
+  ],
+  "connections": [
+    {
+      "id": "C01",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§1"
+        }
+      ],
+      "from_id": "A00",
+      "to_id": "A01",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C02",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A01",
+      "to_id": "A02",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C03",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A02",
+      "to_id": "A03",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C04",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A03",
+      "to_id": "A04",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C05",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A04",
+      "to_id": "A05",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C06",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A03",
+      "to_id": "A06",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C07",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A06",
+      "to_id": "A07",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C08",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A06",
+      "to_id": "A08",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C09",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A07",
+      "to_id": "A09",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C10",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ],
+      "from_id": "A08",
+      "to_id": "A09",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C11",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.2"
+        }
+      ],
+      "from_id": "A09",
+      "to_id": "A10",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C12",
+      "name": null,
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "mapa p. 3; percurso p. 4"
+        }
+      ],
+      "from_id": "A09",
+      "to_id": "A11",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": "Adjacência macro; junção exata pendente."
+    },
+    {
+      "id": "C13",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "mapa p. 3, marcador 3"
+        }
+      ],
+      "from_id": "A09",
+      "to_id": "A12",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C14",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "mapa p. 3, marcador 4"
+        }
+      ],
+      "from_id": "A12",
+      "to_id": "A13",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C15",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, drop-off"
+        }
+      ],
+      "from_id": "A04",
+      "to_id": "A03",
+      "direction": "forward",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": "Queda; ponto exato incerto."
+    }
+  ],
+  "creature_types": [
+    {
+      "id": "T01",
+      "name": "Earthborer",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F08",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11320"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A02",
+        "A06"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F08",
+          "total": 11
+        },
+        {
+          "source_id": "F05",
+          "total": 11
+        }
+      ],
+      "behavior_ids": [
+        "M11"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Molten Elemental",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F09",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11321"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A02",
+        "A06"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F09",
+          "total": 13
+        },
+        {
+          "source_id": "F05",
+          "total": 14
+        }
+      ],
+      "behavior_ids": [
+        "M12"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Ragefire Shaman",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F06",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11319"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A03",
+        "A04"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F06",
+          "total": 14
+        },
+        {
+          "source_id": "F05",
+          "total": 14
+        }
+      ],
+      "behavior_ids": [
+        "M09",
+        "M10"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Ragefire Trogg",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F07",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11318"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A03",
+        "A04",
+        "A05"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F07",
+          "total": 29
+        },
+        {
+          "source_id": "F05",
+          "total": 31
+        }
+      ],
+      "behavior_ids": [
+        "M08"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Searing Blade Cultist",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F10",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11322"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A09",
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F10",
+          "total": 29
+        },
+        {
+          "source_id": "F05",
+          "total": 29
+        }
+      ],
+      "behavior_ids": [
+        "M13"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Searing Blade Enforcer",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F11",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11323"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A09",
+        "A11"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F11",
+          "total": 20
+        },
+        {
+          "source_id": "F05",
+          "total": 22
+        }
+      ],
+      "behavior_ids": [
+        "M14"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "Searing Blade Warlock",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F12",
+          "locator": "entidade NPC; marcador de zona"
+        },
+        {
+          "source_id": "F05",
+          "locator": "tabela NPCs"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "classicdb.npc",
+          "version": null,
+          "value": "11324"
+        }
+      ],
+      "role": "criatura comum",
+      "area_ids": [
+        "A09"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F12",
+          "total": 10
+        },
+        {
+          "source_id": "F05",
+          "total": 10
+        }
+      ],
+      "behavior_ids": [
+        "M15",
+        "M16"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "Voidwalker Minion",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "comentário Voidwalker Minion (8996)"
+        },
+        {
+          "source_id": "F21",
+          "locator": "comentário 9505; associação a servo, sem patch verificável"
+        }
+      ],
+      "external_ids": [
+        {
+          "namespace": "cmangos.creature_template",
+          "version": null,
+          "value": "8996"
+        }
+      ],
+      "role": "servo; spawn versus invocação pendente",
+      "area_ids": [
+        "A09"
+      ],
+      "location_classification": "reconstrucao",
+      "location_evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3–4; regiões gerais, não coordenadas"
+        }
+      ],
+      "reference_total": null,
+      "reported_totals": [
+        {
+          "source_id": "F13",
+          "total": null
+        },
+        {
+          "source_id": "F05",
+          "total": null
+        }
+      ],
+      "behavior_ids": []
+    }
+  ],
+  "spawns": [
+    {
+      "id": "S01",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Oggleflint"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.1"
+        }
+      ],
+      "boss_id": "B01",
+      "area_id": "A05",
+      "group_id": "G05",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 1
+      },
+      "coordinates": null,
+      "respawn_seconds": null
+    },
+    {
+      "id": "S02",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Taragaman"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.2"
+        }
+      ],
+      "boss_id": "B02",
+      "area_id": "A10",
+      "group_id": "G11",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 1
+      },
+      "coordinates": null,
+      "respawn_seconds": null
+    },
+    {
+      "id": "S03",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Jergosh"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.3"
+        }
+      ],
+      "boss_id": "B03",
+      "area_id": "A11",
+      "group_id": "G09",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 1
+      },
+      "coordinates": null,
+      "respawn_seconds": null
+    },
+    {
+      "id": "S04",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Bazzalan"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.4"
+        }
+      ],
+      "boss_id": "B04",
+      "area_id": "A13",
+      "group_id": "G10",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 1
+      },
+      "coordinates": null,
+      "respawn_seconds": null
+    }
+  ],
+  "groups": [
+    {
+      "id": "G01",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, início"
+        }
+      ],
+      "area_id": "A02",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "creature_type_id": "T01",
+          "count": 2
+        },
+        {
+          "creature_type_id": "T02",
+          "count": 1
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": null
+    },
+    {
+      "id": "G02",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, far left"
+        }
+      ],
+      "area_id": "A03",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "creature_type_id": "T04",
+          "count": 3
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": null
+    },
+    {
+      "id": "G03",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, right"
+        }
+      ],
+      "area_id": "A03",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "creature_type_id": null,
+          "count": 3
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": "Tipos incertos."
+    },
+    {
+      "id": "G04",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, outside"
+        }
+      ],
+      "area_id": "A04",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 2
+      },
+      "members": [
+        {
+          "creature_type_id": "T04",
+          "count": 2
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": null
+    },
+    {
+      "id": "G05",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Oggleflint"
+        }
+      ],
+      "area_id": "A05",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "boss_id": "B01",
+          "count": 1
+        },
+        {
+          "creature_type_id": "T04",
+          "count": 2
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": null
+    },
+    {
+      "id": "G06",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, center path guards"
+        }
+      ],
+      "area_id": "A06",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 2
+      },
+      "members": [
+        {
+          "creature_type_id": null,
+          "count": 2
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": null
+    },
+    {
+      "id": "G07",
+      "name": null,
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 4, seven members"
+        }
+      ],
+      "area_id": "A09",
+      "quantity": {
+        "kind": "desconhecida",
+        "value": null
+      },
+      "members": [
+        {
+          "creature_type_id": null,
+          "count": null
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": "Padrão: sete por área; quantidade de áreas e inclusão do servo incertas."
+    },
+    {
+      "id": "G08",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 4, three Enforcers"
+        }
+      ],
+      "area_id": "A11",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "creature_type_id": "T06",
+          "count": 3
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": null
+    },
+    {
+      "id": "G09",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Jergosh"
+        }
+      ],
+      "area_id": "A11",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "boss_id": "B03",
+          "count": 1
+        },
+        {
+          "creature_type_id": null,
+          "count": 2
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": "Tipos dos acompanhantes não fechados."
+    },
+    {
+      "id": "G10",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.4"
+        },
+        {
+          "source_id": "F04",
+          "locator": "Bazzalan"
+        }
+      ],
+      "area_id": "A13",
+      "quantity": {
+        "kind": "relatada_na_fonte",
+        "value": 3
+      },
+      "members": [
+        {
+          "boss_id": "B04",
+          "count": 1
+        },
+        {
+          "creature_type_id": "T05",
+          "count": 2
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": "Separabilidade relatada; sem vínculo fixado."
+    },
+    {
+      "id": "G11",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Taragaman"
+        }
+      ],
+      "area_id": "A10",
+      "quantity": {
+        "kind": "desconhecida",
+        "value": null
+      },
+      "members": [
+        {
+          "boss_id": "B02",
+          "count": 1
+        },
+        {
+          "creature_type_id": null,
+          "count": null
+        }
+      ],
+      "aggro_link": null,
+      "spawn_coordinates": null,
+      "note": "Acompanhantes desconhecidos; não implica ausência."
+    }
+  ],
+  "patrols": [
+    {
+      "id": "P01",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, roamer e right path"
+        }
+      ],
+      "area_ids": [
+        "A03",
+        "A04"
+      ],
+      "creature_type_id": null,
+      "count": null,
+      "waypoints": null,
+      "waits": null,
+      "return_point": null,
+      "aggro_link": null,
+      "note": "Regiões; trajetos desconhecidos."
+    },
+    {
+      "id": "P02",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 4, wanderers along ramps"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.2"
+        }
+      ],
+      "area_ids": [
+        "A09"
+      ],
+      "creature_type_id": null,
+      "count": null,
+      "waypoints": null,
+      "waits": null,
+      "return_point": null,
+      "aggro_link": null,
+      "note": "Rampas; trajetos desconhecidos."
+    }
+  ],
+  "bosses": [
+    {
+      "id": "B01",
+      "name": "Oggleflint",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Oggleflint"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.1"
+        },
+        {
+          "source_id": "F13",
+          "locator": "entry 11517; apenas mapeamento de ID"
+        }
+      ],
+      "area_id": "A05",
+      "external_ids": [
+        {
+          "namespace": "cmangos.creature_template",
+          "version": "F13 snapshot",
+          "value": "11517"
+        }
+      ],
+      "group_id": "G05",
+      "mechanic_ids": [
+        "M01"
+      ],
+      "phases": null,
+      "triggers": null,
+      "immunities": null,
+      "summons": null,
+      "target_policy": null
+    },
+    {
+      "id": "B02",
+      "name": "Taragaman the Hungerer",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Taragaman"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.2"
+        },
+        {
+          "source_id": "F13",
+          "locator": "entry 11520; apenas mapeamento de ID"
+        }
+      ],
+      "area_id": "A10",
+      "external_ids": [
+        {
+          "namespace": "cmangos.creature_template",
+          "version": "F13 snapshot",
+          "value": "11520"
+        }
+      ],
+      "group_id": "G11",
+      "mechanic_ids": [
+        "M02",
+        "M03"
+      ],
+      "phases": null,
+      "triggers": null,
+      "immunities": null,
+      "summons": null,
+      "target_policy": null
+    },
+    {
+      "id": "B03",
+      "name": "Jergosh the Invoker",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Jergosh"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.3"
+        },
+        {
+          "source_id": "F13",
+          "locator": "entry 11518; apenas mapeamento de ID"
+        }
+      ],
+      "area_id": "A11",
+      "external_ids": [
+        {
+          "namespace": "cmangos.creature_template",
+          "version": "F13 snapshot",
+          "value": "11518"
+        }
+      ],
+      "group_id": "G09",
+      "mechanic_ids": [
+        "M04",
+        "M05"
+      ],
+      "phases": null,
+      "triggers": null,
+      "immunities": null,
+      "summons": null,
+      "target_policy": null
+    },
+    {
+      "id": "B04",
+      "name": "Bazzalan",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Bazzalan"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§4.4"
+        },
+        {
+          "source_id": "F13",
+          "locator": "entry 11519; apenas mapeamento de ID"
+        }
+      ],
+      "area_id": "A13",
+      "external_ids": [
+        {
+          "namespace": "cmangos.creature_template",
+          "version": "F13 snapshot",
+          "value": "11519"
+        }
+      ],
+      "group_id": "G10",
+      "mechanic_ids": [
+        "M06",
+        "M07"
+      ],
+      "phases": null,
+      "triggers": null,
+      "immunities": null,
+      "summons": null,
+      "target_policy": null
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "M01",
+      "name": "Cleave",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Oggleflint"
+        },
+        {
+          "source_id": "F14",
+          "locator": "Spell Details"
+        }
+      ],
+      "boss_id": "B01",
+      "eligible_targets": "Inimigo e aliado mais próximo; seleção exata do chefe desconhecida.",
+      "effect": "Dano físico; tooltip de rank candidato.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "15496"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M02",
+      "name": "Uppercut",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Taragaman the Hungerer"
+        },
+        {
+          "source_id": "F04",
+          "locator": "Abilities"
+        }
+      ],
+      "boss_id": "B02",
+      "eligible_targets": "Alvo atingido; seleção elegível completa desconhecida.",
+      "effect": "Empurrão; interação com borda/lava.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "18072"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M03",
+      "name": "Fire Nova",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Taragaman the Hungerer"
+        },
+        {
+          "source_id": "F16",
+          "locator": "Spell Details"
+        }
+      ],
+      "boss_id": "B02",
+      "eligible_targets": "Inimigos próximos ao emissor.",
+      "effect": "Dano de fogo em área.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "11970"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M04",
+      "name": "Immolate",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Jergosh the Invoker"
+        },
+        {
+          "source_id": "F17",
+          "locator": "Spell Details"
+        }
+      ],
+      "boss_id": "B03",
+      "eligible_targets": "Um inimigo; política de seleção desconhecida.",
+      "effect": "Dano inicial e periódico de fogo.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "20800"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M05",
+      "name": "Curse of Weakness",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Jergosh the Invoker"
+        },
+        {
+          "source_id": "F04",
+          "locator": "Abilities"
+        },
+        {
+          "source_id": "F18",
+          "locator": "Spell Details; semântica candidata"
+        }
+      ],
+      "boss_id": "B03",
+      "eligible_targets": "Um inimigo; política de seleção desconhecida.",
+      "effect": "Redução de dano físico no tooltip candidato.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "18267"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M06",
+      "name": "Sinister Strike",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Bazzalan"
+        },
+        {
+          "source_id": "F04",
+          "locator": "Abilities"
+        },
+        {
+          "source_id": "F19",
+          "locator": "Spell Details; semântica candidata"
+        }
+      ],
+      "boss_id": "B04",
+      "eligible_targets": "Alvo de ataque; elegibilidade completa desconhecida.",
+      "effect": "Golpe físico; valores não transportados.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "14873"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M07",
+      "name": "Deadly Poison",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Bosses/Bazzalan"
+        },
+        {
+          "source_id": "F04",
+          "locator": "Abilities"
+        },
+        {
+          "source_id": "F20",
+          "locator": "Spell Details; semântica candidata"
+        }
+      ],
+      "boss_id": "B04",
+      "eligible_targets": "Alvo atingido; aplicação exata conflitante.",
+      "effect": "Veneno; proc versus feitiço pendente.",
+      "external_ids": [
+        {
+          "namespace": "wowhead.classic.spell",
+          "version": "Classic; rank candidato",
+          "value": "2818"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M08",
+      "name": "Strike",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1131801"
+        }
+      ],
+      "creature_type_id": "T04",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "11976"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M09",
+      "name": "Healing Wave",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1131901"
+        }
+      ],
+      "creature_type_id": "T03",
+      "eligible_targets": "Aliado ferido na configuração ACID; regra original desconhecida.",
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "11986"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M10",
+      "name": "Lightning Bolt",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1131902"
+        }
+      ],
+      "creature_type_id": "T03",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "9532"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M11",
+      "name": "Earthborer Acid",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1132001"
+        }
+      ],
+      "creature_type_id": "T01",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "18070"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M12",
+      "name": "Fire Shield",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1132101"
+        }
+      ],
+      "creature_type_id": "T02",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "18268"
+        }
+      ],
+      "cast_condition": "No spawn em ACID.",
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M13",
+      "name": "Curse of Agony",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1132201"
+        }
+      ],
+      "creature_type_id": "T05",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "18266"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M14",
+      "name": "Shield Slam",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1132301"
+        }
+      ],
+      "creature_type_id": "T06",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "8242"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M15",
+      "name": "Summon Voidwalker",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1132402"
+        }
+      ],
+      "creature_type_id": "T07",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "12746"
+        }
+      ],
+      "cast_condition": "Fora de combate em ACID.",
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    },
+    {
+      "id": "M16",
+      "name": "Shadow Bolt",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F13",
+          "locator": "evento 1132404–1132405"
+        }
+      ],
+      "creature_type_id": "T07",
+      "eligible_targets": null,
+      "effect": null,
+      "external_ids": [
+        {
+          "namespace": "cmangos.spell",
+          "version": "F13 snapshot; não prova 1.12",
+          "value": "20791"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null
+    }
+  ],
+  "interactives": [
+    {
+      "id": "I01",
+      "name": "Maur Grimtotem",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.2; §2.1"
+        },
+        {
+          "source_id": "F01",
+          "locator": "p. 3, marcador 1"
+        },
+        {
+          "source_id": "F13",
+          "locator": "comentário Maur Grimtotem (11834)"
+        }
+      ],
+      "area_id": "A05",
+      "location_note": "Associação à câmara provisória; descrição de F03 diverge.",
+      "kind": "cadáver interativo",
+      "external_ids": [
+        {
+          "namespace": "cmangos.creature_template",
+          "version": "F13 snapshot",
+          "value": "11834"
+        }
+      ],
+      "objective_ids": [
+        "Q01",
+        "Q02"
+      ]
+    },
+    {
+      "id": "I02",
+      "name": "Taragaman the Hungerer's Heart",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.3"
+        }
+      ],
+      "area_id": "A10",
+      "kind": "item de missão",
+      "boss_id": "B02",
+      "objective_ids": [
+        "Q03"
+      ]
+    },
+    {
+      "id": "I03",
+      "name": "Spells of Shadow / Incantations from the Nether",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.5"
+        }
+      ],
+      "area_id": null,
+      "kind": "drops de missão",
+      "creature_type_ids": [
+        "T05"
+      ],
+      "objective_ids": [
+        "Q05"
+      ],
+      "drop_chance": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "Q01",
+      "name": "Searching for the Lost Satchel",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.2"
+        }
+      ],
+      "interactive_ids": [
+        "I01"
+      ],
+      "target_ids": [],
+      "goal": "Inspecionar Maur; Rahauro inicia.",
+      "category": "contexto; interativo necessário"
+    },
+    {
+      "id": "Q02",
+      "name": "Returning the Lost Satchel",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§2.1"
+        }
+      ],
+      "interactive_ids": [
+        "I01"
+      ],
+      "target_ids": [],
+      "goal": "Levar bolsa a Rahauro; continua Q01.",
+      "category": "contexto; progressão futura"
+    },
+    {
+      "id": "Q03",
+      "name": "Slaying the Beast",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.3"
+        }
+      ],
+      "interactive_ids": [
+        "I02"
+      ],
+      "target_ids": [
+        "B02"
+      ],
+      "goal": "Coração para Neeru Fireblade.",
+      "category": "contexto; objetivo de encontro"
+    },
+    {
+      "id": "Q04",
+      "name": "Testing an Enemy's Strength",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.4"
+        }
+      ],
+      "interactive_ids": [],
+      "target_ids": [
+        "T03",
+        "T04"
+      ],
+      "goal": "8 de cada tipo; Rahauro.",
+      "category": "contexto; não censo de spawns"
+    },
+    {
+      "id": "Q05",
+      "name": "The Power to Destroy...",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.5"
+        }
+      ],
+      "interactive_ids": [
+        "I03"
+      ],
+      "target_ids": [
+        "T05"
+      ],
+      "goal": "Dois livros para Varimathras.",
+      "category": "contexto; drops pertinentes"
+    },
+    {
+      "id": "Q06",
+      "name": "Hidden Enemies",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F03",
+          "locator": "§1.1"
+        }
+      ],
+      "interactive_ids": [],
+      "target_ids": [
+        "B03",
+        "B04"
+      ],
+      "goal": "Matar ambos; etapa da cadeia de Thrall.",
+      "category": "contexto; objetivo de encontro"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "L01",
+      "name": "Patch sem aceite",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "confirmação do idealizador",
+      "blocks_full_acceptance": true,
+      "impact": "Confirmar 1.12; não sana outras lacunas."
+    },
+    {
+      "id": "L02",
+      "name": "Censo e coordenadas incompletos",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "F01; F05; F06–F12; páginas NPC Wowhead",
+      "blocks_full_acceptance": true,
+      "impact": "Obter evidência datável de 1.12, distinguir fixos, invocados e variantes; não gerar mapa de spawns total."
+    },
+    {
+      "id": "L03",
+      "name": "Patrulhas e aggro incompletos",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "F01 p. 3–4; F02 §4.2",
+      "blocks_full_acceptance": true,
+      "impact": "Observar trajetos completos, vínculos e detecção; não definir waypoints nem ativação de sala."
+    },
+    {
+      "id": "L04",
+      "name": "Mecânicas sem patch e IA exata",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "F04; F13; F14–F20",
+      "blocks_full_acceptance": true,
+      "impact": "Validar ranks, alvos, condições, controles, imunidades, invocações e timers em fonte da referência."
+    },
+    {
+      "id": "L05",
+      "name": "Microtopologia e visibilidade",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "F01 mapa p. 3; F02 §3–4",
+      "blocks_full_acceptance": true,
+      "impact": "Macroconexões não provam toda geometria, junções, colisão, alturas, obstáculos opacos e queda."
+    },
+    {
+      "id": "L06",
+      "name": "Respawn, reset e fuga",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "F01 p. 3–4; F13",
+      "blocks_full_acceptance": true,
+      "impact": "Menção qualitativa de respawn não define timer; nenhum reset/fuga global certificado."
+    },
+    {
+      "id": "L07",
+      "name": "Demais interativos e variantes",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "F01 p. 1–2; F03; pesquisa Warcraft Wiki sem acesso",
+      "blocks_full_acceptance": true,
+      "impact": "Verificar baús, coleta e objetos condicionais sem importar quests de expansão; inventário adicional não certificado."
+    },
+    {
+      "id": "L08",
+      "name": "Recompensa e progressão adaptadas",
+      "classification": "desconhecido_conflitante",
+      "evidence": [],
+      "searched": "escopo explícito do usuário",
+      "blocks_full_acceptance": false,
+      "impact": "Definição futura; nenhuma tabela econômica ou loot executável aprovada."
+    }
+  ],
+  "divergences": [
+    {
+      "id": "D01",
+      "name": "Contagens distintas",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F05",
+          "locator": "NPCs"
+        },
+        {
+          "source_id": "F07",
+          "locator": "11318"
+        },
+        {
+          "source_id": "F09",
+          "locator": "11321"
+        },
+        {
+          "source_id": "F11",
+          "locator": "11323"
+        }
+      ],
+      "affected_ids": [
+        "T02",
+        "T04",
+        "T06"
+      ],
+      "resolution": "Preservar ambos os totais; reference_total permanece null."
+    },
+    {
+      "id": "D02",
+      "name": "Cleave com IDs distintos",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "link Cleave"
+        },
+        {
+          "source_id": "F13",
+          "locator": "1151701"
+        }
+      ],
+      "affected_ids": [
+        "M01"
+      ],
+      "resolution": "F04 liga 15496; ACID usa 15584. Nenhum rank aprovado."
+    },
+    {
+      "id": "D03",
+      "name": "Veneno de Bazzalan",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F04",
+          "locator": "Deadly Poison"
+        },
+        {
+          "source_id": "F13",
+          "locator": "1151901"
+        }
+      ],
+      "affected_ids": [
+        "M07"
+      ],
+      "resolution": "Guia liga 2818; ACID aplica proc 3616. Não equiparar configuração a cast original."
+    },
+    {
+      "id": "D04",
+      "name": "Elemental não apenas corpo a corpo",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        },
+        {
+          "source_id": "F13",
+          "locator": "1132101"
+        }
+      ],
+      "affected_ids": [
+        "T02",
+        "M12"
+      ],
+      "resolution": "Fire Shield em ACID; afirmação melee-only de F01 insuficiente."
+    },
+    {
+      "id": "D05",
+      "name": "Missão com objetivo alheio",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 2, Returning the Lost Satchel"
+        },
+        {
+          "source_id": "F03",
+          "locator": "§2.1"
+        }
+      ],
+      "affected_ids": [
+        "Q02"
+      ],
+      "resolution": "F01 traz criaturas de outra masmorra; rejeitar essa linha."
+    },
+    {
+      "id": "D06",
+      "name": "Ordem de chefes e linearidade",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 4, Bazzalan antes de Jergosh"
+        },
+        {
+          "source_id": "F02",
+          "locator": "§3–4"
+        }
+      ],
+      "affected_ids": [
+        "B03",
+        "B04",
+        "C12",
+        "C13"
+      ],
+      "resolution": "Roteiro de guia não estabelece trava ou sequência obrigatória."
+    },
+    {
+      "id": "D07",
+      "name": "Servo e posição de Maur",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "pp. 1, 3"
+        },
+        {
+          "source_id": "F03",
+          "locator": "§1.2"
+        },
+        {
+          "source_id": "F05",
+          "locator": "NPCs"
+        },
+        {
+          "source_id": "F21",
+          "locator": "comentário 9505"
+        }
+      ],
+      "affected_ids": [
+        "T08",
+        "I01"
+      ],
+      "resolution": "Lista sem servo não prova ausência; elite e localização exata continuam pendentes."
+    }
+  ],
+  "adaptations": [
+    {
+      "id": "AD01",
+      "name": "Discretização topológica",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "affected_ids": [
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "proposal": "Preservar ramificações e rotas, revisar microtopologia antes da grade; sem dimensões fixadas."
+    },
+    {
+      "id": "AD02",
+      "name": "Lava e alturas",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "affected_ids": [
+        "A09",
+        "A10",
+        "A12",
+        "A13",
+        "M02"
+      ],
+      "proposal": "Representar risco e níveis distinguíveis com quadrados; definir depois queda, empurrão e visão pelos contratos aprovados."
+    },
+    {
+      "id": "AD03",
+      "name": "Relógios de combate",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "affected_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "proposal": "Converter eventos temporais após validar a mecânica; sem fórmulas, custos, alcance ou recargas por turno."
+    },
+    {
+      "id": "AD04",
+      "name": "Condução fiel",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "affected_ids": [
+        "P01",
+        "P02",
+        "G01",
+        "G11"
+      ],
+      "proposal": "Diretor e encontro usam dados aprovados; não compensar trio por spawns, substituições ou companheiros IA."
+    }
+  ]
+}

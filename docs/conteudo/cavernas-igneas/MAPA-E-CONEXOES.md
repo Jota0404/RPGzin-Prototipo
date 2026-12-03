@@ -1,0 +1,49 @@
+# Mapa e conexões
+
+O grafo é uma abstração documental. Nomes de áreas foram criados para organizar a pesquisa; não são nomes oficiais. Fonte/localizador e classe de cada nó/aresta constam nos arrays `areas` e `connections` do [manifesto](manifesto.json). F01 p. 3 é a referência cartográfica de época; F02/F04 são comparações Classic, com os limites de [fontes](REFERENCIA-E-FONTES.md).
+
+```mermaid
+flowchart TD
+  A00 <--> A01
+  A01 <--> A02
+  A02 <--> A03
+  A03 <--> A04
+  A04 <--> A05
+  A04 -. C15 .-> A03
+  A03 <--> A06
+  A06 <--> A07
+  A06 <--> A08
+  A07 <--> A09
+  A08 <--> A09
+  A09 <--> A10
+  A09 <--> A11
+  A09 <--> A12
+  A12 <--> A13
+```
+
+## Legenda de áreas
+
+| ID | Nome documental |
+| --- | --- |
+| A00 | Exterior: Cleft of Shadow |
+| A01 | Entrada |
+| A02 | Aproximação |
+| A03 | Encruzilhada |
+| A04 | Ramal de Maur |
+| A05 | Câmara de Oggleflint |
+| A06 | Setor elemental |
+| A07 | Via direta |
+| A08 | Via elevada |
+| A09 | Pontes de lava |
+| A10 | Plataforma de Taragaman |
+| A11 | Piso de Jergosh |
+| A12 | Rampa final |
+| A13 | Patamar de Bazzalan |
+
+## Interpretação e limite
+
+As arestas representam passagem física macro, não ordem obrigatória de mortes. Não há evidência suficiente para preencher `lock_condition`. C12 é inferência de adjacência macro, explicitamente `reconstrucao`; precisa de levantamento das junções antes de servir à autoria de grade. C15 é direcional e não certifica ponto seguro de aterrissagem. Os dois caminhos A07/A08 não devem ser colapsados no trabalho posterior.
+
+O retorno documentado usa a entrada; não se inventou saída final. O grafo não modela teleporte de classe/item como corredor. Para ler o percurso principal, siga A01–A03–A06, escolha uma via e alcance A09; os ramos preservados devem ser verificados separadamente. Isso é leitura do grafo, não regra de progressão.
+
+Alturas, largura, distâncias, casas, oclusão, bordas caminháveis e geometria interna de A09 estão sem medição. Não há certificação de ausência de portas, atalhos adicionais ou obstáculos. A revisão visual identificou os marcadores de referência, mas não produz planta de colisão. L05 impede afirmar que todos os caminhos/obstáculos foram reconstruídos. Nenhuma coordenada do desenho foi convertida em metro ou casa.
