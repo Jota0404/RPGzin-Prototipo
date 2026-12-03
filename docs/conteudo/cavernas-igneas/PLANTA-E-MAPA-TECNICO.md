@@ -1,3 +1,9 @@
+# Seguimento espacial vigente — revisão 0.4
+
+A entrega atual é [PL02](PLANTA-ESPACIAL.svg), com [especificação por região](ESPECIFICACAO-ESPACIAL.md). DS01/DS02 encerram as escolhas de patch/base: 1.12 e RD02 para posições/patrulhas. PL01 e os pré-requisitos abaixo são o registro da rodada 0.3; sua pendência de seleção foi superada, mas registro geométrico, superfícies, colisão e LoS continuam em aberto. O envelope final não representa um piso único; a rampa começa no lado oeste do setor central conforme F01, com continuidade completa ainda não levantada.
+
+---
+
 # Planta documental e passagem a mapa técnico
 
 [Abrir PL01 — SVG](PLANTA-DOCUMENTAL.svg) · [Dados editoriais](planta-documental.json) · [Questões verificáveis](QUESTOES-VERIFICAVEIS.md)

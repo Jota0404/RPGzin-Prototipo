@@ -1,5 +1,35 @@
 # Verificação da entrega
 
+## Rodada espacial 0.4 — decisões e dados
+
+Retomada de `9d4580256945686d20fd6805ece4daea47b0cef6`, branch documental correta e checkout inicialmente limpo. DS01/DS02 registram a aprovação expressa de 1.12 e adoção de RD02 para posições/patrulhas; a comparação de bases como seleção foi encerrada. Aggro, timers, mecânicas, geometria e fidelidade não foram aprovados por extensão.
+
+### Validação documental
+
+`node docs/conteudo/cavernas-igneas/validar.cjs`: **PASS**. 229 IDs, oito lacunas cobertas, 15 divergências e 13 investigações. O validador confere decisões, IDs/referências, tabelas, links locais, grafo original e a correspondência dos artefatos PL01/PL02. L01 encerra apenas decisão de referência; L02–L07 permanecem impeditivas, L08 aberta.
+
+### Dados espaciais e conexões
+
+Oito regiões, 22 features, cinco camadas descritivas e 17 conexões preservadas. **136 posições e 147 waypoints/nove sequências RD02 conferidos linha a linha**, incluindo XYZ, orientation, ordem, esperas e chaves de origem. Zero atribuições aceitas a superfície física. Projeção e ensaio de registro são separados; nenhum ponto foi deslocado/recortado para caber em contorno. O ensaio TR02 não foi adotado; B01 excluído dos controles e B04 testado fora do ajuste. Dados crus `reconstrucoes.json` sem alterações em relação ao HEAD de entrada; RD01/RD03 intactos e separados.
+
+### Planta, prévia e reprodução
+
+`node docs/conteudo/cavernas-igneas/gerar-espaco.cjs --check`: **PASS** para SVG, vínculos JSON e especificação Markdown. O gerador usa apenas biblioteca padrão; não depende de runtime de jogo ou rede. SVG XML analisado com ElementTree; prévia PNG 2100×2100 renderizada com `sharp` e inspecionada visualmente. Hashes de SVG normalizado em LF e PNG ficam em `previsualizacao-espacial.json`; o validador detecta prévia desatualizada. Camadas finais estão separadas, sem contorno de piso inventado. PL01 anterior fica preservada como registro 0.3.
+
+`node --check` em `gerar-espaco.cjs` e `validar.cjs`: **PASS**. A hash documental dos dados crus normaliza apenas CRLF/LF, sem alterar conteúdo ou coordenadas; hashes do snapshot SQLite/ZIP F27 continuam preservados.
+
+### Whitespace e escopo
+
+`git diff --check` e verificação do diff staged: **PASS**. Arquivos alterados somente em `docs/conteudo/cavernas-igneas/`; temporários de pesquisa removidos. Sem testes E0/E1, código/cenas de jogo ou documentos compartilhados. Commit local consultável em `git log -1`; sem push ou merge.
+
+### Limite de aceite
+
+Estrutura válida não prova geometria 1.12, colisão, largura, LoS ou percurso completo de rampa. Nenhuma região integralmente pronta para conversão métrica; A09/A10 têm melhor forma relativa, A11/A13 preservam relação entre níveis, demais limites por região na especificação. AD05–AD07 não aprovadas. Entrega espacial aguardando aceite; E5 e CON-06/07/08 não concluídos.
+
+## Registros históricos de validação
+
+Resultados abaixo descrevem rodadas anteriores; menções de aprovação/seleção pendente foram superadas por DS01/DS02.
+
 ## Escopo
 
 Verificação documental independente de E0/E1. Nenhuma suíte Unity, build, teste de núcleo ou rede de jogo faz parte desta entrega. O validador não prova que o conteúdo corresponde ao servidor histórico.

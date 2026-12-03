@@ -1,0 +1,2070 @@
+{
+  "schema_version": "0.1.0",
+  "plan_id": "PL02",
+  "reference_decision_id": "DS01",
+  "selection_decision_id": "DS02",
+  "historical_certification": false,
+  "runtime_independent": true,
+  "metric_geometry": false,
+  "world_scale": null,
+  "grid_size": null,
+  "frames": [
+    {
+      "name": "atlas_pixels",
+      "source_id": "F42",
+      "origin": "canto superior esquerdo da imagem original 512×512",
+      "axes": "u para direita; v para baixo",
+      "unit": "pixel da fonte, não unidade de mundo",
+      "hand_trace": "vértices editoriais arredondados; sem precisão subpixel; contornos simplificados"
+    },
+    {
+      "name": "rd02_original",
+      "dataset_id": "RD02",
+      "source_id": "F27",
+      "origin": "origem original do mapa 389, sem translação dos dados",
+      "axes": "X/Y/Z e orientation preservados",
+      "unit": "unidade original do dump; nenhuma conversão a metros ou casas"
+    },
+    {
+      "name": "rd02_projection",
+      "dataset_id": "RD02",
+      "axes": "u = -Y; v = -X; Z mantido fora da projeção",
+      "unit": "mesma unidade do dump; pixels só na renderização"
+    }
+  ],
+  "layers": [
+    {
+      "name": "HL00",
+      "label": "Projeção/contexto; nível indeterminado",
+      "surface": false
+    },
+    {
+      "name": "HL02",
+      "label": "Pontes e plataforma; cota desconhecida",
+      "surface": true
+    },
+    {
+      "name": "HL03",
+      "label": "Piso final inferior relativo",
+      "surface": true
+    },
+    {
+      "name": "HL04",
+      "label": "Acesso/rampa; transição incompleta",
+      "surface": true
+    },
+    {
+      "name": "HL05",
+      "label": "Saliência final superior relativa",
+      "surface": true
+    }
+  ],
+  "features": [
+    {
+      "id": "SF01",
+      "name": "Entrada curva e bolsa inicial",
+      "area_ids": [
+        "A01"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            380,
+            4
+          ],
+          [
+            419,
+            4
+          ],
+          [
+            450,
+            15
+          ],
+          [
+            474,
+            34
+          ],
+          [
+            469,
+            55
+          ],
+          [
+            450,
+            82
+          ],
+          [
+            426,
+            99
+          ],
+          [
+            404,
+            97
+          ],
+          [
+            382,
+            85
+          ],
+          [
+            382,
+            63
+          ],
+          [
+            401,
+            35
+          ],
+          [
+            399,
+            26
+          ],
+          [
+            379,
+            25
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF02",
+      "name": "Gargalo de aproximação",
+      "area_ids": [
+        "A02"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            404,
+            93
+          ],
+          [
+            432,
+            95
+          ],
+          [
+            437,
+            121
+          ],
+          [
+            431,
+            147
+          ],
+          [
+            435,
+            171
+          ],
+          [
+            412,
+            176
+          ],
+          [
+            403,
+            157
+          ],
+          [
+            405,
+            134
+          ],
+          [
+            395,
+            126
+          ],
+          [
+            395,
+            111
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF03",
+      "name": "Envelope do cânion com faixas paralelas",
+      "area_ids": [
+        "A03",
+        "A14"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈350–509, y≈166–379; sul arredondado e faixas paralelas. A14 não individualizado."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            364,
+            166
+          ],
+          [
+            391,
+            174
+          ],
+          [
+            409,
+            171
+          ],
+          [
+            436,
+            169
+          ],
+          [
+            464,
+            180
+          ],
+          [
+            470,
+            216
+          ],
+          [
+            465,
+            253
+          ],
+          [
+            477,
+            286
+          ],
+          [
+            499,
+            307
+          ],
+          [
+            509,
+            323
+          ],
+          [
+            499,
+            340
+          ],
+          [
+            477,
+            346
+          ],
+          [
+            454,
+            366
+          ],
+          [
+            419,
+            379
+          ],
+          [
+            385,
+            376
+          ],
+          [
+            366,
+            356
+          ],
+          [
+            364,
+            320
+          ],
+          [
+            352,
+            300
+          ],
+          [
+            353,
+            272
+          ],
+          [
+            356,
+            241
+          ],
+          [
+            351,
+            207
+          ],
+          [
+            350,
+            184
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF04",
+      "name": "Bolsa oeste e conexão do topo",
+      "area_ids": [
+        "A04",
+        "A05"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈263–337, y≈93–199; correspondência com A04/A05 é hipótese espacial, não certificada pelo marcador 1."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            266,
+            107
+          ],
+          [
+            279,
+            93
+          ],
+          [
+            300,
+            95
+          ],
+          [
+            321,
+            108
+          ],
+          [
+            334,
+            130
+          ],
+          [
+            337,
+            163
+          ],
+          [
+            328,
+            182
+          ],
+          [
+            309,
+            199
+          ],
+          [
+            289,
+            191
+          ],
+          [
+            270,
+            175
+          ],
+          [
+            265,
+            151
+          ],
+          [
+            263,
+            127
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF05",
+      "name": "Conector entre setores superiores",
+      "area_ids": [
+        "A03",
+        "A06"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈327–380, y≈121–177; atribuição ao grafo macro incerta."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            327,
+            121
+          ],
+          [
+            352,
+            123
+          ],
+          [
+            371,
+            143
+          ],
+          [
+            380,
+            163
+          ],
+          [
+            364,
+            177
+          ],
+          [
+            351,
+            161
+          ],
+          [
+            332,
+            157
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF06",
+      "name": "Transição oeste para o setor de lava",
+      "area_ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈278–329, y≈187–310; não individualiza os dois ramos do laço."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            292,
+            190
+          ],
+          [
+            314,
+            187
+          ],
+          [
+            328,
+            209
+          ],
+          [
+            329,
+            240
+          ],
+          [
+            318,
+            267
+          ],
+          [
+            307,
+            290
+          ],
+          [
+            287,
+            310
+          ],
+          [
+            278,
+            295
+          ],
+          [
+            292,
+            271
+          ],
+          [
+            296,
+            242
+          ],
+          [
+            278,
+            227
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF07",
+      "name": "Envelope externo do setor de pontes",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            145,
+            245
+          ],
+          [
+            169,
+            225
+          ],
+          [
+            202,
+            217
+          ],
+          [
+            222,
+            230
+          ],
+          [
+            256,
+            239
+          ],
+          [
+            286,
+            260
+          ],
+          [
+            310,
+            278
+          ],
+          [
+            307,
+            305
+          ],
+          [
+            286,
+            335
+          ],
+          [
+            264,
+            359
+          ],
+          [
+            232,
+            377
+          ],
+          [
+            199,
+            385
+          ],
+          [
+            173,
+            382
+          ],
+          [
+            145,
+            374
+          ],
+          [
+            120,
+            384
+          ],
+          [
+            98,
+            380
+          ],
+          [
+            87,
+            366
+          ],
+          [
+            86,
+            341
+          ],
+          [
+            99,
+            313
+          ],
+          [
+            122,
+            290
+          ],
+          [
+            135,
+            269
+          ]
+        ]
+      },
+      "geometry_role": "envelope_projetado",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF08",
+      "name": "Faixa rochosa norte–sul no cruzamento",
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "cruzamento do mapa, x≈194–231/y≈233–357; bordas simplificadas; não largura medida."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            197,
+            233
+          ],
+          [
+            209,
+            239
+          ],
+          [
+            217,
+            270
+          ],
+          [
+            215,
+            286
+          ],
+          [
+            231,
+            300
+          ],
+          [
+            222,
+            318
+          ],
+          [
+            229,
+            343
+          ],
+          [
+            220,
+            357
+          ],
+          [
+            208,
+            322
+          ],
+          [
+            194,
+            305
+          ],
+          [
+            194,
+            281
+          ],
+          [
+            197,
+            261
+          ]
+        ]
+      },
+      "geometry_role": "faixa_rochosa",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "candidata_na_fonte",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF09",
+      "name": "Faixa rochosa transversal",
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            138,
+            275
+          ],
+          [
+            157,
+            280
+          ],
+          [
+            186,
+            286
+          ],
+          [
+            208,
+            287
+          ],
+          [
+            238,
+            303
+          ],
+          [
+            269,
+            319
+          ],
+          [
+            280,
+            332
+          ],
+          [
+            272,
+            340
+          ],
+          [
+            253,
+            327
+          ],
+          [
+            224,
+            317
+          ],
+          [
+            202,
+            309
+          ],
+          [
+            181,
+            304
+          ],
+          [
+            153,
+            293
+          ],
+          [
+            133,
+            291
+          ]
+        ]
+      },
+      "geometry_role": "faixa_rochosa",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "candidata_na_fonte",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF10",
+      "name": "Plataforma central candidata",
+      "area_ids": [
+        "A10"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "marcador 2 / cruzamento"
+        },
+        {
+          "source_id": "F50",
+          "locator": "4:17; personagens sobre rocha entre lava"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            194,
+            281
+          ],
+          [
+            210,
+            282
+          ],
+          [
+            227,
+            293
+          ],
+          [
+            231,
+            302
+          ],
+          [
+            221,
+            313
+          ],
+          [
+            203,
+            313
+          ],
+          [
+            191,
+            301
+          ]
+        ]
+      },
+      "geometry_role": "plataforma",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "candidata_na_fonte",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF11",
+      "name": "Mancha de lava NW",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            164,
+            236
+          ],
+          [
+            187,
+            229
+          ],
+          [
+            202,
+            240
+          ],
+          [
+            206,
+            278
+          ],
+          [
+            174,
+            281
+          ],
+          [
+            150,
+            265
+          ]
+        ]
+      },
+      "geometry_role": "perigo_lava_candidato",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF12",
+      "name": "Mancha de lava NE",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            219,
+            247
+          ],
+          [
+            254,
+            252
+          ],
+          [
+            272,
+            268
+          ],
+          [
+            274,
+            292
+          ],
+          [
+            265,
+            305
+          ],
+          [
+            237,
+            294
+          ]
+        ]
+      },
+      "geometry_role": "perigo_lava_candidato",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF13",
+      "name": "Mancha de lava SW",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            169,
+            297
+          ],
+          [
+            196,
+            304
+          ],
+          [
+            208,
+            324
+          ],
+          [
+            209,
+            339
+          ],
+          [
+            190,
+            347
+          ],
+          [
+            160,
+            340
+          ],
+          [
+            153,
+            321
+          ]
+        ]
+      },
+      "geometry_role": "perigo_lava_candidato",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF14",
+      "name": "Mancha de lava SE",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            225,
+            315
+          ],
+          [
+            244,
+            322
+          ],
+          [
+            267,
+            337
+          ],
+          [
+            254,
+            357
+          ],
+          [
+            235,
+            360
+          ],
+          [
+            227,
+            346
+          ]
+        ]
+      },
+      "geometry_role": "perigo_lava_candidato",
+      "layer": "HL02",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF15",
+      "name": "Trecho de acesso periférico oeste",
+      "area_ids": [
+        "A09",
+        "A12"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3, marcador 3 da rampa"
+        },
+        {
+          "source_id": "F42",
+          "locator": "faixa periférica oeste; projeção sem cota"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polyline",
+        "points": [
+          [
+            150,
+            266
+          ],
+          [
+            141,
+            288
+          ],
+          [
+            129,
+            308
+          ],
+          [
+            115,
+            335
+          ],
+          [
+            113,
+            365
+          ],
+          [
+            101,
+            392
+          ]
+        ]
+      },
+      "geometry_role": "eixo_projetado_sem_largura",
+      "layer": "HL04",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF16",
+      "name": "Envelope projetado da câmara final",
+      "area_ids": [
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈75–243, y≈376–492; não é polígono de piso único; saliência deve ficar em camada própria."
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            103,
+            378
+          ],
+          [
+            129,
+            376
+          ],
+          [
+            155,
+            382
+          ],
+          [
+            179,
+            397
+          ],
+          [
+            202,
+            413
+          ],
+          [
+            214,
+            437
+          ],
+          [
+            234,
+            446
+          ],
+          [
+            243,
+            465
+          ],
+          [
+            231,
+            481
+          ],
+          [
+            205,
+            491
+          ],
+          [
+            171,
+            492
+          ],
+          [
+            148,
+            486
+          ],
+          [
+            123,
+            476
+          ],
+          [
+            101,
+            474
+          ],
+          [
+            81,
+            463
+          ],
+          [
+            75,
+            443
+          ],
+          [
+            85,
+            420
+          ],
+          [
+            91,
+            398
+          ]
+        ]
+      },
+      "geometry_role": "envelope_multinivel",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF17",
+      "name": "Saliência de Bazzalan sem borda levantada",
+      "area_ids": [
+        "A13"
+      ],
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.4; posição elevada de Bazzalan"
+        },
+        {
+          "source_id": "F42",
+          "locator": "marcador 4; câmara final"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": null,
+      "geometry_role": "superficie_superior_sem_contorno",
+      "layer": "HL05",
+      "certainty": "desconhecido",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF18",
+      "name": "Ressalto/pilar rochoso visto junto à plataforma",
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F50",
+          "locator": "4:17; ressalto rochoso ao fundo"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": null,
+      "geometry_role": "obstaculo_visual_sem_colisao",
+      "layer": "HL02",
+      "certainty": "desconhecido",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF19",
+      "name": "Relevo aparente da faixa oeste do cânion",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polyline",
+        "points": [
+          [
+            370,
+            183
+          ],
+          [
+            375,
+            214
+          ],
+          [
+            377,
+            242
+          ],
+          [
+            376,
+            268
+          ],
+          [
+            382,
+            294
+          ],
+          [
+            388,
+            321
+          ]
+        ]
+      },
+      "geometry_role": "relevo_visual_sem_colisao",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF20",
+      "name": "Relevo aparente da faixa central do cânion",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polyline",
+        "points": [
+          [
+            416,
+            179
+          ],
+          [
+            421,
+            208
+          ],
+          [
+            424,
+            239
+          ],
+          [
+            426,
+            268
+          ],
+          [
+            431,
+            300
+          ],
+          [
+            427,
+            330
+          ]
+        ]
+      },
+      "geometry_role": "relevo_visual_sem_colisao",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF21",
+      "name": "Relevo aparente da faixa leste do cânion",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polyline",
+        "points": [
+          [
+            451,
+            184
+          ],
+          [
+            456,
+            208
+          ],
+          [
+            459,
+            237
+          ],
+          [
+            456,
+            267
+          ],
+          [
+            458,
+            285
+          ]
+        ]
+      },
+      "geometry_role": "relevo_visual_sem_colisao",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    },
+    {
+      "id": "SF22",
+      "name": "Fenda/brilho entre faixas; superfície indeterminada",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ],
+      "frame": "atlas_pixels",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            391,
+            187
+          ],
+          [
+            399,
+            184
+          ],
+          [
+            407,
+            205
+          ],
+          [
+            407,
+            238
+          ],
+          [
+            411,
+            259
+          ],
+          [
+            404,
+            272
+          ],
+          [
+            396,
+            254
+          ],
+          [
+            394,
+            221
+          ]
+        ]
+      },
+      "geometry_role": "feicao_visual_nao_classificada",
+      "layer": "HL00",
+      "certainty": "reconstrucao_cartografica",
+      "walkability": "nao_derivavel_do_envelope",
+      "collision": null,
+      "line_of_sight": null,
+      "world_dimensions": null,
+      "patch_certified": false
+    }
+  ],
+  "regions": [
+    {
+      "id": "RG01",
+      "name": "Exterior",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; exterior e entrada"
+        }
+      ],
+      "area_ids": [
+        "A00"
+      ],
+      "feature_ids": [],
+      "relative_shape": "Sem contorno exterior neste levantamento.",
+      "height_description": "Sem relação altimétrica medida com a instância.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "RD02 cobre o mapa 389; não extrapolar posições ao exterior.",
+      "geometry_adopted": false,
+      "limitations": "A00 externo não compartilha o referencial RD02/map389; portal não medido.",
+      "descriptive_readiness": "Somente ligação lógica C01.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG02",
+      "name": "Entrada e aproximação",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF01, SF02"
+        }
+      ],
+      "area_ids": [
+        "A01",
+        "A02"
+      ],
+      "feature_ids": [
+        "SF01",
+        "SF02"
+      ],
+      "relative_shape": "Bolsa curva seguida de gargalo sinuoso; superfícies estreitam relativamente.",
+      "height_description": "Cotas desconhecidas; não interpolar desnível por nuvem de criaturas.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "Pontos de entrada no RD02 permanecem sem atribuição a polígono/camada.",
+      "geometry_adopted": false,
+      "limitations": "Sem largura mínima, teto ou posição exata do portal; brilhos laranja não classificados automaticamente como lava.",
+      "descriptive_readiness": "Forma relativa e sequência C01–C03 documentadas; sem prontidão métrica.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG03",
+      "name": "Cânion e ramal sem saída",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF03, SF05"
+        },
+        {
+          "source_id": "F42",
+          "locator": "faixas internas SF19–SF22; não equivalem a corredores/colisão"
+        }
+      ],
+      "area_ids": [
+        "A03",
+        "A14"
+      ],
+      "feature_ids": [
+        "SF03",
+        "SF05",
+        "SF19",
+        "SF20",
+        "SF21",
+        "SF22"
+      ],
+      "relative_shape": "Envelope alongado, faixas paralelas e bolsa arredondada ao sul.",
+      "height_description": "Faixas podem ter diferenças de nível; alturas e cruzamentos não identificados.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "GUIDs troggs/waypoints preservados, sem tomar o envelope de pontos por parede.",
+      "geometry_adopted": false,
+      "limitations": "A14 não individualizado no contorno; nenhuma faixa foi declarada nova passagem.",
+      "descriptive_readiness": "Envelope relativo apenas; junções finas e A14 insuficientes.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG04",
+      "name": "Câmara/ramal de Maur e Oggleflint",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF04"
+        }
+      ],
+      "area_ids": [
+        "A04",
+        "A05"
+      ],
+      "feature_ids": [
+        "SF04"
+      ],
+      "relative_shape": "Bolsa oval oeste com conexão estreita; associação ao grafo é hipótese de registro.",
+      "height_description": "Subida/queda relatadas; sem rampa e aterrissagem levantadas.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "B01 tem área semântica A05, mas nenhum polígono/camada aceito; não deslocar B01 para o marcador 1.",
+      "geometry_adopted": false,
+      "limitations": "Marcador 1 é setorial e não prova o ponto de Oggleflint; ensaio TR02 não fornece controle independente para a bolsa.",
+      "descriptive_readiness": "Forma candidata identificada; associação espacial A04/A05 ainda insuficiente.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG05",
+      "name": "Setor elemental e laço",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF05, SF06"
+        }
+      ],
+      "area_ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "feature_ids": [
+        "SF05",
+        "SF06"
+      ],
+      "relative_shape": "Transição sinuosa entre bolsa superior, cânion e setor de lava.",
+      "height_description": "A08 elevado relatado; relação exata com A07 desconhecida.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "Patrulhas atravessam amplitudes de Z no RD02; isso não cria superfícies ou ligações no mapa.",
+      "geometry_adopted": false,
+      "limitations": "Não há traçado verificável completo separando A07/A08; C09/C10 continuam macro.",
+      "descriptive_readiness": "Corredor/ramificação parcial; não pronto para topologia técnica fina.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG06",
+      "name": "Pontes e plataforma de Taragaman",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF07, SF08, SF09, SF10, SF11, SF12, SF13, SF14, SF18"
+        }
+      ],
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "feature_ids": [
+        "SF07",
+        "SF08",
+        "SF09",
+        "SF10",
+        "SF11",
+        "SF12",
+        "SF13",
+        "SF14",
+        "SF18"
+      ],
+      "relative_shape": "Rede rochosa com cruzamento e manchas de lava entre braços; plataforma central.",
+      "height_description": "Rocha sobre/junto à lava observada em F50; altura vertical não medida.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "B02 é marco candidato de TR02; nenhuma superfície atribuída aos demais pontos. Trajeto 48707 tem Z configurado, não borda de ponte.",
+      "geometry_adopted": false,
+      "limitations": "Bordas parcialmente ocultas; pilares não localizados em XY; sem colisão, LoS, dano ou largura.",
+      "descriptive_readiness": "Melhor documentada para forma relativa: cruzamento/plataforma/perigos candidatos. Continua sem escala/colisão para conversão técnica.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG07",
+      "name": "Piso final de Jergosh",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF16"
+        }
+      ],
+      "area_ids": [
+        "A11"
+      ],
+      "feature_ids": [
+        "SF16"
+      ],
+      "relative_shape": "Câmara final irregular, separada da saliência superior no modelo descritivo.",
+      "height_description": "HL03 piso inferior relativo a HL05; sem cotas de piso.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "B03 preservado em (-376.811,209.224,-21.801); Z de criatura não é amostra de chão certificada.",
+      "geometry_adopted": false,
+      "limitations": "Envelope inclui projeção de níveis distintos; não preencher toda a área como piso caminhável ou lava.",
+      "descriptive_readiness": "Câmara e nível relativo documentados; limite do piso inferior não levantado.",
+      "technical_conversion_ready": false
+    },
+    {
+      "id": "RG08",
+      "name": "Acesso elevado e saliência de Bazzalan",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF15, SF16, SF17"
+        }
+      ],
+      "area_ids": [
+        "A12",
+        "A13"
+      ],
+      "feature_ids": [
+        "SF15",
+        "SF16",
+        "SF17"
+      ],
+      "relative_shape": "Acesso começa a oeste do setor central; continuidade até saliência não levantada integralmente.",
+      "height_description": "HL04 é transição; HL05 acima do piso de Jergosh. Sem comprimentos, inclinação ou clearance.",
+      "historical_evidence": "F01: guia de época sem patch certificado; F39–F47: amostras publicadas em 2006, sem registro preciso. F50 é observação Classic posterior quando aplicável.",
+      "adopted_reconstruction": "B04 preservado em (-384.867,146.045,7.82184), diferença Z para B03 é 29.62284 no dado, não altura certificada da saliência.",
+      "geometry_adopted": false,
+      "limitations": "Não desenhar rampa curta nascendo em A11 sem prova. C17 sem borda de partida/aterrissagem.",
+      "descriptive_readiness": "Relação acesso/saliência/piso suficiente como requisito descritivo; rampa completa e colisão insuficientes.",
+      "technical_conversion_ready": false
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "C01",
+      "from_id": "A00",
+      "to_id": "A01",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§1"
+        }
+      ]
+    },
+    {
+      "connection_id": "C02",
+      "from_id": "A01",
+      "to_id": "A02",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C03",
+      "from_id": "A02",
+      "to_id": "A03",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C04",
+      "from_id": "A03",
+      "to_id": "A04",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C05",
+      "from_id": "A04",
+      "to_id": "A05",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C06",
+      "from_id": "A03",
+      "to_id": "A06",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C07",
+      "from_id": "A06",
+      "to_id": "A07",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C08",
+      "from_id": "A06",
+      "to_id": "A08",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C09",
+      "from_id": "A07",
+      "to_id": "A09",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C10",
+      "from_id": "A08",
+      "to_id": "A09",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C11",
+      "from_id": "A09",
+      "to_id": "A10",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F02",
+          "locator": "§4.2"
+        }
+      ]
+    },
+    {
+      "connection_id": "C12",
+      "from_id": "A09",
+      "to_id": "A11",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "mapa p. 3; percurso p. 4"
+        }
+      ]
+    },
+    {
+      "connection_id": "C13",
+      "from_id": "A09",
+      "to_id": "A12",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "HL02→HL04; início oeste candidato",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "mapa p. 3, marcador 3"
+        }
+      ]
+    },
+    {
+      "connection_id": "C14",
+      "from_id": "A12",
+      "to_id": "A13",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "ligacao_macro_documentada_sem_medidas",
+      "layer_transition": "HL04→HL05; continuidade não levantada",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "mapa p. 3, marcador 4"
+        }
+      ]
+    },
+    {
+      "connection_id": "C15",
+      "from_id": "A04",
+      "to_id": "A03",
+      "direction": "forward",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "subida/queda local sem cotas",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p. 3, drop-off"
+        }
+      ]
+    },
+    {
+      "connection_id": "C16",
+      "from_id": "A03",
+      "to_id": "A14",
+      "direction": "bidirectional",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "nível/cota desconhecidos",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough, caminho esquerdo"
+        }
+      ]
+    },
+    {
+      "connection_id": "C17",
+      "from_id": "A13",
+      "to_id": "A11",
+      "direction": "forward",
+      "physical_path": null,
+      "world_width": null,
+      "height_clearance": null,
+      "status": "trajeto_fisico_nao_levantado",
+      "layer_transition": "HL05→HL03; queda relatada, aterrissagem desconhecida",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough, salto após Bazzalan"
+        }
+      ]
+    }
+  ],
+  "registration_trial": {
+    "name": "TR02",
+    "status": "ensaio_nao_adotado",
+    "input": "u=-Y; v=-X",
+    "model": "similaridade: qx=a*u-b*v+tx; qy=b*u+a*v+ty",
+    "fit_controls": [
+      {
+        "boss_id": "B02",
+        "atlas_pixel": [
+          212,
+          296
+        ],
+        "source_id": "F42",
+        "locator": "centro editorial do marcador 2"
+      },
+      {
+        "boss_id": "B03",
+        "atlas_pixel": [
+          158,
+          434
+        ],
+        "source_id": "F42",
+        "locator": "centro editorial do marcador 3"
+      }
+    ],
+    "held_out": {
+      "boss_id": "B04",
+      "atlas_pixel": [
+        224,
+        456
+      ],
+      "source_id": "F42",
+      "locator": "centro editorial do marcador 4; fora do ajuste"
+    },
+    "excluded": {
+      "boss_id": "B01",
+      "atlas_marker": "1",
+      "reason": "agrega Maur/Oggleflint; não é controle individual de spawn"
+    },
+    "acceptance": "Nenhuma tolerância adotada. Erro em pixels não é erro de mundo. Dois controles aproximados e um teste não registram paredes/superfícies; nenhum ponto é movido.",
+    "applies_to_original_coordinates": false
+  },
+  "raw_data_sha256": "418d261ee7867271f51eeceb9f635206a56418eb769898ca24e899117aefb169",
+  "raw_data_hash_representation": "UTF8 com CRLF normalizado em LF; demais bytes preservados"
+}

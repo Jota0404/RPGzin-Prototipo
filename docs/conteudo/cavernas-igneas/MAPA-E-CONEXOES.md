@@ -60,3 +60,7 @@ As [reconstruções extraídas](reconstrucoes.json) fornecem posições XYZ e ca
 ## Revisão espacial 0.3 — sem substituir o grafo
 
 [PL01](PLANTA-DOCUMENTAL.svg) e [análise por área](PLANTA-E-MAPA-TECNICO.md) preservam A00–A14/C01–C17. IV02/IV03 distinguem marcador de setor de spawn e numeração de ordem. C09/C10 representam adjacência macro, não duas bocas físicas certificadas. C15/C17 carecem de aterrissagem/colisão. Nenhuma coordenada, escala ou dimensão histórica foi preenchida.
+
+## Revisão 0.4 — especificação física rastreável
+
+[PL02](PLANTA-ESPACIAL.svg) e [dados espaciais](espaco-descritivo.json) mantêm as 17 conexões acima. Cada aresta recebe estado físico e relação entre camadas; nenhuma ganha largura ou colisão por interpolação de pontos. O início do acesso A12 é localizado de forma candidata a oeste de A09 por F01 p.3 marcador 3, não deduzido de uma rampa curta em A11. A11/A13 permanecem em camadas distintas, com percurso completo e C17 desconhecidos. D15/IV13 registram a restrição adicionada em relação ao esquema PL01.

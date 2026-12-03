@@ -1,0 +1,6784 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "RD02",
+  "source_id": "F27",
+  "decision_id": "DS02",
+  "raw_data_sha256": "418d261ee7867271f51eeceb9f635206a56418eb769898ca24e899117aefb169",
+  "original_coordinates_modified": false,
+  "surface_assignments_accepted": 0,
+  "cartographic_render_transform": {
+    "name": "TC01",
+    "origin": "F42 pixel (0,0)",
+    "formula": "tela_x = 50 + 1.35*u; tela_y = 210 + 1.35*v",
+    "scale": 1.35,
+    "rotation_degrees": 0,
+    "world_registration": false
+  },
+  "render_transform": {
+    "name": "TR01",
+    "u": "-Y",
+    "v": "-X",
+    "z": "preservado; não projetado como piso",
+    "scale": 1.452389012341955,
+    "translate_x": 1214.2826762390275,
+    "translate_y": 221.78138305419535,
+    "formula": "tela_x = scale*(-Y)+translate_x; tela_y = scale*(-X)+translate_y",
+    "scope": "Somente painel RD02; nenhuma escala de mundo/metros/casas nem registro com F42."
+  },
+  "registration_trial": {
+    "name": "TR02",
+    "status": "ensaio_nao_adotado",
+    "input": "u=-Y; v=-X",
+    "model": "similaridade: qx=a*u-b*v+tx; qy=b*u+a*v+ty",
+    "fit_controls": [
+      {
+        "boss_id": "B02",
+        "atlas_pixel": [
+          212,
+          296
+        ],
+        "source_id": "F42",
+        "locator": "centro editorial do marcador 2"
+      },
+      {
+        "boss_id": "B03",
+        "atlas_pixel": [
+          158,
+          434
+        ],
+        "source_id": "F42",
+        "locator": "centro editorial do marcador 3"
+      }
+    ],
+    "held_out": {
+      "boss_id": "B04",
+      "atlas_pixel": [
+        224,
+        456
+      ],
+      "source_id": "F42",
+      "locator": "centro editorial do marcador 4; fora do ajuste"
+    },
+    "excluded": {
+      "boss_id": "B01",
+      "atlas_marker": "1",
+      "reason": "agrega Maur/Oggleflint; não é controle individual de spawn"
+    },
+    "acceptance": "Nenhuma tolerância adotada. Erro em pixels não é erro de mundo. Dois controles aproximados e um teste não registram paredes/superfícies; nenhum ponto é movido.",
+    "applies_to_original_coordinates": false,
+    "parameters": {
+      "a": 1.022900014329915,
+      "b": -0.049166217005306496,
+      "tx": 353.4888612021756,
+      "ty": 38.2732701136122
+    },
+    "fit_scale_pixels_per_dump_unit": 1.0240809324515094,
+    "fit_rotation_degrees": -2.751833329743849,
+    "held_out_result": {
+      "boss_id": "B04",
+      "observed_atlas_pixel": [
+        224,
+        456
+      ],
+      "predicted_atlas_pixel": [
+        223.02188304954447,
+        439.13421009126364
+      ],
+      "residual_pixel": [
+        -0.9781169504555294,
+        -16.86578990873636
+      ],
+      "residual_length_pixel": 16.89412862548411
+    },
+    "excluded_boss_projection": {
+      "boss_id": "B01",
+      "predicted_atlas_pixel": [
+        321.1440168041249,
+        191.10347843702382
+      ],
+      "warning": "Não comparar como resíduo contra marcador 1, que não é controle de B01."
+    }
+  },
+  "spawns": [
+    {
+      "raw_record_key": "F27/creature/568",
+      "raw_guid": 568,
+      "entry": 11318,
+      "original": {
+        "x": -181.661,
+        "y": -65.8376,
+        "z": -59.5157,
+        "orientation": 2.30383
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        65.8376,
+        181.661
+      ],
+      "trial_atlas_pixel": [
+        429.7657273330238,
+        220.85732388809032
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/642",
+      "raw_guid": 642,
+      "entry": 11323,
+      "original": {
+        "x": -334.274,
+        "y": 216.032,
+        "z": -20.5413,
+        "orientation": 0.296706
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -216.032,
+        334.274
+      ],
+      "trial_atlas_pixel": [
+        148.94471332968723,
+        390.8236256958205
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/1449",
+      "raw_guid": 1449,
+      "entry": 11319,
+      "original": {
+        "x": -286.766,
+        "y": -70.4934,
+        "z": -60.4778,
+        "orientation": 1.16064
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        70.4934,
+        286.766
+      ],
+      "trial_atlas_pixel": [
+        439.6957604580838,
+        328.1403218211027
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/1754",
+      "raw_guid": 1754,
+      "entry": 11318,
+      "original": {
+        "x": -157.09,
+        "y": 3.8,
+        "z": -42.94,
+        "orientation": 2.812
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        -3.8,
+        157.09
+      ],
+      "trial_atlas_pixel": [
+        357.32536217708554,
+        199.1474649893187
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/1756",
+      "raw_guid": 1756,
+      "entry": 11321,
+      "original": {
+        "x": -106.828,
+        "y": 31.6561,
+        "z": -18.0723,
+        "orientation": 1.2437
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        -31.6561,
+        106.828
+      ],
+      "trial_atlas_pixel": [
+        326.36016468878927,
+        149.10404352659003
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38041",
+      "raw_guid": 38041,
+      "entry": 11320,
+      "original": {
+        "x": -45.0298,
+        "y": -27.7645,
+        "z": -21.2917,
+        "orientation": 1.70311
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        27.7645,
+        45.0298
+      ],
+      "trial_atlas_pixel": [
+        384.1031135685441,
+        82.96917774684158
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38042",
+      "raw_guid": 38042,
+      "entry": 11321,
+      "original": {
+        "x": -36.4604,
+        "y": -42.0863,
+        "z": -21.773,
+        "orientation": 0.809754
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        42.0863,
+        36.4604
+      ],
+      "trial_atlas_pixel": [
+        398.331558013769,
+        73.49938963733621
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38043",
+      "raw_guid": 38043,
+      "entry": 11320,
+      "original": {
+        "x": -15.9865,
+        "y": -50.1693,
+        "z": -21.7804,
+        "orientation": 3.57792
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        50.1693,
+        15.9865
+      ],
+      "trial_atlas_pixel": [
+        405.59303461925276,
+        52.15922650189306
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38044",
+      "raw_guid": 38044,
+      "entry": 11320,
+      "original": {
+        "x": -70.0904,
+        "y": -33.1617,
+        "z": -18.2917,
+        "orientation": 6.12611
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        33.1617,
+        70.0904
+      ],
+      "trial_atlas_pixel": [
+        390.85604442376865,
+        108.3383059395368
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38045",
+      "raw_guid": 38045,
+      "entry": 11320,
+      "original": {
+        "x": -23.2027,
+        "y": -61.3568,
+        "z": -21.2882,
+        "orientation": 1.35059
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        61.3568,
+        23.2027
+      ],
+      "trial_atlas_pixel": [
+        417.39152178472233,
+        58.99063053255372
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38046",
+      "raw_guid": 38046,
+      "entry": 11320,
+      "original": {
+        "x": -106.32,
+        "y": -37.6574,
+        "z": -30.0448,
+        "orientation": 5.36449
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        37.6574,
+        106.32
+      ],
+      "trial_atlas_pixel": [
+        397.2359683938071,
+        145.1765277369131
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38047",
+      "raw_guid": 38047,
+      "entry": 11320,
+      "original": {
+        "x": -129.135,
+        "y": -35.1578,
+        "z": -33.2627,
+        "orientation": 3.7001
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        35.1578,
+        129.135
+      ],
+      "trial_atlas_pixel": [
+        395.80085475896414,
+        168.63688743987657
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38048",
+      "raw_guid": 38048,
+      "entry": 11320,
+      "original": {
+        "x": -95.8062,
+        "y": 45.3441,
+        "z": -17.4092,
+        "orientation": 1.72232
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -45.3441,
+        95.8062
+      ],
+      "trial_atlas_pixel": [
+        311.8168090820523,
+        138.50283132701722
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38049",
+      "raw_guid": 38049,
+      "entry": 11319,
+      "original": {
+        "x": -136.804,
+        "y": -3.84714,
+        "z": -53.0579,
+        "orientation": 5.37443
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        3.84714,
+        136.804
+      ],
+      "trial_atlas_pixel": [
+        364.15023591449875,
+        178.02093435391208
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/38050",
+      "raw_guid": 38050,
+      "entry": 11318,
+      "original": {
+        "x": -157.268,
+        "y": -21.7249,
+        "z": -57.2708,
+        "orientation": 5.39606
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        21.7249,
+        157.268
+      ],
+      "trial_atlas_pixel": [
+        383.4435343394821,
+        198.07457841943068
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/42629",
+      "raw_guid": 42629,
+      "entry": 11319,
+      "original": {
+        "x": -145.738,
+        "y": -57.7801,
+        "z": -58.4145,
+        "orientation": 2.6529
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        57.7801,
+        145.738
+      ],
+      "trial_atlas_pixel": [
+        419.7575124540789,
+        184.50784346683704
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/43579",
+      "raw_guid": 43579,
+      "entry": 11318,
+      "original": {
+        "x": -148.183,
+        "y": -52.4618,
+        "z": -57.7852,
+        "orientation": 2.93215
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        52.4618,
+        148.183
+      ],
+      "trial_atlas_pixel": [
+        414.43763470844607,
+        187.270314693773
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/43580",
+      "raw_guid": 43580,
+      "entry": 11319,
+      "original": {
+        "x": -142.207,
+        "y": -19.379,
+        "z": -54.859,
+        "orientation": 1.45697
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        19.379,
+        142.207
+      ],
+      "trial_atlas_pixel": [
+        380.30342080154867,
+        182.78402033208056
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/43581",
+      "raw_guid": 43581,
+      "entry": 11318,
+      "original": {
+        "x": -142.297,
+        "y": -6.18364,
+        "z": -53.1894,
+        "orientation": 0.975298
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        6.18364,
+        142.297
+      ],
+      "trial_atlas_pixel": [
+        366.81031182799074,
+        183.5248472665934
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/43582",
+      "raw_guid": 43582,
+      "entry": 11319,
+      "original": {
+        "x": -147.681,
+        "y": 0.443873,
+        "z": -39.1503,
+        "orientation": 5.74279
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -0.443873,
+        147.681
+      ],
+      "trial_atlas_pixel": [
+        360.2957395976756,
+        189.3579906861092
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/43583",
+      "raw_guid": 43583,
+      "entry": 11318,
+      "original": {
+        "x": -152.453,
+        "y": 3.90943,
+        "z": -40.59,
+        "orientation": 2.53152
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -3.90943,
+        152.453
+      ],
+      "trial_atlas_pixel": [
+        356.98544248026377,
+        194.4096578819978
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/44184",
+      "raw_guid": 44184,
+      "entry": 11321,
+      "original": {
+        "x": -94.604,
+        "y": 54.1892,
+        "z": -17.9829,
+        "orientation": 5.00078
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -54.1892,
+        94.604
+      ],
+      "trial_atlas_pixel": [
+        302.710048539219,
+        137.70798103582342
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48637",
+      "raw_guid": 48637,
+      "entry": 11319,
+      "original": {
+        "x": -162.553,
+        "y": -26.8425,
+        "z": -57.8494,
+        "orientation": 4.35569
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        26.8425,
+        162.553
+      ],
+      "trial_atlas_pixel": [
+        388.9381709096899,
+        203.22899196301793
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48638",
+      "raw_guid": 48638,
+      "entry": 11318,
+      "original": {
+        "x": -162.128,
+        "y": -43.5051,
+        "z": -59.124,
+        "orientation": 2.21657
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        43.5051,
+        162.128
+      ],
+      "trial_atlas_pixel": [
+        405.96144904623634,
+        201.97502244945508
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48639",
+      "raw_guid": 48639,
+      "entry": 11319,
+      "original": {
+        "x": -174.416,
+        "y": -65.4036,
+        "z": -57.8333,
+        "orientation": 1.31717
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        65.4036,
+        174.416
+      ],
+      "trial_atlas_pixel": [
+        428.96557948460116,
+        213.46775142245036
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48640",
+      "raw_guid": 48640,
+      "entry": 11318,
+      "original": {
+        "x": -160.754,
+        "y": -65.051,
+        "z": -59.4342,
+        "orientation": 0.041957
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        65.051,
+        160.754
+      ],
+      "trial_atlas_pixel": [
+        427.93319608282195,
+        199.51022743479115
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48641",
+      "raw_guid": 48641,
+      "entry": 11834,
+      "original": {
+        "x": -148.075,
+        "y": 23.5742,
+        "z": -38.6318,
+        "orientation": 4.11898
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -23.5742,
+        148.075
+      ],
+      "trial_atlas_pixel": [
+        336.6550992674201,
+        190.89824396844085
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48642",
+      "raw_guid": 48642,
+      "entry": 11320,
+      "original": {
+        "x": -176.762,
+        "y": 11.7284,
+        "z": -31.6117,
+        "orientation": 0.190191
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        -11.7284,
+        176.762
+      ],
+      "trial_atlas_pixel": [
+        350.1825995244006,
+        219.65976350612166
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48643",
+      "raw_guid": 48643,
+      "entry": 11319,
+      "original": {
+        "x": -148.041,
+        "y": 27.1943,
+        "z": -38.8538,
+        "orientation": 3.74643
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -27.1943,
+        148.041
+      ],
+      "trial_atlas_pixel": [
+        332.95042727416615,
+        191.04145199013453
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48644",
+      "raw_guid": 48644,
+      "entry": 11517,
+      "original": {
+        "x": -147.548,
+        "y": 38.7127,
+        "z": -38.8039,
+        "orientation": 4.39823
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -38.7127,
+        147.548
+      ],
+      "trial_atlas_pixel": [
+        321.1440168041249,
+        191.10347843702382
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": "A05",
+      "boss_id": "B01",
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Área semântica do manifesto; não atribui superfície física."
+    },
+    {
+      "raw_record_key": "F27/creature/48645",
+      "raw_guid": 48645,
+      "entry": 11318,
+      "original": {
+        "x": -154.037,
+        "y": 27.9676,
+        "z": -38.5669,
+        "orientation": 2.3911
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -27.9676,
+        154.037
+      ],
+      "trial_atlas_pixel": [
+        332.4542193302487,
+        197.21278071166694
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48646",
+      "raw_guid": 48646,
+      "entry": 11321,
+      "original": {
+        "x": -111.344,
+        "y": 52.0495,
+        "z": -18.6906,
+        "orientation": 5.17827
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -52.0495,
+        111.344
+      ],
+      "trial_atlas_pixel": [
+        305.7217901725495,
+        154.72612632117995
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48647",
+      "raw_guid": 48647,
+      "entry": 11318,
+      "original": {
+        "x": -200.409,
+        "y": -69.7984,
+        "z": -63.2233,
+        "orientation": 1.13289
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        69.7984,
+        200.409
+      ],
+      "trial_atlas_pixel": [
+        434.7389979461972,
+        239.83991580443293
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48648",
+      "raw_guid": 48648,
+      "entry": 11318,
+      "original": {
+        "x": -181.511,
+        "y": -32.0671,
+        "z": -44.4307,
+        "orientation": 3.20698
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        32.0671,
+        181.511
+      ],
+      "trial_atlas_pixel": [
+        395.2145074665446,
+        222.36425661731852
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48649",
+      "raw_guid": 48649,
+      "entry": 11318,
+      "original": {
+        "x": -204.723,
+        "y": -1.24259,
+        "z": -61.6764,
+        "orientation": 3.33479
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        1.24259,
+        204.723
+      ],
+      "trial_atlas_pixel": [
+        364.82536197495915,
+        247.6233362976868
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48650",
+      "raw_guid": 48650,
+      "entry": 11318,
+      "original": {
+        "x": -183.393,
+        "y": 2.79912,
+        "z": -56.8092,
+        "orientation": 5.4162
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -2.79912,
+        183.393
+      ],
+      "trial_atlas_pixel": [
+        359.6423813493186,
+        226.00359458296217
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48651",
+      "raw_guid": 48651,
+      "entry": 11318,
+      "original": {
+        "x": -229.281,
+        "y": -59.7834,
+        "z": -61.3117,
+        "orientation": 4.95529
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        59.7834,
+        229.281
+      ],
+      "trial_atlas_pixel": [
+        425.9141813200603,
+        269.8654846814744
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48652",
+      "raw_guid": 48652,
+      "entry": 11319,
+      "original": {
+        "x": -211.07,
+        "y": -7.25025,
+        "z": -61.8044,
+        "orientation": 4.81248
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        7.25025,
+        211.07
+      ],
+      "trial_atlas_pixel": [
+        371.2826554543811,
+        253.82030877338462
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48653",
+      "raw_guid": 48653,
+      "entry": 11318,
+      "original": {
+        "x": -237.985,
+        "y": -40.3476,
+        "z": -56.2706,
+        "orientation": 1.3439
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        40.3476,
+        237.985
+      ],
+      "trial_atlas_pixel": [
+        406.46124397436114,
+        279.72439116667374
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48654",
+      "raw_guid": 48654,
+      "entry": 11318,
+      "original": {
+        "x": -238.656,
+        "y": -31.5648,
+        "z": -56.6214,
+        "orientation": 5.07891
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        31.5648,
+        238.656
+      ],
+      "trial_atlas_pixel": [
+        397.5103082601149,
+        280.84257412700333
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48655",
+      "raw_guid": 48655,
+      "entry": 11318,
+      "original": {
+        "x": -215.446,
+        "y": -15.9344,
+        "z": -61.8032,
+        "orientation": 1.9232
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        15.9344,
+        215.446
+      ],
+      "trial_atlas_pixel": [
+        380.38082397943947,
+        257.86955243268574
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48656",
+      "raw_guid": 48656,
+      "entry": 11318,
+      "original": {
+        "x": -217.669,
+        "y": -5.11624,
+        "z": -61.7999,
+        "orientation": 4.29193
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        5.11624,
+        217.669
+      ],
+      "trial_atlas_pixel": [
+        369.42422446081895,
+        260.6753471666992
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48657",
+      "raw_guid": 48657,
+      "entry": 11319,
+      "original": {
+        "x": -266.73,
+        "y": -28.0281,
+        "z": -60.6085,
+        "orientation": 5.02655
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        28.0281,
+        266.73
+      ],
+      "trial_atlas_pixel": [
+        395.2729101556413,
+        309.73335528898394
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48658",
+      "raw_guid": 48658,
+      "entry": 11318,
+      "original": {
+        "x": -266.61,
+        "y": -44.4024,
+        "z": -60.8488,
+        "orientation": 0.279253
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        44.4024,
+        266.61
+      ],
+      "trial_atlas_pixel": [
+        412.016281914243,
+        308.8055449001545
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48659",
+      "raw_guid": 48659,
+      "entry": 11318,
+      "original": {
+        "x": -261.781,
+        "y": -5.76433,
+        "z": -63.9288,
+        "orientation": 0.762733
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        5.76433,
+        261.781
+      ],
+      "trial_atlas_pixel": [
+        372.2559758956441,
+        305.7656484652415
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48660",
+      "raw_guid": 48660,
+      "entry": 11318,
+      "original": {
+        "x": -262.216,
+        "y": -29.8943,
+        "z": -60.6085,
+        "orientation": 4.76475
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        29.8943,
+        262.216
+      ],
+      "trial_atlas_pixel": [
+        396.95990985882185,
+        305.0242306301234
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48661",
+      "raw_guid": 48661,
+      "entry": 11318,
+      "original": {
+        "x": -240.714,
+        "y": -8.03152,
+        "z": -61.5235,
+        "orientation": 0.060824
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        8.03152,
+        240.714
+      ],
+      "trial_atlas_pixel": [
+        373.53929988548197,
+        284.1047447078209
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48662",
+      "raw_guid": 48662,
+      "entry": 11319,
+      "original": {
+        "x": -253.886,
+        "y": -38.8841,
+        "z": -60.4593,
+        "orientation": 2.17095
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        38.8841,
+        253.886
+      ],
+      "trial_atlas_pixel": [
+        405.7460218199907,
+        296.06147905312093
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48664",
+      "raw_guid": 48664,
+      "entry": 11321,
+      "original": {
+        "x": -252.09,
+        "y": 7.15975,
+        "z": -50.0273,
+        "orientation": 4.56215
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -7.15975,
+        252.09
+      ],
+      "trial_atlas_pixel": [
+        358.5594644694447,
+        296.4881525482442
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48665",
+      "raw_guid": 48665,
+      "entry": 11318,
+      "original": {
+        "x": -276.93,
+        "y": -63.3295,
+        "z": -60.3566,
+        "orientation": 1.58825
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        63.3295,
+        276.93
+      ],
+      "trial_atlas_pixel": [
+        431.88420813496145,
+        318.43129914215797
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48666",
+      "raw_guid": 48666,
+      "entry": 11318,
+      "original": {
+        "x": -270.127,
+        "y": -31.8806,
+        "z": -60.6085,
+        "orientation": 5.11381
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        31.8806,
+        270.127
+      ],
+      "trial_atlas_pixel": [
+        399.3806501000143,
+        313.0187337866497
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48667",
+      "raw_guid": 48667,
+      "entry": 11318,
+      "original": {
+        "x": -269.28,
+        "y": -60.0032,
+        "z": -60.3566,
+        "orientation": 2.26893
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        60.0032,
+        269.28
+      ],
+      "trial_atlas_pixel": [
+        428.1056142572053,
+        310.7696556201589
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48668",
+      "raw_guid": 48668,
+      "entry": 11319,
+      "original": {
+        "x": -270.089,
+        "y": -96.8868,
+        "z": -61.9013,
+        "orientation": 4.87834
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        96.8868,
+        270.089
+      ],
+      "trial_atlas_pixel": [
+        465.87362469530143,
+        309.78375465021486
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48669",
+      "raw_guid": 48669,
+      "entry": 11318,
+      "original": {
+        "x": -287.744,
+        "y": -73.9324,
+        "z": -60.5234,
+        "orientation": 4.84725
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        73.9324,
+        287.744
+      ],
+      "trial_atlas_pixel": [
+        443.26159816759554,
+        328.9716354148361
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48670",
+      "raw_guid": 48670,
+      "entry": 11319,
+      "original": {
+        "x": -280.902,
+        "y": -49.179,
+        "z": -60.9322,
+        "orientation": 3.31393
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        49.179,
+        280.902
+      ],
+      "trial_atlas_pixel": [
+        417.6049496961311,
+        323.18998455280996
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48671",
+      "raw_guid": 48671,
+      "entry": 11319,
+      "original": {
+        "x": -271.827,
+        "y": -64.4,
+        "z": -60.3566,
+        "orientation": 2.04204
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        64.4,
+        271.827
+      ],
+      "trial_atlas_pixel": [
+        432.72832739492355,
+        313.1588079337282
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48672",
+      "raw_guid": 48672,
+      "entry": 11318,
+      "original": {
+        "x": -285.522,
+        "y": -20.8822,
+        "z": -60.4145,
+        "orientation": 3.38594
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        20.8822,
+        285.522
+      ],
+      "trial_atlas_pixel": [
+        388.88730049320486,
+        329.30702922836997
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48673",
+      "raw_guid": 48673,
+      "entry": 11318,
+      "original": {
+        "x": -290.812,
+        "y": -47.0829,
+        "z": -60.89,
+        "orientation": 0.231919
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        47.0829,
+        290.812
+      ],
+      "trial_atlas_pixel": [
+        415.94808618661676,
+        333.4299810022843
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48674",
+      "raw_guid": 48674,
+      "entry": 11318,
+      "original": {
+        "x": -264.196,
+        "y": -92.5713,
+        "z": -61.7963,
+        "orientation": 2.57623
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        92.5713,
+        264.196
+      ],
+      "trial_atlas_pixel": [
+        461.1695631666484,
+        303.96798167525515
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48675",
+      "raw_guid": 48675,
+      "entry": 11320,
+      "original": {
+        "x": -272.518,
+        "y": 8.65636,
+        "z": -49.9972,
+        "orientation": 5.8991
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -8.65636,
+        272.518
+      ],
+      "trial_atlas_pixel": [
+        358.0329495599828,
+        317.457536693008
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48676",
+      "raw_guid": 48676,
+      "entry": 11321,
+      "original": {
+        "x": -208.558,
+        "y": 55.8574,
+        "z": -13.9447,
+        "orientation": 5.91302
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -55.8574,
+        208.558
+      ],
+      "trial_atlas_pixel": [
+        306.6063338279365,
+        254.3535483519828
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48677",
+      "raw_guid": 48677,
+      "entry": 11318,
+      "original": {
+        "x": -300.512,
+        "y": -28.4078,
+        "z": -60.4574,
+        "orientation": 2.53073
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        28.4078,
+        300.512
+      ],
+      "trial_atlas_pixel": [
+        397.32223843395565,
+        344.27029516048026
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48678",
+      "raw_guid": 48678,
+      "entry": 11318,
+      "original": {
+        "x": -306.314,
+        "y": -29.1276,
+        "z": -60.1744,
+        "orientation": 1.22173
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        29.1276,
+        306.314
+      ],
+      "trial_atlas_pixel": [
+        398.3437842553351,
+        350.169771200622
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48679",
+      "raw_guid": 48679,
+      "entry": 11320,
+      "original": {
+        "x": -296.563,
+        "y": 7.55345,
+        "z": -47.5269,
+        "orientation": 1.92697
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -7.55345,
+        296.563
+      ],
+      "trial_atlas_pixel": [
+        360.34331790268,
+        341.9989416251734
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48680",
+      "raw_guid": 48680,
+      "entry": 11321,
+      "original": {
+        "x": -124.161,
+        "y": 63.9612,
+        "z": -21.2143,
+        "orientation": 3.13162
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -63.9612,
+        124.161
+      ],
+      "trial_atlas_pixel": [
+        294.1674754752129,
+        168.4222890319486
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48681",
+      "raw_guid": 48681,
+      "entry": 11321,
+      "original": {
+        "x": -176.654,
+        "y": 75.2942,
+        "z": -21.8957,
+        "orientation": 0.992464
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -75.2942,
+        176.654
+      ],
+      "trial_atlas_pixel": [
+        285.1558318420715,
+        222.67458022148995
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48682",
+      "raw_guid": 48682,
+      "entry": 11321,
+      "original": {
+        "x": -198.621,
+        "y": 60.1696,
+        "z": -13.8611,
+        "orientation": 0.541052
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -60.1696,
+        198.621
+      ],
+      "trial_atlas_pixel": [
+        301.7068196877613,
+        244.40100547055673
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48683",
+      "raw_guid": 48683,
+      "entry": 11321,
+      "original": {
+        "x": -144.941,
+        "y": 79.1501,
+        "z": -20.9783,
+        "orientation": 3.0239
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -79.1501,
+        144.941
+      ],
+      "trial_atlas_pixel": [
+        279.6524234369275,
+        190.42493208319613
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48684",
+      "raw_guid": 48684,
+      "entry": 11320,
+      "original": {
+        "x": -125.112,
+        "y": 80.0961,
+        "z": -21.3202,
+        "orientation": 5.45818
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -80.0961,
+        125.112
+      ],
+      "trial_atlas_pixel": [
+        277.7098431063732,
+        170.18835894033523
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48685",
+      "raw_guid": 48685,
+      "entry": 11321,
+      "original": {
+        "x": -111.204,
+        "y": 76.3607,
+        "z": -20.1425,
+        "orientation": 3.19314
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -76.3607,
+        111.204
+      ],
+      "trial_atlas_pixel": [
+        280.84698007379137,
+        155.77821005403317
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48686",
+      "raw_guid": 48686,
+      "entry": 11321,
+      "original": {
+        "x": -127.906,
+        "y": 75.5442,
+        "z": -21.8833,
+        "orientation": 6.0452
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -75.5442,
+        127.906
+      ],
+      "trial_atlas_pixel": [
+        282.5033520919144,
+        172.82254187718658
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48687",
+      "raw_guid": 48687,
+      "entry": 11322,
+      "original": {
+        "x": -202.037,
+        "y": 89.1225,
+        "z": -25.0507,
+        "orientation": 0.414261
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -89.1225,
+        202.037
+      ],
+      "trial_atlas_pixel": [
+        272.25884966015883,
+        249.31873648384067
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48688",
+      "raw_guid": 48688,
+      "entry": 11323,
+      "original": {
+        "x": -223.454,
+        "y": 87.2837,
+        "z": -24.9351,
+        "orientation": 5.93412
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -87.2837,
+        223.454
+      ],
+      "trial_atlas_pixel": [
+        275.19275107611134,
+        271.1357792509151
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48689",
+      "raw_guid": 48689,
+      "entry": 11322,
+      "original": {
+        "x": -193.884,
+        "y": 94.2191,
+        "z": -24.6305,
+        "orientation": 5.48868
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -94.2191,
+        193.884
+      ],
+      "trial_atlas_pixel": [
+        266.6446852798808,
+        241.2296132085981
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48690",
+      "raw_guid": 48690,
+      "entry": 11323,
+      "original": {
+        "x": -203.927,
+        "y": 99.1463,
+        "z": -25.4809,
+        "orientation": 5.77853
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -99.1463,
+        203.927
+      ],
+      "trial_atlas_pixel": [
+        262.0984286466587,
+        251.74484983694197
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48691",
+      "raw_guid": 48691,
+      "entry": 11323,
+      "original": {
+        "x": -195.347,
+        "y": 108.507,
+        "z": -24.2915,
+        "orientation": 4.36332
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -108.507,
+        195.347
+      ],
+      "trial_atlas_pixel": [
+        252.10152234061513,
+        243.4285979215129
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48692",
+      "raw_guid": 48692,
+      "entry": 11322,
+      "original": {
+        "x": -269.254,
+        "y": 91.9884,
+        "z": -24.9291,
+        "orientation": 1.39626
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -91.9884,
+        269.254
+      ],
+      "trial_atlas_pixel": [
+        272.6321261175365,
+        318.21591220837
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48693",
+      "raw_guid": 48693,
+      "entry": 11324,
+      "original": {
+        "x": -261.428,
+        "y": 94.8909,
+        "z": -24.9335,
+        "orientation": 3.9619
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -94.8909,
+        261.428
+      ],
+      "trial_atlas_pixel": [
+        269.27838401166036,
+        310.353401641082
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48694",
+      "raw_guid": 48694,
+      "entry": 11323,
+      "original": {
+        "x": -219.3,
+        "y": 94.5484,
+        "z": -24.9351,
+        "orientation": 5.42797
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -94.5484,
+        219.3
+      ],
+      "trial_atlas_pixel": [
+        267.5574528765688,
+        267.2438304080671
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48695",
+      "raw_guid": 48695,
+      "entry": 11323,
+      "original": {
+        "x": -203.218,
+        "y": 107.389,
+        "z": -25,
+        "orientation": 5.32325
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -107.389,
+        203.218
+      ],
+      "trial_atlas_pixel": [
+        253.63211185068474,
+        251.42487610369173
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48696",
+      "raw_guid": 48696,
+      "entry": 11323,
+      "original": {
+        "x": -208.058,
+        "y": 95.3564,
+        "z": -25.3951,
+        "orientation": 3.84374
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        -95.3564,
+        208.058
+      ],
+      "trial_atlas_pixel": [
+        266.17822305341656,
+        255.78411475031044
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48697",
+      "raw_guid": 48697,
+      "entry": 11321,
+      "original": {
+        "x": -85.7455,
+        "y": 97.3632,
+        "z": -7.39686,
+        "orientation": 2.99045
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -97.3632,
+        85.7455
+      ],
+      "trial_atlas_pixel": [
+        258.1118243871977,
+        130.769323511869
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48698",
+      "raw_guid": 48698,
+      "entry": 11321,
+      "original": {
+        "x": -74.6995,
+        "y": 89.9573,
+        "z": -7.32838,
+        "orientation": 2.48512
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -89.9573,
+        74.6995
+      ],
+      "trial_atlas_pixel": [
+        265.144229570283,
+        119.10624986706114
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48699",
+      "raw_guid": 48699,
+      "entry": 11323,
+      "original": {
+        "x": -198.964,
+        "y": 151.226,
+        "z": -25.1366,
+        "orientation": 0.907571
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -151.226,
+        198.964
+      ],
+      "trial_atlas_pixel": [
+        208.5820908353637,
+        249.22875889759388
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48700",
+      "raw_guid": 48700,
+      "entry": 11323,
+      "original": {
+        "x": -199.194,
+        "y": 159.015,
+        "z": -25.1366,
+        "orientation": 5.51524
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -159.015,
+        199.194
+      ],
+      "trial_atlas_pixel": [
+        200.62603085365922,
+        249.8469815651441
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48701",
+      "raw_guid": 48701,
+      "entry": 11322,
+      "original": {
+        "x": -187.521,
+        "y": 153.224,
+        "z": -25.1366,
+        "orientation": 2.9147
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -153.224,
+        187.521
+      ],
+      "trial_atlas_pixel": [
+        205.9757275855408,
+        237.62194813519326
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48702",
+      "raw_guid": 48702,
+      "entry": 11324,
+      "original": {
+        "x": -183.648,
+        "y": 160.15,
+        "z": -25.2199,
+        "orientation": 2.14356
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -160.15,
+        183.648
+      ],
+      "trial_atlas_pixel": [
+        198.70070132783022,
+        234.00078159867223
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48703",
+      "raw_guid": 48703,
+      "entry": 11323,
+      "original": {
+        "x": -257.459,
+        "y": 106.184,
+        "z": -24.9368,
+        "orientation": 3.85718
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -106.184,
+        257.459
+      ],
+      "trial_atlas_pixel": [
+        257.5315311445371,
+        306.84875048946924
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48704",
+      "raw_guid": 48704,
+      "entry": 11323,
+      "original": {
+        "x": -267.366,
+        "y": 110.757,
+        "z": -24.9361,
+        "orientation": 4.76475
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -110.757,
+        267.366
+      ],
+      "trial_atlas_pixel": [
+        253.340899090878,
+        317.2074580418009
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48705",
+      "raw_guid": 48705,
+      "entry": 11322,
+      "original": {
+        "x": -265.208,
+        "y": 100.599,
+        "z": -24.9443,
+        "orientation": 2.75762
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -100.599,
+        265.208
+      ],
+      "trial_atlas_pixel": [
+        263.6254167401438,
+        314.5006093785371
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48706",
+      "raw_guid": 48706,
+      "entry": 11520,
+      "original": {
+        "x": -244.743,
+        "y": 150.085,
+        "z": -18.7494,
+        "orientation": 4.28461
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -150.085,
+        244.743
+      ],
+      "trial_atlas_pixel": [
+        212.00000000000003,
+        296
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": "A10",
+      "boss_id": "B02",
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Área semântica do manifesto; não atribui superfície física."
+    },
+    {
+      "raw_record_key": "F27/creature/48707",
+      "raw_guid": 48707,
+      "entry": 11323,
+      "original": {
+        "x": -247.37,
+        "y": 140.41,
+        "z": -18.69,
+        "orientation": 4.293
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 2,
+      "projection": [
+        -140.41,
+        247.37
+      ],
+      "trial_atlas_pixel": [
+        222.0257172907149,
+        298.21147518811836
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48708",
+      "raw_guid": 48708,
+      "entry": 11323,
+      "original": {
+        "x": -283.586,
+        "y": 143.856,
+        "z": -25.2988,
+        "orientation": 2.44346
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -143.856,
+        283.586
+      ],
+      "trial_atlas_pixel": [
+        220.2814075563982,
+        335.42624889089086
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48709",
+      "raw_guid": 48709,
+      "entry": 11324,
+      "original": {
+        "x": -297.067,
+        "y": 154.025,
+        "z": -25.1295,
+        "orientation": 3.14651
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -154.025,
+        297.067
+      ],
+      "trial_atlas_pixel": [
+        210.54234708212581,
+        349.7159352447994
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48710",
+      "raw_guid": 48710,
+      "entry": 11322,
+      "original": {
+        "x": -296.907,
+        "y": 146.956,
+        "z": -25.0033,
+        "orientation": 2.2928
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -146.956,
+        296.907
+      ],
+      "trial_atlas_pixel": [
+        217.76536068870317,
+        349.204715254496
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48711",
+      "raw_guid": 48711,
+      "entry": 11323,
+      "original": {
+        "x": -283.762,
+        "y": 152.501,
+        "z": -25.3249,
+        "orientation": 3.52556
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -152.501,
+        283.762
+      ],
+      "trial_atlas_pixel": [
+        211.44709018670903,
+        336.03132123942385
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48712",
+      "raw_guid": 48712,
+      "entry": 11323,
+      "original": {
+        "x": -237.417,
+        "y": 192.851,
+        "z": -24.3585,
+        "orientation": 0.645772
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -192.851,
+        237.417
+      ],
+      "trial_atlas_pixel": [
+        167.89446628138603,
+        290.608876931468
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48713",
+      "raw_guid": 48713,
+      "entry": 11323,
+      "original": {
+        "x": -230.133,
+        "y": 191.085,
+        "z": -24.9191,
+        "orientation": 1.79769
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -191.085,
+        230.133
+      ],
+      "trial_atlas_pixel": [
+        169.34278098202597,
+        283.0712456878575
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48714",
+      "raw_guid": 48714,
+      "entry": 11322,
+      "original": {
+        "x": -300.145,
+        "y": 204.932,
+        "z": -25.1219,
+        "orientation": 2.83371
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -204.932,
+        300.145
+      ],
+      "trial_atlas_pixel": [
+        158.62090966857522,
+        355.36732609799594
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48715",
+      "raw_guid": 48715,
+      "entry": 11324,
+      "original": {
+        "x": -284.913,
+        "y": 216.073,
+        "z": -25.0184,
+        "orientation": 2.53073
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -216.073,
+        284.913
+      ],
+      "trial_atlas_pixel": [
+        146.47588079150077,
+        340.33427390337886
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48716",
+      "raw_guid": 48716,
+      "entry": 11324,
+      "original": {
+        "x": -299.173,
+        "y": 199.104,
+        "z": -24.7852,
+        "orientation": 3.08923
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -199.104,
+        299.173
+      ],
+      "trial_atlas_pixel": [
+        164.53458138916073,
+        354.0865265713604
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48717",
+      "raw_guid": 48717,
+      "entry": 11322,
+      "original": {
+        "x": -279.577,
+        "y": 210.296,
+        "z": -25.0184,
+        "orientation": 5.48262
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -210.296,
+        279.577
+      ],
+      "trial_atlas_pixel": [
+        152.12282324034436,
+        334.5920461912748
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48718",
+      "raw_guid": 48718,
+      "entry": 11322,
+      "original": {
+        "x": -294.636,
+        "y": 196.863,
+        "z": -25.415,
+        "orientation": 1.26676
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -196.863,
+        294.636
+      ],
+      "trial_atlas_pixel": [
+        166.60383319472106,
+        349.3354477140367
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48719",
+      "raw_guid": 48719,
+      "entry": 11322,
+      "original": {
+        "x": -224.395,
+        "y": 213.183,
+        "z": -24.9818,
+        "orientation": 1.76312
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -213.183,
+        224.395
+      ],
+      "trial_atlas_pixel": [
+        146.4566207121871,
+        278.28832046901573
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48720",
+      "raw_guid": 48720,
+      "entry": 11322,
+      "original": {
+        "x": -229.394,
+        "y": 206.597,
+        "z": -24.7948,
+        "orientation": 5.65487
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -206.597,
+        229.394
+      ],
+      "trial_atlas_pixel": [
+        153.43922212537345,
+        283.077988935454
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48721",
+      "raw_guid": 48721,
+      "entry": 11324,
+      "original": {
+        "x": -231.167,
+        "y": 212.064,
+        "z": -24.9235,
+        "orientation": 5.09528
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -212.064,
+        231.167
+      ],
+      "trial_atlas_pixel": [
+        147.9341994497822,
+        285.16038236922896
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48722",
+      "raw_guid": 48722,
+      "entry": 11322,
+      "original": {
+        "x": -275.823,
+        "y": 219.821,
+        "z": -25.0184,
+        "orientation": 0.090169
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -219.821,
+        275.823
+      ],
+      "trial_atlas_pixel": [
+        142.195130625214,
+        331.2203877544558
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48723",
+      "raw_guid": 48723,
+      "entry": 11322,
+      "original": {
+        "x": -309.146,
+        "y": 224.228,
+        "z": -23.7467,
+        "orientation": 4.62512
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -224.228,
+        309.146
+      ],
+      "trial_atlas_pixel": [
+        139.32557611132992,
+        365.523160450314
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48724",
+      "raw_guid": 48724,
+      "entry": 11324,
+      "original": {
+        "x": -316.556,
+        "y": 222.633,
+        "z": -22.1718,
+        "orientation": 4.07439
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -222.633,
+        316.556
+      ],
+      "trial_atlas_pixel": [
+        141.32142330219543,
+        373.0244294403751
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48725",
+      "raw_guid": 48725,
+      "entry": 11323,
+      "original": {
+        "x": -329.782,
+        "y": 210.636,
+        "z": -19.9161,
+        "orientation": 0.820305
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -210.636,
+        329.782
+      ],
+      "trial_atlas_pixel": [
+        154.24342716022363,
+        385.96345792448994
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48726",
+      "raw_guid": 48726,
+      "entry": 11322,
+      "original": {
+        "x": -301.24,
+        "y": 251.092,
+        "z": -13.0535,
+        "orientation": 1.22761
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -251.092,
+        301.24
+      ],
+      "trial_atlas_pixel": [
+        111.45768201472714,
+        358.7569141906522
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48727",
+      "raw_guid": 48727,
+      "entry": 11322,
+      "original": {
+        "x": -293.292,
+        "y": 256.603,
+        "z": -14.8024,
+        "orientation": 3.12128
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -256.603,
+        293.292
+      ],
+      "trial_atlas_pixel": [
+        105.42970694299675,
+        350.89785989867426
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48728",
+      "raw_guid": 48728,
+      "entry": 11322,
+      "original": {
+        "x": -340.183,
+        "y": 207.471,
+        "z": -21.4877,
+        "orientation": 0.777513
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -207.471,
+        340.183
+      ],
+      "trial_atlas_pixel": [
+        157.99228352864998,
+        396.4470298967136
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48729",
+      "raw_guid": 48729,
+      "entry": 11323,
+      "original": {
+        "x": -321.875,
+        "y": 247.56,
+        "z": -11.5076,
+        "orientation": 0.226893
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -247.56,
+        321.875
+      ],
+      "trial_atlas_pixel": [
+        116.0851097532449,
+        379.69080090788725
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48730",
+      "raw_guid": 48730,
+      "entry": 11323,
+      "original": {
+        "x": -318.951,
+        "y": 256.642,
+        "z": -11.5058,
+        "orientation": 5.21853
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -256.642,
+        318.951
+      ],
+      "trial_atlas_pixel": [
+        106.65136980457712,
+        377.14636884882873
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48731",
+      "raw_guid": 48731,
+      "entry": 11323,
+      "original": {
+        "x": -336.361,
+        "y": 224.257,
+        "z": -20.2678,
+        "orientation": 5.98648
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -224.257,
+        336.361
+      ],
+      "trial_atlas_pixel": [
+        140.63397060671375,
+        393.3628101605957
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48732",
+      "raw_guid": 48732,
+      "entry": 11322,
+      "original": {
+        "x": -346.643,
+        "y": 213.994,
+        "z": -21.3899,
+        "orientation": 4.62512
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -213.994,
+        346.643
+      ],
+      "trial_atlas_pixel": [
+        151.63752049703024,
+        403.3756752228104
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48733",
+      "raw_guid": 48733,
+      "entry": 11322,
+      "original": {
+        "x": -342.315,
+        "y": 256.423,
+        "z": -7.97652,
+        "orientation": 3.64774
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -256.423,
+        342.315
+      ],
+      "trial_atlas_pixel": [
+        108.02410440182734,
+        401.0346373821087
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48734",
+      "raw_guid": 48734,
+      "entry": 11322,
+      "original": {
+        "x": -369.555,
+        "y": 261.144,
+        "z": -4.97183,
+        "orientation": 4.0072
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -261.144,
+        369.555
+      ],
+      "trial_atlas_pixel": [
+        104.53428118540032,
+        429.1305474829377
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48735",
+      "raw_guid": 48735,
+      "entry": 11322,
+      "original": {
+        "x": -367.589,
+        "y": 254.246,
+        "z": -5.0474,
+        "orientation": 1.40766
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -254.246,
+        367.589
+      ],
+      "trial_atlas_pixel": [
+        111.49358470161565,
+        426.7803774898624
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48736",
+      "raw_guid": 48736,
+      "entry": 11324,
+      "original": {
+        "x": -375.796,
+        "y": 256.279,
+        "z": -4.84658,
+        "orientation": 5.98416
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -256.279,
+        375.796
+      ],
+      "trial_atlas_pixel": [
+        109.81753611544548,
+        435.2752728266398
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48737",
+      "raw_guid": 48737,
+      "entry": 11322,
+      "original": {
+        "x": -369.356,
+        "y": 211.166,
+        "z": -21.801,
+        "orientation": 2.00713
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -211.166,
+        369.356
+      ],
+      "trial_atlas_pixel": [
+        155.64699402439675,
+        426.46976118659484
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48738",
+      "raw_guid": 48738,
+      "entry": 11324,
+      "original": {
+        "x": -385.122,
+        "y": 239.621,
+        "z": -4.84661,
+        "orientation": 4.5914
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -239.621,
+        385.122
+      ],
+      "trial_atlas_pixel": [
+        127.31552869394469,
+        443.99582751740627
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48739",
+      "raw_guid": 48739,
+      "entry": 11322,
+      "original": {
+        "x": -360.933,
+        "y": 179.061,
+        "z": -22.1946,
+        "orientation": 0.722725
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -179.061,
+        360.933
+      ],
+      "trial_atlas_pixel": [
+        188.073071938623,
+        416.2753929689386
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48740",
+      "raw_guid": 48740,
+      "entry": 11518,
+      "original": {
+        "x": -376.811,
+        "y": 209.224,
+        "z": -21.801,
+        "orientation": 5.91667
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -209.224,
+        376.811
+      ],
+      "trial_atlas_pixel": [
+        158,
+        434
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": "A11",
+      "boss_id": "B03",
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Área semântica do manifesto; não atribui superfície física."
+    },
+    {
+      "raw_record_key": "F27/creature/48741",
+      "raw_guid": 48741,
+      "entry": 11322,
+      "original": {
+        "x": -374.127,
+        "y": 201.24,
+        "z": -21.801,
+        "orientation": 4.50295
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -201.24,
+        374.127
+      ],
+      "trial_atlas_pixel": [
+        166.0348715879678,
+        430.8619932849682
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48742",
+      "raw_guid": 48742,
+      "entry": 11322,
+      "original": {
+        "x": -400.436,
+        "y": 216.18,
+        "z": -1.01054,
+        "orientation": 0.794809
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -216.18,
+        400.436
+      ],
+      "trial_atlas_pixel": [
+        152.04625937707146,
+        458.5080130440332
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48743",
+      "raw_guid": 48743,
+      "entry": 11322,
+      "original": {
+        "x": -387.038,
+        "y": 259.729,
+        "z": -4.84658,
+        "orientation": 3.08605
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -259.729,
+        387.038
+      ],
+      "trial_atlas_pixel": [
+        106.84125767758096,
+        446.9443382364051
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48744",
+      "raw_guid": 48744,
+      "entry": 11324,
+      "original": {
+        "x": -367.19,
+        "y": 180.435,
+        "z": -22.1573,
+        "orientation": 1.02974
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -180.435,
+        367.19
+      ],
+      "trial_atlas_pixel": [
+        186.9752403387359,
+        422.7432327407662
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48745",
+      "raw_guid": 48745,
+      "entry": 11322,
+      "original": {
+        "x": -367.06,
+        "y": 173.695,
+        "z": -22.0076,
+        "orientation": 3.50908
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -173.695,
+        367.06
+      ],
+      "trial_atlas_pixel": [
+        193.86319482710883,
+        422.27887543628754
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48746",
+      "raw_guid": 48746,
+      "entry": 11322,
+      "original": {
+        "x": -392.023,
+        "y": 244.262,
+        "z": -4.84661,
+        "orientation": 2.50107
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -244.262,
+        392.023
+      ],
+      "trial_atlas_pixel": [
+        122.9075457909932,
+        451.2830409294187
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48747",
+      "raw_guid": 48747,
+      "entry": 11323,
+      "original": {
+        "x": -404.929,
+        "y": 181.384,
+        "z": 6.57811,
+        "orientation": 1.91986
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -181.384,
+        404.929
+      ],
+      "trial_atlas_pixel": [
+        187.85999208870007,
+        461.39311512150084
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48748",
+      "raw_guid": 48748,
+      "entry": 11323,
+      "original": {
+        "x": -412.364,
+        "y": 177.342,
+        "z": 6.70869,
+        "orientation": 1.36136
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -177.342,
+        412.364
+      ],
+      "trial_atlas_pixel": [
+        192.360104770056,
+        468.79964687890833
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48749",
+      "raw_guid": 48749,
+      "entry": 11322,
+      "original": {
+        "x": -385.157,
+        "y": 156.603,
+        "z": 7.7385,
+        "orientation": 0.844909
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -156.603,
+        385.157
+      ],
+      "trial_atlas_pixel": [
+        212.23636290118074,
+        439.9499480145613
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    },
+    {
+      "raw_record_key": "F27/creature/48750",
+      "raw_guid": 48750,
+      "entry": 11519,
+      "original": {
+        "x": -384.867,
+        "y": 146.045,
+        "z": 7.82184,
+        "orientation": 2.51327
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 0,
+      "projection": [
+        -146.045,
+        384.867
+      ],
+      "trial_atlas_pixel": [
+        223.02188304954447,
+        439.13421009126364
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": "A13",
+      "boss_id": "B04",
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Área semântica do manifesto; não atribui superfície física."
+    },
+    {
+      "raw_record_key": "F27/creature/48751",
+      "raw_guid": 48751,
+      "entry": 11322,
+      "original": {
+        "x": -396.309,
+        "y": 150.828,
+        "z": 7.82184,
+        "orientation": 4.67748
+      },
+      "patch_range": [
+        0,
+        10
+      ],
+      "configured_movement_type": 1,
+      "projection": [
+        -150.828,
+        396.309
+      ],
+      "trial_atlas_pixel": [
+        218.6919121359792,
+        451.07339407116285
+      ],
+      "trial_adopted": false,
+      "semantic_area_id": null,
+      "boss_id": null,
+      "surface_id": null,
+      "layer": null,
+      "assignment_reason": "Sem registro geométrico validado; não atribuir por proximidade."
+    }
+  ],
+  "routes": [
+    {
+      "raw_guid": 1754,
+      "spawn_record_key": "F27/creature/1754",
+      "point_count": 6,
+      "z_min": -61.62,
+      "z_max": -42.94,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/1754/1/0",
+          "point": 1,
+          "original": {
+            "x": -157.09,
+            "y": 3.8,
+            "z": -42.94,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -3.8,
+            157.09
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1754/2/0",
+          "point": 2,
+          "original": {
+            "x": -166.27,
+            "y": 6.94,
+            "z": -48.94,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -6.94,
+            166.27
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1754/3/0",
+          "point": 3,
+          "original": {
+            "x": -180.29,
+            "y": 3.54,
+            "z": -55.41,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -3.54,
+            180.29
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1754/4/0",
+          "point": 4,
+          "original": {
+            "x": -205.07,
+            "y": -1.31,
+            "z": -61.62,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            1.31,
+            205.07
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1754/5/0",
+          "point": 5,
+          "original": {
+            "x": -180.29,
+            "y": 3.54,
+            "z": -55.41,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -3.54,
+            180.29
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1754/6/0",
+          "point": 6,
+          "original": {
+            "x": -166.27,
+            "y": 6.94,
+            "z": -48.94,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -6.94,
+            166.27
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 1756,
+      "spawn_record_key": "F27/creature/1756",
+      "point_count": 20,
+      "z_min": -21.8267,
+      "z_max": -6.86676,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/1756/1/0",
+          "point": 1,
+          "original": {
+            "x": -106.828,
+            "y": 31.6561,
+            "z": -18.0723,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -31.6561,
+            106.828
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/2/0",
+          "point": 2,
+          "original": {
+            "x": -100.82,
+            "y": 49.3606,
+            "z": -17.8358,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -49.3606,
+            100.82
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/3/0",
+          "point": 3,
+          "original": {
+            "x": -109.602,
+            "y": 64.9999,
+            "z": -19.4685,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -64.9999,
+            109.602
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/4/0",
+          "point": 4,
+          "original": {
+            "x": -119.275,
+            "y": 73.4505,
+            "z": -20.882,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -73.4505,
+            119.275
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/5/0",
+          "point": 5,
+          "original": {
+            "x": -130.936,
+            "y": 76.2791,
+            "z": -21.8267,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -76.2791,
+            130.936
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/6/0",
+          "point": 6,
+          "original": {
+            "x": -131.894,
+            "y": 90.1278,
+            "z": -21.0279,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -90.1278,
+            131.894
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/7/0",
+          "point": 7,
+          "original": {
+            "x": -126.455,
+            "y": 100.317,
+            "z": -20.0144,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -100.317,
+            126.455
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/8/0",
+          "point": 8,
+          "original": {
+            "x": -118.159,
+            "y": 102.362,
+            "z": -17.667,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -102.362,
+            118.159
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/9/0",
+          "point": 9,
+          "original": {
+            "x": -104.32,
+            "y": 104.222,
+            "z": -12.2055,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -104.222,
+            104.32
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/10/0",
+          "point": 10,
+          "original": {
+            "x": -89.4216,
+            "y": 99.6717,
+            "z": -7.52993,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -99.6717,
+            89.4216
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/11/0",
+          "point": 11,
+          "original": {
+            "x": -71.771,
+            "y": 84.5207,
+            "z": -6.86676,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -84.5207,
+            71.771
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/12/0",
+          "point": 12,
+          "original": {
+            "x": -89.4216,
+            "y": 99.6717,
+            "z": -7.52993,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -99.6717,
+            89.4216
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/13/0",
+          "point": 13,
+          "original": {
+            "x": -104.32,
+            "y": 104.222,
+            "z": -12.2055,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -104.222,
+            104.32
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/14/0",
+          "point": 14,
+          "original": {
+            "x": -118.159,
+            "y": 102.362,
+            "z": -17.667,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -102.362,
+            118.159
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/15/0",
+          "point": 15,
+          "original": {
+            "x": -126.455,
+            "y": 100.317,
+            "z": -20.0144,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -100.317,
+            126.455
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/16/0",
+          "point": 16,
+          "original": {
+            "x": -131.894,
+            "y": 90.1278,
+            "z": -21.0279,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -90.1278,
+            131.894
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/17/0",
+          "point": 17,
+          "original": {
+            "x": -130.936,
+            "y": 76.2791,
+            "z": -21.8267,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -76.2791,
+            130.936
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/18/0",
+          "point": 18,
+          "original": {
+            "x": -119.275,
+            "y": 73.4505,
+            "z": -20.882,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -73.4505,
+            119.275
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/19/0",
+          "point": 19,
+          "original": {
+            "x": -109.602,
+            "y": 64.9999,
+            "z": -19.4685,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -64.9999,
+            109.602
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/1756/20/0",
+          "point": 20,
+          "original": {
+            "x": -100.82,
+            "y": 49.3606,
+            "z": -17.8358,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -49.3606,
+            100.82
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48640,
+      "spawn_record_key": "F27/creature/48640",
+      "point_count": 22,
+      "z_min": -62.96,
+      "z_max": -54.3,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48640/1/0",
+          "point": 1,
+          "original": {
+            "x": -160.75,
+            "y": -65.05,
+            "z": -59.43,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            65.05,
+            160.75
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/2/0",
+          "point": 2,
+          "original": {
+            "x": -148.75,
+            "y": -64.99,
+            "z": -59.32,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            64.99,
+            148.75
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/3/0",
+          "point": 3,
+          "original": {
+            "x": -147.61,
+            "y": -55.37,
+            "z": -58.26,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            55.37,
+            147.61
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/4/0",
+          "point": 4,
+          "original": {
+            "x": -152.77,
+            "y": -49.35,
+            "z": -58.34,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            49.35,
+            152.77
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/5/0",
+          "point": 5,
+          "original": {
+            "x": -161.03,
+            "y": -44.28,
+            "z": -59.35,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            44.28,
+            161.03
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/6/0",
+          "point": 6,
+          "original": {
+            "x": -161.85,
+            "y": -34.8,
+            "z": -58.64,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            34.8,
+            161.85
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/7/0",
+          "point": 7,
+          "original": {
+            "x": -159.93,
+            "y": -22.64,
+            "z": -57.42,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            22.64,
+            159.93
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/8/0",
+          "point": 8,
+          "original": {
+            "x": -149.52,
+            "y": -19.09,
+            "z": -55.36,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            19.09,
+            149.52
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/9/0",
+          "point": 9,
+          "original": {
+            "x": -142.34,
+            "y": -13.32,
+            "z": -54.3,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            13.32,
+            142.34
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/10/0",
+          "point": 10,
+          "original": {
+            "x": -149.52,
+            "y": -19.09,
+            "z": -55.36,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            19.09,
+            149.52
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/11/0",
+          "point": 11,
+          "original": {
+            "x": -159.93,
+            "y": -22.64,
+            "z": -57.42,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            22.64,
+            159.93
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/12/0",
+          "point": 12,
+          "original": {
+            "x": -161.85,
+            "y": -34.8,
+            "z": -58.64,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            34.8,
+            161.85
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/13/0",
+          "point": 13,
+          "original": {
+            "x": -161.03,
+            "y": -44.28,
+            "z": -59.35,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            44.28,
+            161.03
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/14/0",
+          "point": 14,
+          "original": {
+            "x": -152.77,
+            "y": -49.35,
+            "z": -58.34,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            49.35,
+            152.77
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/15/0",
+          "point": 15,
+          "original": {
+            "x": -147.61,
+            "y": -55.37,
+            "z": -58.26,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            55.37,
+            147.61
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/16/0",
+          "point": 16,
+          "original": {
+            "x": -148.75,
+            "y": -64.99,
+            "z": -59.32,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            64.99,
+            148.75
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/17/0",
+          "point": 17,
+          "original": {
+            "x": -160.75,
+            "y": -65.05,
+            "z": -59.43,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            65.05,
+            160.75
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/18/0",
+          "point": 18,
+          "original": {
+            "x": -181.04,
+            "y": -66.69,
+            "z": -59.36,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            66.69,
+            181.04
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/19/0",
+          "point": 19,
+          "original": {
+            "x": -205.76,
+            "y": -70.91,
+            "z": -62.96,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            70.91,
+            205.76
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/20/0",
+          "point": 20,
+          "original": {
+            "x": -223.56,
+            "y": -66.81,
+            "z": -61.37,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            66.81,
+            223.56
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/21/0",
+          "point": 21,
+          "original": {
+            "x": -205.76,
+            "y": -70.91,
+            "z": -62.96,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            70.91,
+            205.76
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48640/22/0",
+          "point": 22,
+          "original": {
+            "x": -181.04,
+            "y": -66.69,
+            "z": -59.36,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            66.69,
+            181.04
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48642,
+      "spawn_record_key": "F27/creature/48642",
+      "point_count": 31,
+      "z_min": -49.87,
+      "z_max": -18.0731,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48642/1/0",
+          "point": 1,
+          "original": {
+            "x": -176.762,
+            "y": 11.7284,
+            "z": -31.6117,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -11.7284,
+            176.762
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/2/0",
+          "point": 2,
+          "original": {
+            "x": -190.166,
+            "y": 10.9667,
+            "z": -33.0618,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -10.9667,
+            190.166
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/3/0",
+          "point": 3,
+          "original": {
+            "x": -210.648,
+            "y": 7.87269,
+            "z": -39.8187,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -7.87269,
+            210.648
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/4/0",
+          "point": 4,
+          "original": {
+            "x": -230.782,
+            "y": 9.0604,
+            "z": -44.4237,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -9.0604,
+            230.782
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/5/0",
+          "point": 5,
+          "original": {
+            "x": -257.486,
+            "y": 7.90906,
+            "z": -49.87,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -7.90906,
+            257.486
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/6/0",
+          "point": 6,
+          "original": {
+            "x": -277.67,
+            "y": 8.30601,
+            "z": -49.0795,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -8.30601,
+            277.67
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/7/0",
+          "point": 7,
+          "original": {
+            "x": -286.82,
+            "y": 7.69739,
+            "z": -46.2229,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -7.69739,
+            286.82
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/8/0",
+          "point": 8,
+          "original": {
+            "x": -298.657,
+            "y": 5.29958,
+            "z": -48.0252,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -5.29958,
+            298.657
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/9/0",
+          "point": 9,
+          "original": {
+            "x": -303.916,
+            "y": 0.147967,
+            "z": -49.7325,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -0.147967,
+            303.916
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/10/0",
+          "point": 10,
+          "original": {
+            "x": -293.624,
+            "y": 7.59828,
+            "z": -47.0034,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -7.59828,
+            293.624
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/11/0",
+          "point": 11,
+          "original": {
+            "x": -280.864,
+            "y": 9.03737,
+            "z": -47.8212,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -9.03737,
+            280.864
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/12/0",
+          "point": 12,
+          "original": {
+            "x": -265.063,
+            "y": 9.36602,
+            "z": -49.8266,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -9.36602,
+            265.063
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/13/0",
+          "point": 13,
+          "original": {
+            "x": -247.208,
+            "y": 8.66721,
+            "z": -48.9012,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -8.66721,
+            247.208
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/14/0",
+          "point": 14,
+          "original": {
+            "x": -233.341,
+            "y": 8.45427,
+            "z": -44.4523,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -8.45427,
+            233.341
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/15/0",
+          "point": 15,
+          "original": {
+            "x": -216.121,
+            "y": 6.63711,
+            "z": -41.6912,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -6.63711,
+            216.121
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/16/0",
+          "point": 16,
+          "original": {
+            "x": -204.445,
+            "y": 7.92862,
+            "z": -37.4818,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -7.92862,
+            204.445
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/17/0",
+          "point": 17,
+          "original": {
+            "x": -192.818,
+            "y": 10.4947,
+            "z": -33.4114,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -10.4947,
+            192.818
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/18/0",
+          "point": 18,
+          "original": {
+            "x": -172.941,
+            "y": 14.3137,
+            "z": -30.7882,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -14.3137,
+            172.941
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/19/0",
+          "point": 19,
+          "original": {
+            "x": -161.6,
+            "y": 14.8526,
+            "z": -27.2189,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -14.8526,
+            161.6
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/20/0",
+          "point": 20,
+          "original": {
+            "x": -147.478,
+            "y": 11.5309,
+            "z": -22.3629,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -11.5309,
+            147.478
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/21/0",
+          "point": 21,
+          "original": {
+            "x": -135.908,
+            "y": 8.74903,
+            "z": -20.8654,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -8.74903,
+            135.908
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/22/0",
+          "point": 22,
+          "original": {
+            "x": -124.215,
+            "y": 10.9816,
+            "z": -19.9281,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -10.9816,
+            124.215
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/23/0",
+          "point": 23,
+          "original": {
+            "x": -116.619,
+            "y": 15.0944,
+            "z": -18.8846,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -15.0944,
+            116.619
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/24/0",
+          "point": 24,
+          "original": {
+            "x": -111.628,
+            "y": 24.9273,
+            "z": -18.6011,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -24.9273,
+            111.628
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/25/0",
+          "point": 25,
+          "original": {
+            "x": -108.915,
+            "y": 36.6246,
+            "z": -18.0731,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -36.6246,
+            108.915
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/26/0",
+          "point": 26,
+          "original": {
+            "x": -114.503,
+            "y": 21.4459,
+            "z": -18.8557,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -21.4459,
+            114.503
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/27/0",
+          "point": 27,
+          "original": {
+            "x": -118.88,
+            "y": 14.3031,
+            "z": -19.0844,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -14.3031,
+            118.88
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/28/0",
+          "point": 28,
+          "original": {
+            "x": -131.828,
+            "y": 8.81858,
+            "z": -20.8654,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -8.81858,
+            131.828
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/29/0",
+          "point": 29,
+          "original": {
+            "x": -144.715,
+            "y": 9.21781,
+            "z": -21.8423,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -9.21781,
+            144.715
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/30/0",
+          "point": 30,
+          "original": {
+            "x": -161.281,
+            "y": 12.4744,
+            "z": -27.4041,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -12.4744,
+            161.281
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48642/31/0",
+          "point": 31,
+          "original": {
+            "x": -170.005,
+            "y": 13.6925,
+            "z": -30.0021,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -13.6925,
+            170.005
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48648,
+      "spawn_record_key": "F27/creature/48648",
+      "point_count": 9,
+      "z_min": -60.8065,
+      "z_max": -35.323,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48648/1/0",
+          "point": 1,
+          "original": {
+            "x": -181.511,
+            "y": -32.0671,
+            "z": -44.4307,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            32.0671,
+            181.511
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/2/0",
+          "point": 2,
+          "original": {
+            "x": -221.219,
+            "y": -34.6647,
+            "z": -55.1581,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            34.6647,
+            221.219
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/3/0",
+          "point": 3,
+          "original": {
+            "x": -234.375,
+            "y": -36.3667,
+            "z": -55.6602,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            36.3667,
+            234.375
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/4/0",
+          "point": 4,
+          "original": {
+            "x": -275.309,
+            "y": -42.0123,
+            "z": -60.8065,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            42.0123,
+            275.309
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/5/0",
+          "point": 5,
+          "original": {
+            "x": -285.274,
+            "y": -54.131,
+            "z": -60.8063,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            54.131,
+            285.274
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/6/0",
+          "point": 6,
+          "original": {
+            "x": -238.683,
+            "y": -36.774,
+            "z": -56.6927,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            36.774,
+            238.683
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/7/0",
+          "point": 7,
+          "original": {
+            "x": -193.859,
+            "y": -35.3221,
+            "z": -46.097,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            35.3221,
+            193.859
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/8/0",
+          "point": 8,
+          "original": {
+            "x": -149.454,
+            "y": -33.8753,
+            "z": -35.323,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            33.8753,
+            149.454
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48648/9/0",
+          "point": 9,
+          "original": {
+            "x": -175.779,
+            "y": -29.6884,
+            "z": -43.6287,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            29.6884,
+            175.779
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48655,
+      "spawn_record_key": "F27/creature/48655",
+      "point_count": 6,
+      "z_min": -63.8809,
+      "z_max": -59.9511,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48655/1/0",
+          "point": 1,
+          "original": {
+            "x": -215.446,
+            "y": -15.9344,
+            "z": -61.8032,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            15.9344,
+            215.446
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48655/2/0",
+          "point": 2,
+          "original": {
+            "x": -217.678,
+            "y": -11.7211,
+            "z": -61.8032,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            11.7211,
+            217.678
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48655/3/0",
+          "point": 3,
+          "original": {
+            "x": -277.55,
+            "y": -8.92806,
+            "z": -62.5484,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            8.92806,
+            277.55
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48655/4/0",
+          "point": 4,
+          "original": {
+            "x": -287.392,
+            "y": -23.6887,
+            "z": -59.9511,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            23.6887,
+            287.392
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48655/5/0",
+          "point": 5,
+          "original": {
+            "x": -264.358,
+            "y": -6.31967,
+            "z": -63.8809,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            6.31967,
+            264.358
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48655/6/0",
+          "point": 6,
+          "original": {
+            "x": -216.811,
+            "y": -11.1588,
+            "z": -61.8043,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            11.1588,
+            216.811
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48669,
+      "spawn_record_key": "F27/creature/48669",
+      "point_count": 9,
+      "z_min": -62.0471,
+      "z_max": -60.5234,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48669/1/0",
+          "point": 1,
+          "original": {
+            "x": -287.744,
+            "y": -73.9324,
+            "z": -60.5234,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            73.9324,
+            287.744
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/2/0",
+          "point": 2,
+          "original": {
+            "x": -284.397,
+            "y": -91.3588,
+            "z": -61.9013,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            91.3588,
+            284.397
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/3/0",
+          "point": 3,
+          "original": {
+            "x": -260.868,
+            "y": -92.4423,
+            "z": -61.2886,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            92.4423,
+            260.868
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/4/0",
+          "point": 4,
+          "original": {
+            "x": -254.199,
+            "y": -62.2292,
+            "z": -62.0023,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            62.2292,
+            254.199
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/5/0",
+          "point": 5,
+          "original": {
+            "x": -232.557,
+            "y": -61.1359,
+            "z": -61.1316,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            61.1359,
+            232.557
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/6/0",
+          "point": 6,
+          "original": {
+            "x": -240.409,
+            "y": -58.2346,
+            "z": -61.8446,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            58.2346,
+            240.409
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/7/0",
+          "point": 7,
+          "original": {
+            "x": -255.443,
+            "y": -64.3157,
+            "z": -62.0471,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            64.3157,
+            255.443
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/8/0",
+          "point": 8,
+          "original": {
+            "x": -260.802,
+            "y": -92.8847,
+            "z": -61.3218,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            92.8847,
+            260.802
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48669/9/0",
+          "point": 9,
+          "original": {
+            "x": -282.256,
+            "y": -93.1549,
+            "z": -61.9012,
+            "orientation": 0
+          },
+          "waittime": 0,
+          "projection": [
+            93.1549,
+            282.256
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48696,
+      "spawn_record_key": "F27/creature/48696",
+      "point_count": 32,
+      "z_min": -26.6324,
+      "z_max": -20.9371,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48696/1/0",
+          "point": 1,
+          "original": {
+            "x": -207.48,
+            "y": 92.4678,
+            "z": -25.3213,
+            "orientation": 3.02884
+          },
+          "waittime": 0,
+          "projection": [
+            -92.4678,
+            207.48
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/2/0",
+          "point": 2,
+          "original": {
+            "x": -222.769,
+            "y": 92.359,
+            "z": -24.822,
+            "orientation": 3.08774
+          },
+          "waittime": 0,
+          "projection": [
+            -92.359,
+            222.769
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/3/0",
+          "point": 3,
+          "original": {
+            "x": -241.279,
+            "y": 93.5757,
+            "z": -22.2879,
+            "orientation": 3.07596
+          },
+          "waittime": 0,
+          "projection": [
+            -93.5757,
+            241.279
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/4/0",
+          "point": 4,
+          "original": {
+            "x": -258.95,
+            "y": 93.6849,
+            "z": -25.0182,
+            "orientation": 3.07596
+          },
+          "waittime": 0,
+          "projection": [
+            -93.6849,
+            258.95
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/5/0",
+          "point": 5,
+          "original": {
+            "x": -268.348,
+            "y": 96.7022,
+            "z": -25.0199,
+            "orientation": 2.83091
+          },
+          "waittime": 0,
+          "projection": [
+            -96.7022,
+            268.348
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/6/0",
+          "point": 6,
+          "original": {
+            "x": -285.662,
+            "y": 98.2931,
+            "z": -25.2911,
+            "orientation": 2.88118
+          },
+          "waittime": 0,
+          "projection": [
+            -98.2931,
+            285.662
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/7/0",
+          "point": 7,
+          "original": {
+            "x": -298.886,
+            "y": 109.663,
+            "z": -26.6324,
+            "orientation": 2.2937
+          },
+          "waittime": 0,
+          "projection": [
+            -109.663,
+            298.886
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/8/0",
+          "point": 8,
+          "original": {
+            "x": -306.164,
+            "y": 125.501,
+            "z": -24.8618,
+            "orientation": 2.00153
+          },
+          "waittime": 0,
+          "projection": [
+            -125.501,
+            306.164
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/9/0",
+          "point": 9,
+          "original": {
+            "x": -306.998,
+            "y": 135.266,
+            "z": -24.7666,
+            "orientation": 1.65596
+          },
+          "waittime": 0,
+          "projection": [
+            -135.266,
+            306.998
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/10/0",
+          "point": 10,
+          "original": {
+            "x": -303.591,
+            "y": 142.171,
+            "z": -24.9036,
+            "orientation": 1.11246
+          },
+          "waittime": 0,
+          "projection": [
+            -142.171,
+            303.591
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/11/0",
+          "point": 11,
+          "original": {
+            "x": -297.755,
+            "y": 157.391,
+            "z": -25.1114,
+            "orientation": 1.31038
+          },
+          "waittime": 0,
+          "projection": [
+            -157.391,
+            297.755
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/12/0",
+          "point": 12,
+          "original": {
+            "x": -296.526,
+            "y": 168.241,
+            "z": -21.2556,
+            "orientation": 1.45804
+          },
+          "waittime": 0,
+          "projection": [
+            -168.241,
+            296.526
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/13/0",
+          "point": 13,
+          "original": {
+            "x": -295.415,
+            "y": 178.049,
+            "z": -20.9371,
+            "orientation": 1.45804
+          },
+          "waittime": 0,
+          "projection": [
+            -178.049,
+            295.415
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/14/0",
+          "point": 14,
+          "original": {
+            "x": -293.572,
+            "y": 194.325,
+            "z": -25.4659,
+            "orientation": 1.45804
+          },
+          "waittime": 0,
+          "projection": [
+            -194.325,
+            293.572
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/15/0",
+          "point": 15,
+          "original": {
+            "x": -291.485,
+            "y": 212.757,
+            "z": -25.4065,
+            "orientation": 1.45804
+          },
+          "waittime": 0,
+          "projection": [
+            -212.757,
+            291.485
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/16/0",
+          "point": 16,
+          "original": {
+            "x": -277.365,
+            "y": 211.158,
+            "z": -25.0184,
+            "orientation": 6.17043
+          },
+          "waittime": 0,
+          "projection": [
+            -211.158,
+            277.365
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/17/0",
+          "point": 17,
+          "original": {
+            "x": -269.714,
+            "y": 210.292,
+            "z": -24.6469,
+            "orientation": 6.17043
+          },
+          "waittime": 0,
+          "projection": [
+            -210.292,
+            269.714
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/18/0",
+          "point": 18,
+          "original": {
+            "x": -252.326,
+            "y": 208.322,
+            "z": -21.0764,
+            "orientation": 6.17043
+          },
+          "waittime": 0,
+          "projection": [
+            -208.322,
+            252.326
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/19/0",
+          "point": 19,
+          "original": {
+            "x": -232.711,
+            "y": 206.101,
+            "z": -24.8791,
+            "orientation": 6.17043
+          },
+          "waittime": 0,
+          "projection": [
+            -206.101,
+            232.711
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/20/0",
+          "point": 20,
+          "original": {
+            "x": -218.741,
+            "y": 212.414,
+            "z": -24.9992,
+            "orientation": 0.424454
+          },
+          "waittime": 0,
+          "projection": [
+            -212.414,
+            218.741
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/21/0",
+          "point": 21,
+          "original": {
+            "x": -209.199,
+            "y": 214.646,
+            "z": -25.0064,
+            "orientation": 5.82485
+          },
+          "waittime": 0,
+          "projection": [
+            -214.646,
+            209.199
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/22/0",
+          "point": 22,
+          "original": {
+            "x": -197.46,
+            "y": 208.854,
+            "z": -23.4588,
+            "orientation": 5.82485
+          },
+          "waittime": 0,
+          "projection": [
+            -208.854,
+            197.46
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/23/0",
+          "point": 23,
+          "original": {
+            "x": -187.842,
+            "y": 201.495,
+            "z": -24.7733,
+            "orientation": 5.63007
+          },
+          "waittime": 0,
+          "projection": [
+            -201.495,
+            187.842
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/24/0",
+          "point": 24,
+          "original": {
+            "x": -181.281,
+            "y": 190.168,
+            "z": -25.8829,
+            "orientation": 4.74728
+          },
+          "waittime": 0,
+          "projection": [
+            -190.168,
+            181.281
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/25/0",
+          "point": 25,
+          "original": {
+            "x": -180.898,
+            "y": 179.185,
+            "z": -25.7624,
+            "orientation": 4.74728
+          },
+          "waittime": 0,
+          "projection": [
+            -179.185,
+            180.898
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/26/0",
+          "point": 26,
+          "original": {
+            "x": -180.441,
+            "y": 166.103,
+            "z": -25.0643,
+            "orientation": 4.74728
+          },
+          "waittime": 0,
+          "projection": [
+            -166.103,
+            180.441
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/27/0",
+          "point": 27,
+          "original": {
+            "x": -182.5,
+            "y": 156.45,
+            "z": -25.2199,
+            "orientation": 4.50224
+          },
+          "waittime": 0,
+          "projection": [
+            -156.45,
+            182.5
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/28/0",
+          "point": 28,
+          "original": {
+            "x": -188.539,
+            "y": 142.359,
+            "z": -25.2199,
+            "orientation": 4.30746
+          },
+          "waittime": 0,
+          "projection": [
+            -142.359,
+            188.539
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/29/0",
+          "point": 29,
+          "original": {
+            "x": -193.696,
+            "y": 130.328,
+            "z": -22.4938,
+            "orientation": 4.30746
+          },
+          "waittime": 0,
+          "projection": [
+            -130.328,
+            193.696
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/30/0",
+          "point": 30,
+          "original": {
+            "x": -197.998,
+            "y": 116.785,
+            "z": -22.9594,
+            "orientation": 4.40485
+          },
+          "waittime": 0,
+          "projection": [
+            -116.785,
+            197.998
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/31/0",
+          "point": 31,
+          "original": {
+            "x": -203.295,
+            "y": 100.106,
+            "z": -25.4788,
+            "orientation": 4.40485
+          },
+          "waittime": 0,
+          "projection": [
+            -100.106,
+            203.295
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48696/32/0",
+          "point": 32,
+          "original": {
+            "x": -206.156,
+            "y": 94.2601,
+            "z": -25.4718,
+            "orientation": 4.10954
+          },
+          "waittime": 0,
+          "projection": [
+            -94.2601,
+            206.156
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    },
+    {
+      "raw_guid": 48707,
+      "spawn_record_key": "F27/creature/48707",
+      "point_count": 12,
+      "z_min": -25.24,
+      "z_max": -18.64,
+      "interpretation": "Sequência configurada adotada; não caminho observado, superfície, largura, LoS, aggro ou retorno.",
+      "layer": null,
+      "points": [
+        {
+          "raw_record_key": "F27/creature_movement/48707/1/0",
+          "point": 1,
+          "original": {
+            "x": -247.37,
+            "y": 140.41,
+            "z": -18.69,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -140.41,
+            247.37
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/2/0",
+          "point": 2,
+          "original": {
+            "x": -261.77,
+            "y": 108.11,
+            "z": -25.02,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -108.11,
+            261.77
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/3/0",
+          "point": 3,
+          "original": {
+            "x": -247.37,
+            "y": 140.41,
+            "z": -18.69,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -140.41,
+            247.37
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/4/0",
+          "point": 4,
+          "original": {
+            "x": -233.09,
+            "y": 152.47,
+            "z": -18.82,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -152.47,
+            233.09
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/5/0",
+          "point": 5,
+          "original": {
+            "x": -197.21,
+            "y": 155.97,
+            "z": -25.24,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -155.97,
+            197.21
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/6/0",
+          "point": 6,
+          "original": {
+            "x": -233.87,
+            "y": 153.49,
+            "z": -18.81,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -153.49,
+            233.87
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/7/0",
+          "point": 7,
+          "original": {
+            "x": -241.35,
+            "y": 162.05,
+            "z": -18.64,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -162.05,
+            241.35
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/8/0",
+          "point": 8,
+          "original": {
+            "x": -233.22,
+            "y": 197.04,
+            "z": -24.93,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -197.04,
+            233.22
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/9/0",
+          "point": 9,
+          "original": {
+            "x": -241.35,
+            "y": 162.05,
+            "z": -18.64,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -162.05,
+            241.35
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/10/0",
+          "point": 10,
+          "original": {
+            "x": -233.87,
+            "y": 153.49,
+            "z": -18.81,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -153.49,
+            233.87
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/11/0",
+          "point": 11,
+          "original": {
+            "x": -197.21,
+            "y": 155.97,
+            "z": -25.24,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -155.97,
+            197.21
+          ],
+          "surface_id": null,
+          "layer": null
+        },
+        {
+          "raw_record_key": "F27/creature_movement/48707/12/0",
+          "point": 12,
+          "original": {
+            "x": -233.08,
+            "y": 152.47,
+            "z": -18.85,
+            "orientation": 100
+          },
+          "waittime": 0,
+          "projection": [
+            -152.47,
+            233.08
+          ],
+          "surface_id": null,
+          "layer": null
+        }
+      ]
+    }
+  ]
+}

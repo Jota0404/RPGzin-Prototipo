@@ -11,13 +11,21 @@ const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifesto.json'), 'utf8'));
 const keys = ['sources', 'areas', 'connections', 'creature_types', 'spawns',
   'groups', 'patrols', 'bosses', 'mechanics', 'interactives', 'objectives',
   'gaps', 'divergences', 'adaptations', 'reconstruction_datasets', 'observations',
-  'investigations', 'plans'];
+  'investigations', 'plans', 'decisions', 'spatial_features', 'spatial_regions'];
 const classes = new Set(['confirmado_referencia', 'indicio_sem_patch',
-  'reconstrucao', 'desconhecido_conflitante', 'adaptacao_proposta']);
+  'reconstrucao', 'desconhecido_conflitante', 'adaptacao_proposta', 'decisao_idealizador']);
 const ids = new Map();
-assert.equal(m.manifest_version, '0.3.0');
+assert.equal(m.manifest_version, '0.4.0');
 assert.match(m.base.documentation_sha, /^[a-f0-9]{40}$/);
-assert.equal(m.reference.approval, 'provisoria_sem_aceite');
+assert.equal(m.reference.approval, 'aprovada_pelo_idealizador');
+assert.deepEqual(m.reference.decision_ids, ['DS01']);
+assert.equal(m.reconstruction_selection.status, 'encerrada_por_decisao');
+assert.equal(m.reconstruction_selection.positions_dataset_id, 'RD02');
+assert.equal(m.reconstruction_selection.patrols_dataset_id, 'RD02');
+assert.deepEqual(m.reconstruction_selection.auxiliary_dataset_ids, ['RD01', 'RD03']);
+for (const k of ['historical_fidelity_certified', 'geometry_approved', 'aggro_approved', 'mechanics_approved', 'timers_approved']) assert.equal(m.reconstruction_selection[k], false, k);
+assert.equal(m.gaps.find(g => g.id === 'L01').blocks_full_acceptance, false);
+for (const id of ['L02', 'L03', 'L04', 'L05', 'L06', 'L07']) assert.equal(m.gaps.find(g => g.id === id).blocks_full_acceptance, true, id);
 assert.equal(m.reference.exact_patch_confirmed, false);
 assert.equal(m.coverage.reference_population_total, null);
 for (const key of keys) {
@@ -37,7 +45,8 @@ for (const key of keys) {
     } else {
       assert(classes.has(r.classification), r.id + ': classe');
       assert(Array.isArray(r.evidence), r.id + ': evidência');
-      if (!['gaps', 'adaptations'].includes(key)) assert(r.evidence.length > 0, r.id);
+      if (!['gaps', 'adaptations', 'decisions'].includes(key)) assert(r.evidence.length > 0, r.id);
+      if (key === 'decisions') assert(r.origin && r.statement && r.scope && r.status === 'aprovada', r.id);
       for (const e of r.evidence) assert(e.locator && e.source_id, r.id + ': localizador');
     }
   }
@@ -227,7 +236,7 @@ for (const t of m.creature_types) {
   const row = `| ${t.id} | ${t.name} | ${t.reported_totals[0].total ?? 'null'} | ${t.reported_totals[1].total ?? 'null'} |`;
   assert(pop.includes(row), 'Tabela de contagens divergente: ' + t.id);
 }
-const map = fs.readFileSync(path.join(dir, 'MAPA-E-CONEXOES.md'), 'utf8');
+const map = fs.readFileSync(path.join(dir, 'MAPA-E-CONEXOES.md'), 'utf8').replace(/\r\n/g, '\n');
 for (const a of m.areas) assert(map.includes(`| ${a.id} | ${a.name} |`), 'Legenda divergente: ' + a.id);
 const diagram = map.match(/```mermaid\n([\s\S]*?)```/)[1];
 let diagramEdges = 0;
@@ -273,7 +282,91 @@ assert.deepEqual(svgValues('spawn').map(Number).sort((a,b) => a-b), vmData.creat
 assert.deepEqual(svgValues('route').map(Number).sort((a,b) => a-b), [...new Set(vmData.creature_movement.map(r => r.id))].sort((a,b) => a-b));
 for (const k of ['C', 'R', 'U']) assert(plan.legend[k]);
 assert(!svg.includes('<image') && !svg.includes('<script') && !svg.includes('href='), 'SVG deve permanecer autônomo');
-for (const f of m.plans[0].files) assert(fs.existsSync(path.join(dir, f)), 'Arquivo da planta ausente: ' + f);
+for (const p of m.plans) for (const f of p.files) assert(fs.existsSync(path.join(dir, f)), 'Arquivo da planta ausente: ' + f);
+// PL02: verificar os canais e as coordenadas independentemente da apresentação.
+const spatial = JSON.parse(fs.readFileSync(path.join(dir, 'espaco-descritivo.json'), 'utf8'));
+const linkage = JSON.parse(fs.readFileSync(path.join(dir, 'vinculos-espaciais-rd02.json'), 'utf8'));
+visit(spatial, 'espaco');
+visit(linkage, 'vinculos');
+assert.equal(spatial.plan_id, 'PL02');
+assert.equal(spatial.runtime_independent, true);
+assert.equal(spatial.historical_certification, false);
+assert.equal(spatial.metric_geometry, false);
+assert.equal(spatial.world_scale, null);
+assert.equal(spatial.grid_size, null);
+assert.equal(linkage.original_coordinates_modified, false);
+assert.equal(linkage.surface_assignments_accepted, 0);
+assert.equal(linkage.registration_trial.status, 'ensaio_nao_adotado');
+assert.equal(linkage.registration_trial.applies_to_original_coordinates, false);
+assert.equal(linkage.registration_trial.excluded.boss_id, 'B01');
+assert.equal(linkage.registration_trial.held_out.boss_id, 'B04');
+const sameIds = (a,b) => assert.deepEqual([...a].sort(), [...b].sort());
+sameIds(spatial.regions.flatMap(r => r.area_ids), m.areas.map(a => a.id));
+sameIds(spatial.features.map(f => f.id), m.spatial_features.map(f => f.id));
+sameIds(spatial.regions.map(r => r.id), m.spatial_regions.map(r => r.id));
+sameIds(spatial.connections.map(c => c.connection_id), m.connections.map(c => c.id));
+const layerNames = new Set(spatial.layers.map(l => l.name));
+for (const f of spatial.features) {
+  assert(layerNames.has(f.layer));
+  for (const k of ['collision', 'line_of_sight', 'world_dimensions']) assert.equal(f[k], null, f.id + ':' + k);
+  assert.equal(f.patch_certified, false);
+  if (!f.geometry) continue;
+  assert(['polygon', 'polyline'].includes(f.geometry.type));
+  assert(f.geometry.points.length >= (f.geometry.type === 'polygon' ? 3 : 2));
+  for (const pt of f.geometry.points) assert(pt.length === 2 && pt.every(x => Number.isFinite(x) && x >= 0 && x <= 512), f.id + ': vértice');
+}
+for (const r of spatial.regions) assert.equal(r.technical_conversion_ready, false, r.id);
+for (const c of spatial.connections) {
+  const original = m.connections.find(x => x.id === c.connection_id);
+  for (const k of ['from_id', 'to_id', 'direction']) assert.equal(c[k], original[k], c.connection_id);
+  for (const k of ['physical_path', 'world_width', 'height_clearance']) assert.equal(c[k], null);
+}
+assert.equal(linkage.spawns.length, vmData.creature.length);
+assert.equal(new Set(linkage.spawns.map(s => s.raw_guid)).size, linkage.spawns.length);
+const rawCoords = r => ({x:r.position_x,y:r.position_y,z:r.position_z,orientation:r.orientation});
+function checkCoordinate(p,r) {
+  assert(r && r._record_key === p.raw_record_key, p.raw_record_key);
+  assert.deepEqual(p.original, rawCoords(r), 'Coordenada/orientação alterada: ' + p.raw_record_key);
+  assert.deepEqual(p.projection, [-r.position_y,-r.position_x]);
+  assert.equal(p.surface_id, null);
+  assert.equal(p.layer, null);
+}
+for (const s of linkage.spawns) {
+  const r = vmData.creature.find(x => x.guid === s.raw_guid);
+  checkCoordinate(s,r);
+  assert.equal(s.entry, r.id);
+  assert.deepEqual(s.patch_range, [r.patch_min,r.patch_max]);
+  assert.equal(s.trial_adopted, false);
+}
+const waypointKeys = [];
+for (const route of linkage.routes) {
+  const rows = vmData.creature_movement.filter(r => r.id === route.raw_guid).sort((a,b) => a.point-b.point);
+  assert.equal(route.point_count, rows.length);
+  assert.equal(route.points.length, rows.length);
+  assert.equal(route.z_min, Math.min(...rows.map(r => r.position_z)));
+  assert.equal(route.z_max, Math.max(...rows.map(r => r.position_z)));
+  route.points.forEach((p,i) => { checkCoordinate(p,rows[i]); assert.equal(p.point,rows[i].point); assert.equal(p.waittime,rows[i].waittime); waypointKeys.push(p.raw_record_key); });
+}
+sameIds(waypointKeys, vmData.creature_movement.map(r => r._record_key));
+const spatialSvg = fs.readFileSync(path.join(dir, 'PLANTA-ESPACIAL.svg'), 'utf8').replace(/\r\n/g,'\n');
+for (const [f,body] of Object.entries(require('./gerar-espaco.cjs').artifacts())) assert.equal(fs.readFileSync(path.join(dir,f),'utf8').replace(/\r\n/g,'\n'),body,f + ': artefato divergente');
+const spatialValues = attr => [...spatialSvg.matchAll(new RegExp('data-' + attr + '="([^"]+)"','g'))].map(x => x[1]);
+sameIds(spatialValues('area'), m.areas.map(a => a.id));
+sameIds(spatialValues('connection'), m.connections.map(c => c.id));
+sameIds(spatialValues('region'), spatial.regions.map(r => r.id));
+sameIds(spatialValues('feature'), spatial.features.filter(f => f.geometry).map(f => f.id));
+sameIds(spatialValues('spawn'), vmData.creature.map(r => String(r.guid)));
+sameIds(spatialValues('route'), linkage.routes.map(r => String(r.raw_guid)));
+sameIds(spatialValues('layer'), ['HL03','HL04','HL05']);
+assert(!spatialSvg.includes('<script') && !spatialSvg.includes('<image') && !spatialSvg.includes('href='));
+const preview = JSON.parse(fs.readFileSync(path.join(dir,'previsualizacao-espacial.json'),'utf8'));
+const sha = buffer => require('node:crypto').createHash('sha256').update(buffer).digest('hex');
+assert.equal(preview.svg_lf_sha256, sha(Buffer.from(spatialSvg)));
+const png = fs.readFileSync(path.join(dir,'PLANTA-ESPACIAL.png'));
+assert.equal(preview.png_sha256, sha(png));
+assert.equal(png.readUInt32BE(16),2100);
+assert.equal(png.readUInt32BE(20),2100);
+assert.equal(m.adaptations.filter(a => ['AD05','AD06','AD07'].includes(a.id)).every(a => a.status === 'nao_aprovada'),true);
 function git(args) { return cp.execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trim(); }
 assert.equal(git(['branch', '--show-current']), m.base.branch);
 assert.equal(git(['rev-parse', m.base.documentation_sha + '^{commit}']), m.base.documentation_sha);
@@ -296,4 +389,8 @@ console.log(JSON.stringify({result: 'PASS', ids: ids.size, references,
   covered_divergences: m.divergences.filter(d => covered.has(d.id)).length,
   plan_areas: plan.areas.length, plan_connections: plan.connections.length,
   plan_dataset_spawns: svgValues('spawn').length, plan_dataset_routes: svgValues('route').length,
+  approved_decisions: m.decisions.map(d => d.id), selection_state: m.reconstruction_selection.status,
+  spatial_regions: spatial.regions.length, spatial_features: spatial.features.length,
+  spatial_connections: spatial.connections.length, spatial_spawns_preserved: linkage.spawns.length,
+  spatial_waypoints_preserved: waypointKeys.length, spatial_surface_assignments: 0,
   full_historical_fidelity: 'NOT_PROVEN'}, null, 2));

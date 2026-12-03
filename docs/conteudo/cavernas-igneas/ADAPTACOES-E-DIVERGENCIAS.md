@@ -33,3 +33,7 @@ Censo, patrulha, geometria, mecânica e interativos são trabalho de evidência,
 ## Seguimento 0.3 — conclusões anteriores preservadas
 
 Todas as divergências D01–D14 têm seguimento em [IV01–IV11](QUESTOES-VERIFICAVEIS.md) e no manifesto. D02/D03: O11 distingue descritores 5532/15584 e cadeia 3616→744 no dado consultado; não arbitra uso Vanilla. D06: números de legenda não impõem ordem. D07: marcador 1 agrega Maur/Oggleflint, não é spawn exato. D14: Interface 11200 em port de 2017 não prova mapa de 2006. Nenhuma dessas restrições encerra as lacunas históricas nem altera silenciosamente a resolução anterior. Alternativas concretas de decisão estão no documento IV; nenhuma aprovada.
+
+## Revisão 0.4 — seleção encerrada e nova divergência espacial
+
+DS01/DS02 aprovadas em [DECISOES.md](DECISOES.md). D01/D10 continuam como diferenças de evidência, mas não bloqueiam seleção: RD02 já é a base para posições/patrulhas; RD01/RD03 são auxiliares. D15/IV13 tratam de registro cartográfico, início da rampa e separação de níveis. PL01 foi esquema de grafo, não levantamento; PL02 não herda seus preenchimentos como piso físico. AD05/AD06/AD07 são propostas específicas não aprovadas; descrição e impacto em ESPECIFICACAO-ESPACIAL.md e no manifesto.

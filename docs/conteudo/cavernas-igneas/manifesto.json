@@ -1,13 +1,16 @@
 {
-  "manifest_version": "0.3.0",
+  "manifest_version": "0.4.0",
   "inventory_kind": "pesquisa_descritiva",
   "reference": {
     "game": "World of Warcraft Vanilla",
     "dungeon": "Ragefire Chasm / Cavernas Ígneas",
     "patch": "1.12 — Drums of War",
-    "approval": "provisoria_sem_aceite",
-    "decision_origin": "docs/ACOMPANHAMENTO.md, parágrafo CON-06; instrução do idealizador desta tarefa",
-    "exact_patch_confirmed": false
+    "approval": "aprovada_pelo_idealizador",
+    "decision_origin": "DS01 / DECISOES.md; mensagem expressa do idealizador após 9d45802",
+    "exact_patch_confirmed": false,
+    "decision_ids": [
+      "DS01"
+    ]
   },
   "base": {
     "repository": "Jota0404/RPGzin-Prototipo",
@@ -602,6 +605,30 @@
       "locator": "Página do vídeo; aviso de indisponibilidade na interface",
       "claims": "Limite de acesso documentado, sem alegações sobre o conteúdo",
       "limitations": "Ferramenta web falhou; navegador exibiu Este vídeo não está mais disponível. Não recuperados título, autoria, data ou conteúdo originais. Outros registros independentes do mesmo índice foram consultados como alternativas pertinentes; não substituem este vídeo."
+    },
+    {
+      "id": "F49",
+      "title": "World of MapCraft — relato de montagem de minimapas",
+      "url": "https://www.iamcal.com/world-of-mapcraft/",
+      "publisher": "Cal Henderson",
+      "consulted_at": "2026-12-03",
+      "represented_version": "artigo 2012-06-16; cliente da época Cataclysm, não Vanilla 1.12",
+      "nature": "relato técnico primário do autor do extrator",
+      "locator": "§Instances / World Map Objects / Multi-layered Maps",
+      "claims": "Identifica OrgrimmarInstance, LavaDungeon.wmo e montagem por grupos; indica necessidade de preservar camadas.",
+      "limitations": "Não fornece nesta consulta malha 1.12 autenticada nem cotas de superfícies. Bounding boxes de grupos não são piso/parede. Não importar a geometria Cataclysm para 1.12."
+    },
+    {
+      "id": "F50",
+      "title": "Wow Classic. Гайд: Огненная пропасть. / WoW Classic Guide: Ragefire Chasm",
+      "url": "https://www.youtube.com/watch?v=DnehWUcaPuc",
+      "publisher": "Eriden / YouTube",
+      "consulted_at": "2026-12-03",
+      "represented_version": "WoW Classic declarado; publicação exibida 2023-01-18; build não exibido",
+      "nature": "observação espacial primária em vídeo posterior",
+      "locator": "Duração exibida 6:01; descrição expandida; quadros 3:39, 4:17, 4:53 e 5:13",
+      "claims": "Em 4:17, personagens sobre faixa/plataforma rochosa entre lava e ressalto rochoso ao fundo; pisos de encontros em outros quadros.",
+      "limitations": "Não é Vanilla comprovado. Cortes/legendas ocultam partes das bordas; 5:13 não expõe percurso completo da rampa. Não mede largura, colisão, LoS ou alturas. Usado somente no canal de observação Classic, sem importar mecânicas."
     }
   ],
   "areas": [
@@ -3207,12 +3234,23 @@
   "gaps": [
     {
       "id": "L01",
-      "name": "Patch sem aceite",
-      "classification": "desconhecido_conflitante",
+      "name": "Escolha do patch aprovada; fidelidade é questão separada",
+      "classification": "decisao_idealizador",
       "evidence": [],
       "searched": "confirmação do idealizador",
-      "blocks_full_acceptance": true,
-      "impact": "Confirmar 1.12; não sana outras lacunas."
+      "blocks_full_acceptance": false,
+      "impact": "DS01 aprova Vanilla 1.12 como referência desejada. Prova histórica continua em L02–L07; escolha não certifica dados.",
+      "status": "decisao_encerrada",
+      "decision_id": "DS01",
+      "previous_state": {
+        "id": "L01",
+        "name": "Patch sem aceite",
+        "classification": "desconhecido_conflitante",
+        "evidence": [],
+        "searched": "confirmação do idealizador",
+        "blocks_full_acceptance": true,
+        "impact": "Confirmar 1.12; não sana outras lacunas."
+      }
     },
     {
       "id": "L02",
@@ -3313,7 +3351,12 @@
           "date": "2026-12-03",
           "permitted_conclusion": "Manter RD01, RD02 e RD03 separados; nenhum censo ou posição sobe de classificação."
         }
-      ]
+      ],
+      "selection_follow_up": {
+        "decision_id": "DS02",
+        "status": "selecao_encerrada",
+        "historical_conflict": "aberto; comparação pode ser usada como evidência de correção, não para reabrir seleção sem motivo."
+      }
     },
     {
       "id": "D02",
@@ -3584,7 +3627,12 @@
           "date": "2026-12-03",
           "permitted_conclusion": "Manter RD01, RD02 e RD03 separados; nenhum censo ou posição sobe de classificação."
         }
-      ]
+      ],
+      "selection_follow_up": {
+        "decision_id": "DS02",
+        "status": "selecao_encerrada",
+        "historical_conflict": "aberto; comparação pode ser usada como evidência de correção, não para reabrir seleção sem motivo."
+      }
     },
     {
       "id": "D11",
@@ -3706,6 +3754,31 @@
           "permitted_conclusion": "Não preencher lacunas com a descrição do grupo de jogadores ou com quadros ilegíveis. Quatro vídeos acessíveis amostrados; um indisponível."
         }
       ]
+    },
+    {
+      "id": "D15",
+      "name": "Registro cartográfico e rampa não calibrados",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "marcadores 1–4 e envelope"
+        },
+        {
+          "source_id": "F27",
+          "locator": "RD02; B01–B04"
+        },
+        {
+          "source_id": "F01",
+          "locator": "p.3 marcador 3 da rampa"
+        }
+      ],
+      "affected_ids": [
+        "L02",
+        "L05",
+        "PL02"
+      ],
+      "resolution": "PL01 era esquema de grafo. PL02 distingue envelope da câmara, piso e saliência; início oeste de acesso não prova continuidade da rampa. TR02 é somente ensaio: não ajustar spawns às paredes nem usar marcador 1 como controle de B01."
     }
   ],
   "adaptations": [
@@ -3783,6 +3856,53 @@
         "G11"
       ],
       "proposal": "Diretor e encontro usam dados aprovados; não compensar trio por spawns, substituições ou companheiros IA."
+    },
+    {
+      "id": "AD05",
+      "name": "Contorno cartográfico como envelope provisório",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "area_ids": [
+        "A01",
+        "A02",
+        "A09",
+        "A10",
+        "A11",
+        "A13"
+      ],
+      "status": "nao_aprovada",
+      "proposal": "Adotar apenas os envelopes/contornos relativos F42 de PL02 como referência provisória de geometria; manter dimensões e colisões sem valor até levantamento próprio.",
+      "impact": "Permite próxima especificação de forma com origem posterior explícita; não equivale à geometria Vanilla nem resolve registro com RD02."
+    },
+    {
+      "id": "AD06",
+      "name": "Quedas C15/C17 indisponíveis na primeira conversão",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "area_ids": [
+        "A04",
+        "A03",
+        "A13",
+        "A11"
+      ],
+      "status": "nao_aprovada",
+      "proposal": "Na futura conversão, não disponibilizar C15/C17 como ligações jogáveis até validar partida e aterrissagem; manter o registro documental e o retorno pelas ligações bidirecionais existentes.",
+      "impact": "Remove atalhos relatados nessa versão de projeto; evita inventar altura/aterrissagem, mas reduz fidelidade potencial."
+    },
+    {
+      "id": "AD07",
+      "name": "Junção provisória única do laço",
+      "classification": "adaptacao_proposta",
+      "evidence": [],
+      "area_ids": [
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "status": "nao_aprovada",
+      "proposal": "Se a conversão precisar avançar antes da observação contínua, representar A07/A08 reunindo-se antes da entrada em A09, sem criar segunda boca no setor de lava.",
+      "impact": "Escolhe uma hipótese de microtopologia sem prova histórica. C09/C10 continuam adjacências macro no dossiê; nenhuma mudança atual no grafo."
     }
   ],
   "revisions": [
@@ -3800,6 +3920,26 @@
       "scope": "somente pasta do dossiê",
       "approval": "nenhum patch, base ou adaptação aprovado",
       "conclusion_changes": "Subquestões de legenda/registro espacial e equivalência de spells discriminadas em O09/O11 e IV02/IV07; conclusões anteriores preservadas em seus campos originais."
+    },
+    {
+      "date": "2026-12-03",
+      "resumed_from_sha": "9d4580256945686d20fd6805ece4daea47b0cef6",
+      "preexisting_changes": "nenhuma; HEAD coincidia com o commit solicitado",
+      "scope": "somente dossiê",
+      "decision_ids": [
+        "DS01",
+        "DS02"
+      ],
+      "previous_reference": {
+        "game": "World of Warcraft Vanilla",
+        "dungeon": "Ragefire Chasm / Cavernas Ígneas",
+        "patch": "1.12 — Drums of War",
+        "approval": "provisoria_sem_aceite",
+        "decision_origin": "docs/ACOMPANHAMENTO.md, parágrafo CON-06; instrução do idealizador desta tarefa",
+        "exact_patch_confirmed": false
+      },
+      "conclusion_changes": "L01 encerra apenas a escolha expressa do patch; seleção RD02 encerrada. L02–L07 continuam abertos. D15/IV13 e PL02 refinam relação geométrica e camadas sem mudar coordenadas ou grafo.",
+      "acceptance": "Entrega espacial para revisão; aceite pendente, E5 não concluído."
     }
   ],
   "reconstruction_datasets": [
@@ -3836,7 +3976,9 @@
         "instance_template": 1,
         "areatrigger_teleport": 2
       },
-      "reference_certified": false
+      "reference_certified": false,
+      "selection_role": "evidencia_auxiliar_preservada",
+      "selection_decision_id": "DS02"
     },
     {
       "id": "RD02",
@@ -3874,7 +4016,9 @@
         "creature_spells": 10,
         "creature_ai_scripts": 2
       },
-      "reference_certified": false
+      "reference_certified": false,
+      "selection_role": "base_adotada_posicoes_patrulhas",
+      "selection_decision_id": "DS02"
     },
     {
       "id": "RD03",
@@ -3896,7 +4040,9 @@
         "creature_linking": 51,
         "creature": 133
       },
-      "reference_certified": false
+      "reference_certified": false,
+      "selection_role": "evidencia_auxiliar_preservada",
+      "selection_decision_id": "DS02"
     }
   ],
   "observations": [
@@ -4169,7 +4315,13 @@
       "permitted_conclusion": "Pesquisar época compatível é autorizado; certificar a reconstrução como 1.12 não é.",
       "impact": "Toda geometria, população e mecânica continuam sem certificação de patch.",
       "next_action": "Idealizador aprovar expressamente 1.12 ou escolher outra referência; manter pendente não impede pesquisa documental.",
-      "status": "aberta_com_subquestoes_delimitadas"
+      "status": "aberta_com_subquestoes_delimitadas",
+      "current_follow_up": {
+        "decision_id": "DS01",
+        "status": "pergunta_de_aprovacao_respondida",
+        "date": "2026-12-03",
+        "conclusion": "Aprovado explicitamente 1.12; a conclusão anterior permanece como registro da rodada 0.3."
+      }
     },
     {
       "id": "IV02",
@@ -4335,7 +4487,15 @@
       "permitted_conclusion": "Manter RD01, RD02 e RD03 separados; nenhum censo ou posição sobe de classificação.",
       "impact": "Não povoar planta histórica com união ou seleção das linhas; painel RD02 separado e rotulado.",
       "next_action": "Manter pendente ou escolher RD01/CMaNGOS ou RD02/vMaNGOS como base identificada; a escolha assume fidelidade não comprovada, sem misturar variantes.",
-      "status": "aberta_com_subquestoes_delimitadas"
+      "status": "aberta_com_subquestoes_delimitadas",
+      "current_follow_up": {
+        "decision_ids": [
+          "DS01",
+          "DS02"
+        ],
+        "status": "selecao_encerrada_prova_historica_aberta",
+        "conclusion": "Não pedir novamente patch ou seleção de base. RD01/RD03 preservadas como evidências auxiliares, sem fusão."
+      }
     },
     {
       "id": "IV06",
@@ -4597,7 +4757,15 @@
       "permitted_conclusion": "L08 permanece aberta; AD01–AD04 continuam propostas.",
       "impact": "Nenhuma escala de casas, recompensa, cena ou contrato técnico gerado.",
       "next_action": "Decidir patch e base; aprovar adaptações específicas separadamente quando forem concretamente propostas.",
-      "status": "aberta_com_subquestoes_delimitadas"
+      "status": "aberta_com_subquestoes_delimitadas",
+      "current_follow_up": {
+        "decision_ids": [
+          "DS01",
+          "DS02"
+        ],
+        "status": "selecao_encerrada_prova_historica_aberta",
+        "conclusion": "Não pedir novamente patch ou seleção de base. RD01/RD03 preservadas como evidências auxiliares, sem fusão."
+      }
     },
     {
       "id": "IV12",
@@ -4639,6 +4807,54 @@
       "impact": "Sem mudança de arestas, colisão, população ou regras. PL01 permanece documental.",
       "next_action": "Manter pendente até registro contínuo legível com marcos comuns ou decidir base de reconstrução identificada; não repetir tentativas equivalentes do vídeo indisponível.",
       "status": "aberta_com_subquestoes_delimitadas"
+    },
+    {
+      "id": "IV13",
+      "classification": "desconhecido_conflitante",
+      "affected_ids": [
+        "L02",
+        "L05",
+        "D15"
+      ],
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem fixada, 512×512; contornos e legendas"
+        },
+        {
+          "source_id": "F27",
+          "locator": "posições e caminhos RD02"
+        },
+        {
+          "source_id": "F49",
+          "locator": "World Map Objects; método de grupos"
+        },
+        {
+          "source_id": "F50",
+          "locator": "4:17, 4:53, 5:13; observação Classic"
+        },
+        {
+          "source_id": "F01",
+          "locator": "p.3 marcador 3"
+        }
+      ],
+      "question": "Os contornos cartográficos podem ser registrados às posições RD02 sem achatar níveis ou deslocar criaturas?",
+      "favorable": [
+        "B02/B03/B04 fornecem candidatos de associação com marcadores distintos; F42 permite descrever envelopes relativos e F50 observar uma plataforma entre lava."
+      ],
+      "contrary": [
+        "Marcadores são editoriais e aproximados, sem controles de parede. B01 não tem marcador individual. F49 é Cataclysm e não fornece malha 1.12; F50 não percorre toda a rampa."
+      ],
+      "hypotheses": [
+        "Uma similaridade global aproxima a cartografia às posições, ainda sem validar superfícies.",
+        "Distorções cartográficas/níveis ou associações de marcadores impedem registro físico suficiente."
+      ],
+      "investigation": "Traçados contornos em pixels F42, distinguindo envelope de piso. Ajuste TR02 com B02/B03 e teste B04 fora da amostra; B01 excluído. Inspeção visual Classic dirigida à plataforma e níveis finais; pista WMO posterior limitada a método.",
+      "result": "Ensaio e resíduos reproduzíveis em vinculos-espaciais-rd02.json. Nenhuma transformação adotada para geometria, superfície ou spawn. Cobertura regional e conexões físicas descritas em PL02.",
+      "permitted_conclusion": "Pode-se documentar forma relativa e relação semântica de chefes; não extrair paredes/larguras/colisão de pontos nem achatar envelope final. Escolha de RD02 já encerrada, fidelidade/registro continuam abertos.",
+      "impact": "PL02 separa contorno, nuvem adotada e camadas; todas as atribuições de spawn a superfície física permanecem null.",
+      "next_action": "Levantar geometria de cliente 1.12 identificado ou decidir AD05/AD06/AD07 para futura conversão. Aceite desta entrega não implica aprovar essas adaptações.",
+      "status": "espaco_descrito_registro_fisico_pendente"
     }
   ],
   "plans": [
@@ -4705,7 +4921,624 @@
         "planta-documental.json",
         "gerar-planta.cjs"
       ],
-      "reference_certified": false
+      "reference_certified": false,
+      "lifecycle": "historico_0.3_nao_vigente"
+    },
+    {
+      "id": "PL02",
+      "name": "Especificação espacial descritiva em camadas",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "contornos relativos e marcadores"
+        },
+        {
+          "source_id": "F01",
+          "locator": "p.3 marcador 3; acesso à rampa"
+        },
+        {
+          "source_id": "F50",
+          "locator": "4:17; ponte/plataforma e lava"
+        },
+        {
+          "source_id": "F27",
+          "locator": "RD02; posições e caminhos originais"
+        }
+      ],
+      "area_ids": [
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "connection_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "files": [
+        "PLANTA-ESPACIAL.svg",
+        "espaco-descritivo.json",
+        "vinculos-espaciais-rd02.json",
+        "gerar-espaco.cjs",
+        "ESPECIFICACAO-ESPACIAL.md",
+        "PLANTA-ESPACIAL.png",
+        "previsualizacao-espacial.json"
+      ],
+      "reference_certified": false,
+      "lifecycle": "vigente_0.4_aguardando_aceite"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DS01",
+      "classification": "decisao_idealizador",
+      "evidence": [],
+      "date": "2026-12-03",
+      "status": "aprovada",
+      "origin": "Mensagem do idealizador nesta continuação de 9d4580256945686d20fd6805ece4daea47b0cef6",
+      "statement": "Vanilla 1.12 é a referência histórica desejada.",
+      "affected_ids": [
+        "L01"
+      ],
+      "scope": "Escolha da referência histórica; não certifica fontes ou reconstrução.",
+      "supersedes": "Estado provisório registrado até a revisão 0.3."
+    },
+    {
+      "id": "DS02",
+      "classification": "decisao_idealizador",
+      "evidence": [],
+      "date": "2026-12-03",
+      "status": "aprovada",
+      "origin": "Mesma mensagem do idealizador; decisões aprovadas",
+      "statement": "RD02/vMaNGOS é a base de reconstrução para posições e patrulhas, com origem, versão e divergências explícitas.",
+      "dataset_id": "RD02",
+      "affected_ids": [
+        "L02",
+        "L03",
+        "L05"
+      ],
+      "scope": "Somente posições e patrulhas configuradas; não aprova aggro, mecânicas, timers ou geometria.",
+      "correction_policy": "Evidências melhores podem justificar correções posteriores, registradas e versionadas."
+    }
+  ],
+  "reconstruction_selection": {
+    "status": "encerrada_por_decisao",
+    "decision_id": "DS02",
+    "positions_dataset_id": "RD02",
+    "patrols_dataset_id": "RD02",
+    "auxiliary_dataset_ids": [
+      "RD01",
+      "RD03"
+    ],
+    "historical_fidelity_certified": false,
+    "geometry_approved": false,
+    "aggro_approved": false,
+    "mechanics_approved": false,
+    "timers_approved": false,
+    "corrections": "Versionar origem, evidência, antes/depois e efeito; nunca deslocar pontos silenciosamente."
+  },
+  "spatial_features": [
+    {
+      "id": "SF01",
+      "name": "Entrada curva e bolsa inicial",
+      "area_ids": [
+        "A01"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ]
+    },
+    {
+      "id": "SF02",
+      "name": "Gargalo de aproximação",
+      "area_ids": [
+        "A02"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ]
+    },
+    {
+      "id": "SF03",
+      "name": "Envelope do cânion com faixas paralelas",
+      "area_ids": [
+        "A03",
+        "A14"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈350–509, y≈166–379; sul arredondado e faixas paralelas. A14 não individualizado."
+        }
+      ]
+    },
+    {
+      "id": "SF04",
+      "name": "Bolsa oeste e conexão do topo",
+      "area_ids": [
+        "A04",
+        "A05"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈263–337, y≈93–199; correspondência com A04/A05 é hipótese espacial, não certificada pelo marcador 1."
+        }
+      ]
+    },
+    {
+      "id": "SF05",
+      "name": "Conector entre setores superiores",
+      "area_ids": [
+        "A03",
+        "A06"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈327–380, y≈121–177; atribuição ao grafo macro incerta."
+        }
+      ]
+    },
+    {
+      "id": "SF06",
+      "name": "Transição oeste para o setor de lava",
+      "area_ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈278–329, y≈187–310; não individualiza os dois ramos do laço."
+        }
+      ]
+    },
+    {
+      "id": "SF07",
+      "name": "Envelope externo do setor de pontes",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ]
+    },
+    {
+      "id": "SF08",
+      "name": "Faixa rochosa norte–sul no cruzamento",
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "cruzamento do mapa, x≈194–231/y≈233–357; bordas simplificadas; não largura medida."
+        }
+      ]
+    },
+    {
+      "id": "SF09",
+      "name": "Faixa rochosa transversal",
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem 512×512; contorno visual aproximado"
+        }
+      ]
+    },
+    {
+      "id": "SF10",
+      "name": "Plataforma central candidata",
+      "area_ids": [
+        "A10"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "marcador 2 / cruzamento"
+        },
+        {
+          "source_id": "F50",
+          "locator": "4:17; personagens sobre rocha entre lava"
+        }
+      ]
+    },
+    {
+      "id": "SF11",
+      "name": "Mancha de lava NW",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ]
+    },
+    {
+      "id": "SF12",
+      "name": "Mancha de lava NE",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ]
+    },
+    {
+      "id": "SF13",
+      "name": "Mancha de lava SW",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ]
+    },
+    {
+      "id": "SF14",
+      "name": "Mancha de lava SE",
+      "area_ids": [
+        "A09"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "mancha visual no setor central; cobertura parcial, não inventário de todos os perigos."
+        }
+      ]
+    },
+    {
+      "id": "SF15",
+      "name": "Trecho de acesso periférico oeste",
+      "area_ids": [
+        "A09",
+        "A12"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3, marcador 3 da rampa"
+        },
+        {
+          "source_id": "F42",
+          "locator": "faixa periférica oeste; projeção sem cota"
+        }
+      ]
+    },
+    {
+      "id": "SF16",
+      "name": "Envelope projetado da câmara final",
+      "area_ids": [
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "x≈75–243, y≈376–492; não é polígono de piso único; saliência deve ficar em camada própria."
+        }
+      ]
+    },
+    {
+      "id": "SF17",
+      "name": "Saliência de Bazzalan sem borda levantada",
+      "area_ids": [
+        "A13"
+      ],
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.4; posição elevada de Bazzalan"
+        },
+        {
+          "source_id": "F42",
+          "locator": "marcador 4; câmara final"
+        }
+      ]
+    },
+    {
+      "id": "SF18",
+      "name": "Ressalto/pilar rochoso visto junto à plataforma",
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F50",
+          "locator": "4:17; ressalto rochoso ao fundo"
+        }
+      ]
+    },
+    {
+      "id": "SF19",
+      "name": "Relevo aparente da faixa oeste do cânion",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ]
+    },
+    {
+      "id": "SF20",
+      "name": "Relevo aparente da faixa central do cânion",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ]
+    },
+    {
+      "id": "SF21",
+      "name": "Relevo aparente da faixa leste do cânion",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ]
+    },
+    {
+      "id": "SF22",
+      "name": "Fenda/brilho entre faixas; superfície indeterminada",
+      "area_ids": [
+        "A03"
+      ],
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "setor oriental alongado; faixas visíveis no interior de SF03"
+        }
+      ]
+    }
+  ],
+  "spatial_regions": [
+    {
+      "id": "RG01",
+      "name": "Exterior",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F01",
+          "locator": "p.3; exterior e entrada"
+        }
+      ],
+      "area_ids": [
+        "A00"
+      ],
+      "feature_ids": []
+    },
+    {
+      "id": "RG02",
+      "name": "Entrada e aproximação",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF01, SF02"
+        }
+      ],
+      "area_ids": [
+        "A01",
+        "A02"
+      ],
+      "feature_ids": [
+        "SF01",
+        "SF02"
+      ]
+    },
+    {
+      "id": "RG03",
+      "name": "Cânion e ramal sem saída",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF03, SF05"
+        },
+        {
+          "source_id": "F42",
+          "locator": "faixas internas SF19–SF22; não equivalem a corredores/colisão"
+        }
+      ],
+      "area_ids": [
+        "A03",
+        "A14"
+      ],
+      "feature_ids": [
+        "SF03",
+        "SF05",
+        "SF19",
+        "SF20",
+        "SF21",
+        "SF22"
+      ]
+    },
+    {
+      "id": "RG04",
+      "name": "Câmara/ramal de Maur e Oggleflint",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF04"
+        }
+      ],
+      "area_ids": [
+        "A04",
+        "A05"
+      ],
+      "feature_ids": [
+        "SF04"
+      ]
+    },
+    {
+      "id": "RG05",
+      "name": "Setor elemental e laço",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF05, SF06"
+        }
+      ],
+      "area_ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "feature_ids": [
+        "SF05",
+        "SF06"
+      ]
+    },
+    {
+      "id": "RG06",
+      "name": "Pontes e plataforma de Taragaman",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF07, SF08, SF09, SF10, SF11, SF12, SF13, SF14, SF18"
+        }
+      ],
+      "area_ids": [
+        "A09",
+        "A10"
+      ],
+      "feature_ids": [
+        "SF07",
+        "SF08",
+        "SF09",
+        "SF10",
+        "SF11",
+        "SF12",
+        "SF13",
+        "SF14",
+        "SF18"
+      ]
+    },
+    {
+      "id": "RG07",
+      "name": "Piso final de Jergosh",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF16"
+        }
+      ],
+      "area_ids": [
+        "A11"
+      ],
+      "feature_ids": [
+        "SF16"
+      ]
+    },
+    {
+      "id": "RG08",
+      "name": "Acesso elevado e saliência de Bazzalan",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F42",
+          "locator": "imagem; features SF15, SF16, SF17"
+        }
+      ],
+      "area_ids": [
+        "A12",
+        "A13"
+      ],
+      "feature_ids": [
+        "SF15",
+        "SF16",
+        "SF17"
+      ]
     }
   ]
 }

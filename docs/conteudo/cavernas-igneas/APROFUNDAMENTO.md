@@ -124,3 +124,7 @@ O idealizador ainda precisa confirmar o patch e avaliar o aceite do dossiê com 
 ## Continuação 0.3 — investigação discriminante
 
 [IV01–IV12](QUESTOES-VERIFICAVEIS.md) registram pergunta, hipóteses, evidência favorável/contrária, investigação, conclusão permitida, impacto e decisão. [PL01 e limites](PLANTA-E-MAPA-TECNICO.md) confrontam mapas e registros publicados em 2006. RD01–RD03 e os 1020 registros crus permanecem intactos. F37–F48 não certificam 1.12.
+
+## Revisão 0.4 — bloco espacial
+
+[DS01/DS02](DECISOES.md) encerram decisões de referência/base. [Especificação espacial](ESPECIFICACAO-ESPACIAL.md), PL02 e IV13 acrescentam contornos relativos, camadas, relações com RD02 e limites de registro. Não se repete comparação de bases como escolha. F49 é pista metodológica posterior, F50 é observação Classic posterior; nenhum deles certifica 1.12.

@@ -1,3 +1,9 @@
+# Estado vigente da referência — revisão 0.4
+
+[DS01/DS02](DECISOES.md) aprovam Vanilla 1.12 como referência desejada e RD02 como base somente para posições/patrulhas. Registros de pesquisa abaixo preservam o estado anterior; menções de patch pendente foram superadas por DS01. Não há certificação automática de equivalência histórica.
+
+---
+
 # Referência e fontes
 
 ## Autoridade e base
@@ -184,3 +190,23 @@ Alternativa pertinente de F37: [GameFront — Atlas v1.81](https://www.gamefront
 **Uso:** Limite de acesso documentado, sem alegações sobre o conteúdo.
 
 **Limites:** Ferramenta web falhou; navegador exibiu Este vídeo não está mais disponível. Não recuperados título, autoria, data ou conteúdo originais. Outros registros independentes do mesmo índice foram consultados como alternativas pertinentes; não substituem este vídeo..
+
+### F49 — World of MapCraft — relato de montagem de minimapas
+
+[Cal Henderson](https://www.iamcal.com/world-of-mapcraft/) · consulta 2026-12-03. **Versão:** artigo 2012-06-16; cliente da época Cataclysm, não Vanilla 1.12.
+
+**Localizador:** §Instances / World Map Objects / Multi-layered Maps.
+
+**Uso:** Identifica OrgrimmarInstance, LavaDungeon.wmo e montagem por grupos; indica necessidade de preservar camadas..
+
+**Limites:** Não fornece nesta consulta malha 1.12 autenticada nem cotas de superfícies. Bounding boxes de grupos não são piso/parede. Não importar a geometria Cataclysm para 1.12..
+
+### F50 — Wow Classic. Гайд: Огненная пропасть. / WoW Classic Guide: Ragefire Chasm
+
+[Eriden / YouTube](https://www.youtube.com/watch?v=DnehWUcaPuc) · consulta 2026-12-03. **Versão:** WoW Classic declarado; publicação exibida 2023-01-18; build não exibido.
+
+**Localizador:** Duração exibida 6:01; descrição expandida; quadros 3:39, 4:17, 4:53 e 5:13.
+
+**Uso:** Em 4:17, personagens sobre faixa/plataforma rochosa entre lava e ressalto rochoso ao fundo; pisos de encontros em outros quadros..
+
+**Limites:** Não é Vanilla comprovado. Cortes/legendas ocultam partes das bordas; 5:13 não expõe percurso completo da rampa. Não mede largura, colisão, LoS ou alturas. Usado somente no canal de observação Classic, sem importar mecânicas..

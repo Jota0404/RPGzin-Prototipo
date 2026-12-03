@@ -44,3 +44,7 @@ Adaptação de recompensas, experiência e progressão está pendente. Loot gen�
 ## Seguimento visual 0.3
 
 F39 é mass pull e não discrimina vínculos ou censo; F40 registra cultista presente, sem quantidade inicial ou composição completa. IV05/IV06 mantêm conjuntos separados. PL01 tem painel RD02 exclusivo com todos os 136 spawns e 147 waypoints; não registra esses pontos no desenho principal nem os chama de históricos. Não se infere retorno a partir de caminho configurado.
+
+## Revisão 0.4 — RD02 adotado, coordenadas intactas
+
+DS02 adota RD02 exclusivamente para posições/patrulhas. [Vínculos espaciais descritivos](vinculos-espaciais-rd02.json) preservam 136 posições e nove caminhos/147 pontos, com chaves de origem, XYZ, orientation e ordem. Coordenadas projetadas e ensaio TR02 ficam separados; nenhuma atribuição a superfície física foi aceita. Comparação com RD01/RD03 permanece como evidência auxiliar, não seleção pendente. Grupos, aggro, mecânicas e timers não foram aprovados.

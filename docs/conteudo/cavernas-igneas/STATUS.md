@@ -1,3 +1,33 @@
+# Estado vigente — revisão espacial 0.4
+
+Retomada de `9d4580256945686d20fd6805ece4daea47b0cef6`, na branch `docs/cavernas-igneas-inventario`, HEAD coincidente e checkout limpo. Nenhuma alteração posterior local a preservar; registros anteriores e dados crus foram mantidos.
+
+## Decisões aprovadas
+
+- DS01: **Vanilla 1.12 é a referência histórica desejada**. L01/IV01 encerram somente a decisão de referência.
+- DS02: **RD02/vMaNGOS é a base para posições e patrulhas**, snapshot F27/52896ed, com divergências explícitas. Comparação entre bases como seleção: **encerrada**. RD01/RD03 permanecem evidências auxiliares separadas.
+- Adoção não certifica fidelidade, nem aprova aggro, mecânicas, timers ou geometria. Correções melhores serão justificadas, registradas e versionadas. [Registro integral](DECISOES.md).
+
+## Entrega espacial
+
+PL02: contornos relativos SF01–SF22, oito regiões RG01–RG08, cinco camadas descritivas e 17 ligações físicas descritas sem dimensões inventadas. Dados independentes do runtime em [espaco-descritivo.json](espaco-descritivo.json); [vínculos RD02](vinculos-espaciais-rd02.json) preservam coordenadas e mostram projeção/ensaio explicitamente.
+
+A09/A10 têm melhor suporte de forma relativa (pontes/plataforma/lava); A11/A13 têm relação de níveis documentada. Isso não equivale a prontidão métrica: nenhuma região possui todo o piso, colisão e LoS levantados. A04/A05, laço A07/A08, A14 e percurso completo de A12 permanecem especialmente limitados. [Detalhes e prontidão](ESPECIFICACAO-ESPACIAL.md).
+
+L02–L07 continuam impeditivas por evidência; L08 continua aberta. D15/IV13 delimitam registro geométrico e sobreposição de níveis. F49/F50 são fontes posteriores identificadas; nenhuma geometria de cliente 1.12 autenticada foi obtida nesta rodada. Não reabrir patch/base como pendência.
+
+## Decisões ainda necessárias para futura conversão
+
+Somente AD05 (envelopes F42 como referência geométrica provisória), AD06 (adiar quedas C15/C17) e AD07 (hipótese de reunião do laço) caso se escolha avançar com adaptação antes de nova evidência. Alternativa para cada uma: manter o item pendente e levantar geometria. Nenhuma proposta foi aplicada ou aprovada. Não há decisão de escala/casas nesta entrega.
+
+Aceite desta entrega espacial: **aguardando idealizador**. E5/CON-06/07/08 não concluídos. Somente a pasta deste dossiê alterada; sem E0/E1, documentos compartilhados, push ou merge. Verificação e commit local em VERIFICACAO.md / `git log -1`.
+
+## Registros históricos das rodadas anteriores
+
+As menções de patch/base pendentes abaixo descrevem o estado anterior e foram expressamente superadas por DS01/DS02. Não são tarefas vigentes.
+
+---
+
 # Status exclusivo deste bloco
 
 ## Base e isolamento

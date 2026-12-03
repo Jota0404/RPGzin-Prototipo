@@ -1,3 +1,9 @@
+# Seguimento vigente — revisão 0.4
+
+IV01 foi respondida por DS01: 1.12 aprovado. A seleção de base em IV05/IV11 foi respondida por DS02: RD02 adotado para posições/patrulhas. Não reabrir essas decisões nem pedir aprovação novamente. Os textos 0.3 abaixo são registro histórico, preservados; as hipóteses de fidelidade continuam abertas. IV13 trata da especificação espacial e do ensaio de registro, sem mudar coordenadas.
+
+---
+
 # Questões verificáveis e investigação discriminante
 
 Rodada 0.3, 2026-12-03; retomada de `dff0c422cce7641f73137975abc24402f1f8a3a0`. Nenhuma aprovação nova. As conclusões anteriores permanecem nos registros originais; os acréscimos abaixo restringem o que se pode inferir. Todas as lacunas L01–L08 e divergências D01–D14 estão cobertas.
@@ -279,3 +285,25 @@ A opção de topologia é apenas alternativa para decisão; o grafo original C01
 **Próxima ação/decisão:** Manter pendente até registro contínuo legível com marcos comuns ou decidir base de reconstrução identificada; não repetir tentativas equivalentes do vídeo indisponível.
 
 **Localizadores/versões:** F47, publicação 2006-11-21, 1:25/3:27/5:34; F48, versão original não recuperada, aviso na página; F38, índice de 2016, tabela RFC. Publicação não comprova build.
+
+## IV13 — L02 / L05 / D15
+
+**Pergunta:** Os contornos cartográficos podem ser registrados às posições RD02 sem achatar níveis ou deslocar criaturas?
+
+**Evidência favorável:** B02/B03/B04 fornecem candidatos de associação com marcadores distintos; F42 permite descrever envelopes relativos e F50 observar uma plataforma entre lava.
+
+**Limites/contrária:** Marcadores são editoriais e aproximados, sem controles de parede. B01 não tem marcador individual. F49 é Cataclysm e não fornece malha 1.12; F50 não percorre toda a rampa.
+
+**Hipóteses concorrentes:** Uma similaridade global aproxima a cartografia às posições, ainda sem validar superfícies. / Distorções cartográficas/níveis ou associações de marcadores impedem registro físico suficiente.
+
+**Nova investigação:** Traçados contornos em pixels F42, distinguindo envelope de piso. Ajuste TR02 com B02/B03 e teste B04 fora da amostra; B01 excluído. Inspeção visual Classic dirigida à plataforma e níveis finais; pista WMO posterior limitada a método.
+
+**Resultado:** Ensaio e resíduos reproduzíveis em vinculos-espaciais-rd02.json. Nenhuma transformação adotada para geometria, superfície ou spawn. Cobertura regional e conexões físicas descritas em PL02.
+
+**Conclusão permitida:** Pode-se documentar forma relativa e relação semântica de chefes; não extrair paredes/larguras/colisão de pontos nem achatar envelope final. Escolha de RD02 já encerrada, fidelidade/registro continuam abertos.
+
+**Impacto:** PL02 separa contorno, nuvem adotada e camadas; todas as atribuições de spawn a superfície física permanecem null.
+
+**Próxima ação/decisão:** Levantar geometria de cliente 1.12 identificado ou decidir AD05/AD06/AD07 para futura conversão. Aceite desta entrega não implica aprovar essas adaptações.
+
+**Versões/localizadores:** F42 port 2017, imagem fixada; F27 snapshot RD02 52896ed; F49 artigo 2012/Cataclysm, §World Map Objects; F50 Classic publicado 2023-01-18, 4:17/4:53/5:13; F01 p.3 marcador 3, patch não certificado.
