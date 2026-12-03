@@ -43,6 +43,23 @@ namespace RPGzin.Core
             public Func<DungeonGame, bool> Rule;
         }
 
+        sealed class AuthorityDice : IDice
+        {
+            readonly DungeonGame game;
+            readonly IDice source;
+            public AuthorityDice(DungeonGame game, IDice source) { this.game = game; this.source = source; }
+
+            public int Roll(int sides)
+            {
+                int value = source.Roll(sides);
+                game.randomDraws = checked(game.randomDraws + 1);
+                return value;
+            }
+        }
+
+        long randomDraws;
+        public long RandomDraws { get { lock (commandLock) return randomDraws; } }
+
         sealed class JournalDice : IDice
         {
             readonly IDice source;
@@ -152,6 +169,7 @@ namespace RPGzin.Core
                     bool accepted = Dispatch(input, at, out error);
                     long end = timing.Now();
                     FinishTiming(input, accepted, start, end);
+                    RecordResolvedState(end);
                     if (input.Kind == InputKind.Command)
                         diagnostics?.Add(accepted ? "Info" : "Warning", accepted ? "command.accepted" : "command.rejected",
                             Find(input.Command?.actor ?? 0)?.id ?? 0);

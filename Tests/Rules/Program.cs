@@ -13,7 +13,12 @@ class Program
    AutomaticAbilityTests.WritePlatformTrace(path);
    return;
   }
-  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--arq-06 arquivo.json]");
+  if (args is ["--arq-08", string binary])
+  {
+   ResolvedJournalTests.Run(Check, binary);
+   return;
+  }
+  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--arq-06 arquivo.json | --arq-08 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
   OpeningTests.Run(Check);
@@ -26,6 +31,7 @@ class Program
   AbilityPackageTests.Run(Check);
   ThreatTests.Run(Check);
   RecoveryTests.Run(Check);
+  ResolvedJournalTests.Run(Check);
   EncounterOutcomeTests.Run(Check);
   DiagnosticsTests.Run(Check);
   MartialTests.Run(Check);

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.IO;
 using RPGzin.Core;
 
@@ -32,6 +33,7 @@ static class MartialTests
             E1Role.Tank, E1Gear.WeaponAndShield), new CombatResource(ResourceKind.Rage, 6, 6),
             package, gain, defend, battle, shieldStrike);
 
+        var resolved = new ResolvedJournalTests.Proof(game);
         check(Send("begin") && Send("combat") && Rage(game) == 0 && game.StanceOf(warrior) == E1Stance.Battle,
             "E1 marcial: combate começa com raiva zero e postura de batalha");
         check(!Send("ability", warrior, enemy, shieldStrike, sender: 1) &&
@@ -41,11 +43,15 @@ static class MartialTests
         check(Send("ability", warrior, warrior, defend, sender: 1) && game.StanceOf(warrior) == E1Stance.Defensive &&
             Rage(game) == 5 && !Send("ability", warrior, warrior, battle, sender: 1),
             "E1 marcial: postura usa uma única bônus e preserva a raiva");
+        var midpoint = resolved.Checkpoint();
         check(Send("turn", warrior, sender: 1) && Send("attack", enemy, warrior) &&
             Rage(game) == 6 && Send("turn", enemy),
             "E1 marcial: dano recebido credita raiva até o teto");
         check(Send("ability", warrior, enemy, shieldStrike, sender: 1) && Rage(game) == 4,
             "E1 marcial: impacto de habilidade gasta raiva e não gera reembolso automático");
+        resolved.Verify(midpoint, fork => Rage(fork) == 4 && fork.StanceOf(warrior) == E1Stance.Defensive &&
+            fork.View(0, true).actors.Single(a => a.id == enemy).rooted,
+            check, "raiva debitada, postura defensiva e efeito de controle ainda ativo");
         var replay = game.Replay();
         check(Rage(replay) == 4 && replay.StanceOf(warrior) == E1Stance.Defensive &&
             Send("hp", enemy, value: -100) && Rage(game) == 0 && game.StanceOf(warrior) == E1Stance.Battle,

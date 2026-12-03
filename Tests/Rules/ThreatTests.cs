@@ -75,6 +75,7 @@ static class ThreatTests
         const int healer = Table.Healer, tank = Table.Tank, enemy = Table.Enemy, other = Table.OtherEnemy;
         var table = new Table();
         var game = table.Game;
+        var resolved = new ResolvedJournalTests.Proof(game);
         int damage = game.NumericResults.First().HealthLost;
         check(damage > 0 && game.NumericResults.Last().HealthRestored == 5 && game.NumericResults.Last().Overheal == 3 &&
             game.ThreatFor(enemy, healer).Score == damage + 1 && game.ThreatFor(other, healer).Score == 1 &&
@@ -86,6 +87,7 @@ static class ThreatTests
             "REG-03 provocação alcança o topo e força apenas o inimigo alvo");
         table.Send("turn", tank, sender: 8);
 
+        var midpoint = resolved.Checkpoint();
         int before = game.Revision;
         check(!table.Apply("attack", enemy, healer, null, 0, 0, 0, 0) && game.Revision == before &&
             game.View(0, true).turnId == enemy && game.BasicAvailable,
@@ -95,6 +97,10 @@ static class ThreatTests
             game.ThreatFor(enemy, tank) == (damage + 1L, false) &&
             game.TurnTransitions.Any(e => e.Kind == "provocação" && e.Reason == "expiração"),
             "REG-03 máquina ataca o alvo forçado e a provocação expira ao fechar a próxima ativação regular");
+        resolved.Verify(midpoint, fork => fork.ThreatFor(enemy, tank) == (damage + 1L, false) &&
+            fork.ThreatFor(enemy, healer) == (damage + 1L, false) &&
+            fork.View(0, true).actors.Single(a => a.id == tank).hp < 20,
+            check, "ameaça por alvo, dano recebido e expiração da provocação");
         var replay = game.Replay();
         check(replay.ThreatFor(enemy, tank) == game.ThreatFor(enemy, tank) &&
             replay.ThreatFor(enemy, healer) == game.ThreatFor(enemy, healer) && replay.NumericResults.Last().TargetId == tank,

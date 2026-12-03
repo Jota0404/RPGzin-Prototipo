@@ -38,10 +38,12 @@ static class TotemBoardTests
         game.ConfigurePlayableProfile(shaman, new E1PlayableProfile(E1Race.Orc, E1Class.Shaman,
             E1Role.Healer, E1Gear.CasterFocus), new CombatResource(ResourceKind.Mana, 10, 10),
             E1AbilityPackage.Read(input), fire, water);
+        var resolved = new ResolvedJournalTests.Proof(game);
         Send("begin");
         Send("combat");
         Send("ability", shaman, shaman, fire, sender: 1);
         var first = game.FieldTotems.Single();
+        var midpoint = resolved.Checkpoint();
         check(Mana() == 8 && (first.X, first.Y, first.Health, first.PulsesRemaining) == (1, 1, 2, 2) &&
             Health(enemy) == 20 && !Try("ability", shaman, shaman, water, sender: 1),
             "REG-07 totem fixo cobra bônus e mana e não pulsa ao ser colocado");
@@ -77,6 +79,10 @@ static class TotemBoardTests
         check(Health(enemy) == 16 && Health(shaman) == 20 && live.Element == TotemElement.Fire && live.PulsesRemaining == 1,
             "REG-07 água expira e fogo fora de alcance gasta o pulso sem aplicar dano");
 
+        resolved.Verify(midpoint, fork => fork.FieldTotems.Single().Equals(live) &&
+            fork.View(0, true).actors.Single(a => a.id == shaman).hp == 20 &&
+            fork.View(0, true).actors.Single(a => a.id == enemy).hp == 16,
+            check, "totem ativo, posição, destruição, pulsos e saldos após as curas");
         var replay = game.Replay();
         check(replay.FieldTotems.Single().Equals(live) &&
             replay.NumericResults.Select(result => (result.SourceId, result.TargetId, result.Final, result.HealthAfter))

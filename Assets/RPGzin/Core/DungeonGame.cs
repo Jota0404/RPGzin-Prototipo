@@ -73,7 +73,9 @@ namespace RPGzin.Core
             this.heroLimit = heroLimit;
             this.timing = timing ?? new SchedulerTiming();
             this.numericProfile = numericProfile ?? E1NumericProfile.Experimental;
-            this.dice = this.timing.RecordReplay ? new JournalDice(dice ?? new SecureDice(), rolls) : dice ?? new SecureDice();
+            IDice source = dice ?? new SecureDice();
+            if (this.timing.RecordReplay) source = new JournalDice(source, rolls);
+            this.dice = new AuthorityDice(this, source);
             this.editorSession = editorSession;
             map=new DungeonMap(editorSession?32:Width,editorSession?24:Height);
             for(int y=0;y<map.Height;y++) for(int x=0;x<map.Width;x++)

@@ -41,6 +41,7 @@ static class RecoveryTests
         game.ConfigureAbilityClock(hero, skill, 2);
         game.ConfigureExperimentalRecovery();
 
+        var resolved = new ResolvedJournalTests.Proof(game);
         Send(Command("begin"));
         Send(Command("move", hero, x: 1, y: 2), 7);
         Send(Command("move", hero, x: 2, y: 2), 7);
@@ -60,6 +61,7 @@ static class RecoveryTests
         check(!game.Apply(7, false, Command("recover"), out _) && Actor(hero).hp == 0,
             "REG-08 jogador não executa recuperação autoritativa");
 
+        var midpoint = resolved.Checkpoint();
         var recover = Command("recover");
         Send(recover);
         var board = game.View(0, true);
@@ -78,6 +80,12 @@ static class RecoveryTests
         check(game.View(0, true).encounters == 2 && game.TryGetCombatNumericProfile(2, out _),
             "REG-08 pode iniciar novamente o segundo combate numérico");
         Send(Command("hp", unfinished, value: -100));
+        resolved.Verify(midpoint, fork => fork.RewardedEncounters.SequenceEqual(new[] { 1, 2 }) &&
+            fork.View(0, true).actors.Count(a => a.monster && a.hp == 0) == 2 &&
+            fork.View(0, true).actors.Single(a => a.id == hero).hp == 20 &&
+            fork.TryGetResource(hero, out var balance) && balance.Current == 10 &&
+            fork.View(0, true).tiles.Any(t => t.x == 2 && t.y == 3 && t.kind == "ClosedDoor"),
+            check, "derrota, checkpoint interno, mapa, mana e recompensas únicas");
         var replay = game.Replay();
         check(game.RewardedEncounters.SequenceEqual(new[] { 1, 2 }) &&
             replay.RewardedEncounters.SequenceEqual(game.RewardedEncounters) &&
