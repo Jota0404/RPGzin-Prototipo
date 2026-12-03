@@ -29,7 +29,7 @@ O cenário aberto mostrou o maior custo e deve continuar na amostra de bancada. 
 
 ### Piloto pareado no perfil numérico
 
-Em 02/12/2026, executei no macOS com .NET 11.0.100 o perfil `e1-num-0` e a semente 32 da fixture do laboratório. Cada par reconstrói o encontro e repete o mesmo prefixo de comandos até a ação observada. O controle termina a coleta antes da ação. A variante executa o comando e mede novamente na mesma rodada. A prova confere o pareamento e repete as variantes para verificar a consistência.
+Em 02/12/2026, executei no macOS com .NET 11.0.100 o perfil `e1-num-0` e a semente 32 da fixture do laboratório. Cada par de dano e cura reconstrói o encontro e repete o mesmo prefixo de comandos até a ação observada. O controle termina a coleta antes da ação. A variante executa o comando e mede novamente na mesma rodada. A prova confere o pareamento e repete as variantes para verificar a consistência.
 
 | Caso | Rodada | PV do mago | Mana do autor | Sobrecura |
 | --- | ---: | ---: | ---: | ---: |
@@ -38,11 +38,22 @@ Em 02/12/2026, executei no macOS com .NET 11.0.100 o perfil `e1-num-0` e a semen
 | Controle da cura | 2 | 14 → 14 | 13 → 13 | 0 |
 | Cura do xamã | 2 | 14 → 20 | 13 → 11 | 3 |
 
+O par de proteção configura uma segunda fixture no executor de combate. O mago ataca o goblin usando a mesma fita de rolagens `20,1,1,501,1,3,9501`. Os dois casos usam bloqueio de 2 PV. A variante adiciona uma camada de absorção de 5 PV antes do mesmo ataque.
+
+| Caso | PV do goblin | Dano bruto | Absorvido |
+| --- | ---: | ---: | ---: |
+| Controle com bloqueio | 18 → 4 | 16 | 0 |
+| Bloqueio e absorção | 18 → 9 | 16 | 5 |
+
+Em 03/12/2026, o [piloto completo](../Tests/Benchmarks/LabPair/Program.cs) produziu a mesma saída byte a byte no macOS e no Linux arm64 em contêiner local sem rede. Ambos usaram .NET SDK 11.0.100. A execução Linux usou a [imagem fixada da linha de base](LINHA-DE-BASE-E0.md#evidência-linux-local). SHA-256 da saída padrão: `78e88f38f95420e41f1c1c68fafa42b2491d861dab28992352629c382f0dafab`.
+
+Execute na raiz do repositório e compare a saída com as duas tabelas.
+
 ```sh
 dotnet run --project Tests/Benchmarks/LabPair/LabPair.csproj --configuration Release --disable-build-servers
 ```
 
-O piloto registra seis PV de dano, seis PV recuperados e três de sobrecura no recorte medido. Ele usa uma composição, uma semente e uma ação por par. A extensão de PARAM-04 ainda requer a comparação de proteção, a duração e o desfecho do encontro e cenários representativos. O critério REG-04 permanece na etapa E1.
+O piloto cobre o efeito imediato de cada ação. A duração, o desfecho e as faixas de equilíbrio dependem de encontros completos e representativos para a validação de REG-04 em E1.
 
 ## Playtest, rede e registros
 
@@ -59,15 +70,21 @@ O lock registra Multiplayer Services 2.4.1 e NGO 2.14.0. No cache da versão fix
 
 ## Revisão do bloco E0-03
 
-O roadmap permite registrar o bloqueio quando um parâmetro ainda não pode ser fixado. O equipamento já observado é o MacBook Air M4 com 16 GB. A referência técnica continua em `295a870`. Os papéis abaixo seguem as áreas do roadmap e a atribuição nominal fica para confirmação no acompanhamento.
+O [critério E0-03](blueprint/03-ROADMAP.md#e0-03-proposta) pede o registro dos parâmetros de aceite e do equipamento de referência. Quando falta condição para fixar um parâmetro, o critério permite registrar o bloqueio. A bancada observada é o MacBook Air M4 com 16 GB e macOS 27.2.1. A especificação mínima de produto e a máquina de referência Windows aguardam confirmação. A referência técnica é `295a870`, marcada com a tag local anotada `baseline-e0-20261202`. Os métodos e as evidências posteriores estão no histórico da branch. As áreas abaixo seguem o roadmap. A atribuição nominal aguarda confirmação no acompanhamento.
 
 | Parâmetros | Área para revisão | Condição para fixar os limites |
 | --- | --- | --- |
 | PARAM-01 a PARAM-03 | Regras/IA | Confirmar composições de teste, medir a decisão inteira e escolher amostra, orçamento e tetos com a matriz representativa. |
-| PARAM-04 | Regras e playtest | Aprovar cenário, dificuldade, recursos e composição. Incluir proteção e desfecho para definir as faixas. |
+| PARAM-04 | Regras e playtest | Aprovar cenário, dificuldade, recursos e composição. Medir duração e desfecho com os três papéis em encontros completos para definir as faixas. |
 | PARAM-05 | Playtest e idealizador | Confirmar público, formulário e escala e selecionar a candidata para as rodadas humanas. |
 | PARAM-06 e PARAM-07 | Rede e persistência | Conservar a tolerância aprovada de 60 s por jogador por combate. A janela técnica, propriedade do ator e limites de tráfego e capacidade dependem da prova em rede. |
 | PARAM-08 e PARAM-09 | Interface, engenharia e playtest | Confirmar equipamento-alvo. Executar o roteiro de [plataforma e legibilidade](PARAM-08-09.md) em Windows real e medir quadros no jogador representativo. |
 | PARAM-10 | Engenharia e idealizador | Validar a proposta de registro local, retenção e exportação com revisão de campos por papel. |
 
-A revisão do bloco pode verificar os métodos, os resultados de bancada e os bloqueios. A fixação de limites de produto e o aceite da etapa E0 são decisões posteriores.
+Para a revisão do bloco:
+
+1. Conferir a tag com `git rev-parse 'baseline-e0-20261202^{commit}'` e comparar com `295a870`.
+2. Reproduzir o piloto e comparar o efeito imediato de dano, cura e proteção com as tabelas. Consultar a medição já registrada do planejador e o roteiro de plataforma e legibilidade.
+3. Conferir os métodos, as áreas responsáveis e os bloqueios de PARAM-01 a PARAM-10. A tolerância de pausa de 60 s por jogador por combate é o valor de produto já aprovado em PARAM-06.
+
+O bloco aguarda aceite explícito desse registro. A atribuição de responsáveis nominais e a fixação dos limites pendentes seguem as condições da tabela. O aceite da etapa E0 é separado.
