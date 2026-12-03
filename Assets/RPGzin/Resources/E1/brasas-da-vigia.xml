@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abilities schema="1" id="brasas-da-vigia" provenance="RPGzin: criação original para o laboratório E1, 03/12/2026">
+  <ability id="toque-de-fuligem" resource="Mana" cost="2" range="4" action="Main">
+    <impact kind="Physical" power="5" />
+  </ability>
+  <ability id="curativo-da-vigia" resource="Mana" cost="2" range="4" action="Main" allies="true">
+    <impact kind="Healing" power="6" />
+  </ability>
+</abilities>

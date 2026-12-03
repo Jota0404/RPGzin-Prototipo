@@ -23,6 +23,7 @@ class Program
   NumericCombatTests.Run(Check);
   NumericCommandTests.Run(Check);
   AutomaticAbilityTests.Run(Check);
+  AbilityPackageTests.Run(Check);
   MovementCommandTests.Run(Check);
   E1LabTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {

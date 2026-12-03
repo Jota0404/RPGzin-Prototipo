@@ -9,5 +9,8 @@
     <ProjectReference Include="Core/Core.csproj" />
     <Compile Include="../../Assets/RPGzin/Lab/E1LabSession.cs" />
     <Compile Include="*.cs" />
+    <None Include="../../Assets/RPGzin/Resources/E1/brasas-da-vigia.xml" Link="Content/brasas-da-vigia.xml"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Content/brasa-de-bancada.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -163,6 +163,12 @@ namespace RPGzin.Core
         void SetAbilityEffects(int actor, string abilityId, AbilityEffect[] effects)
         {
             var ability = ConfiguredAbility(actor, abilityId);
+            ValidateAbilityEffects(actor, ability, effects);
+            effectsByAbility[(actor, abilityId)] = effects;
+        }
+
+        void ValidateAbilityEffects(int actor, AbilityDefinition ability, AbilityEffect[] effects)
+        {
             if (effects.Any(effect => effect == null)) throw new ArgumentException(nameof(effects));
             var impacts = effects.OfType<NumericImpact>().ToArray();
             var numericPulses = effects.OfType<PeriodicDamage>().Count(pulse => pulse.Component != null);
@@ -186,7 +192,6 @@ namespace RPGzin.Core
                     ability.Resource != ResourceKind.Mana || ability.Cost <= 0))
                     throw new ArgumentException("Colocar um totem exige bônus e mana.");
             }
-            effectsByAbility[(actor, abilityId)] = effects;
         }
 
         public void ConfigureAbilityClock(int actor, string abilityId, int turns)
