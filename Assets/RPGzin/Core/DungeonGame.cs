@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RPGzin.Core
 {
@@ -14,6 +15,16 @@ namespace RPGzin.Core
     }
     [Serializable] public sealed class DungeonTile { public int x,y; public string kind; }
     [Serializable] public sealed class DungeonDamage { public int x,y,amount; }
+    [Serializable] public sealed class DungeonCastNotice
+    {
+        public int actor, readyRound;
+        public string ability;
+    }
+    [Serializable] public sealed class DungeonTotemNotice
+    {
+        public int id, owner, x, y, hp, pulses;
+        public TotemElement element;
+    }
     [Serializable] public sealed class DungeonState
     {
         public int revision, round, turnId, animation, fromX, fromY, toX, toY, encounters;
@@ -26,6 +37,8 @@ namespace RPGzin.Core
         public List<DungeonActor> actors=new List<DungeonActor>();
         public List<string> history=new List<string>();
         public List<DungeonDamage> damageEvents=new List<DungeonDamage>();
+        public List<DungeonCastNotice> casting = new List<DungeonCastNotice>();
+        public List<DungeonTotemNotice> totems = new List<DungeonTotemNotice>();
     }
     [Serializable] public sealed class DungeonCommand
     {
@@ -139,7 +152,11 @@ namespace RPGzin.Core
             {
                 if(!master && !(a.owner==viewer && !a.monster) && !visibility.cells.Exists(c=>c.x==a.x && c.y==a.y)) continue;
                 // Enemy statistics and ownership remain on the host.
-                if(master || (!a.monster && a.owner==viewer))
+                bool own = !a.monster && a.owner == viewer;
+                if ((master || own || a.monster) && loadouts.TryGetValue(a.id, out var loadout) && loadout.Pending != null)
+                    state.casting.Add(new DungeonCastNotice { actor = a.id, ability = loadout.Pending.Ability.Id,
+                        readyRound = round + (used.Contains(a.id) ? 1 : 0) });
+                if(master || own)
                 {
                     var visible = Copy(a);
                     visible.movementStepCost = MovementCost(a);
@@ -147,6 +164,14 @@ namespace RPGzin.Core
                     state.actors.Add(visible);
                 }
                 else state.actors.Add(new DungeonActor{id=a.id,x=a.x,y=a.y,name=a.name,kind=a.kind,species=a.species,monster=a.monster,hp=a.hp>0?1:0,health=a.monster?HealthLabel(a):null});
+            }
+            foreach (var totem in fieldTotems.Values.OrderBy(t => t.Id))
+            {
+                if (!master && !visibility.cells.Exists(c => c.x == totem.X && c.y == totem.Y)) continue;
+                bool inspect = master || Find(totem.Owner).owner == viewer;
+                state.totems.Add(new DungeonTotemNotice { id = totem.Id, x = totem.X, y = totem.Y,
+                    element = totem.Definition.Element, owner = inspect ? totem.Owner : 0,
+                    hp = inspect ? totem.Health : -1, pulses = inspect ? totem.Remaining : -1 });
             }
             if(master) { foreach(var e in damageEvents) state.damageEvents.Add(e.damage); state.history.AddRange(history); state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
             else

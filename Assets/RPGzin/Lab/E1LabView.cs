@@ -50,7 +50,7 @@ namespace RPGzin.Lab
         void OnGUI()
         {
             if (session == null) return;
-            var state = session.Board;
+            var state = session.Game.View(identity, identity == 0);
             var active = state.actors.Find(a => a.id == state.turnId);
             var center = new Vector2(Screen.width / 2f, Screen.height / 2f);
             float availableWidth = Screen.width - 2 * Margin;
@@ -75,7 +75,8 @@ namespace RPGzin.Lab
             GUILayout.BeginVertical(GUILayout.Width(state.width * Cell));
             GUILayout.Label("Tabuleiro de inspeção do laboratório");
             DrawBoard(state);
-            GUILayout.Label($"Casa ({x},{y}) · alvo {Name(target)}");
+            var selectedTotem = state.totems.Find(t => t.id == target);
+            GUILayout.Label($"Casa ({x},{y}) · alvo " + (selectedTotem == null ? Name(target) : $"Totem {selectedTotem.element}"));
             GUILayout.EndVertical();
 
             GUILayout.BeginVertical(GUILayout.Width(395));
@@ -83,7 +84,7 @@ namespace RPGzin.Lab
             DrawControls(state, active);
             GUILayout.Label(feedback);
             GUILayout.Space(8);
-            DrawEvents();
+            DrawEvents(state);
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             GUILayout.EndScrollView();
@@ -94,7 +95,13 @@ namespace RPGzin.Lab
         void Identity(ulong id, string label)
         {
             if (GUILayout.Toggle(identity == id, label, GUI.skin.button) && identity != id)
+            {
                 identity = id;
+                var view = session.Game.View(id, id == 0);
+                if (!view.tiles.Exists(tile => tile.x == x && tile.y == y)) x = y = 0;
+                if (!view.actors.Exists(actor => actor.id == target) && !view.totems.Exists(totem => totem.id == target))
+                    target = 0;
+            }
         }
 
         void DrawBoard(DungeonState state)
@@ -118,11 +125,14 @@ namespace RPGzin.Lab
                         Fill(new Rect(cell.x, cell.y, cell.width, 3), Color.white);
                     GUI.Label(new Rect(cell.x + 4, cell.y + 7, cell.width - 4, 20), Tag(actor.id));
                 }
+                var totem = state.totems.Find(t => t.x == tile.x && t.y == tile.y);
+                if (totem != null)
+                    GUI.Label(new Rect(cell.x + 3, cell.yMax - 14, cell.width - 3, 14), "T");
                 if (GUI.Button(cell, GUIContent.none, GUIStyle.none))
                 {
                     x = tile.x;
                     y = tile.y;
-                    target = actor?.id ?? 0;
+                    target = actor?.id ?? totem?.id ?? 0;
                 }
             }
         }
@@ -137,27 +147,41 @@ namespace RPGzin.Lab
 
         void DrawState(DungeonState state, DungeonActor active)
         {
-            var view = session.Game.View(identity, identity == 0);
-            string phase = state.phase == "combate" ? (active == null ? "combate / escolha" : "combate / decisão") : state.phase;
+            string phase = state.phase == "combate" && active == null
+                ? (state.eligible.Count > 0 ? "combate / escolha" : "combate / aguardando") : state.phase;
             GUILayout.Label($"Fase {phase} · rodada {state.round} · ativo {Name(state.turnId)}");
-            GUILayout.Label("Candidatos da identidade: " + (view.eligible.Count == 0
-                ? "—" : string.Join(", ", view.eligible.Select(Name))));
-            GUILayout.Label("Indicado: " + Name(view.nominated));
+            GUILayout.Label("Candidatos da identidade: " + (state.eligible.Count == 0
+                ? "—" : string.Join(", ", state.eligible.Select(Name))));
+            GUILayout.Label("Indicado: " + Name(state.nominated));
             foreach (var actor in state.actors)
             {
-                bool hasMana = session.Game.TryGetResource(actor.id, out var resource);
-                string mana = hasMana ? $" · mana {resource.Current}/{resource.Maximum}" : "";
-                string budget = actor.id == state.turnId
+                bool inspect = identity == 0 || (!actor.monster && actor.owner == identity);
+                string resourceLabel = "";
+                if (inspect && session.Game.TryGetResource(actor.id, out var resource))
+                    resourceLabel = $" · {resource.Kind} {resource.Current}/{resource.Maximum}";
+                string budget = inspect && actor.id == state.turnId
                     ? $" · mov {actor.movement} · P:{Bit(actor.action)} B:{Bit(actor.bonus)} A:{actor.attacks}" : "";
-                var preparation = session.Game.AbilityEvents.LastOrDefault(e => e.Actor == actor.id && e.Ability.Prepared);
-                string pending = preparation?.Stage == AbilityStage.Started ? " · preparando" : "";
-                GUILayout.Label($"{Name(actor.id)} · PV {actor.hp}/{actor.maxHp}{mana}{budget}{pending}");
+                var cast = state.casting.Find(notice => notice.actor == actor.id);
+                string pending = cast == null ? "" : $" · {cast.ability} (rodada {cast.readyRound})";
+                string health = inspect ? $"PV {actor.hp}/{actor.maxHp}" : actor.health ?? (actor.hp > 0 ? "vivo" : "caído");
+                GUILayout.Label($"{Name(actor.id)} · {health}{resourceLabel}{budget}{pending}");
+            }
+            foreach (var totem in state.totems)
+            {
+                string details = totem.hp < 0 ? "" : $" · PV {totem.hp} · pulsos {totem.pulses}";
+                if (GUILayout.Button($"Selecionar totem {totem.element} ({totem.x},{totem.y}){details}"))
+                {
+                    target = totem.id;
+                    x = totem.x;
+                    y = totem.y;
+                }
             }
         }
 
         void DrawControls(DungeonState state, DungeonActor active)
         {
-            if (state.phase != "combate") return;
+            if (state.phase != "combate" || (active == null && state.eligible.Count == 0)) return;
+            if (active != null && identity != 0 && (active.monster || active.owner != identity)) return;
             GUILayout.BeginHorizontal();
             if (GUILayout.Toggle(clock.IsRunning, "Tempo real", GUILayout.ExpandWidth(false)))
                 clock.Start();
@@ -186,16 +210,19 @@ namespace RPGzin.Lab
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Passo")) Send("move", active.id);
             if (GUILayout.Button("Rota")) MoveRoute(active.id);
-            Button("Básico", "attack", active.id);
+            if (state.totems.Exists(t => t.id == target)) Button("Atacar totem", "attacktotem", active.id);
+            else Button("Básico", "attack", active.id);
             Button("Passar turno", "turn", active.id);
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
             if (active.owner == 1 || active.monster) Skill("Direta", active.id, E1LabSession.Direct);
-            if (active.owner == 1) Skill("Preparar", active.id, E1LabSession.Prepared);
+            if (active.owner == 1 || active.monster) Skill("Preparar", active.id, E1LabSession.Prepared);
             if (active.owner == 3) Skill("Curar", active.id, E1LabSession.Heal);
             if (active.owner == 3 || active.monster) Skill("Periódico", active.id, E1LabSession.Periodic);
             if (active.monster) Skill("Letal", active.id, E1LabSession.Lethal);
+            if (active.owner == 3 && GUILayout.Button("Totem de fogo"))
+                Send("ability", active.id, E1LabSession.FireTotem, active.id);
             GUILayout.EndHorizontal();
         }
 
@@ -220,14 +247,21 @@ namespace RPGzin.Lab
             if (GUILayout.Button(label)) Send("ability", actor, ability);
         }
 
-        void Send(string action, int actor, string choice = null)
+        void Send(string action, int actor, string choice = null, int? explicitTarget = null)
         {
-            var command = new DungeonCommand { action = action, actor = actor, target = target, x = x, y = y, choice = choice };
+            var command = new DungeonCommand { action = action, actor = actor, target = explicitTarget ?? target, x = x, y = y, choice = choice };
             feedback = session.Send(identity, command, out string error) ? $"Aceito · {choice ?? action}" : $"Recusado · {error}";
         }
 
-        void DrawEvents()
+        void DrawEvents(DungeonState view)
         {
+            if (identity != 0)
+            {
+                GUILayout.Label("Histórico visível");
+                foreach (string line in view.history.AsEnumerable().Reverse().Take(5)) GUILayout.Label(line);
+                return;
+            }
+
             GUILayout.Label("Eventos recentes do executor");
             var game = session.Game;
             foreach (var turn in game.TurnTransitions.AsEnumerable().Reverse().Take(3))

@@ -80,5 +80,15 @@ static class E1LabTests
             Pass(Actor(lab.Board.turnId).owner), "laboratório expira escolha e usa o primeiro candidato");
         check(Send(0, "choose", guard) && Skill(0, mage, E1LabSession.Lethal) && Actor(mage).hp == 0 &&
             lab.Game.NumericResults.Last().Overkill > 0 && !Pass(1), "laboratório causa morte por impacto do executor");
+
+        lab = new E1LabSession(() => now);
+        check(Choose(3, shaman) && Skill(3, shaman, E1LabSession.FireTotem) &&
+            lab.Game.View(3, false).totems.Single().element == TotemElement.Fire &&
+            lab.Game.View(1, false).totems.Single().hp == -1 && lab.Game.View(0, true).totems.Single().hp == 2,
+            "laboratório instala totem pelo comando normal e filtra PV e pulsos para outras identidades");
+        int totem = lab.Board.totems.Single().id;
+        check(Pass(3) && Choose(1, mage) && Pass(1) && Pass(2) && Send(0, "choose", guard) &&
+            Send(0, "move", guard, x: 3, y: 3) && Send(0, "attacktotem", guard, totem) &&
+            lab.Board.totems.Count == 0, "laboratório seleciona a peça e a destrói pelo básico autorizado");
     }
 }

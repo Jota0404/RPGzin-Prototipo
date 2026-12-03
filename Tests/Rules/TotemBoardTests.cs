@@ -44,6 +44,10 @@ static class TotemBoardTests
         Send("ability", shaman, shaman, fire, sender: 1);
         var first = game.FieldTotems.Single();
         var midpoint = resolved.Checkpoint();
+        var notice = game.View(1, false).totems.Single();
+        check(notice.id == first.Id && notice.owner == shaman && notice.hp == 2 &&
+            game.View(99, false).totems.Count == 0 && game.View(0, true).totems.Single().hp == 2,
+            "REG-07 visão filtra a peça pela casa e o dono recebe seus relógios");
         check(Mana() == 8 && (first.X, first.Y, first.Health, first.PulsesRemaining) == (1, 1, 2, 2) &&
             Health(enemy) == 20 && !Try("ability", shaman, shaman, water, sender: 1),
             "REG-07 totem fixo cobra bônus e mana e não pulsa ao ser colocado");
