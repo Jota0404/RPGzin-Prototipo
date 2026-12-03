@@ -87,4 +87,4 @@ Para a revisão do bloco:
 2. Reproduzir o piloto e comparar o efeito imediato de dano, cura e proteção com as tabelas. Consultar a medição já registrada do planejador e o roteiro de plataforma e legibilidade.
 3. Conferir os métodos, as áreas responsáveis e os bloqueios de PARAM-01 a PARAM-10. A tolerância de pausa de 60 s por jogador por combate é o valor de produto já aprovado em PARAM-06.
 
-O bloco aguarda aceite explícito desse registro. A atribuição de responsáveis nominais e a fixação dos limites pendentes seguem as condições da tabela. O aceite da etapa E0 é separado.
+O [acompanhamento](ACOMPANHAMENTO.md#e0--prontidão-e-referência) registra o aceite documental do bloco. A atribuição de responsáveis nominais, os limites e as validações pendentes seguem as condições da tabela.
