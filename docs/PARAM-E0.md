@@ -1,0 +1,41 @@
+# Parâmetros de aceite em E0
+
+Registro de evidências, métodos propostos e dependências de PARAM-01 a PARAM-07 e PARAM-10. Os critérios e as dependências de estágio seguem o [roadmap](blueprint/03-ROADMAP.md). Medições de plataforma e legibilidade estão em [PARAM-08/09](PARAM-08-09.md).
+
+## Simulação, decisão e equilíbrio
+
+| Parâmetro | Evidência e método proposto | O que falta para fixar o aceite |
+| --- | --- | --- |
+| PARAM-01 · Amostra | O laboratório numérico usa a semente fixa 32. Usá-la como cenário de referência inicial. Para a matriz ampliada, versionar a lista de sementes, as configurações e as entradas. Cruzar por composição e cenário: corredor, rota bloqueada, ameaça concorrente, derrota e retomada. Executar a mesma matriz ao comparar revisões e registrar a menor sequência que reproduz cada falha. [Fixture do laboratório](../Assets/RPGzin/Lab/E1LabSession.cs) | Regras/IA define o tamanho da amostra com base na variação do piloto e no tipo de falha que a matriz precisa revelar. Composições incompletas dependem da política de ausências. O simulador legado usa as classes do protótipo e fica como evidência daquele perfil. |
+| PARAM-02 · Tempo de decisão | A prova abaixo mediu o planejador corpo a corpo existente. Para a IA completa, registrar por decisão o cenário, o tamanho da grade, atores, operações, resultado e tempo. Usar p50 para a execução típica e p95 para observar a cauda por cenário. | Medir a decisão inteira no equipamento de aceite. Definir orçamento e watchdog com base nessa amostra. O tempo observado da operação isolada não define o orçamento de ação de E4. |
+| PARAM-03 · Terminação e alternativa | Propor fixtures distintas para alvo inalcançável, ausência de ação legal, comando rejeitado, espera pelo relógio e repetição sem mudança no estado. Contar tentativas, operações e turnos. Identificar progresso por mudança observável de estado ou fase e registrar o motivo da saída. | Regras/IA define tetos de tentativas, operações e turnos sem progresso a partir do piloto. Comparar o motivo de saída com a regra aplicável em cada fixture. O relógio do agendador já tem campo para prazo da máquina. A política de alternativa ainda precisa de verificação própria. |
+| PARAM-04 · Equilíbrio e duração | Provar proteção, cura e dano em pares de execuções com o mesmo mapa, composição, semente e condições iniciais. Variar a política de uso da função. Registrar resultado, rodadas, dano recebido, PV efetivamente recuperados, sobrecura e recursos restantes. Manter o cenário sintético para regressão e repetir no conteúdo aprovado quando disponível. | Aprovar dificuldade, composição e política inicial de recursos. Escolher as faixas de duração e resultado depois do piloto, antes da execução de aceite. |
+
+### Medição do planejador atual
+
+Em 02/12/2026, executei em Release com .NET SDK 11.0.100 no MacBook Air M4, 16 GB, macOS 27.2.1. O núcleo usado na medição é o mesmo da referência `295a870`. A prova chama `FindMeleePlan` diretamente, usa reações desativadas para manter as entradas comparáveis e verifica o alvo esperado em cada chamada. Cada caso tem 20 chamadas de aquecimento e 200 medições com `Stopwatch`.
+
+| Cenário | p50 | p95 | Máximo observado | Alocação média por chamada |
+| --- | ---: | ---: | ---: | ---: |
+| Arena 7 × 5 | 0,0508 ms | 0,0543 ms | 0,1347 ms | 20.424 B |
+| Mapa aberto 32 × 24 | 32,0042 ms | 33,3499 ms | 44,4150 ms | 61.122.968 B |
+| Mapa 32 × 24 dividido por parede | 16,0744 ms | 17,2186 ms | 18,7462 ms | 30.548.288 B |
+
+```sh
+dotnet run --project Tests/Benchmarks/Planner/Planner.csproj --configuration Release --disable-build-servers
+```
+
+O cenário aberto mostrou o maior custo e deve continuar na amostra de bancada. O teste mede um planejador e sua alocação em uma única thread. Autoridade, rede, execução da ação, ameaça e condução da masmorra precisam de medidas próprias.
+
+## Playtest, rede e registros
+
+| Parâmetro | Evidência e método proposto | O que falta para fixar o aceite |
+| --- | --- | --- |
+| PARAM-05 · Playtest | Preparar roteiro com entrada, primeira decisão de combate, resolução e encerramento. Registrar função, modo, experiência com RPG tático e necessidade de ajuda. Questionário inicial de clareza, justiça e diversão em escala de 1 a 5, com um exemplo observado e código de sessão. O plano pede ao menos duas rodadas da v1. [Plano de testes](blueprint/04-PLANO-DE-TESTES.md) | Playtest e idealizador aprovam amostra, diversidade e escala antes da coleta. Escolher os participantes e a candidata representativa. |
+| PARAM-06 · Reconexão | A pausa de UX aprovada é de 60 s por jogador por combate, sem renovação do saldo. O relógio simulado cobre desconexões repetidas. Em E3, medir separadamente recuperação do transporte, retorno à sessão e reassociação ao mesmo ator. Ensaiar perda breve, nova queda, retorno após a tolerância e perda do host, com papéis controlados. [Testes de tempo](../Tests/Rules/TimingTests.cs) | Medir janela do serviço e comprovar identidade do participante em rede real. A política de continuidade quando faltar mestre segue pendente. |
+| PARAM-07 · Rede e entrada | Usar loopback para funcionalidade, rede doméstica local para transporte e duas redes distintas para Relay. Registrar região, RTT, jitter, perda, bytes por direção e tempo do comando até confirmação visível. Para entradas, levantar tamanhos reais e verificar fronteiras de envelopes e listas com fixtures autorizadas. Relay cobra por subserviço conforme uso. [Cobrança dos subserviços](https://docs.unity.com/en-us/mps-sdk/mps-billing) | Obter evidência em redes-alvo e configurar teto de conexões e de atores conforme a política aprovada. Definir limites de transporte e orçamento depois de medir a carga e verificar a cobrança do projeto. |
+| PARAM-10 · Observabilidade | Propor JSON Lines versionado com `schemaVersion`, `buildVersion`, `contentHash`, `level`, `sequence`, `sessionId`, `encounterInstanceId`, `actorId` e `eventCode`. Usar IDs de diagnóstico por sessão. Proposta inicial de nível Info, exportação local revisável e Debug opt-in. Separar log de diagnóstico de eventos determinísticos de replay. | Aprovar retenção, revisão de exportação e lista de campos por papel. Exercitar a remoção de códigos de sala, credenciais, perfis completos e informação oculta nos testes de OBS-01/02. |
+
+### Fronteira técnica de reconexão
+
+O lock registra Multiplayer Services 2.4.1 e NGO 2.14.0. No cache da versão fixada, as APIs de Sessions incluem `GetJoinedSessionIdsAsync` e `ReconnectToSessionAsync`. A Unity documenta que essa reconexão pressupõe que o participante ainda pertence à sessão. O fluxo atual de [TableSession](../Assets/RPGzin/Online/TableSession.cs) cria ou entra numa alocação Relay diretamente e associa o ator à sessão de jogo existente. A disponibilidade das APIs permite planejar a prova de E3. A integração do retorno, a identidade persistente e a janela efetiva aguardam essa prova. [Documentação da Unity sobre reconexão](https://docs.unity.com/en-us/mps-sdk/join-session)
