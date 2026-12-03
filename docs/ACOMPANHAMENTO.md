@@ -40,7 +40,7 @@ Responsáveis nominais, estimativas e aceite por critério aguardam registro. As
 | Resolução numérica e grade | REG-02, REG-03, REG-04 | em desenvolvimento | N1–N4 em `2abc00e`, `f54d1f0`, `55f4e12`, `d9fcccc`. [Testes numéricos](../Tests/Rules/NumericCommandTests.cs) e [movimento](../Tests/Rules/MovementCommandTests.cs) exercitam básico, dano, cura, periódico e grade no perfil novo. `runauto` usa movimento e básico comuns. | PEND-02 tem perfil experimental aprovado. João aceitou a paridade de uma habilidade na bancada E1-A.06. Dados e calibração do recorte jogável e aceite integral da IA seguem nos critérios próprios. |
 | Catálogo, ficha ativa e conteúdo por dados | REG-01, REG-05, ARQ-03, ARQ-15 | proposto | `52d8d8a` e `55f4e12` fornecem configuração autoritativa de habilidades e impactos. O [laboratório](../Assets/RPGzin/Lab/E1LabSession.cs) instala fichas e habilidades sintéticas a partir do código. | Fechar PEND-01 e a tabela de combinações. Provar rejeição de combinações inválidas, imutabilidade contra alteração da ficha enviada e do arquivo local, extensão de habilidade apenas por arquivo e troca de pacote pelo mesmo contrato, com proveniência. |
 | Mecânicas, encontro controlado e derrota | REG-03, REG-04, REG-07, REG-08 | em desenvolvimento | `6d566c0` e `55f4e12` exercitam controles, interrupção e efeitos em fixtures, incluindo totens; os [testes do laboratório](../Tests/Rules/E1LabTests.cs) exercitam cura e morte. | Fechar PEND-03/04/06 para ameaça, provocação, imunidades, regras de totens, raiva e retomada conforme o recorte aprovado. Comparar proteção/cura/dano com e sem uso, em cenários e faixas acordados. Demonstrar wipe/checkpoint e recompensa única ao reaplicar. |
-| Replay, contrato de logs e verificação de plataforma | ARQ-06, ARQ-07, ARQ-08, OBS-01 | em desenvolvimento | `a98d3cb`, `2abc00e`, `f54d1f0`, `d9fcccc`. O [replay em memória](../Assets/RPGzin/Core/DungeonTiming.cs) reaplica comandos, recepções e rolagens gravadas desde o início. A suíte CLI recompila e exercita o núcleo fora do editor no Mac. | Provar reconstrução por eventos resolvidos e a partir de checkpoint com o mesmo hash, incluindo paridade Mac/Windows. Completar a barreira de dependências Unity e publicação no CI. Fechar schema/retenção PARAM-10 e validar os campos estruturados de OBS-01. |
+| Replay, contrato de logs e verificação de plataforma | ARQ-06, ARQ-07, ARQ-08, OBS-01 | em desenvolvimento | `a98d3cb`, `2abc00e`, `f54d1f0`, `d9fcccc`. O [replay em memória](../Assets/RPGzin/Core/DungeonTiming.cs) reaplica comandos, recepções e rolagens gravadas desde o início. A suíte CLI recompila e exercita o núcleo fora do editor no Mac. | Provar reconstrução por eventos resolvidos e a partir de checkpoint com o mesmo hash, incluindo paridade Mac/Windows. A barreira de dependências passou por CLI. Falta confirmar a execução hospedada do workflow desta revisão. Fechar schema/retenção PARAM-10 e validar os campos estruturados de OBS-01. |
 | Demonstração no Unity | REG-02, REG-04, REG-06, REG-07, REG-08 | em desenvolvimento | `47f5095`, `7b271bf`, `295a870`. [Cena e roteiro](LABORATORIO-E1.md) para três personagens, dois inimigos, quadrados e controles mínimos. Asserções CLI exercitam a sessão de laboratório, com reinício, prazos, cura e morte. | Conferir o roteiro na aba Game e registrar resultado. O laboratório usa 30 s de escolha para inspeção local. O contrato 09 e o default do núcleo usam 10 s; o limite individual é 60 s. A comparação funcional de REG-04 ainda requer a matriz de cenários acordada. |
 
 ### Roteiro CLI de E1-A.06
@@ -56,6 +56,20 @@ dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-
 3. Confira o prazo controlado de 100 ms. Em 99 ms a recepção é aceita. Em 100 ms vence o prazo, com passagem de turno e zero execução da habilidade. O diário em memória reproduz recepções, rolagens gravadas, eventos e estado dos cenários aceito, inválido e expirado de ambos os lados.
 
 A escolha fixa e o prazo curto pertencem à bancada. A evidência cobre REG-02 e o diário de comandos de ARQ-08 no recorte descrito. O catálogo, o balanceamento, o comportamento geral da IA e a reconstrução por eventos resolvidos ou checkpoint seguem nos respectivos critérios.
+
+### Arquitetura do núcleo e reprodução multiplataforma
+
+Em 03/12/2026, João autorizou definir regras experimentais versionadas para o catálogo mínimo, ameaça, provocação, totens e retomada da derrota de E1, sujeitas ao aceite final do recorte. Os critérios do roadmap continuam valendo para a saída de E1.
+
+- ARQ-07. A biblioteca [CLI](../Tests/Rules/Core/Core.csproj) compila as fontes de [RPGzin.Core](../Assets/RPGzin/Core/RPGzin.Core.asmdef) em C# 9 sem referências ao Unity. A suíte consome a biblioteca. No macOS, 493 verificações passaram. Em uma cópia temporária, a compilação recusou separadamente `using UnityEngine;` e `using UnityEditor;` com CS0246. O workflow Linux da revisão inclui o resultado no resumo. Sua execução hospedada ainda precisa ser verificada.
+- ARQ-06. A opção `--arq-06` grava em JSON versionado (UTF-8) os eventos, resultados, rolagens e saldos dos dois caminhos determinísticos de E1-A.06, incluindo a conferência com o diário. Duas execuções no macOS produziram arquivos idênticos. SHA-256 observado: `ebcea47720a91c551cd2bf9ff0e6e93082e0e5582c1ec9b23ce68939d5dd20c4`. Falta comparar com a mesma revisão executada no Windows x64.
+
+```sh
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --arq-06 arq-06.json
+shasum -a 256 arq-06.json
+```
+
+No PowerShell, use o mesmo comando `dotnet` e leia a assinatura com `Get-FileHash arq-06.json -Algorithm SHA256`.
 
 ### Evidência técnica desta revisão
 

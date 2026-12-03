@@ -6,8 +6,14 @@ class Program
 {
  static int checks;
  static void Check(bool value,string name) { if(!value) throw new Exception(name); checks++; Console.WriteLine("PASS "+name); }
- static void Main()
+ static void Main(string[] args)
  {
+  if (args is ["--arq-06", string path])
+  {
+   AutomaticAbilityTests.WritePlatformTrace(path);
+   return;
+  }
+  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--arq-06 arquivo.json]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
   OpeningTests.Run(Check);

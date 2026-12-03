@@ -1,0 +1,5 @@
+{
+    "name": "RPGzin.Core",
+    "rootNamespace": "RPGzin.Core",
+    "noEngineReferences": true
+}

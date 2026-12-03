@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using System.Linq;
+using System.Text.Json;
 using RPGzin.Core;
 
 static class AutomaticAbilityTests
@@ -129,6 +131,47 @@ static class AutomaticAbilityTests
             t.Game.AbilityEvents.Count == effects && t.Game.NumericResults.Count == impacts &&
             t.State.actors.Select(a => a.hp).SequenceEqual(state.actors.Select(a => a.hp)) &&
             t.State.damageEvents.Count == state.damageEvents.Count, $"E1-A.06 {scenario}: rejeita sem efeitos nem gasto");
+    }
+
+    static string PlatformTrace(DungeonGame game)
+    {
+        var state = game.View(0, true);
+        return JsonSerializer.Serialize(new
+        {
+            state.revision, state.encounters, state.round, state.turnId, state.phase,
+            actors = state.actors.OrderBy(a => a.id).Select(a => new
+                { a.id, a.x, a.y, a.hp, a.maxHp, a.initiative, a.action, Mana = Balance(game, a.id) }),
+            turns = game.TurnTransitions.Select(e => new { e.Activation, e.Encounter, e.Round, e.Actor, e.Kind, e.Reason }),
+            abilities = game.AbilityEvents.Select(e => new
+                { e.Sender, e.CommandId, e.Sequence, e.Actor, e.Target, e.Revision, Id = e.Ability.Id,
+                  e.Stage, e.Balance.Kind, e.Balance.Current, e.Balance.Maximum }),
+            results = game.NumericResults.Select(r => new
+                { Profile = r.Profile.Id, r.SourceId, r.TargetId, r.Component.Kind, r.Outcome, r.Defense, r.Critical,
+                  RawNumerator = r.Raw.Numerator, RawDenominator = r.Raw.Denominator, r.Final,
+                  r.HealthBefore, r.HealthAfter, Rolls = r.Rolls.Select(d => new { d.Stage, d.Range, d.Value }) }),
+            damage = state.damageEvents.Select(e => new { e.x, e.y, e.amount })
+        });
+    }
+
+    public static void WritePlatformTrace(string path)
+    {
+        string Execute(bool automatic)
+        {
+            var table = new Table(automatic);
+            var command = table.Use();
+            table.Send(table.Sender, command);
+            command.sequence += 100;
+            command.revision = table.Game.Revision;
+            if (table.Apply(table.Sender, command))
+                throw new InvalidOperationException("ARQ-06: reenvio de habilidade aceito.");
+            string recorded = PlatformTrace(table.Game);
+            if (!string.Equals(recorded, PlatformTrace(table.Game.Replay()), StringComparison.Ordinal))
+                throw new InvalidOperationException("ARQ-06: o diário divergiu da execução.");
+            return recorded;
+        }
+
+        File.WriteAllText(path, "{\"schemaVersion\":1,\"player\":" + Execute(false) +
+            ",\"machine\":" + Execute(true) + "}");
     }
 
     public static void Run(Action<bool, string> check)
