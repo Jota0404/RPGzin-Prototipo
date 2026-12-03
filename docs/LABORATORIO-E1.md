@@ -22,7 +22,7 @@ No Unity Hub, abra `/Users/joao.barcelos/Documents/Projetos/RPG dos crias/RPGzin
 
 ## Evidência CLI e Windows x64
 
-Use o código de `ca288d3` com SDK .NET 11.0.100. As mesmas fontes passaram **576 verificações** em macOS arm64 e Linux arm64. O hash canônico final de ARQ-08 foi `7c3906d9e66299b92c1c49e5229acfdb65b8cf6068eaf16781c4e38dbfd9ef05`, com 16 eventos e checkpoint na sequência 14. Os hashes dos arquivos estão no [manifesto da fixture](evidence/e1-fixtures.sha256). Registre a revisão e arquitetura junto aos resultados do Windows real.
+Use o código de `02e37f6` com SDK .NET 11.0.100. As mesmas fontes passaram **578 verificações** em macOS arm64 e Linux arm64. O hash canônico final de ARQ-08 foi `7c3906d9e66299b92c1c49e5229acfdb65b8cf6068eaf16781c4e38dbfd9ef05`, com 16 eventos e checkpoint na sequência 14. Os hashes dos arquivos estão no [manifesto da fixture](evidence/e1-fixtures.sha256). Registre a revisão e arquitetura junto aos resultados do Windows real.
 
 No PowerShell, na raiz de `RPGzin-E1-A`:
 
@@ -46,4 +46,4 @@ Get-Content docs/evidence/e1-fixtures.sha256 | ForEach-Object {
 } | Tee-Object e1-evidence/fixtures.sha256
 ```
 
-Confira a arquitetura Windows x64 em `dotnet.txt`, as 576 verificações em `rules.log` e as duas assinaturas iguais às do manifesto. Os arquivos são sintéticos. O roteiro gráfico de ARQ-04 pertence a E0 e tem [instruções próprias](../Tests/UiProbe/README.md).
+Confira a arquitetura Windows x64 em `dotnet.txt`, as 578 verificações em `rules.log` e as duas assinaturas iguais às do manifesto. Os arquivos são sintéticos. O roteiro gráfico de ARQ-04 pertence a E0 e tem [instruções próprias](../Tests/UiProbe/README.md).
