@@ -16,4 +16,7 @@
     <impact kind="Physical" power="3" />
     <control turns="1" roots="true" />
   </ability>
+  <ability id="desafiar-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="0" range="3" action="Main" cooldown="2">
+    <taunt turns="1" />
+  </ability>
 </abilities>

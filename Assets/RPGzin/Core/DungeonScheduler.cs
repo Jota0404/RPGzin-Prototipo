@@ -136,6 +136,7 @@ namespace RPGzin.Core
             if (!Exceptional)
             {
                 CloseDurations(turnId);
+                CloseTaunt(turnId);
                 if (revenge.TryGetValue(turnId, out long triggered) && triggered < Activation)
                     revenge.Remove(turnId);
             }
@@ -154,11 +155,14 @@ namespace RPGzin.Core
             ClearDeadline(true);
             foreach (var actor in actors) ResolvePreparation(actor);
             ClearEncounterEffects();
+            threat.Clear();
+            taunts.Clear();
             initiative.Clear();
             blocks.Clear();
             used.Clear();
             nominated = 0;
             phase = result;
+            if (reason == "vitória") RewardAndSaveCheckpoint();
             Log(result == "derrota" ? "O grupo caiu." : "Combate terminou.");
         }
 

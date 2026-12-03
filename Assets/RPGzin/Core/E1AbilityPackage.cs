@@ -104,6 +104,9 @@ namespace RPGzin.Core
                     return new TurnControl(Number(node, "turns"), Flag(node, "preventsAction"),
                         Flag(node, "interruptsPreparation"), Flag(node, "preventsDefense"), Flag(node, "roots"),
                         new E1Amount(Number(node, "movementCost", 1)));
+                case "taunt":
+                    RequireShape(node, "taunt", false, "turns");
+                    return new TurnTaunt(Number(node, "turns"));
                 default: throw Invalid(node, "efeito desconhecido");
             }
         }

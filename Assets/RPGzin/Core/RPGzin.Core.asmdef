@@ -1,5 +1,7 @@
 {
     "name": "RPGzin.Core",
     "rootNamespace": "RPGzin.Core",
-    "noEngineReferences": true
+    "noEngineReferences": true,
+    "overrideReferences": true,
+    "precompiledReferences": []
 }

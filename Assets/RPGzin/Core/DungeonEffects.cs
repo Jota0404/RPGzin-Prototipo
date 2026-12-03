@@ -170,6 +170,8 @@ namespace RPGzin.Core
         void ValidateAbilityEffects(int actor, AbilityDefinition ability, AbilityEffect[] effects)
         {
             if (effects.Any(effect => effect == null)) throw new ArgumentException(nameof(effects));
+            if (effects.OfType<TurnTaunt>().Any() && (!experimentalThreat || Find(actor).monster || ability.TargetsAllies))
+                throw new ArgumentException("Provocação exige o perfil de ameaça, um personagem e um alvo hostil.");
             var impacts = effects.OfType<NumericImpact>().ToArray();
             var numericPulses = effects.OfType<PeriodicDamage>().Count(pulse => pulse.Component != null);
             if (impacts.Length + numericPulses > 1)

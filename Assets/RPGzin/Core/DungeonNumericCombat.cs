@@ -170,6 +170,7 @@ namespace RPGzin.Core
             }
             if (result.DamageFinal > 0) Damage(target, result.DamageFinal);
             if (result.HealthRestored > 0) target.hp = result.HealthAfter;
+            RecordImpactThreat(source, target, result);
             if (result.Component.Kind == E1ImpactKind.Healing)
                 Animate("cura", source.x, source.y, target.x, target.y);
             if (!result.Component.IsApplication)

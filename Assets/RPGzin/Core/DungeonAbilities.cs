@@ -147,6 +147,7 @@ namespace RPGzin.Core
         {
             return target != null && target.hp > 0 && (!target.monster || target.encounter == encounter)
                 && (actor.monster == target.monster) == ability.TargetsAllies
+                && (ability.TargetsAllies || ThreatAllows(actor, target))
                 && Distance(actor.x, actor.y, target.x, target.y) <= ability.Range && CanSee(actor, target);
         }
 

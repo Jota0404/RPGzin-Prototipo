@@ -257,7 +257,9 @@ namespace RPGzin.Core
                         for(int i=0;i<heroes.Count;i++) if(!Open(spawns[i].x,spawns[i].y) || Occupied(spawns[i].x,spawns[i].y)) return Reject(out error,"A entrada precisa estar livre.");
                         for(int i=0;i<heroes.Count;i++) { heroes[i].x=spawns[i].x; heroes[i].y=spawns[i].y; }
                     }
-                    history.Clear(); playerHistory.Clear(); edits.Clear(); phase="exploração"; Log("Mestre iniciou a aventura."); break;
+                    history.Clear(); playerHistory.Clear(); edits.Clear(); phase="exploração"; Log("Mestre iniciou a aventura.");
+                    SaveRecoveryCheckpoint();
+                    break;
                 case "detect":
                     if (!master || phase != "exploração" || a == null || !a.monster || a.hp <= 0 ||
                         a.encounter != NextEncounterNumber() || !ValidDetection(a, Find(c.target))) return Reject(out error);
@@ -278,8 +280,11 @@ namespace RPGzin.Core
                     a.encounter = encounters;
                     break;
                 case "endcombat":
-                    if (!master || !combat) return Reject(out error);
+                    if (!master || !combat || experimentalRecovery) return Reject(out error);
                     FinishEncounter("exploração", "mestre");
+                    break;
+                case "recover":
+                    if (!master || !RecoverFromWipe()) return Reject(out error);
                     break;
                 case "hp":
                     if(!master || a==null || c.value==0 || (c.value < -100 || c.value > 100)) return Reject(out error);
@@ -306,7 +311,7 @@ namespace RPGzin.Core
                     break;
                 case "attack":
                     var target=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
+                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !ThreatAllows(a,target) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
                         !TryPrepareBasic(a,target,out var basic)) return Reject(out error);
                     ConsumeBasic(a); ExecuteBasic(a,target,basic); break;
                 case "fireball":
@@ -354,10 +359,12 @@ namespace RPGzin.Core
                     }
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;
                     bool usesLegacyReactions = !a.disengaged && !HasNumericSheet(a);
+                    var focus = ThreatFocus(a);
                     foreach (var unit in actors)
                     {
                         var u = new TacticalUnit { id = unit.id, x = unit.x, y = unit.y, hp = unit.hp,
                             alive = unit.hp > 0, monster = unit.monster, active = !unit.monster || unit.encounter == encounters,
+                            targetable = !experimentalThreat || !unit.monster && CanSee(a, unit) && (focus == null || unit == focus),
                             reaction = usesLegacyReactions && unit.reaction && !HasNumericSheet(unit) };
                         units.Add(u);
                         if (unit.id == a.id) active = u;
@@ -366,7 +373,7 @@ namespace RPGzin.Core
                     if(plan!=null)
                     {
                         WalkMachine(a, plan.path);
-                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
+                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && ThreatAllows(a,prey) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
                             TryPrepareBasic(a,prey,out var automaticBasic))
                         {
                             ConsumeBasic(a);

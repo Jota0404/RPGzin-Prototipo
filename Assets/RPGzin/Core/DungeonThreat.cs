@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RPGzin.Core
+{
+    public sealed class TurnTaunt : AbilityEffect
+    {
+        public readonly int Turns;
+
+        public TurnTaunt(int turns)
+        {
+            if (turns <= 0) throw new ArgumentOutOfRangeException(nameof(turns));
+            Turns = turns;
+        }
+
+        internal override void Apply(DungeonGame game, AbilityEvent ability) => game.ApplyTaunt(ability, Turns);
+    }
+
+    public sealed partial class DungeonGame
+    {
+        bool experimentalThreat;
+        readonly HashSet<int> tauntImmune = new HashSet<int>();
+        readonly Dictionary<(int enemy, int hero), long> threat = new Dictionary<(int enemy, int hero), long>();
+        readonly Dictionary<int, (int source, long activation, int remaining)> taunts =
+            new Dictionary<int, (int source, long activation, int remaining)>();
+
+        // Host-only setup. This version's values belong to the E1 experiment.
+        public void ConfigureExperimentalThreat(params int[] immuneEnemies)
+        {
+            var immune = (int[])immuneEnemies.Clone();
+            if (!ApplyRuleInput(game => game.SetExperimentalThreat(immune)))
+                throw new InvalidOperationException("Configure a ameaça e as imunidades durante a preparação.");
+        }
+
+        bool SetExperimentalThreat(int[] immune)
+        {
+            if (phase != "preparação" || immune.Any(id => Find(id)?.monster != true)) return false;
+            experimentalThreat = true;
+            tauntImmune.Clear();
+            tauntImmune.UnionWith(immune);
+            return true;
+        }
+
+        // Authority state. Do not expose hostile tables through the player's view.
+        public (long Score, bool Forced) ThreatFor(int enemy, int hero)
+        {
+            lock (commandLock)
+            {
+                threat.TryGetValue((enemy, hero), out long score);
+                return (score, taunts.TryGetValue(enemy, out var taunt) && taunt.source == hero && Find(hero)?.hp > 0);
+            }
+        }
+
+        void AddThreat(int enemy, int hero, int amount)
+        {
+            if (amount <= 0) return;
+            var key = (enemy, hero);
+            threat.TryGetValue(key, out long current);
+            threat[key] = current >= long.MaxValue - amount ? long.MaxValue : current + amount;
+        }
+
+        void RecordImpactThreat(DungeonActor source, DungeonActor target, E1CombatResult result)
+        {
+            if (!experimentalThreat || phase != "combate" || source.monster) return;
+            if (target.monster)
+            {
+                if (target.encounter == encounters && target.hp > 0) AddThreat(target.id, source.id, result.HealthLost);
+                return;
+            }
+
+            int healingThreat = result.HealthRestored / 2;
+            if (healingThreat == 0) return;
+            var enemies = actors.Where(a => a.monster && a.encounter == encounters && a.hp > 0 && CanSee(a, target))
+                .OrderBy(a => a.id).ToArray();
+            if (enemies.Length == 0) return;
+            for (int i = 0; i < enemies.Length; ++i)
+                AddThreat(enemies[i].id, source.id, healingThreat / enemies.Length + (i < healingThreat % enemies.Length ? 1 : 0));
+        }
+
+        internal void ApplyTaunt(AbilityEvent ability, int turns)
+        {
+            if (!experimentalThreat || tauntImmune.Contains(ability.Target)) return;
+            long highest = threat.Where(entry => entry.Key.enemy == ability.Target &&
+                    Find(entry.Key.hero)?.hp > 0)
+                .Select(entry => entry.Value).DefaultIfEmpty().Max();
+            threat[(ability.Target, ability.Actor)] = highest;
+            taunts[ability.Target] = (ability.Actor, Activation, turns);
+            RecordActorEffect(ability.Target, "provocação", ability.Ability.Id);
+        }
+
+        void CloseTaunt(int enemy)
+        {
+            if (!taunts.TryGetValue(enemy, out var taunt) || taunt.activation == Activation) return;
+            if (taunt.remaining == 1)
+            {
+                taunts.Remove(enemy);
+                RecordActorEffect(enemy, "provocação", "expiração");
+            }
+            else taunts[enemy] = (taunt.source, taunt.activation, taunt.remaining - 1);
+        }
+
+        DungeonActor ThreatFocus(DungeonActor enemy)
+        {
+            if (!experimentalThreat || !enemy.monster) return null;
+            if (taunts.TryGetValue(enemy.id, out var taunt))
+            {
+                var source = Find(taunt.source);
+                if (source?.hp > 0) return source;
+            }
+
+            DungeonActor best = null;
+            long highest = 0;
+            foreach (var candidate in actors)
+            {
+                if (candidate.monster || candidate.hp <= 0 || !CanSee(enemy, candidate) ||
+                    !threat.TryGetValue((enemy.id, candidate.id), out long score) || score == 0)
+                    continue;
+                if (best != null && (score < highest || score == highest && best.id < candidate.id)) continue;
+                highest = score;
+                best = candidate;
+            }
+            return best;
+        }
+
+        bool ThreatAllows(DungeonActor actor, DungeonActor target)
+        {
+            var focus = ThreatFocus(actor);
+            return focus == null || focus.id == target.id;
+        }
+    }
+}
