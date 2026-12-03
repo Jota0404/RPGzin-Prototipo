@@ -27,6 +27,23 @@ dotnet run --project Tests/Benchmarks/Planner/Planner.csproj --configuration Rel
 
 O cenário aberto mostrou o maior custo e deve continuar na amostra de bancada. O teste mede um planejador e sua alocação em uma única thread. Autoridade, rede, execução da ação, ameaça e condução da masmorra precisam de medidas próprias.
 
+### Piloto pareado no perfil numérico
+
+Em 02/12/2026, executei no macOS com .NET 11.0.100 o perfil `e1-num-0` e a semente 32 da fixture do laboratório. Cada par reconstrói o encontro e repete o mesmo prefixo de comandos até a ação observada. O controle termina a coleta antes da ação. A variante executa o comando e mede novamente na mesma rodada. A prova confere o pareamento e repete as variantes para verificar a consistência.
+
+| Caso | Rodada | PV do mago | Mana do autor | Sobrecura |
+| --- | ---: | ---: | ---: | ---: |
+| Controle do dano | 1 | 20 → 20 | 12 → 12 | 0 |
+| Dano direto do guarda | 1 | 20 → 14 | 12 → 11 | 0 |
+| Controle da cura | 2 | 14 → 14 | 13 → 13 | 0 |
+| Cura do xamã | 2 | 14 → 20 | 13 → 11 | 3 |
+
+```sh
+dotnet run --project Tests/Benchmarks/LabPair/LabPair.csproj --configuration Release --disable-build-servers
+```
+
+O piloto registra seis PV de dano, seis PV recuperados e três de sobrecura no recorte medido. Ele usa uma composição, uma semente e uma ação por par. A extensão de PARAM-04 ainda requer a comparação de proteção, a duração e o desfecho do encontro e cenários representativos. O critério REG-04 permanece na etapa E1.
+
 ## Playtest, rede e registros
 
 | Parâmetro | Evidência e método proposto | O que falta para fixar o aceite |
@@ -39,3 +56,18 @@ O cenário aberto mostrou o maior custo e deve continuar na amostra de bancada. 
 ### Fronteira técnica de reconexão
 
 O lock registra Multiplayer Services 2.4.1 e NGO 2.14.0. No cache da versão fixada, as APIs de Sessions incluem `GetJoinedSessionIdsAsync` e `ReconnectToSessionAsync`. A Unity documenta que essa reconexão pressupõe que o participante ainda pertence à sessão. O fluxo atual de [TableSession](../Assets/RPGzin/Online/TableSession.cs) cria ou entra numa alocação Relay diretamente e associa o ator à sessão de jogo existente. A disponibilidade das APIs permite planejar a prova de E3. A integração do retorno, a identidade persistente e a janela efetiva aguardam essa prova. [Documentação da Unity sobre reconexão](https://docs.unity.com/en-us/mps-sdk/join-session)
+
+## Revisão do bloco E0-03
+
+O roadmap permite registrar o bloqueio quando um parâmetro ainda não pode ser fixado. O equipamento já observado é o MacBook Air M4 com 16 GB. A referência técnica continua em `295a870`. Os papéis abaixo seguem as áreas do roadmap e a atribuição nominal fica para confirmação no acompanhamento.
+
+| Parâmetros | Área para revisão | Condição para fixar os limites |
+| --- | --- | --- |
+| PARAM-01 a PARAM-03 | Regras/IA | Confirmar composições de teste, medir a decisão inteira e escolher amostra, orçamento e tetos com a matriz representativa. |
+| PARAM-04 | Regras e playtest | Aprovar cenário, dificuldade, recursos e composição. Incluir proteção e desfecho para definir as faixas. |
+| PARAM-05 | Playtest e idealizador | Confirmar público, formulário e escala e selecionar a candidata para as rodadas humanas. |
+| PARAM-06 e PARAM-07 | Rede e persistência | Conservar a tolerância aprovada de 60 s por jogador por combate. A janela técnica, propriedade do ator e limites de tráfego e capacidade dependem da prova em rede. |
+| PARAM-08 e PARAM-09 | Interface, engenharia e playtest | Confirmar equipamento-alvo. Executar o roteiro de [plataforma e legibilidade](PARAM-08-09.md) em Windows real e medir quadros no jogador representativo. |
+| PARAM-10 | Engenharia e idealizador | Validar a proposta de registro local, retenção e exportação com revisão de campos por papel. |
+
+A revisão do bloco pode verificar os métodos, os resultados de bancada e os bloqueios. A fixação de limites de produto e o aceite da etapa E0 são decisões posteriores.
