@@ -44,3 +44,17 @@ Buscas retornaram guias Forever, TBC, Hardcore e vídeos Classic/Anniversary; n�
 - `adaptacao_proposta`: escolha futura de representação, nunca fato histórico.
 
 Uma ausência em fonte resumida não demonstra inexistência. Posições relativas não certificam coordenadas; grupos observados não certificam aggro compartilhado; pulls relatados não fixam a composição inteira.
+
+## Fontes adicionais da revisão 0.2
+
+F22–F36 estão descritas integralmente no manifesto: URLs, autoria disponível, versão representada, localizadores, afirmações e limitações. O [aprofundamento](APROFUNDAMENTO.md) registra os avanços e todas as frentes de acesso tentadas nesta rodada.
+
+- F22: [Basin Wiki](https://theamazonbasin.com/wiki/index.php/Ragefire_Chasm), relato espacial/comportamental sem revisão histórica datada certificada. Histórico/API e imagens antigas não recuperados.
+- F23: [reprodução de notas de patch 1.3](https://www.tentonhammer.com/guides/wow-patch-1-3), autoria editorial e data de republicação separadas da versão histórica.
+- F24: [relato de Paul Lynch de 21/10/2006](https://www.paullynch.org/wowblog/?p=35), testemunho datado, sem build da observação. Cronologia compatível não equivale a prova de patch.
+- F25: [proveniência declarada de TheWoWDB](https://thewowdb.com/classic/dungeons/), que identifica vMaNGOS como origem de sua base. A classificação visual Classic Era não comprova dados de servidor Blizzard.
+- F26/F34: dump-base CMaNGOS e atualização 3867, tratados como conjuntos distintos. F34 foi aberto no diff do commit; seus INSERTs foram extraídos, sem executar migrations. Não se confundiu arquivo-base com instalação atual.
+- F27: snapshot vMaNGOS, fixado por asset, commit e hashes. F28–F32/F35: código primário dos respectivos emuladores, usado apenas para interpretar configuração. F33: histórico da revisão RFC em vMaNGOS, sem fonte original de 2006 identificada nos comentários inspecionados.
+- F36: guia de Jame recuperado por HTTP direto, com revisão recente identificada em metadados e mistura explícita de linhas modernas no texto. Não foi tratado como snapshot da publicação original.
+
+Os três conjuntos auxiliares herdam proveniência e classe de evidência; as tuplas possuem chaves documentais próprias. Concordância de coordenadas ou contagens entre bases de ancestralidade potencialmente comum não é corroboração histórica independente. Nenhum fato ganhou `confirmado_referencia` nesta rodada.

@@ -33,8 +33,20 @@ Fonte, versão e localizador foram revisados. Páginas de guias foram abertas; a
 
 Todos os chefes encontrados nas fontes aproveitadas foram reconciliados. Isso não certifica todos os mobs/spawns: L02–L07 permanecem impeditivos para aceite integral. Áreas têm localização macro; posições exatas, trajetos, microtopologia e aggro continuam explicitamente incertos. Os nulos significam desconhecimento.
 
-## Resultado da execução
+## Resultado da primeira entrega (0.1)
 
 Execução em 03/12/2026: **PASS**. Foram conferidos 123 IDs, 354 referências internas, 14 áreas, 15 conexões, 8 tipos comuns/servos, 4 registros de spawn de chefes, 11 observações de grupo, 2 regiões de patrulha, 4 chefes e 16 mecânicas candidatas. Os 14 links locais existentes na execução passaram. O validador encontrou dez arquivos novos, todos dentro da pasta autorizada. `git diff --check` não apontou problemas.
 
 Esses números medem o inventário documental, não cobertura completa de spawns ou trajetos históricos. Resultado histórico explícito: **NOT_PROVEN**. Não foram executados testes de E0/E1. Os downloads temporários da conferência visual foram removidos; o hash e a URL do original foram preservados.
+
+## Resultado da continuação (0.2)
+
+Execução em 03/12/2026 após os acréscimos e remoção dos temporários: **PASS**. Manifesto com 160 IDs únicos e 512 referências internas resolvidas; 15 áreas, 17 conexões, 17 mecânicas candidatas e 29 links locais verificados. Todos os 13 arquivos novos/alterados em relação à base documental permanecem dentro da pasta autorizada.
+
+O validador passou a conferir também os três conjuntos auxiliares: 1.020 tuplas com chaves documentais únicas; GUIDs de grupos e caminhos resolvidos no próprio conjunto; templates e quantidades reconciliados; coordenadas e timers finitos; tabelas do aprofundamento consistentes com os dados. As 402 linhas de spawn e os 353 waypoints são a soma de **conjuntos sobrepostos**, não o tamanho da masmorra. As 108 ligações por GUID também incluem versões distintas. RD01 tem 133 spawns, RD02 136 e RD03 133. O pareamento exato entry+XYZ de RD01/RD02 confirmou 121 correspondências, sem tolerância espacial ou inferência de identidade histórica.
+
+O extrator foi executado com biblioteca padrão: gzip lido como texto, SQLite aberto somente para leitura, delta interpretado como tuplas sem executar SQL. Os hashes do dump-base e do SQLite foram conferidos; o ZIP vMaNGOS coincidiu com o digest publicado do asset. Depois de ajustar o recorte para tabelas existentes, a extração foi repetida para atualizar somente os dados afetados.
+
+Revisão manual: campos históricos nulos preservados; metadados de versão e ancestralidade registrados; nenhuma fonte promovida a `confirmado_referencia`; ramal/salto rastreados no grafo; conflitos G05/D08 e ranks concorrentes explícitos. A leitura HTTP de F36 distinguiu publicação antiga de revisão recente, sem importar o texto atual como evidência de 2006.
+
+`git diff --check` passou. A revisão do diff ficou limitada ao dossiê; os downloads globais e scripts temporários foram removidos após verificar o caminho absoluto da pasta criada nesta rodada. Nenhum build, teste Unity, rede de jogo ou suíte de E0/E1 foi executado. A integridade estrutural passou; fidelidade histórica integral continua **NOT_PROVEN**, e L01–L07 continuam bloqueando o aceite integral.

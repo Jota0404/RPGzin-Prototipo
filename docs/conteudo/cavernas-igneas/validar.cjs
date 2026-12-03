@@ -10,11 +10,11 @@ const prefix = 'docs/conteudo/cavernas-igneas/';
 const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifesto.json'), 'utf8'));
 const keys = ['sources', 'areas', 'connections', 'creature_types', 'spawns',
   'groups', 'patrols', 'bosses', 'mechanics', 'interactives', 'objectives',
-  'gaps', 'divergences', 'adaptations'];
+  'gaps', 'divergences', 'adaptations', 'reconstruction_datasets', 'observations'];
 const classes = new Set(['confirmado_referencia', 'indicio_sem_patch',
   'reconstrucao', 'desconhecido_conflitante', 'adaptacao_proposta']);
 const ids = new Map();
-assert.equal(m.manifest_version, '0.1.0');
+assert.equal(m.manifest_version, '0.2.0');
 assert.match(m.base.documentation_sha, /^[a-f0-9]{40}$/);
 assert.equal(m.reference.approval, 'provisoria_sem_aceite');
 assert.equal(m.reference.exact_patch_confirmed, false);
@@ -45,7 +45,7 @@ const typed = {
   source_id: 'sources', from_id: 'areas', to_id: 'areas', area_id: 'areas',
   area_ids: 'areas', creature_type_id: 'creature_types', creature_type_ids: 'creature_types',
   boss_id: 'bosses', group_id: 'groups', mechanic_ids: 'mechanics', behavior_ids: 'mechanics',
-  interactive_ids: 'interactives', objective_ids: 'objectives'
+  interactive_ids: 'interactives', objective_ids: 'objectives', dataset_id: 'reconstruction_datasets'
 };
 let references = 0;
 function visit(value, location = '') {
@@ -69,6 +69,87 @@ function visit(value, location = '') {
   }
 }
 visit(m);
+// Dados crus têm IDs próprios do banco, não IDs do manifesto. Validá-los no seu
+// namespace evita confundir, por exemplo, creature.id com um ID documental.
+const raw = JSON.parse(fs.readFileSync(path.join(dir, 'reconstrucoes.json'), 'utf8'));
+assert.equal(raw.historical_certification, false);
+assert.equal(raw.datasets.length, m.reconstruction_datasets.length);
+const recordKeys = new Set();
+let rawSpawns = 0, rawWaypoints = 0, rawLinks = 0;
+for (const d of raw.datasets) {
+  const catalog = m.reconstruction_datasets.find(x => x.source_id === d.source_id);
+  assert(catalog && ids.get(d.source_id) === 'sources');
+  assert.equal(catalog.classification, 'reconstrucao');
+  assert.equal(d.classification, 'reconstrucao');
+  assert.equal(catalog.reference_certified, false);
+  assert.equal(catalog.input_sha256, d.input_sha256);
+  assert.match(d.input_sha256, /^[a-f0-9]{64}$/);
+  assert.deepEqual(catalog.table_counts, Object.fromEntries(Object.entries(d.tables).map(([t, rows]) => [t, rows.length])));
+  const creatures = d.tables.creature, guids = new Set(creatures.map(r => r.guid));
+  assert.equal(guids.size, creatures.length, d.source_id + ': GUID repetido');
+  const templates = d.tables.creature_template || raw.datasets.find(x => x.source_id === 'F26').tables.creature_template;
+  const entries = new Set(templates.map(r => r.Entry ?? r.entry));
+  for (const r of creatures) {
+    assert.equal(r.map, 389);
+    assert(entries.has(r.id), d.source_id + ': entry sem template no recorte');
+    for (const k of ['position_x', 'position_y', 'position_z', 'orientation', 'spawntimesecsmin', 'spawntimesecsmax']) assert(Number.isFinite(r[k]), d.source_id + ':' + k);
+    assert(r.spawntimesecsmin >= 0 && r.spawntimesecsmax >= r.spawntimesecsmin);
+  }
+  for (const [table, rows] of Object.entries(d.tables)) for (const r of rows) {
+    assert(r._record_key?.startsWith(d.source_id + '/' + table + '/'));
+    assert(!recordKeys.has(r._record_key), 'Chave crua duplicada: ' + r._record_key);
+    recordKeys.add(r._record_key);
+  }
+  for (const r of d.tables.creature_movement || []) {
+    assert(guids.has(r.Id ?? r.id), 'Waypoint sem spawn: ' + r._record_key);
+    for (const value of [r.PositionX ?? r.position_x, r.PositionY ?? r.position_y, r.PositionZ ?? r.position_z, r.WaitTime ?? r.waittime]) assert(Number.isFinite(value));
+  }
+  for (const r of d.tables.creature_linking || []) assert(guids.has(r.guid) && guids.has(r.master_guid), 'Vínculo GUID externo ao recorte');
+  for (const r of d.tables.creature_groups || []) assert(guids.has(r.leader_guid) && guids.has(r.member_guid), 'Grupo com GUID ausente');
+  for (const r of d.tables.creature_linking_template || []) assert(entries.has(r.entry) && entries.has(r.master_entry));
+  const objects = d.tables.gameobject || [], objectTemplates = new Set((d.tables.gameobject_template || []).map(r => r.entry));
+  for (const r of objects) assert.equal(r.map, 389);
+  if (objects.length) for (const r of objects) assert(objectTemplates.has(r.id));
+  for (const t of m.creature_types) {
+    const entry = Number(t.external_ids[0].value);
+    const reported = t.reported_totals.find(x => x.source_id === d.source_id);
+    const total = creatures.filter(r => r.id === entry).length;
+    assert.equal(reported.total, total || null, 'Contagem não reconciliada: ' + t.id + '/' + d.source_id);
+  }
+  rawSpawns += creatures.length;
+  rawWaypoints += (d.tables.creature_movement || []).length;
+  rawLinks += (d.tables.creature_linking || []).length + (d.tables.creature_groups || []).length;
+}
+function validateRawReferences(value) {
+  if (!value || typeof value !== 'object') return;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'record_key' || key === 'record_keys') for (const ref of Array.isArray(child) ? child : [child]) assert(recordKeys.has(ref), 'Tupla não resolvida: ' + ref);
+    validateRawReferences(child);
+  }
+}
+validateRawReferences(m);
+const deep = fs.readFileSync(path.join(dir, 'APROFUNDAMENTO.md'), 'utf8');
+for (const t of m.creature_types.filter(t => t.id !== 'T08')) {
+  const entry = Number(t.external_ids[0].value);
+  const totals = raw.datasets.map(d => d.tables.creature.filter(r => r.id === entry).length);
+  assert(deep.includes(`| ${entry} / ${t.id} | ${totals.join(' | ')} |`), 'Tabela aprofundada divergente: ' + t.id);
+}
+const vmData = raw.datasets.find(d => d.source_id === 'F27').tables;
+for (const spawn of vmData.creature.filter(r => r.movement_type === 2)) {
+  const points = vmData.creature_movement.filter(r => r.id === spawn.guid).length;
+  assert(deep.includes(`| ${spawn.guid} | ${spawn.id} | ${points} |`), 'Tabela de patrulha divergente: ' + spawn.guid);
+}
+const cmData = raw.datasets.find(d => d.source_id === 'F26').tables;
+for (const b of m.bosses) {
+  const entry = Number(b.external_ids[0].value);
+  const a = cmData.creature.find(r => r.id === entry), v = vmData.creature.find(r => r.id === entry);
+  assert.deepEqual([a.position_x, a.position_y, a.position_z], [v.position_x, v.position_y, v.position_z]);
+  assert(deep.includes(`| ${b.id} | ${a.position_x} | ${a.position_y} | ${a.position_z} | ${a.guid} | ${v.guid} |`), 'Tabela de chefe divergente: ' + b.id);
+}
+const spatialKey = r => [r.id, r.position_x, r.position_y, r.position_z].join(':');
+const cmCoords = new Set(cmData.creature.map(spatialKey));
+const exactMatches = vmData.creature.filter(r => cmCoords.has(spatialKey(r))).length;
+assert(deep.includes(`${exactMatches} posições coincidentes`), 'Pareamento espacial não reconciliado');
 for (const r of [...m.spawns, ...m.groups]) {
   assert(ids.has(r.area_id), r.id + ': sem área');
   assert(['relatada_na_fonte', 'desconhecida'].includes(r.quantity.kind));
@@ -162,4 +243,8 @@ console.log(JSON.stringify({result: 'PASS', ids: ids.size, references,
   creature_types: m.creature_types.length, boss_spawns: m.spawns.length,
   group_observations: m.groups.length, patrol_regions: m.patrols.length,
   bosses: m.bosses.length, mechanics: m.mechanics.length, local_links: localLinks,
-  changed_files: changed.size, full_historical_fidelity: 'NOT_PROVEN'}, null, 2));
+  changed_files: changed.size, reconstruction_datasets: raw.datasets.length,
+  raw_records: recordKeys.size, raw_spawn_rows: rawSpawns,
+  raw_waypoints: rawWaypoints, raw_guid_links: rawLinks,
+  exact_cm_vm_coordinate_matches: exactMatches,
+  full_historical_fidelity: 'NOT_PROVEN'}, null, 2));

@@ -13,6 +13,10 @@ Referência de pesquisa: Vanilla **1.12 — Drums of War**, provisória. A docum
 
 O manifesto é um inventário descritivo, sem compromisso com formato executável. IDs são documentais; referências externas têm namespace separado. `null` significa desconhecido, não ausência. Não há contagem certificada da população inteira.
 
+## Continuação da pesquisa
+
+A revisão 0.2 parte de `a7c2e6f`, sem alterações preexistentes. Leia o [aprofundamento](APROFUNDAMENTO.md): novas fontes, posições individuais, caminhos e vínculos de reconstruções foram acrescentados sem promovê-los a Vanilla comprovado. O [extrato auxiliar](reconstrucoes.json) possui três conjuntos separados, com proveniência no manifesto. O [extrator reproduzível](extrair-reconstrucoes.py) usa apenas a biblioteca padrão, sem executar SQL.
+
 ## Limite de integração
 
 Este bloco fornece evidências para CON-06/07/08 e prepara conteúdo de E5. Não encerra esses requisitos, E5, E0 ou E1; não testa nem altera o núcleo. Implementação, números táticos, balanceamento para três personagens e contratos executáveis dependem de trabalho posterior autorizado.

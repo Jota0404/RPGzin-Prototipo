@@ -1,5 +1,5 @@
 {
-  "manifest_version": "0.1.0",
+  "manifest_version": "0.2.0",
   "inventory_kind": "pesquisa_descritiva",
   "reference": {
     "game": "World of Warcraft Vanilla",
@@ -85,7 +85,7 @@
       "nature": "base comunitária",
       "locator": "tabela NPCs (12), cabeçalho de build",
       "claims": "Elenco e totais alegados pela base",
-      "limitations": "Proveniência dos spawns não exposta; omite servo no resumo; não censo Vanilla"
+      "limitations": "Proveniência dos spawns não exposta; omite servo no resumo; não censo Vanilla Proveniência descoberta em F25: vMaNGOS; não constitui observação independente."
     },
     {
       "id": "F06",
@@ -278,6 +278,186 @@
       "locator": "Comments, comentário 9505",
       "claims": "Associação a Voidwalker Minion",
       "limitations": "Sem data/patch verificáveis; nível e elite divergem do guia de época"
+    },
+    {
+      "id": "F22",
+      "title": "Ragefire Chasm — Basin Wiki",
+      "url": "https://theamazonbasin.com/wiki/index.php/Ragefire_Chasm",
+      "publisher": "Comunidade The Amazon Basin; autor individual não identificado",
+      "consulted_at": "2026-12-03",
+      "represented_version": null,
+      "nature": "guia comunitário; testemunho sem build certificado",
+      "locator": "Beastiary; Walkthrough; rodapé oldid=52903",
+      "claims": "Detalhes de percurso e comportamento relatado",
+      "limitations": "Histórico/API e imagens ligadas indisponíveis. Revisão atual não certifica data original, 1.12 nem independência de outras fontes."
+    },
+    {
+      "id": "F23",
+      "title": "WoW Patch 1.3",
+      "url": "https://www.tentonhammer.com/guides/wow-patch-1-3",
+      "publisher": "Byron Mudry / Ten Ton Hammer",
+      "consulted_at": "2026-12-03",
+      "represented_version": "notas de 1.3, 2005; republicação marcada 2006-01-09",
+      "nature": "reprodução de notas oficiais por terceiro",
+      "locator": "Raids & Dungeons, item de respawn RFC",
+      "claims": "Existência de mudança de respawn anterior a 1.12",
+      "limitations": "Sem novos valores ou lista de criaturas. Não é corroboração independente de outras cópias das notas; original oficial não recuperado."
+    },
+    {
+      "id": "F24",
+      "title": "Ragefire Chasm — World of Warcraft Newbie Guide",
+      "url": "https://www.paullynch.org/wowblog/?p=35",
+      "publisher": "Paul Lynch",
+      "consulted_at": "2026-12-03",
+      "represented_version": "publicação datada 2006-10-21; build não mostrado",
+      "nature": "relato pessoal datado de época",
+      "locator": "Bosses; parágrafo final",
+      "claims": "Elenco em publicação de 2006",
+      "limitations": "Data de publicação compatível com período 1.12, mas observação pode ser anterior. Não certifica spawn, IA ou patch exato."
+    },
+    {
+      "id": "F25",
+      "title": "Classic Era dungeons and raids — provenance",
+      "url": "https://thewowdb.com/classic/dungeons/",
+      "publisher": "TheWoWDB",
+      "consulted_at": "2026-12-03",
+      "represented_version": "página atual rotulada Classic Era 1.15.9.70576; origem declarada vMaNGOS 1.12",
+      "nature": "declaração de proveniência da base",
+      "locator": "Source: the open vmangos world database",
+      "claims": "Dependência de F05 em relação a vMaNGOS",
+      "limitations": "Cabeçalho do cliente não transforma dados de emulador em dados de servidor Blizzard. Não contar F05/F27 como confirmação independente."
+    },
+    {
+      "id": "F26",
+      "title": "ClassicDB_1_12_1_z2815.sql.gz — dump-base",
+      "url": "https://github.com/cmangos/classic-db/blob/04bc47631b680b99cdfeee88488dafb5e871c207/Full_DB/ClassicDB_1_12_1_z2815.sql.gz",
+      "publisher": "CMaNGOS / Classic-DB",
+      "consulted_at": "2026-12-03",
+      "represented_version": "dump-base z2815 para 1.12.1; consultado no commit 04bc47631b680b99cdfeee88488dafb5e871c207",
+      "nature": "reconstrução comunitária; fonte primária da configuração",
+      "locator": "tabelas e chaves em reconstrucoes.json; _dump_line no gzip descompactado",
+      "claims": "Spawns, coordenadas, movimento, vínculos e parâmetros configurados",
+      "limitations": "NÃO é base atual com todos os Updates. Sem sniff original de 2006 demonstrado. Hash gzip 4f92db520868ab4e566726f68b5b2e380ae781209beaf22237b4f7f04600d0c0."
+    },
+    {
+      "id": "F27",
+      "title": "vMaNGOS SQLite development database snapshot",
+      "url": "https://github.com/vmangos/core/releases/tag/db_latest",
+      "publisher": "Equipe vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "asset db-sqlite-52896ed.zip, publicado 2026-12-03T11:17:18Z; commit 52896ed292d79c6c6e258a7f008332650cd8d2b8",
+      "nature": "reconstrução comunitária; fonte primária da configuração",
+      "locator": "mangos.sqlite; tabelas/PK em reconstrucoes.json; asset GitHub 826850711",
+      "claims": "Posições, waypoints, grupos, templates e mecânicas configuradas",
+      "limitations": "Tag móvel: identificar asset e hashes. ZIP SHA256 67dacda80f9aa1aad1864399a1d2c68772fbf674eead2c55cddf8b0cffde2e95; SQLite 13ede6d49d5ce2e9731c153ff5148b8d780f89e8c5103d9bf72394b8b8e5c98f. Não prova servidor Vanilla; faixas de patch cruas preservadas."
+    },
+    {
+      "id": "F28",
+      "title": "CreatureGroups.h",
+      "url": "https://github.com/vmangos/core/blob/52896ed292d79c6c6e258a7f008332650cd8d2b8/src/game/CreatureGroups.h",
+      "publisher": "Equipe vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "52896ed292d79c6c6e258a7f008332650cd8d2b8",
+      "nature": "código primário da reconstrução",
+      "locator": "enum OptionFlags, linhas 32–42",
+      "claims": "Semântica dos bits de grupo vMaNGOS",
+      "limitations": "Não aplicar enum a outro emulador nem inferir comportamento de servidor original."
+    },
+    {
+      "id": "F29",
+      "title": "CreatureGroups.cpp",
+      "url": "https://github.com/vmangos/core/blob/52896ed292d79c6c6e258a7f008332650cd8d2b8/src/game/CreatureGroups.cpp",
+      "publisher": "Equipe vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "52896ed292d79c6c6e258a7f008332650cd8d2b8",
+      "nature": "código primário da reconstrução",
+      "locator": "OnMemberAttackStart; MemberAssist; OnLeaveCombat",
+      "claims": "Assistência e distinção de evade no grupo configurado",
+      "limitations": "Condições de execução importam; proximidade não substitui vínculo explícito."
+    },
+    {
+      "id": "F30",
+      "title": "CreatureAI.cpp",
+      "url": "https://github.com/vmangos/core/blob/52896ed292d79c6c6e258a7f008332650cd8d2b8/src/game/AI/CreatureAI.cpp",
+      "publisher": "Equipe vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "52896ed292d79c6c6e258a7f008332650cd8d2b8",
+      "nature": "código primário da reconstrução",
+      "locator": "OnCombatStop; EnterEvadeMode, linhas 313–346",
+      "claims": "Limpeza de combate/ameaça e retorno configurado",
+      "limitations": "Rotina genérica do emulador, sem certificar gatilho/leash de cada mob Vanilla."
+    },
+    {
+      "id": "F31",
+      "title": "HomeMovementGenerator.cpp",
+      "url": "https://github.com/vmangos/core/blob/52896ed292d79c6c6e258a7f008332650cd8d2b8/src/game/Movement/HomeMovementGenerator.cpp",
+      "publisher": "Equipe vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "52896ed292d79c6c6e258a7f008332650cd8d2b8",
+      "nature": "código primário da reconstrução",
+      "locator": "_setTargetLocation; Finalize, linhas 35–96",
+      "claims": "Destino de retorno não necessariamente igual ao spawn",
+      "limitations": "Não certifica geometria navegável ou comportamento original; fallback por teleporte é detalhe do emulador."
+    },
+    {
+      "id": "F32",
+      "title": "CreatureLinkingMgr.h",
+      "url": "https://github.com/cmangos/mangos-classic/blob/e20188be85b25d616bd91d1f95cf2ab8d56957f8/src/game/Entities/CreatureLinkingMgr.h",
+      "publisher": "Equipe CMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "e20188be85b25d616bd91d1f95cf2ab8d56957f8",
+      "nature": "código primário da reconstrução",
+      "locator": "enum CreatureLinkingFlags, bits 0x1 e 0x2",
+      "claims": "Semântica dos vínculos CMaNGOS",
+      "limitations": "Código consultado é mais recente que o dump; interpretação auxiliar, não execução desse conjunto de versões."
+    },
+    {
+      "id": "F33",
+      "title": "Rework Ragefire Chasm scripts and spawns",
+      "url": "https://github.com/vmangos/core/commit/34aeaa8277f35fe74454d62eb2e9ed8a511922e2",
+      "publisher": "ratkosrb / vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "commit de 2026-11-22; migration 20261121113643_world.sql",
+      "nature": "histórico primário da reconstrução",
+      "locator": "arquivo SQL inteiro; comentários por seção de RFC",
+      "claims": "Mudanças recentes de spawns, patrulhas, auras e spells",
+      "limitations": "Sem fonte histórica de 2006 indicada nos comentários inspecionados. Não é prova de que a alteração reproduz Vanilla."
+    },
+    {
+      "id": "F34",
+      "title": "Ragefire Chasm: finalise GUID sync with TBC-DB",
+      "url": "https://github.com/cmangos/classic-db/commit/02bce55c86b86dce1defc375ebd32ac561ebfba5",
+      "publisher": "Equipe Classic-DB / CMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "2022-04-12; Updates/3867_ragefire_chasm.sql",
+      "nature": "histórico e dados primários da reconstrução",
+      "locator": "INSERTs de creature, creature_movement, creature_linking; alterações ACID no commit",
+      "claims": "Substituição dos spawns RFC e vínculos posteriores ao dump-base",
+      "limitations": "Mensagem menciona sincronização TBC-DB; diff ACID inclui comentários 3.3.5a. Extraímos INSERTs do delta, sem executar SQL nem afirmar que representam todo o banco atual."
+    },
+    {
+      "id": "F35",
+      "title": "MotionMaster.h",
+      "url": "https://github.com/vmangos/core/blob/52896ed292d79c6c6e258a7f008332650cd8d2b8/src/game/Movement/MotionMaster.h",
+      "publisher": "Equipe vMaNGOS",
+      "consulted_at": "2026-12-03",
+      "represented_version": "52896ed292d79c6c6e258a7f008332650cd8d2b8",
+      "nature": "código primário da reconstrução",
+      "locator": "enum MovementGeneratorType",
+      "claims": "0 idle, 1 random, 2 waypoint no vMaNGOS",
+      "limitations": "Não aplicar esses códigos à versão CMaNGOS por suposição."
+    },
+    {
+      "id": "F36",
+      "title": "Jame's Ragefire Chasm Guide — variante atual recuperada por HTTP",
+      "url": "https://www.wow-pro.com/13-16-james-ragefire-chasm-guide/",
+      "publisher": "Jame / WoW-Pro; revisão editorial individual não identificada",
+      "consulted_at": "2026-12-03",
+      "represented_version": "Classic/Hardcore; menciona Forever. datePublished=2006-08-12T22:42:23+00:00; dateModified=2026-11-24T09:34:15+00:00",
+      "nature": "guia comunitário revisado; não snapshot de 2006",
+      "locator": "HTML JSON-LD datePublished/dateModified; parágrafo Item stats and drop rates; seções General rules e Bosses",
+      "claims": "Distinguir data original de publicação e revisão recente; não autentica texto de 2006",
+      "limitations": "Ferramenta web falhou; HTTP direto recuperou texto atual. Nenhuma nova mecânica ou spawn histórico importado desta variante."
     }
   ],
   "areas": [
@@ -409,6 +589,10 @@
         {
           "source_id": "F01",
           "locator": "p. 3, right path"
+        },
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough, loop elevado no setor elemental"
         }
       ],
       "documentary_name": true,
@@ -484,6 +668,21 @@
         {
           "source_id": "F02",
           "locator": "§4.4"
+        }
+      ],
+      "documentary_name": true,
+      "coordinates": null,
+      "dimensions": null,
+      "feature": null
+    },
+    {
+      "id": "A14",
+      "name": "Ramal sem saída dos troggs",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough, três caminhos"
         }
       ],
       "documentary_name": true,
@@ -747,6 +946,40 @@
       "lock_condition": null,
       "geometry": "esquematica",
       "note": "Queda; ponto exato incerto."
+    },
+    {
+      "id": "C16",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough, caminho esquerdo"
+        }
+      ],
+      "from_id": "A03",
+      "to_id": "A14",
+      "direction": "bidirectional",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": null
+    },
+    {
+      "id": "C17",
+      "name": null,
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough, salto após Bazzalan"
+        }
+      ],
+      "from_id": "A13",
+      "to_id": "A11",
+      "direction": "forward",
+      "lock_condition": null,
+      "geometry": "esquematica",
+      "note": "Salto relatado; aterrissagem exata desconhecida."
     }
   ],
   "creature_types": [
@@ -792,6 +1025,24 @@
         {
           "source_id": "F05",
           "total": 11
+        },
+        {
+          "source_id": "F26",
+          "total": 11,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 11,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 11,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
@@ -840,6 +1091,24 @@
         {
           "source_id": "F05",
           "total": 14
+        },
+        {
+          "source_id": "F26",
+          "total": 13,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 14,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 13,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
@@ -888,6 +1157,24 @@
         {
           "source_id": "F05",
           "total": 14
+        },
+        {
+          "source_id": "F26",
+          "total": 14,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 14,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 14,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
@@ -938,6 +1225,24 @@
         {
           "source_id": "F05",
           "total": 31
+        },
+        {
+          "source_id": "F26",
+          "total": 29,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 31,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 29,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
@@ -988,6 +1293,24 @@
         {
           "source_id": "F05",
           "total": 29
+        },
+        {
+          "source_id": "F26",
+          "total": 29,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 29,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 29,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
@@ -1036,6 +1359,24 @@
         {
           "source_id": "F05",
           "total": 22
+        },
+        {
+          "source_id": "F26",
+          "total": 22,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 22,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 22,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
@@ -1083,11 +1424,30 @@
         {
           "source_id": "F05",
           "total": 10
+        },
+        {
+          "source_id": "F26",
+          "total": 10,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": 10,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": 10,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": [
         "M15",
-        "M16"
+        "M16",
+        "M17"
       ]
     },
     {
@@ -1131,6 +1491,24 @@
         {
           "source_id": "F05",
           "total": null
+        },
+        {
+          "source_id": "F26",
+          "total": null,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F27",
+          "total": null,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
+        },
+        {
+          "source_id": "F34",
+          "total": null,
+          "classification": "reconstrucao",
+          "note": "Sem linha não significa ausência de servo invocado."
         }
       ],
       "behavior_ids": []
@@ -1159,7 +1537,21 @@
         "value": 1
       },
       "coordinates": null,
-      "respawn_seconds": null
+      "respawn_seconds": null,
+      "reconstruction_locations": [
+        {
+          "dataset_id": "RD01",
+          "record_key": "F26/creature/3890129"
+        },
+        {
+          "dataset_id": "RD02",
+          "record_key": "F27/creature/48644"
+        },
+        {
+          "dataset_id": "RD03",
+          "record_key": "F34/creature/3890129"
+        }
+      ]
     },
     {
       "id": "S02",
@@ -1183,7 +1575,21 @@
         "value": 1
       },
       "coordinates": null,
-      "respawn_seconds": null
+      "respawn_seconds": null,
+      "reconstruction_locations": [
+        {
+          "dataset_id": "RD01",
+          "record_key": "F26/creature/3890132"
+        },
+        {
+          "dataset_id": "RD02",
+          "record_key": "F27/creature/48706"
+        },
+        {
+          "dataset_id": "RD03",
+          "record_key": "F34/creature/3890132"
+        }
+      ]
     },
     {
       "id": "S03",
@@ -1207,7 +1613,21 @@
         "value": 1
       },
       "coordinates": null,
-      "respawn_seconds": null
+      "respawn_seconds": null,
+      "reconstruction_locations": [
+        {
+          "dataset_id": "RD01",
+          "record_key": "F26/creature/3890130"
+        },
+        {
+          "dataset_id": "RD02",
+          "record_key": "F27/creature/48740"
+        },
+        {
+          "dataset_id": "RD03",
+          "record_key": "F34/creature/3890130"
+        }
+      ]
     },
     {
       "id": "S04",
@@ -1231,7 +1651,21 @@
         "value": 1
       },
       "coordinates": null,
-      "respawn_seconds": null
+      "respawn_seconds": null,
+      "reconstruction_locations": [
+        {
+          "dataset_id": "RD01",
+          "record_key": "F26/creature/3890131"
+        },
+        {
+          "dataset_id": "RD02",
+          "record_key": "F27/creature/48750"
+        },
+        {
+          "dataset_id": "RD03",
+          "record_key": "F34/creature/3890131"
+        }
+      ]
     }
   ],
   "groups": [
@@ -1342,11 +1776,19 @@
     {
       "id": "G05",
       "name": null,
-      "classification": "indicio_sem_patch",
+      "classification": "desconhecido_conflitante",
       "evidence": [
         {
           "source_id": "F04",
           "locator": "Oggleflint"
+        },
+        {
+          "source_id": "F22",
+          "locator": "Beastiary/Oggleflint"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_groups, leader_guid=48644"
         }
       ],
       "area_id": "A05",
@@ -1366,7 +1808,35 @@
       ],
       "aggro_link": null,
       "spawn_coordinates": null,
-      "note": null
+      "note": "G05 preserva a leitura inicial de F04; tipos dos acompanhantes precisam de reconciliação, ver D08.",
+      "composition_alternatives": [
+        {
+          "source_id": "F22",
+          "members": [
+            {
+              "creature_type_id": "T03",
+              "count": 1
+            },
+            {
+              "creature_type_id": "T04",
+              "count": 1
+            },
+            {
+              "boss_id": "B01",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "source_id": "F27",
+          "dataset_id": "RD02",
+          "record_keys": [
+            "F27/creature/48643",
+            "F27/creature/48644",
+            "F27/creature/48645"
+          ]
+        }
+      ]
     },
     {
       "id": "G06",
@@ -1601,6 +2071,10 @@
         {
           "source_id": "F13",
           "locator": "entry 11517; apenas mapeamento de ID"
+        },
+        {
+          "source_id": "F24",
+          "locator": "Bosses, nomes listados"
         }
       ],
       "area_id": "A05",
@@ -1637,6 +2111,10 @@
         {
           "source_id": "F13",
           "locator": "entry 11520; apenas mapeamento de ID"
+        },
+        {
+          "source_id": "F24",
+          "locator": "Bosses, nomes listados"
         }
       ],
       "area_id": "A10",
@@ -1674,6 +2152,10 @@
         {
           "source_id": "F13",
           "locator": "entry 11518; apenas mapeamento de ID"
+        },
+        {
+          "source_id": "F24",
+          "locator": "Bosses, nomes listados"
         }
       ],
       "area_id": "A11",
@@ -1711,6 +2193,10 @@
         {
           "source_id": "F13",
           "locator": "entry 11519; apenas mapeamento de ID"
+        },
+        {
+          "source_id": "F24",
+          "locator": "Bosses, nomes listados"
         }
       ],
       "area_id": "A13",
@@ -1762,7 +2248,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11517; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11517; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M02",
@@ -1792,7 +2288,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11520; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11520; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M03",
@@ -1822,7 +2328,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11520; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11520; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M04",
@@ -1852,7 +2368,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11518; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11518; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M05",
@@ -1886,7 +2412,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11518; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11518; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M06",
@@ -1920,7 +2456,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11519; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11519; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M07",
@@ -1954,7 +2500,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11519; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11519; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M08",
@@ -1980,7 +2536,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11318; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11318; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M09",
@@ -2006,7 +2572,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11319; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11319; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M10",
@@ -2032,7 +2608,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11319; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11319; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M11",
@@ -2058,7 +2644,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11320; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11320; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M12",
@@ -2084,7 +2680,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11321; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11321; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M13",
@@ -2110,7 +2716,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11322; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11322; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M14",
@@ -2136,7 +2752,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11323; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11323; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M15",
@@ -2162,7 +2788,17 @@
       "cooldown": null,
       "rotation": null,
       "phases": null,
-      "control_interactions": null
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11324; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11324; dados extraídos, sem promover patch"
+        }
+      ]
     },
     {
       "id": "M16",
@@ -2182,6 +2818,42 @@
           "namespace": "cmangos.spell",
           "version": "F13 snapshot; não prova 1.12",
           "value": "20791"
+        }
+      ],
+      "cast_condition": null,
+      "cooldown": null,
+      "rotation": null,
+      "phases": null,
+      "control_interactions": null,
+      "reconstruction_evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_template.entry=11324; creature_spells/auras e EventAI quando configurados"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature_ai_scripts.creature_id=11324; dados extraídos, sem promover patch"
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "name": "Fuga do Searing Blade Warlock",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F27",
+          "locator": "creature_ai_events.id=1132401; creature_ai_scripts.id=1132401"
+        }
+      ],
+      "creature_type_id": "T07",
+      "eligible_targets": "próprio mob",
+      "effect": "Evento configurado de fuga abaixo de 15% de vida; não é regra Vanilla certificada.",
+      "external_ids": [
+        {
+          "namespace": "vmangos.creature_ai_events",
+          "version": "52896ed",
+          "value": "1132401"
         }
       ],
       "cast_condition": null,
@@ -2223,6 +2895,20 @@
       "objective_ids": [
         "Q01",
         "Q02"
+      ],
+      "reconstruction_locations": [
+        {
+          "dataset_id": "RD01",
+          "record_key": "F26/creature/3890133"
+        },
+        {
+          "dataset_id": "RD02",
+          "record_key": "F27/creature/48641"
+        },
+        {
+          "dataset_id": "RD03",
+          "record_key": "F34/creature/3890133"
+        }
       ]
     },
     {
@@ -2388,54 +3074,54 @@
       "name": "Censo e coordenadas incompletos",
       "classification": "desconhecido_conflitante",
       "evidence": [],
-      "searched": "F01; F05; F06–F12; páginas NPC Wowhead",
+      "searched": "F01; F05; F06–F12; páginas NPC Wowhead; F26/F27/F34, extração completa das tabelas selecionadas do mapa 389",
       "blocks_full_acceptance": true,
-      "impact": "Obter evidência datável de 1.12, distinguir fixos, invocados e variantes; não gerar mapa de spawns total."
+      "impact": "Posições individuais de reconstruções disponíveis; ainda falta atribuição ao servidor 1.12, variantes/servos e correspondência com todas as áreas. Aceite integral bloqueado."
     },
     {
       "id": "L03",
       "name": "Patrulhas e aggro incompletos",
       "classification": "desconhecido_conflitante",
       "evidence": [],
-      "searched": "F01 p. 3–4; F02 §4.2",
+      "searched": "F01 p. 3–4; F02 §4.2; vínculos e waypoints F26/F27/F34; enums F28/F29/F32/F35; relato F22",
       "blocks_full_acceptance": true,
-      "impact": "Observar trajetos completos, vínculos e detecção; não definir waypoints nem ativação de sala."
+      "impact": "Trajetos e vínculos dos emuladores extraídos; históricos e equivalência entre regiões P01/P02 e indivíduos continuam não demonstrados."
     },
     {
       "id": "L04",
       "name": "Mecânicas sem patch e IA exata",
       "classification": "desconhecido_conflitante",
       "evidence": [],
-      "searched": "F04; F13; F14–F20",
+      "searched": "F04; F13; F14–F20; F27 templates, spells e eventos; F33/F34 histórico de mudanças; F22 relato",
       "blocks_full_acceptance": true,
-      "impact": "Validar ranks, alvos, condições, controles, imunidades, invocações e timers em fonte da referência."
+      "impact": "Auras, spells e fuga candidata rastreáveis; ranks, alvos, imunidades e timers do servidor 1.12 continuam sem prova suficiente."
     },
     {
       "id": "L05",
       "name": "Microtopologia e visibilidade",
       "classification": "desconhecido_conflitante",
       "evidence": [],
-      "searched": "F01 mapa p. 3; F02 §3–4",
+      "searched": "F01 mapa p. 3; F02 §3–4; F22, posições e waypoints F26/F27/F34",
       "blocks_full_acceptance": true,
-      "impact": "Macroconexões não provam toda geometria, junções, colisão, alturas, obstáculos opacos e queda."
+      "impact": "Ramal e salto acrescentados ao grafo. Sem geometria/colisão/LoS do cliente 1.12, pontos e linhas não certificam toda a superfície caminhável."
     },
     {
       "id": "L06",
       "name": "Respawn, reset e fuga",
       "classification": "desconhecido_conflitante",
       "evidence": [],
-      "searched": "F01 p. 3–4; F13",
+      "searched": "F01 p. 3–4; F13; F23; F26/F27 campos de respawn; F30/F31 rotina genérica; tentativas LurkerLounge/ClassicDB sem conteúdo útil",
       "blocks_full_acceptance": true,
-      "impact": "Menção qualitativa de respawn não define timer; nenhum reset/fuga global certificado."
+      "impact": "Distinguidos timer configurado, retorno/evade e reset da instância. Sem medição histórica 1.12 por criatura, regra efetiva segue bloqueada."
     },
     {
       "id": "L07",
       "name": "Demais interativos e variantes",
       "classification": "desconhecido_conflitante",
       "evidence": [],
-      "searched": "F01 p. 1–2; F03; pesquisa Warcraft Wiki sem acesso",
+      "searched": "F01 p. 1–2; F03; pesquisa Warcraft Wiki sem acesso; gameobjects/pools F26/F27; discrepância D13",
       "blocks_full_acceptance": true,
-      "impact": "Verificar baús, coleta e objetos condicionais sem importar quests de expansão; inventário adicional não certificado."
+      "impact": "Objetos extraídos para auditoria, sem presumir interatividade/colisão. Baús/coleta não demonstrados: ausência na seleção não prova ausência histórica."
     },
     {
       "id": "L08",
@@ -2489,12 +3175,16 @@
         {
           "source_id": "F13",
           "locator": "1151701"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_spells.entry=115170; spellId_1=5532"
         }
       ],
       "affected_ids": [
         "M01"
       ],
-      "resolution": "F04 liga 15496; ACID usa 15584. Nenhum rank aprovado."
+      "resolution": "F04 liga 15496; ACID usa 15584. Nenhum rank aprovado. Terceiro candidato no vMaNGOS: 5532; nenhum rank eleito."
     },
     {
       "id": "D03",
@@ -2603,6 +3293,166 @@
         "I01"
       ],
       "resolution": "Lista sem servo não prova ausência; elite e localização exata continuam pendentes."
+    },
+    {
+      "id": "D08",
+      "name": "Acompanhantes de Oggleflint",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Beastiary"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_groups: leader 48644"
+        },
+        {
+          "source_id": "F04",
+          "locator": "Oggleflint"
+        }
+      ],
+      "affected_ids": [
+        "G05",
+        "B01"
+      ],
+      "resolution": "Manter leitura inicial e alternativas; não converter dois troggs em dois exemplares de T04 sem conferir o xamã."
+    },
+    {
+      "id": "D09",
+      "name": "Ataque do xamã e omissão de habilidades",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Beastiary"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_spells"
+        }
+      ],
+      "affected_ids": [
+        "M08",
+        "M10"
+      ],
+      "resolution": "Relato omite especiais do trogg e nomeia Wrath; emuladores usam Strike/Lightning Bolt. Omissão não prova inexistência."
+    },
+    {
+      "id": "D10",
+      "name": "Origem das contagens e snapshots",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F25",
+          "locator": "Source"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature"
+        },
+        {
+          "source_id": "F34",
+          "locator": "delta 3867"
+        }
+      ],
+      "affected_ids": [
+        "L02",
+        "D01"
+      ],
+      "resolution": "F05 depende de vMaNGOS. CMaNGOS base e delta têm 133 linhas; vMaNGOS tem 136. Não somar nem tratar como três censos independentes."
+    },
+    {
+      "id": "D11",
+      "name": "Vínculos e separabilidade",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Beastiary"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_groups"
+        },
+        {
+          "source_id": "F28",
+          "locator": "OptionFlags"
+        },
+        {
+          "source_id": "F34",
+          "locator": "creature_linking"
+        }
+      ],
+      "affected_ids": [
+        "L03",
+        "G05"
+      ],
+      "resolution": "Vínculos configurados são explícitos, porém diferem de relatos de pulls separáveis. Não preencher aggro histórico com flags de emulador."
+    },
+    {
+      "id": "D12",
+      "name": "Timers antes e depois de mudanças",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F23",
+          "locator": "Raids & Dungeons"
+        },
+        {
+          "source_id": "F26",
+          "locator": "creature"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature"
+        }
+      ],
+      "affected_ids": [
+        "L06"
+      ],
+      "resolution": "Data e versão do relato de repop importam; valores configurados não provam respawn efetivo de chefes nem regra 1.12."
+    },
+    {
+      "id": "D13",
+      "name": "Objetos de cenário fora do envelope dos spawns",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F26",
+          "locator": "gameobject; areatrigger_teleport"
+        },
+        {
+          "source_id": "F27",
+          "locator": "gameobject; areatrigger_teleport"
+        }
+      ],
+      "affected_ids": [
+        "L05",
+        "L07"
+      ],
+      "resolution": "Dumps incluem placas/braseiros fora do envelope das criaturas selecionadas. Não há prova de que compartilhem o espaço navegável. Auditar sem inventar colisão ou novos interativos."
+    },
+    {
+      "id": "D14",
+      "name": "Data antiga com texto revisto recentemente",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F36",
+          "locator": "JSON-LD datePublished/dateModified e referências de versão no corpo"
+        }
+      ],
+      "affected_ids": [
+        "L04",
+        "L05",
+        "L06"
+      ],
+      "resolution": "Não tratar a variante atual do guia como registro original de 2006. Snippet e data editorial antiga não autenticam patch ou texto."
     }
   ],
   "adaptations": [
@@ -2680,6 +3530,251 @@
         "G11"
       ],
       "proposal": "Diretor e encontro usam dados aprovados; não compensar trio por spawns, substituições ou companheiros IA."
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-03",
+      "resumed_from_sha": "a7c2e6f78a7f7a0eaa7cea6e9c7a03c1e3356945",
+      "preexisting_changes": "nenhuma; HEAD coincidia com o commit solicitado",
+      "scope": "somente pasta do dossiê",
+      "approval": "patch e aceite integral continuam pendentes"
+    }
+  ],
+  "reconstruction_datasets": [
+    {
+      "id": "RD01",
+      "name": "cmangos.classicdb.z2815",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F26",
+          "locator": "tabelas e PK preservadas no arquivo auxiliar"
+        }
+      ],
+      "file": "reconstrucoes.json",
+      "source_id": "F26",
+      "input_sha256": "4f92db520868ab4e566726f68b5b2e380ae781209beaf22237b4f7f04600d0c0",
+      "scope": "map=389; sem aplicar Updates posteriores ao dump-base",
+      "table_counts": {
+        "creature": 133,
+        "creature_spawn_entry": 0,
+        "creature_movement": 103,
+        "creature_movement_template": 0,
+        "creature_linking": 17,
+        "creature_linking_template": 3,
+        "creature_template": 13,
+        "creature_ai_scripts": 19,
+        "creature_addon": 4,
+        "creature_template_addon": 12,
+        "gameobject": 13,
+        "gameobject_template": 13,
+        "pool_creature": 0,
+        "pool_gameobject": 0,
+        "pool_template": 0,
+        "instance_template": 1,
+        "areatrigger_teleport": 2
+      },
+      "reference_certified": false
+    },
+    {
+      "id": "RD02",
+      "name": "vmangos.db.52896ed",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F27",
+          "locator": "tabelas e PK preservadas no arquivo auxiliar"
+        }
+      ],
+      "file": "reconstrucoes.json",
+      "source_id": "F27",
+      "input_sha256": "13ede6d49d5ce2e9731c153ff5148b8d780f89e8c5103d9bf72394b8b8e5c98f",
+      "scope": "map=389; todas as variantes de template preservadas; faixas de patch cruas",
+      "table_counts": {
+        "creature": 136,
+        "creature_template": 19,
+        "creature_movement": 147,
+        "creature_movement_special": 0,
+        "creature_movement_template": 0,
+        "creature_groups": 40,
+        "creature_linking": 0,
+        "creature_linking_template": 0,
+        "creature_addon": 4,
+        "creature_ai_events": 2,
+        "gameobject": 16,
+        "map_template": 2,
+        "areatrigger_teleport": 2,
+        "pool_creature": 0,
+        "game_event_creature": 0,
+        "gameobject_template": 16,
+        "pool_gameobject": 0,
+        "pool_template": 0,
+        "creature_spells": 10,
+        "creature_ai_scripts": 2
+      },
+      "reference_certified": false
+    },
+    {
+      "id": "RD03",
+      "name": "cmangos.delta.3867",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F34",
+          "locator": "tabelas e PK preservadas no arquivo auxiliar"
+        }
+      ],
+      "file": "reconstrucoes.json",
+      "source_id": "F34",
+      "input_sha256": "49f8213105fd1b36d52aa502de3482fad03cda858b4765e4e9ab1b1813e1542c",
+      "scope": "Somente INSERTs do delta 3867; não é banco instalado nem merge com dump-base",
+      "table_counts": {
+        "creature_movement": 103,
+        "creature_addon": 4,
+        "creature_linking": 51,
+        "creature": 133
+      },
+      "reference_certified": false
+    }
+  ],
+  "observations": [
+    {
+      "id": "O01",
+      "name": "Sociabilidade relatada",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Beastiary: Earthborer / Molten Elemental"
+        }
+      ],
+      "affected_ids": [
+        "T01",
+        "T02"
+      ],
+      "claim": "Earthborer isolável; elementais ajudam sua espécie, segundo o relato. Sem raio validado."
+    },
+    {
+      "id": "O02",
+      "name": "Movimento relatado",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough: ramp e large room"
+        }
+      ],
+      "affected_ids": [
+        "P01",
+        "A04",
+        "A06"
+      ],
+      "claim": "Um trogg patrulha a rampa; um elemental patrulha enquanto outros vagueiam localmente. Identidades incertas."
+    },
+    {
+      "id": "O03",
+      "name": "Loop elevado",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Walkthrough: little path"
+        }
+      ],
+      "affected_ids": [
+        "A06",
+        "A08"
+      ],
+      "claim": "A via elevada contorna a sala elemental e retorna adiante; junções exatas pendentes."
+    },
+    {
+      "id": "O04",
+      "name": "Composição e aggro de Oggleflint",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Beastiary/Oggleflint; Walkthrough"
+        }
+      ],
+      "affected_ids": [
+        "G05",
+        "B01"
+      ],
+      "claim": "Relato descreve xamã e trogg, separáveis do chefe conforme nível; dumps configuram vínculos. Não generalizar separabilidade."
+    },
+    {
+      "id": "O05",
+      "name": "Ataque do xamã",
+      "classification": "desconhecido_conflitante",
+      "evidence": [
+        {
+          "source_id": "F22",
+          "locator": "Beastiary/Ragefire Shaman"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature_spells.entry=113190"
+        }
+      ],
+      "affected_ids": [
+        "M10"
+      ],
+      "claim": "Basin chama o ataque de Wrath; emuladores configuram Lightning Bolt. Sem escolha silenciosa."
+    },
+    {
+      "id": "O06",
+      "name": "Mudança de respawn em Vanilla",
+      "classification": "indicio_sem_patch",
+      "evidence": [
+        {
+          "source_id": "F23",
+          "locator": "Raids & Dungeons"
+        }
+      ],
+      "affected_ids": [
+        "L06"
+      ],
+      "claim": "Notas de 1.3 registram aumento do tempo de respawn de muitas criaturas de RFC, sem valores."
+    },
+    {
+      "id": "O07",
+      "name": "Retorno na reconstrução vMaNGOS",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F30",
+          "locator": "EnterEvadeMode"
+        },
+        {
+          "source_id": "F31",
+          "locator": "_setTargetLocation; Finalize"
+        }
+      ],
+      "affected_ids": [
+        "L06"
+      ],
+      "claim": "Em evade genérico: remove auras de reset, limpa ameaça/combate e solicita home. Destino usa reset da movimentação ou spawn; fallback pode teleportar. Não certifica política Vanilla."
+    },
+    {
+      "id": "O08",
+      "name": "Timers configurados",
+      "classification": "reconstrucao",
+      "evidence": [
+        {
+          "source_id": "F26",
+          "locator": "creature.spawntimesecsmin/max"
+        },
+        {
+          "source_id": "F27",
+          "locator": "creature.spawntimesecsmin/max"
+        }
+      ],
+      "affected_ids": [
+        "L06"
+      ],
+      "claim": "Campos de spawn: 7200 s para comuns/Maur e 36000 s para chefes. São parâmetros dos dumps, não promessa de repop em instância ativa nem cooldown adaptado."
     }
   ]
 }

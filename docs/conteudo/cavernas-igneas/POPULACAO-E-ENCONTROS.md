@@ -1,6 +1,6 @@
 # População e encontros
 
-Este arquivo ajuda a ler o [manifesto](manifesto.json); não é lista executável de spawns. Tipos, spawns de chefes, agrupamentos relatados e regiões de patrulha são coleções distintas. A localização regional dos tipos é reconstrução e tem evidência própria, separada da identidade.
+Este arquivo ajuda a ler o [manifesto](manifesto.json); não é lista executável de spawns. Tipos, spawns de chefes, agrupamentos relatados e regiões de patrulha são coleções distintas. A localização regional dos tipos é reconstrução e tem evidência própria, separada da identidade. A revisão 0.2 acrescenta posições individuais de emuladores em [reconstrucoes.json](reconstrucoes.json), separadas da população histórica ainda não certificada.
 
 ## Elenco comum e contagens externas
 
@@ -25,13 +25,15 @@ Os totais parciais dessas bases não podem ser somados aos grupos observados: ha
 
 G07 é padrão descrito com abrangência incerta, não instância replicável. G11 inclui chefe conhecido e acompanhantes desconhecidos: seu total não pode virar um por conveniência. Membros com tipo nulo permanecem desconhecidos. Contagens pontuais estão exclusivamente no manifesto, junto dos localizadores de origem.
 
-`aggro_link` está nulo em todos os grupos. Proximidade e possibilidade de separar um pull não estabelecem vínculo universal. Ninguém pode preencher regiões intermediárias repetindo esses grupos até atingir um total de base.
+`aggro_link` histórico está nulo em todos os grupos. Os vínculos configurados de emulador agora estão nas tabelas auxiliares, sem substituir esses nulos. Proximidade e possibilidade de separar um pull não estabelecem vínculo universal. Ninguém pode preencher regiões intermediárias repetindo esses grupos até atingir um total de base. G05 preserva a leitura inicial e registra alternativas e conflito D08; não deve ser implementado diretamente.
 
 ## Patrulhas e comportamento
 
 P01/P02 identificam regiões relatadas, sem número certificado de patrulheiros, waypoints, esperas, retorno ou vínculo. Não são necessariamente dois indivíduos. Reset, fuga, leash, raio de detecção e timers de respawn estão abertos em L03/L06. Relato qualitativo de repopulação não sustenta duração numérica.
 
 Candidatos M08–M16 vêm da configuração ACID F13. Seu uso no servidor original está bloqueado em L04. F13 mistura versões nos comentários: preservar o papel característico de cada inimigo exige validar essas habilidades antes de traduzi-las. Ausência de script específico não prova ausência de comportamento.
+
+A nova evidência de configuração acrescenta M17 e os registros O01–O08. Os [resultados da comparação](APROFUNDAMENTO.md) distinguem vagar local, caminho explícito, assistência, evade e repopulação. Os trajetos inteiros dos dumps foram preservados, inclusive pontos de espera, sem identificá-los automaticamente com P01/P02.
 
 ## Objetivos e interativos
 

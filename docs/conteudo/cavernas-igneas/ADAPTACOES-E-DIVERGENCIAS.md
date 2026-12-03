@@ -19,7 +19,7 @@ São pontos de integração, não contratos C#, componentes Unity ou APIs novos.
 
 ## Divergências rastreadas
 
-D01–D07 no manifesto preservam fontes e resoluções conservadoras. Nenhum conflito foi resolvido por preferência estética ou facilidade de IA. Números contraditórios permanecem nas colunas de origem; referência certificada permanece desconhecida.
+D01–D14 no manifesto preservam fontes e resoluções conservadoras. Nenhum conflito foi resolvido por preferência estética ou facilidade de IA. Números contraditórios permanecem nas colunas de origem; referência certificada permanece desconhecida. A revisão 0.2 acrescenta conflitos de composição, vínculo, proveniência e revisão temporal; veja o [aprofundamento](APROFUNDAMENTO.md).
 
 Vanilla original, Classic 2019/Era/Anniversary, Season of Discovery, expansões e servidores privados são linhas distintas. Nenhum dado SoD ou de masmorra refeita foi incorporado. ACID é explicitamente reconstrução com referências posteriores, sem força de prova de Vanilla. Guias que recontam outros guias não são novas observações do servidor original.
 

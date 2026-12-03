@@ -19,6 +19,8 @@ flowchart TD
   A09 <--> A11
   A09 <--> A12
   A12 <--> A13
+  A03 <--> A14
+  A13 -. C17 .-> A11
 ```
 
 ## Legenda de áreas
@@ -39,6 +41,7 @@ flowchart TD
 | A11 | Piso de Jergosh |
 | A12 | Rampa final |
 | A13 | Patamar de Bazzalan |
+| A14 | Ramal sem saída dos troggs |
 
 ## Interpretação e limite
 
@@ -47,3 +50,9 @@ As arestas representam passagem física macro, não ordem obrigatória de mortes
 O retorno documentado usa a entrada; não se inventou saída final. O grafo não modela teleporte de classe/item como corredor. Para ler o percurso principal, siga A01–A03–A06, escolha uma via e alcance A09; os ramos preservados devem ser verificados separadamente. Isso é leitura do grafo, não regra de progressão.
 
 Alturas, largura, distâncias, casas, oclusão, bordas caminháveis e geometria interna de A09 estão sem medição. Não há certificação de ausência de portas, atalhos adicionais ou obstáculos. A revisão visual identificou os marcadores de referência, mas não produz planta de colisão. L05 impede afirmar que todos os caminhos/obstáculos foram reconstruídos. Nenhuma coordenada do desenho foi convertida em metro ou casa.
+
+## Aprofundamento após a primeira entrega
+
+F22 permitiu acrescentar A14/C16 e C17, além de qualificar A08 (O03). São indícios sem patch certificado. C17 tem risco e ponto de aterrissagem desconhecidos; a seta documental não aprova sua adaptação tática.
+
+As [reconstruções extraídas](reconstrucoes.json) fornecem posições XYZ e caminhos de criaturas, com GUIDs por namespace. O [aprofundamento](APROFUNDAMENTO.md) explica a leitura. Esses pontos não são planta de colisão e não autorizam deduzir paredes, largura de ponte, atalhos ou LoS. A projeção espacial dos dados de emulador não substitui geometria de cliente identificado.

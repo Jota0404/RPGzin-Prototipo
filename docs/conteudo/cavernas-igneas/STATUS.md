@@ -16,12 +16,12 @@
 | --- | --- | --- | --- |
 | Ambiente e leitura vigente | Verificados | Base e escopo em REFERENCIA-E-FONTES.md | Relê-los ao integrar, sem alterar E0/E1 |
 | Referência histórica | Provisória | CON-06 no acompanhamento publicado; L01 | Idealizador confirmar patch |
-| Fontes e divergências | Entregues para revisão | F01–F21; D01–D07 | Datas/patches não certificados permanecem explícitos |
-| Estrutura espacial | Macroestrutura documentada; integral bloqueada | A00–A13; C01–C15 | L05: microtopologia, alturas e obstáculos |
-| População e distribuição | Parcial; integral bloqueada | T01–T08; S01–S04; G01–G11 | L02: censo, variantes e coordenadas |
-| Patrulhas e retorno | Regiões documentadas; trajetos bloqueados | P01/P02 | L03/L06: aggro, waypoints, reset, fuga, respawn |
+| Fontes e divergências | Ampliadas para revisão | F01–F36; D01–D14 | Proveniência compartilhada e patches posteriores explícitos |
+| Estrutura espacial | Grafo ampliado; integral bloqueada | A00–A14; C01–C17; O03 | L05: geometria, alturas, colisão e LoS |
+| População e distribuição | Posições de reconstrução extraídas; história bloqueada | T01–T08; S01–S04; G01–G11; RD01–RD03 | L02: atribuição de versão, regiões e variantes |
+| Patrulhas e retorno | Caminhos/vínculos de reconstrução extraídos | P01/P02; O01–O08; tabelas auxiliares | L03/L06: equivalência histórica, aggro, reset e respawn efetivo |
 | Elenco de chefes | Reconciliado entre fontes consultadas | B01–B04 | Não certifica patch nem spawns acompanhantes |
-| Mecânicas | Candidatas rastreáveis; fidelidade bloqueada | M01–M16; D02–D04 | L04: confirmar versão e comportamento |
+| Mecânicas | Candidatas ampliadas; fidelidade bloqueada | M01–M17; F27/F33/F34 | L04: confirmar versão, rank e comportamento |
 | Objetivos e interativos | Parcial | I01–I03; Q01–Q06 | L07: objetos condicionais/coleta/baús |
 | Adaptações | Propostas delimitadas | AD01–AD04 | Regras e parâmetros futuros; L08 |
 | Validação estrutural | Consultar VERIFICACAO.md | validar.cjs | Não certifica história |
@@ -31,6 +31,14 @@
 **Em revisão documental parcial; aceite integral bloqueado por L01–L07.** Não se presume aceite das limitações. Aceite do idealizador: **pendente**. Nenhum CON-06/07/08 ou estágio foi marcado concluído.
 
 Próxima ação do idealizador: revisar o roteiro do README, confirmar o patch e dizer se aceita o dossiê parcial com bloqueios explícitos. Próxima ação de pesquisa: obter fontes primárias datáveis, comparar microtopologia, inventariar spawns e observar patrulhas completas; não substituir falta de evidência por configuração de emulador.
+
+## Continuação 0.2
+
+Retomada de `a7c2e6f78a7f7a0eaa7cea6e9c7a03c1e3356945`; branch/HEAD e limpeza conferidos antes da escrita. Não havia alterações posteriores locais. O [aprofundamento](APROFUNDAMENTO.md) registra a rodada sem refazer o levantamento inicial: extratos de posições, waypoints, vínculos, eventos e retorno/respawn, além das tentativas sem conteúdo aproveitável.
+
+RD01/RD02/RD03 são reconstruções separadas, não três censos originais. Foram preservados os dados anteriores, com alternativas em G05/D08 e novo candidato em D02. Nenhum desconhecido histórico foi preenchido com configuração crua. Os caminhos de pesquisa acessíveis identificados chegaram aos limites registrados; não se presume exaustão universal nem evidência suficiente para conclusão.
+
+Estado: **revisão documental ampliada; aceite integral continua bloqueado por L01–L07**. Não se presume aceite anterior ou atual. Próximo avanço depende de fonte original datável/cliente identificado e validação expressa das limitações; não de repetir guias ou adicionar outra base derivada.
 
 ## Continuidade operacional
 
