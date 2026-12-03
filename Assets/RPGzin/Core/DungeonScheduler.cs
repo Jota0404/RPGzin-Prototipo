@@ -54,6 +54,7 @@ namespace RPGzin.Core
             }
             encounters = next;
             diagnostics?.StartEncounter();
+            ResetMartial();
             round = 1;
             phase = "combate";
             initiative.Clear();
@@ -156,6 +157,7 @@ namespace RPGzin.Core
             ClearDeadline(true);
             foreach (var actor in actors) ResolvePreparation(actor);
             ClearEncounterEffects();
+            ResetMartial();
             threat.Clear();
             taunts.Clear();
             initiative.Clear();

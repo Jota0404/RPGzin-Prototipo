@@ -6,20 +6,35 @@
   <ability id="curativo-da-vigia" class="Shaman" role="Healer" resource="Mana" cost="2" range="4" action="Main" allies="true">
     <impact kind="Healing" power="6" />
   </ability>
+  <ability id="fogo-da-vigia" class="Shaman" role="Healer" resource="Mana" cost="2" range="0" action="Bonus" allies="true">
+    <totem element="Fire" health="2" range="2" pulses="2" kind="Physical" power="4" />
+  </ability>
+  <ability id="agua-da-vigia" class="Shaman" role="Healer" resource="Mana" cost="2" range="0" action="Bonus" allies="true">
+    <totem element="Water" health="2" range="2" pulses="2" kind="Healing" power="3" />
+  </ability>
   <ability id="luz-da-vigia" class="Paladin" role="Tank" resource="Mana" cost="3" range="3" action="Main" allies="true">
     <impact kind="Healing" power="4" />
   </ability>
   <ability id="guarda-da-vigia" class="Paladin" role="Tank" resource="Mana" cost="2" range="2" action="Main" allies="true">
     <absorption points="3" />
   </ability>
-  <ability id="corte-do-braseiro" class="Warrior" role="Damage" resource="Rage" cost="3" range="1" action="Main" replacesBasic="true">
+  <ability id="corte-do-braseiro" class="Warrior" role="Damage" stance="Battle" resource="Rage" cost="3" range="1" action="Main" replacesBasic="true">
     <impact kind="Physical" power="7" />
   </ability>
-  <ability id="repelir-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="2" range="1" action="Main">
+  <ability id="repelir-da-vigia" class="Warrior" role="Tank" stance="Defensive" resource="Rage" cost="2" range="1" action="Main">
     <impact kind="Physical" power="3" />
     <control turns="1" roots="true" />
   </ability>
   <ability id="desafiar-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="0" range="3" action="Main" cooldown="2">
     <taunt turns="1" />
+  </ability>
+  <ability id="firmeza-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="0" range="0" action="Main" allies="true">
+    <rage amount="3" />
+  </ability>
+  <ability id="defesa-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="0" range="0" action="Bonus" allies="true">
+    <stance value="Defensive" />
+  </ability>
+  <ability id="batalha-da-vigia" class="Warrior" role="Tank" resource="Rage" cost="0" range="0" action="Bonus" allies="true">
+    <stance value="Battle" />
   </ability>
 </abilities>

@@ -58,10 +58,11 @@ namespace RPGzin.Core
             foreach (var node in root.Elements())
             {
                 RequireShape(node, "ability", true, "id", "resource", "cost", "range", "action", "allies",
-                    "prepared", "replacesBasic", "cooldown", "class", "role");
+                    "prepared", "replacesBasic", "cooldown", "class", "role", "stance");
+                E1Stance? stance = node.Attribute("stance") != null ? Choice<E1Stance>(node, "stance") : null;
                 var ability = new AbilityDefinition(Required(node, "id"), Choice<ResourceKind>(node, "resource"),
                     Number(node, "cost"), Number(node, "range"), Choice<AbilityAction>(node, "action"),
-                    Flag(node, "prepared"), Flag(node, "allies"), Flag(node, "replacesBasic"));
+                    Flag(node, "prepared"), Flag(node, "allies"), Flag(node, "replacesBasic"), stance);
                 E1Class? actorClass = node.Attribute("class") != null ? Choice<E1Class>(node, "class") : null;
                 E1Role? role = node.Attribute("role") != null ? Choice<E1Role>(node, "role") : null;
                 if (actorClass.HasValue != role.HasValue) throw Invalid(node, "declare classe e papel juntos");
@@ -104,9 +105,23 @@ namespace RPGzin.Core
                     return new TurnControl(Number(node, "turns"), Flag(node, "preventsAction"),
                         Flag(node, "interruptsPreparation"), Flag(node, "preventsDefense"), Flag(node, "roots"),
                         new E1Amount(Number(node, "movementCost", 1)));
+                case "totem":
+                    RequireShape(node, "totem", false, "element", "health", "range", "pulses",
+                        "kind", "power", "school", "resistance");
+                    return new PlaceTotem(Choice<TotemElement>(node, "element"), Number(node, "health"), Number(node, "range"),
+                        Number(node, "pulses"), new E1CombatComponent(Choice<E1ImpactKind>(node, "kind"), false,
+                            new E1Magnitude(new E1Amount(Number(node, "power"))), E1Delivery.Pulse,
+                            Choice<E1School>(node, "school", E1School.None),
+                            Choice<E1ResistanceMode>(node, "resistance", E1ResistanceMode.None)));
                 case "absorption":
                     RequireShape(node, "absorption", false, "points");
                     return new GrantAbsorption(Number(node, "points"));
+                case "rage":
+                    RequireShape(node, "rage", false, "amount");
+                    return new GrantRage(Number(node, "amount"));
+                case "stance":
+                    RequireShape(node, "stance", false, "value");
+                    return new AdoptStance(Choice<E1Stance>(node, "value"));
                 case "taunt":
                     RequireShape(node, "taunt", false, "turns");
                     return new TurnTaunt(Number(node, "turns"));

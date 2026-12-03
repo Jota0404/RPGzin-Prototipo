@@ -125,10 +125,19 @@ namespace RPGzin.Core
                         PrepareNumeric(source, target, equipment.Basic);
                 if (loadouts.TryGetValue(source.id, out var loadout))
                     foreach (var ability in loadout.Abilities.Values)
+                    {
                         foreach (var target in units.Where(unit => unit.hp > 0 &&
                             ((unit.monster == source.monster) == ability.TargetsAllies)))
                             if (!AbilityProfileValid(source, target, ability))
                                 throw new ArgumentException("Fixture legada em habilidade de ficha numérica.");
+                        if (!effectsByAbility.TryGetValue((source.id, ability.Id), out var effects)) continue;
+                        foreach (var totem in effects.OfType<PlaceTotem>())
+                        {
+                            bool healing = totem.Component.Kind == E1ImpactKind.Healing;
+                            foreach (var target in units.Where(unit => unit.hp > 0 && (unit.monster == source.monster) == healing))
+                                PrepareNumeric(source, target, totem.Component);
+                        }
+                    }
             }
         }
 
@@ -189,6 +198,7 @@ namespace RPGzin.Core
             if (result.DamageFinal > 0) Damage(target, result.DamageFinal);
             if (result.HealthRestored > 0) target.hp = result.HealthAfter;
             RecordImpactThreat(source, target, result);
+            if (result.HealthLost > 0) GainRage(target.id, 1);
             if (result.Component.Kind == E1ImpactKind.Healing)
                 Animate("cura", source.x, source.y, target.x, target.y);
             if (!result.Component.IsApplication)

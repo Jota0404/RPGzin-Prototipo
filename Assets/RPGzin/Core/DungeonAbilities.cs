@@ -32,10 +32,11 @@ namespace RPGzin.Core
         public readonly ResourceKind Resource;
         public readonly int Cost, Range;
         public readonly AbilityAction Action;
+        public readonly E1Stance? RequiredStance;
         public readonly bool Prepared, TargetsAllies, ReplacesBasic;
 
         public AbilityDefinition(string id, ResourceKind resource, int cost, int range,
-            AbilityAction action, bool prepared, bool targetsAllies, bool replacesBasic = false)
+            AbilityAction action, bool prepared, bool targetsAllies, bool replacesBasic = false, E1Stance? requiredStance = null)
         {
             if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException(nameof(id));
             if (!Enum.IsDefined(typeof(ResourceKind), resource)) throw new ArgumentOutOfRangeException(nameof(resource));
@@ -43,6 +44,9 @@ namespace RPGzin.Core
             if (range < 0) throw new ArgumentOutOfRangeException(nameof(range));
             if (!Enum.IsDefined(typeof(AbilityAction), action) || (prepared && action != AbilityAction.Main))
                 throw new ArgumentException(nameof(action));
+            if (requiredStance.HasValue && !Enum.IsDefined(typeof(E1Stance), requiredStance.Value))
+                throw new ArgumentException(nameof(requiredStance));
+            RequiredStance = requiredStance;
             Id = id;
             Resource = resource;
             Cost = cost;
@@ -179,11 +183,16 @@ namespace RPGzin.Core
             if (CooldownRemaining(actor.id, ability.Id) > 0) return Reject(out error);
             if (!AbilityTargetValid(actor, Find(command.target), ability, encounter) ||
                 !AbilityProfileValid(actor, Find(command.target), ability)) return Reject(out error, "Alvo inválido.");
+            if (actor.id != command.target && effectsByAbility.TryGetValue((actor.id, ability.Id), out var effects) &&
+                effects.OfType<PlaceTotem>().Any()) return Reject(out error, "Coloque o totem na sua posição.");
+            if (!MartialAllows(actor, Find(command.target), ability)) return Reject(out error, "Postura ou alvo incompatível.");
             bool main = ability.Action == AbilityAction.Main;
             if (!opening && (main ? !actor.action : !actor.bonus)) return Reject(out error);
             if (ability.ReplacesBasic && !opening && actor.attackCommitted) return Reject(out error);
             if (ability.ReplacesBasic && loadout.Pending != null) return Reject(out error);
             var balance = loadout.Resource;
+            if (opening && balance.Kind == ResourceKind.Rage && MartialWarrior(actor.id))
+                balance = new CombatResource(balance.Kind, 0, balance.Maximum);
             if (balance.Current < ability.Cost) return Reject(out error, "Saldo insuficiente.");
 
             // All fallible checks precede initiative rolls and the exceptional activation.
@@ -214,8 +223,9 @@ namespace RPGzin.Core
         {
             if (!loadouts.TryGetValue(actor.id, out var loadout) || loadout.Pending == null) return;
             var start = loadout.Pending;
-            bool valid = complete && actor.hp > 0 && AbilityTargetValid(actor, Find(start.Target), start.Ability, encounters) &&
-                AbilityProfileValid(actor, Find(start.Target), start.Ability);
+            var target = Find(start.Target);
+            bool valid = complete && actor.hp > 0 && AbilityTargetValid(actor, target, start.Ability, encounters) &&
+                MartialAllows(actor, target, start.Ability) && AbilityProfileValid(actor, target, start.Ability);
             FinishAbility(loadout, start, valid ? AbilityStage.Completed : AbilityStage.Cancelled);
         }
     }

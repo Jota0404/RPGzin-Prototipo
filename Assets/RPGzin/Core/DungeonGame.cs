@@ -314,6 +314,9 @@ namespace RPGzin.Core
                     if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !ThreatAllows(a,target) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
                         !TryPrepareBasic(a,target,out var basic)) return Reject(out error);
                     ConsumeBasic(a); ExecuteBasic(a,target,basic); break;
+                case "attacktotem":
+                    if (!combat || !CanAct(sender, master, a, true) || !AttackTotem(a, c.target)) return Reject(out error);
+                    break;
                 case "fireball":
                     if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.fireballs<1 || !map.Inside(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)>30 || !CanSeeCell(a,c.x,c.y)) return Reject(out error);
                     var damage=CombatMath.Roll(dice,8,6); a.fireballs--; a.action=false; Animate("fogo",a.x,a.y,c.x,c.y); LogVisible(a.name+" Bola de Fogo: "+damage,a);
@@ -403,7 +406,7 @@ namespace RPGzin.Core
             {
                 Animate(impact.Component.Kind == E1ImpactKind.RangedWeapon ? "flecha" : "espada",
                     actor.x, actor.y, target.x, target.y);
-                ResolveNumeric(impact);
+                if (ResolveNumeric(impact).HealthLost > 0) GainRage(actor.id, 2);
             }
         }
 

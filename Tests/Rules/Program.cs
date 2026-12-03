@@ -28,6 +28,8 @@ class Program
   RecoveryTests.Run(Check);
   EncounterOutcomeTests.Run(Check);
   DiagnosticsTests.Run(Check);
+  MartialTests.Run(Check);
+  TotemBoardTests.Run(Check);
   MovementCommandTests.Run(Check);
   E1LabTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {
