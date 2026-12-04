@@ -313,8 +313,16 @@ namespace RPGzin.Core
                 case "recover":
                     if (!master || !RecoverFromWipe()) return Reject(out error);
                     break;
+                case "revive":
+                    if (!Revive(sender, master, a, c)) return Reject(out error);
+                    break;
+                case "flee":
+                    if (!master || !Flee(c)) return Reject(out error);
+                    break;
                 case "hp":
                     if(!master || a==null || c.value==0 || (c.value < -100 || c.value > 100)) return Reject(out error);
+                    if (experimentalRecovery && !preparation && a.hp == 0 && c.value > 0)
+                        return Reject(out error, "Ajuste de PV não ressuscita um participante.");
                     int before=a.hp; a.hp=(int)Math.Max(0L,Math.Min(a.maxHp,(long)a.hp+c.value));
                     if (a.hp == 0) { ResolvePreparation(a); ForgetDeadEffectTarget(a.id); }
                     if(a.monster) Log($"Mestre ajustou PV de {a.name}: {before} → {a.hp}."); else LogVisible($"Mestre ajustou PV de {a.name}: {before} → {a.hp}.",a); break;

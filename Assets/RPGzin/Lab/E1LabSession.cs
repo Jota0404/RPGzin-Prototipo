@@ -9,6 +9,7 @@ namespace RPGzin.Lab
         internal const int Seed = 32;
         internal const int ChoiceMilliseconds = 30000;
         internal const int DecisionMilliseconds = 60000;
+        internal const int ExitX = 2, ExitY = 3;
         internal const string Direct = "lab-direta", Prepared = "lab-preparo", Heal = "lab-cura",
             Periodic = "lab-periodico", Lethal = "lab-letal", FireTotem = "lab-totem-fogo";
 
@@ -63,6 +64,8 @@ namespace RPGzin.Lab
                 AddPeriodic(enemy.id);
             }
 
+            Setup(new DungeonCommand { action = "spawn", x = ExitX, y = ExitY });
+            Game.ConfigureExperimentalRecovery();
             Setup(new DungeonCommand { action = "begin" });
             Setup(new DungeonCommand { action = "combat" });
             if (!Game.TryGetCombatNumericProfile(Board.encounters, out var profile) || profile.Id != "e1-num-0")

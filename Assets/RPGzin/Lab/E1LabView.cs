@@ -73,7 +73,7 @@ namespace RPGzin.Lab
 
             GUILayout.BeginHorizontal();
             GUILayout.BeginVertical(GUILayout.Width(state.width * Cell));
-            GUILayout.Label("Tabuleiro de inspeção do laboratório");
+            GUILayout.Label($"Tabuleiro · saída ({E1LabSession.ExitX},{E1LabSession.ExitY}) e casas adjacentes");
             DrawBoard(state);
             var selectedTotem = state.totems.Find(t => t.id == target);
             GUILayout.Label($"Casa ({x},{y}) · alvo " + (selectedTotem == null ? Name(target) : $"Totem {selectedTotem.element}"));
@@ -178,6 +178,25 @@ namespace RPGzin.Lab
 
         void DrawControls(DungeonState state, DungeonActor active)
         {
+            if (state.phase == "derrota" && identity == 0)
+                Button("Retomar checkpoint", "recover", 0);
+            if (state.phase == "exploração")
+            {
+                if (identity == 0)
+                    Button("Iniciar combate", "combat", 0);
+                else
+                {
+                    var own = state.actors.Find(actor => !actor.monster && actor.owner == identity && actor.hp > 0);
+                    if (own != null)
+                    {
+                        Button("Passo", "move", own.id);
+                        if (state.actors.Exists(actor => actor.id == target && !actor.monster && actor.hp == 0))
+                            Button("Ressuscitar (3 mana)", "revive", own.id);
+                    }
+                }
+            }
+            if (state.phase == "combate" && identity == 0)
+                Button("Fugir pela saída", "flee", 0);
             if (state.phase != "combate" || (active == null && state.eligible.Count == 0)) return;
             if (active != null && identity != 0 && (active.monster || active.owner != identity)) return;
             GUILayout.BeginHorizontal();
