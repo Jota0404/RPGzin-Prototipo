@@ -92,9 +92,22 @@ static class PreparationTests
                     snapshot.Bar.All(id => session.Game.TryGetInstalledAbility(hero, id, out _)) &&
                     !session.Game.TryGetInstalledAbility(hero, snapshot.Sheet.Role == E1Role.Tank ? Arms : Taunt, out _),
                     "E2 PER-03 início instala exatamente a ficha confirmada e abre exploração");
+                check(!session.Send(99, new DungeonCommand { action = "move", actor = hero, x = 2, y = 3 }, out _) &&
+                    session.Send(2, new DungeonCommand { action = "move", actor = hero, x = 2, y = 3 }, out _) &&
+                    store.Open().Characters.Single().Id == snapshot.CharacterId,
+                    "E2 ARQ-12 remetente temporário não recria a identidade persistente");
                 check(session.Send(0, new DungeonCommand { action = "combat" }, out _) && session.Board.phase == "combate",
                     "E2 PER-03 sem sinalização, a autoridade inicia combate pelas regras da mesa");
             }
+
+            reopened.Select(id, E1Role.Tank, newLoadout: true);
+            reopened.Edit(config => Configure(config, E1Gear.WeaponAndShield, Taunt));
+            reopened.Save();
+            Guid secondTank = reopened.Draft.Id;
+            reopened.Select(id, E1Role.Tank, tankId);
+            check(secondTank != tankId && reopened.Draft.Bar.SequenceEqual(new[] { Defense, Taunt }) &&
+                store.Open().Characters.Single().Loadouts.Count(loadout => loadout.RoleId == "Tank") == 2,
+                "E2 PER-02 duas configurações salvas na mesma função preservam a barra anterior");
 
             foreach (Action<SavedLoadout> edit in new Action<SavedLoadout>[]
             {

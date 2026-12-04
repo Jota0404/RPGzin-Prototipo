@@ -1,0 +1,57 @@
+E2 | macOS arm64 | Unity 6000.3.28f1 | .NET SDK 11.0.100
+Build e Play Mode aa98bdaefe429ce114cfa81d61af32d034a6e6c9
+
+663 verificações aprovadas.
+72 verificações de E2 aprovadas.
+
+PASS E2 ARQ-12 perfil existe uma vez
+PASS E2 ARQ-12 mesmo perfil e personagens em outro processo
+PASS E2 ARQ-12 remetente temporário não recria a identidade persistente
+PASS E2 ARQ-12 remetente temporário não recria a identidade persistente
+PASS E2 ARQ-09 gravação 1 em BeforeWrite: uma concessão
+PASS E2 ARQ-09 gravação 1 em AfterFlush: uma concessão
+PASS E2 ARQ-09 gravação 1 em BeforeReplace: uma concessão
+PASS E2 ARQ-09 gravação 1 em AfterReplace: uma concessão
+PASS E2 ARQ-09 gravação 2 em BeforeWrite: uma concessão
+PASS E2 ARQ-09 gravação 2 em AfterFlush: uma concessão
+PASS E2 ARQ-09 gravação 2 em BeforeReplace: uma concessão
+PASS E2 ARQ-09 gravação 2 em AfterReplace: uma concessão
+PASS E2 ARQ-09 gravação 3 em BeforeWrite: uma concessão
+PASS E2 ARQ-09 gravação 3 em AfterFlush: uma concessão
+PASS E2 ARQ-09 gravação 3 em BeforeReplace: uma concessão
+PASS E2 ARQ-09 gravação 3 em AfterReplace: uma concessão
+PASS E2 ARQ-09 encerramento de outro processo após flush da intenção mantém uma concessão
+
+PASS E2 SMOKE SampleScene bootstraps E2 entry
+PASS E2 SMOKE E2 panel blocks input behind it
+PASS E2 SMOKE entry focuses the first control
+PASS E2 SMOKE created character cannot start invalid
+PASS E2 SMOKE Armas confirms in UI Toolkit
+PASS E2 SMOKE switching role clears confirmation
+PASS E2 SMOKE confirmed Proteção is installed and rendered
+PASS E2 SMOKE table receives its own focus
+PASS E2 SMOKE signaling ready stays in exploration
+PASS E2 SMOKE range is communicated as text
+PASS E2 SMOKE threat is communicated as text in master view
+PASS E2 SMOKE master starts combat separately
+PASS E2 SMOKE Mono persists a victory award
+PASS E2 SMOKE preparation gets focus and displays saved XP
+PASS E2 SMOKE reprocessing reports no duplicate
+PASS E2 SMOKE font preference is changed in UI
+PASS E2 SMOKE return releases background input
+PASS E2 SMOKE font and profile reopen in Mono
+PASS E2 SMOKE damaged file prompts explicit recovery
+PASS E2 SMOKE Mono restores backup and retains original
+E2 SMOKE TOTAL 20
+
+Player macOS, abertura sem gráficos
+Initialize engine version: 6000.3.28f1 (8f082d2fe476)
+UnloadTime: 0.313542 ms
+
+Comparação macOS com as fixtures publicadas de E1
+ebcea47720a91c551cd2bf9ff0e6e93082e0e5582c1ec9b23ce68939d5dd20c4  docs/evidence/windows-e0-e1/arq-06.json
+bbc3e778a9e945f58ddd74cd94b862cc8b8fa992453f3e8fc6c9b5ea62f15cf3  docs/evidence/windows-e0-e1/arq-08.bin
+
+SHA-256 dos assemblies de jogo compilados
+a4aaffe320a38c4dce03e71d8f65e4f92a7689acec3a6888aeab2215c884db96  Builds/Validacao-E2/aa98bda/Mac/RPGzin.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll
+3abf42716be525f47041bd21419e8804fec72b814345f858f36dc440c862fd77  Builds/Validacao-E2/aa98bda/Windows/RPGzin_Data/Managed/Assembly-CSharp.dll
