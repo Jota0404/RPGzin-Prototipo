@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Linq;
 using RPGzin.Core;
+using RPGzin.Lab;
+using RPGzin.Preparation;
 
 static class PreparationTests
 {
@@ -17,6 +19,17 @@ static class PreparationTests
 
     internal static void Run(Action<bool, string> check)
     {
+        var localePath = Path.Combine(AppContext.BaseDirectory, "Content", "e2-pt-BR.xml");
+        using var resource = File.OpenRead(localePath);
+        var fallback = new E2Text(resource, "en");
+        resource.Position = 0;
+        var pseudo = new E2Text(resource, "qps-ploc");
+        check(fallback.Get("prep.ready") == "Ficha confirmada" && fallback.Get("unknown.test") == "[unknown.test]",
+            "E2 LOC-01/02 fallback PT-BR e diagnóstico de chave ausente");
+        check(pseudo.Get("prep.ready").Length > fallback.Get("prep.ready").Length &&
+            Enum.GetNames<PreparationIssue>().All(issue => fallback.Has("issue." + issue)) &&
+            Enum.GetNames<ProfileStorageError>().All(error => fallback.Has("error." + error)),
+            "E2 LOC-01/02 pseudolocalização e chaves de feedback");
         ProfileTests.WithDirectory(directory =>
         {
             var store = new LocalProfileStore(directory);
@@ -68,6 +81,20 @@ static class PreparationTests
                 tank.Sheet.Gear == E1Gear.WeaponAndShield && tank.Bar.SequenceEqual(new[] { Defense, Taunt }) &&
                 store.Open().Characters.Single().Inventory.SequenceEqual(grants.Inventory),
                 "E2 PER-02 mesmo guerreiro em Proteção, barra ordenada e inventário preservado");
+
+            foreach (var snapshot in new[] { arms, tank })
+            {
+                var session = new E1LabSession(() => 0, snapshot, catalog.Package);
+                int hero = session.UnitFor(2);
+                check(session.Board.phase == "exploração" &&
+                    session.Game.TryGetPlayableProfile(hero, out var installed) && installed.Role == snapshot.Sheet.Role &&
+                    installed.Race == snapshot.Sheet.Race && installed.Gear == snapshot.Sheet.Gear &&
+                    snapshot.Bar.All(id => session.Game.TryGetInstalledAbility(hero, id, out _)) &&
+                    !session.Game.TryGetInstalledAbility(hero, snapshot.Sheet.Role == E1Role.Tank ? Arms : Taunt, out _),
+                    "E2 PER-03 início instala exatamente a ficha confirmada e abre exploração");
+                check(session.Send(0, new DungeonCommand { action = "combat" }, out _) && session.Board.phase == "combate",
+                    "E2 PER-03 sem sinalização, a autoridade inicia combate pelas regras da mesa");
+            }
 
             foreach (Action<SavedLoadout> edit in new Action<SavedLoadout>[]
             {

@@ -16,17 +16,20 @@ namespace RPGzin.Online
         Vector2 resolutionsScroll;
         AdventureSkin theme;
         GrimoireMenu grimoire;
+        Preparation.E2PreparationView preparation;
+        bool restorePreparationFocus;
         void Start()
         {
             session=GetComponent<TableSession>();
             grimoire=new GrimoireMenu();
+            preparation=gameObject.AddComponent<Preparation.E2PreparationView>();
             display=gameObject.AddComponent<DisplayOptions>();
             var demos=FindObjectsByType<MoverHeroi>(FindObjectsSortMode.None);
             foreach(var demo in demos) { demo.enabled=false; if(demo.GetComponent<SpriteRenderer>()!=null) demo.GetComponent<SpriteRenderer>().enabled=false; if(legacy==null || demo.GetComponent<SpriteRenderer>()!=null) legacy=demo; }
         }
         void Update()
         {
-            BlocksBoard = history || options;
+            BlocksBoard = history || options || (preparation != null && preparation.IsOpen);
             if(session.Active && session.DungeonMode && !AmostraVisual.Ativa && dungeonView==null) dungeonView=gameObject.AddComponent<DungeonView>();
             if((!session.Active || !session.DungeonMode || AmostraVisual.Ativa) && dungeonView!=null) { Destroy(dungeonView); dungeonView=null; }
             if(session.Active && !session.DungeonMode && view==null) view=gameObject.AddComponent<EncounterView>();
@@ -45,7 +48,7 @@ namespace RPGzin.Online
         }
         void DrawMenu()
         {
-            if(session==null) return;
+            if(session==null || preparation.IsOpen) return;
             GUI.depth=-10;
             if(options) { DrawOptions(); return; }
             if(legacyMode)
@@ -87,7 +90,16 @@ namespace RPGzin.Online
                 }
                 return;
             }
-            grimoire.Draw(theme, session, display, ref options, ref legacyMode, legacy);
+            grimoire.Draw(theme, session, display, ref options, ref legacyMode, legacy,
+                preparation.OpenLabel, () =>
+                {
+                    BlocksBoard = true;
+                    preparation.Open(() =>
+                    {
+                        BlocksBoard = false;
+                        restorePreparationFocus = true;
+                    });
+                }, ref restorePreparationFocus);
         }
 
         void DrawOptions()
