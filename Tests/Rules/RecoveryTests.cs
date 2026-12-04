@@ -61,6 +61,11 @@ static class RecoveryTests
         check(!game.Apply(7, false, Command("recover"), out _) && Actor(hero).hp == 0,
             "REG-08 jogador não executa recuperação autoritativa");
 
+        int defeatedRevision = game.Revision;
+        check(!game.Apply(0, true, Command("hp", hero, value: 1), out _) &&
+            Actor(hero).hp == 0 && game.Revision == defeatedRevision && game.View(0, true).phase == "derrota",
+            "REG-08 ajuste de PV não ressuscita um personagem na retomada experimental");
+
         var midpoint = resolved.Checkpoint();
         var recover = Command("recover");
         Send(recover);
