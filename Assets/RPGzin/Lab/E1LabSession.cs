@@ -15,32 +15,37 @@ namespace RPGzin.Lab
 
         sealed class SeedDice : IDice
         {
-            long state = Seed;
+            internal long State { get; private set; }
+            internal SeedDice(long state = Seed) => State = state;
             public int Roll(int sides)
             {
-                state = state * 48271 % 2147483647;
-                return (int)(state % sides) + 1;
+                State = State * 48271 % 2147483647;
+                return (int)(State % sides) + 1;
             }
         }
 
         int sequence;
+        readonly SeedDice dice;
+        internal int CommandSequence => sequence;
+        internal long DiceState => dice.State;
         internal DungeonGame Game { get; }
         internal E1NumericProfile Profile { get; }
         internal DungeonState Board => Game.View(0, true);
 
-        internal E1LabSession(Func<long> now)
+        internal E1LabSession(Func<long> now, ConfirmedCharacter prepared = null, E1AbilityPackage package = null)
         {
             var timing = new SchedulerTiming(now, ChoiceMilliseconds, DecisionMilliseconds);
-            Game = new DungeonGame(new SeedDice(), false, timing, E1NumericProfile.Experimental, heroLimit: 3);
+            dice = new SeedDice();
+            Game = new DungeonGame(dice, false, timing, E1NumericProfile.Experimental, heroLimit: 3);
 
             foreach (var wall in new[] { (1, 1), (5, 3), (5, 4), (5, 5) })
                 Setup(new DungeonCommand { action = "tile", x = wall.Item1, y = wall.Item2, choice = "Wall" });
 
             AddHero(1, 1, 2, "mago", E1Class.Mage, 3);
-            AddHero(2, 2, 2, "guerreiro", E1Class.Warrior, 1);
+            AddHero(2, 2, 2, "guerreiro", E1Class.Warrior, 1, prepared == null ? "elfo" : "humano");
             AddHero(3, 2, 4, "ranger", E1Class.Shaman, 3);
             AddEnemy(4, 2, "goblin");
-            AddEnemy(6, 4, "lobo");
+            AddEnemy(6, 4, "lobo", prepared == null ? 1 : 2);
 
             var mage = UnitFor(1);
             var shaman = UnitFor(3);
@@ -64,29 +69,48 @@ namespace RPGzin.Lab
                 AddPeriodic(enemy.id);
             }
 
+            if (prepared != null)
+            {
+                int warrior = UnitFor(2);
+                Game.ConfigureExperimentalMartial();
+                if (package.ThreatRules != null) Game.ConfigureThreat(package.ThreatRules);
+                Game.ConfigurePlayableProfile(warrior, prepared.Sheet, new CombatResource(ResourceKind.Rage, 0, 100),
+                    package, prepared.Bar.ToArray());
+            }
             Setup(new DungeonCommand { action = "spawn", x = ExitX, y = ExitY });
             Game.ConfigureExperimentalRecovery();
             Setup(new DungeonCommand { action = "begin" });
-            Setup(new DungeonCommand { action = "combat" });
-            if (!Game.TryGetCombatNumericProfile(Board.encounters, out var profile) || profile.Id != "e1-num-0")
-                throw new InvalidOperationException("O encontro de laboratório exige e1-num-0.");
-            Profile = profile;
+            Profile = E1NumericProfile.Experimental;
+            if (prepared == null)
+            {
+                Setup(new DungeonCommand { action = "combat" });
+                if (!Game.TryGetCombatNumericProfile(Board.encounters, out var profile) || profile.Id != Profile.Id)
+                    throw new InvalidOperationException("O encontro de laboratório exige e1-num-0.");
+            }
+        }
+
+        internal E1LabSession(Func<long> now, string contentHash, LocalAdventureCheckpoint checkpoint)
+        {
+            dice = new SeedDice(checkpoint.DiceState);
+            sequence = checkpoint.CommandSequence;
+            Profile = E1NumericProfile.Experimental;
+            Game = DungeonGame.RestoreResolved(checkpoint.Authority, Array.Empty<byte[]>(), contentHash, Profile, now, dice);
         }
 
         internal int UnitFor(ulong owner) => Board.actors.Single(a => !a.monster && a.owner == owner).id;
 
-        void AddHero(ulong owner, int x, int y, string template, E1Class actorClass, int basicRange)
+        void AddHero(ulong owner, int x, int y, string template, E1Class actorClass, int basicRange, string species = "elfo")
         {
             // The existing non-editor lobby command takes explicit starting coordinates from the host.
-            Setup(new DungeonCommand { action = "hero", x = x, y = y, choice = template, species = "elfo" }, owner);
+            Setup(new DungeonCommand { action = "hero", x = x, y = y, choice = template, species = species }, owner);
             int actor = UnitFor(owner);
             Game.SetE1Attributes(actor, actorClass, new E1AttributeInput(0, 0, 0, 2, 0));
             Basic(actor, basicRange);
         }
 
-        void AddEnemy(int x, int y, string template)
+        void AddEnemy(int x, int y, string template, int encounter = 1)
         {
-            Setup(new DungeonCommand { action = "monster", x = x, y = y, choice = template, value = 1 });
+            Setup(new DungeonCommand { action = "monster", x = x, y = y, choice = template, value = encounter });
             int actor = Board.actors.Single(a => a.x == x && a.y == y).id;
             Game.SetE1Attributes(actor, E1Class.Npc, new E1AttributeInput(0, 0, 0, 1, 0), npcUsesMana: true);
             Basic(actor, 1);

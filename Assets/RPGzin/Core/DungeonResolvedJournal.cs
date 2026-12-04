@@ -105,14 +105,16 @@ namespace RPGzin.Core
         }
 
         /// <summary>Full authoritative checkpoint. Never send these bytes to a player.</summary>
-        public byte[] CaptureResolvedCheckpoint()
+        public byte[] CaptureResolvedCheckpoint() => CaptureResolvedCheckpoint(false);
+
+        public byte[] CaptureResolvedCheckpoint(bool discardEvents)
         {
             lock (commandLock)
             {
                 RequireResolvedJournal();
                 UpdateResolvedState(timing.Now(), advanceIdleClock: true);
                 var frame = RequireResolvedJournal();
-                return Seal(w =>
+                byte[] checkpoint = Seal(w =>
                 {
                     Preamble(w, CheckpointMagic);
                     Blob(w, frame.Configuration);
@@ -122,6 +124,8 @@ namespace RPGzin.Core
                     w.Write(frame.StateHash);
                     foreach (byte[] slot in frame.Slots) Blob(w, slot);
                 });
+                if (discardEvents) resolvedEvents.Clear();
+                return checkpoint;
             }
         }
 

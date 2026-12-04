@@ -49,7 +49,8 @@ namespace RPGzin.Online
         void Go(Page next) { page = next; scroll = Vector2.zero; GUI.FocusControl(null); }
         void Button(string label, Page next) { if (GUILayout.Button(label, GUILayout.Height(43))) Go(next); }
 
-        public void Draw(AdventureSkin theme, TableSession session, DisplayOptions display, ref bool options, ref bool legacyMode, MoverHeroi legacy)
+        public void Draw(AdventureSkin theme, TableSession session, DisplayOptions display, ref bool options, ref bool legacyMode, MoverHeroi legacy,
+            string preparationLabel, System.Action openPreparation, ref bool restorePreparationFocus)
         {
             var screen = new Rect(0, 0, ScreenLayout.Width, ScreenLayout.Height);
             GUI.DrawTexture(screen, library, ScaleMode.ScaleAndCrop);
@@ -85,7 +86,15 @@ namespace RPGzin.Online
             switch (page)
             {
                 case Page.Play:
-                    Button("Hospedar jogo", Page.Host); Button("Entrar em sala", Page.Join); Button("Jogo local", Page.Local); break;
+                    Button("Hospedar jogo", Page.Host); Button("Entrar em sala", Page.Join); Button("Jogo local", Page.Local);
+                    GUI.SetNextControlName("e2-prepare");
+                    if (GUILayout.Button(preparationLabel, GUILayout.Height(43))) openPreparation();
+                    if (restorePreparationFocus && Event.current.type == EventType.Repaint)
+                    {
+                        GUI.FocusControl("e2-prepare");
+                        restorePreparationFocus = false;
+                    }
+                    break;
                 case Page.Host:
                     GUILayout.Label("Hospede uma sessão para até dois jogadores. No fluxo atual, o anfitrião é o Mestre.");
                     GUI.enabled = !session.Busy && session.Network == null;

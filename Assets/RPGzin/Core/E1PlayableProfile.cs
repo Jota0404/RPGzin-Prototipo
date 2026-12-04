@@ -66,9 +66,9 @@ namespace RPGzin.Core
 
         bool SetPlayableProfile(int actor, E1PlayableProfile profile, CombatResource resource, E1AbilityPackage.Entry[] selected)
         {
-            if (phase != "preparação" || Find(actor)?.monster != false || !profile.IsCompatible ||
+            if (phase != "preparação" || Find(actor)?.monster != false ||
                 !numericActors.TryGetValue(actor, out var sheet) || sheet.actorClass != profile.Class ||
-                !selected.All(entry => entry.Matches(profile)))
+                !E1AbilityPackage.IsPlayableSelection(profile, selected))
                 return false;
 
             SetPackageAbilities(actor, resource, selected);

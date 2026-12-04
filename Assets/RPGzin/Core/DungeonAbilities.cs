@@ -147,12 +147,34 @@ namespace RPGzin.Core
             return found;
         }
 
+        public bool TryGetInstalledAbility(int actor, string id, out AbilityDefinition ability)
+        {
+            lock (commandLock)
+            {
+                ability = null;
+                return loadouts.TryGetValue(actor, out var loadout) && loadout.Abilities.TryGetValue(id, out ability);
+            }
+        }
+
+        public bool TargetWithinAbilityReach(int actor, int target, AbilityDefinition ability)
+        {
+            lock (commandLock)
+            {
+                var source = Find(actor);
+                var destination = Find(target);
+                return source != null && destination != null && WithinAbilityReach(source, destination, ability);
+            }
+        }
+
+        bool WithinAbilityReach(DungeonActor actor, DungeonActor target, AbilityDefinition ability) =>
+            Distance(actor.x, actor.y, target.x, target.y) <= ability.Range && CanSee(actor, target);
+
         bool AbilityTargetValid(DungeonActor actor, DungeonActor target, AbilityDefinition ability, int encounter)
         {
             return target != null && target.hp > 0 && (!target.monster || target.encounter == encounter)
                 && (actor.monster == target.monster) == ability.TargetsAllies
                 && (ability.TargetsAllies || ThreatAllows(actor, target))
-                && Distance(actor.x, actor.y, target.x, target.y) <= ability.Range && CanSee(actor, target);
+                && WithinAbilityReach(actor, target, ability);
         }
 
         bool CanUseBasic(DungeonActor actor) => BasicAvailable &&

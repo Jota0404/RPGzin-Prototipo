@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | E0 | em validação | Sete critérios de saída conferidos. Falta registrar a revisão por pares da consolidação e o aceite da etapa. [Condição de encerramento](FECHAMENTO-E0.md#condição-para-encerrar-e0) | UI de menu e ficha aceita para a primeira versão funcional em 04/12. Aceite da etapa pendente. |
 | E1 | em desenvolvimento | Há implementação anterior de E1-A e extensões. E0 segue como dependência canônica. Completar os critérios de E1 antes de apresentar a etapa em validação. | Pendente para a etapa inteira. O aceite técnico histórico de E1-A.01–05 e o aceite da bancada E1-A.06 estão registrados abaixo. |
+| E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04. A simulação de REG-06 é o primeiro recorte. E0 segue aberto, com a dependência canônica para o aceite de E1. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -153,3 +154,66 @@ Na revisão `db6dc1a`, uma exportação limpa expôs a ausência do arquivo de t
 Em E1, revisar a simulação de iniciativa de REG-06.
 
 Em E0, revisar as [decisões para aceite](FECHAMENTO-E0.md#decisões-e-aceite). As medições de quadros de PARAM-08 exigem um encontro representativo.
+
+## E2 · Perfil e preparação
+
+Levantamento de 03/12/2026 atualizado em 04/12/2026 em `RPGzin-E2`, branch `feature/e2-perfil-preparacao`. João atribuiu o levantamento e a implementação ao Codex e mantém o aceite. O roadmap registra tamanho inicial G.
+
+A base de implementação é `3fcf3f44bc2cb67565a5e83aa9f07169e16abdab`, merge do PR #19 na `main` em 04/12/2026. O [fechamento de E1](FECHAMENTO-E1.md#atualização-para-publicação) registra a autorização de publicação com teste de polimento pendente e mantém explícitas as lacunas do catálogo e do cenário representativo. O levantamento inicial usou `d40bbea` e reproduziu 555 verificações no macOS. A worktree de E2 está isolada das alterações locais de E1 e do inventário de Cavernas Ígneas.
+
+UI Toolkit é a tecnologia aprovada para menu e ficha ([ADR-0005](blueprint/adr/ADR-0005-interface-do-produto.md)). O comparativo isolado rodou em macOS e Windows x64. O fluxo integrado e os casos de [PARAM-09](PARAM-08-09.md#param-09--texto-foco-e-avisos) têm verificação própria em E2.
+
+| Bloco | Critérios | Trabalho | Evidência esperada |
+| --- | --- | --- | --- |
+| A · Contratos de dados e persistência | PER-01, ARQ-11/12 | Separar `profileId` e `characterId` persistentes de conexão, sessão, ator e estado de combate. Versionar e validar identidade, preferências, aparência, raça/classe, evolução, inventário e configurações. Usar armazenamento local e recuperação explícita. | Comparar os campos e GUIDs em processos separados. Exercitar gravação repetida, personagens distintos, troca de conexão simulada, arquivo truncado, checksum inválido, versão futura, falha de I/O e recuperação de backup com preservação do original. |
+| B · Configurações e troca de função | PER-02/04, REG-01 como dependência | Guardar especialização, função, habilidades, talentos quando representáveis, equipamentos e ordem da barra por configuração. Consultar a elegibilidade de E1 e distinguir conteúdo ausente, possuído e incompatível. | O mesmo guerreiro salva e carrega Armas/DPS e Proteção/tanque com o mesmo GUID, aparência, evolução e inventário. A barra mantém a ordem. A troca de função concede zero itens ou habilidades. |
+| C · Preparação e interface mínima | PER-02/03/04, LOC-01/02, ACC-01/02 | Selecionar personagem, função e configuração com texto, quadrados e controles simples após a decisão de ARQ-04. Confirmar uma revisão da ficha e iniciar com a cópia confirmada. Qualquer alteração invalida a confirmação. Manter a sinalização de prontidão da exploração independente, com combate disparado pelas regras de hostilidade ou detecção. | Editar cada campo e simular alteração concorrente ou troca de personagem entre confirmação e início. Conferir rejeição de ficha inválida ou revisão antiga e igualdade da ficha iniciada. Exercitar PT-BR, fallback, pseudolocalização, foco por teclado, fonte ajustável e sinais de alcance, ameaça e perigo sem cor. |
+| D · Recompensas e recuperação | ARQ-09, integração com REG-08 e ARQ-08 | Usar identidade de aventura/encontro preservada na retomada e associar a recompensa ao jogador persistente e à definição de recompensa. Tornar duráveis a deduplicação e a concessão com uma transação única ou journal recuperável. | Repetir evento, desconectar e reabrir. Interromper em cada etapa de gravação antes e depois da troca do arquivo, inclusive após persistir e antes de confirmar a entrega. Vencer um encontro, perder e recuperar o próximo mais de uma vez e verificar um crédito para cada encontro vencido. |
+| E · Validação e entrega | Critérios de E2 | Rodar testes pertinentes em Mac e Windows quando disponíveis. Registrar revisão, conteúdo, plataforma e resultados. Apresentar E2 em validação quando a evidência técnica estiver reunida e aguardar o aceite de João. | Roteiro manual de criação, reinício, troca de função, recuperação de arquivo e repetição de recompensa, com resultados e verificações pendentes explícitos. |
+
+**Bloco A.** Armazenamento local versionado com GUIDs separados, revisão por gravação, checksum, troca do arquivo e restauração explícita que preserva os bytes rejeitados e o backup. No macOS arm64, a base integrada passou com 591 verificações e a suíte com persistência passou com 612, incluindo reabertura em outro processo, falhas injetadas antes e depois da troca e arquivos truncados, corrompidos e incompatíveis. A execução desse bloco em Windows continua pendente.
+
+**Bloco B.** Configurações salvas por personagem e papel, com barra ordenada e confirmação por revisão. Reutiliza a seleção de habilidades e a compatibilidade de E1. A instalação da fixture é uma ação explícita e idempotente. O macOS arm64 aprovou 628 verificações, incluindo o mesmo personagem nas duas funções, conteúdo ausente, troca sem concessão e início recusado após gravação concorrente.
+
+**Bloco C.** Fluxo funcional em Jogar → Preparar personagem, com UI Toolkit, PT-BR, pseudolocalização, escala e foco visível. A ficha confirmada é instalada no núcleo da bancada. A aventura abre em exploração, onde sinalizar prontidão não dispara nem bloqueia combate. No Mac, 634 verificações CLI, incluindo as duas fichas instaladas e a abertura em exploração. Evidência do jogador Unity e roteiro gráfico permanecem na validação de plataforma.
+
+**Bloco D.** O checkpoint de ARQ-08 conserva a instância local e os encontros vencidos. Antes de expor o crédito, a bancada grava a vitória, registra uma intenção durável e aplica a concessão com o recibo em uma única troca do perfil. Reprocessamento e restauração aplicam somente créditos pendentes. A bancada usa 1 XP técnico por vitória. A suíte exercita também a transação do inventário com dados de teste. Conteúdo e quantidades de recompensa do produto seguem os seus contratos de conteúdo.
+
+### Pontos de integração
+
+- Na revisão observada, [`ConfigurePlayableProfile`](../Assets/RPGzin/Core/E1PlayableProfile.cs) aplica a ficha na autoridade durante a preparação e verifica o pacote instalado. A preparação usa as mesmas verificações de compatibilidade e seleção do núcleo e informa as pendências de posse separadamente. O recorte experimental autorizado usa arma de duas mãos para guerreiro de dano e arma com escudo para tanque. Os IDs e a proveniência vêm do pacote original [Brasas da Vigia](../Assets/RPGzin/Resources/E1/brasas-da-vigia.xml). A matriz e os requisitos continuam pertencendo a REG-01.
+- Na revisão observada, [`RewardedEncounters`](../Assets/RPGzin/Core/DungeonRecovery.cs) expõe números de encontro em memória. A integração local associa a vitória do checkpoint ao GUID persistido da aventura, ao ordinal de encontro estável no núcleo e à definição de recompensa da bancada. O `playerId` da chave de deduplicação deve corresponder ao jogador persistente. O personagem destinatário fica associado à concessão original para que uma troca de personagem não transforme a repetição em nova entrega.
+- Na proposta de [ARQ-11](blueprint/adr/ADR-0012-persistencia-versionada-e-recuperavel.md), o adaptador Unity resolve `Application.persistentDataPath`. Validar a gravação temporária no mesmo volume antes da troca, com versão e checksum. Distinguir ausência inicial de falha de leitura. Preservar o original ao oferecer recuperação e conservar o backup durante a restauração. Medir as primitivas de troca e flush em cada plataforma. A restauração do perfil aplica as intenções duráveis ausentes antes de publicar o perfil restaurado. E2 estreia em schema 1. A suíte verifica a recusa de versões diferentes com conservação do arquivo.
+
+### Bloco E · Evidência e plataformas
+
+- **macOS arm64, .NET 11.0.100.** 663 verificações na suíte completa e 72 no recorte E2. A suíte cobre reabertura em outro processo, revisão concorrente, duas configurações na mesma função, seleção exata no núcleo, corrupção e recuperação, interrupção nos pontos de gravação e encerramento de outro processo entre vitória e concessão. Os binários de prova ARQ-06 e ARQ-08 coincidiram byte a byte com os publicados em E1.
+- **Unity 6000.3.28f1, macOS arm64.** 20 verificações de Play Mode em perfil descartável. O roteiro automatizado aciona os controles por evento de ativação do UI Toolkit e exercita foco da preparação e da mesa, bloqueio de entrada ao fundo, mudança de função, sinalização de exploração, alcance e ameaça em texto, fonte, recuperação de backup e recompensa real no Mono. [Roteiro reproduzível](../Tests/Preparation/smoke-mac.sh).
+- **Builds locais em `aa98bda`.** macOS universal e Windows x64, produzidos no Mac. O executável macOS iniciou a cena em modo sem gráficos. Os builds ficam em `Builds/Validacao-E2/aa98bda`, fora do histórico. A execução em Windows real, a inspeção manual de foco com Tab/Shift+Tab, o roteiro gráfico sem cor (alcance, ameaça e aviso de conjuração), a expansão visual do texto e a captura de contraste PARAM-09 permanecem pendentes. A validação de falhas reproduz interrupções de processo e I/O. Queda de energia e durabilidade física por filesystem seguem sem medição. [Extrato de evidências](evidence/e2-macos.txt).
+- **Recorte.** Menu e mesa experimentais de E1, com um guerreiro humano persistente e dois aliados sintéticos. A concessão na mesa é 1 XP por vitória da bancada. A suíte prova também a atualização atômica do inventário com dados de teste. A campanha, os níveis e o catálogo final de recompensas permanecem com os critérios de conteúdo.
+
+Na raiz da worktree, a suíte focal pode ser executada com:
+
+```sh
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --e2
+bash Tests/Preparation/smoke-mac.sh
+```
+
+### Roteiro de aceite
+
+1. Abra **Jogar → Preparar personagem**, digite um nome e escolha **Criar e salvar personagem**. Use **Adicionar equipamento e habilidades da bancada**. Em **Armas / DPS**, selecione a arma de duas mãos e **Corte do Braseiro**. Salve a configuração e anote o GUID.
+2. Feche o jogo por completo, reabra a preparação e confira o mesmo nome, GUID e configuração Armas. Em **Proteção / tanque**, selecione arma e escudo, **Desafiar da Vigia** e **Defesa da Vigia**. Reordene a barra, salve e confirme. Altere a ordem depois da confirmação e confira que o botão de início volta a ficar indisponível. Confirme de novo e inicie para verificar a barra instalada, o mesmo GUID e o inventário.
+3. Em um perfil descartável, feche o jogo depois de duas gravações. Na pasta `E2` de `Application.persistentDataPath`, trunque **apenas a cópia de teste** de `profile.xml`. Preserve `profile.xml.bak`. Reabra, aceite a restauração e confira o GUID recuperado e a existência de `profile.xml.rejected-…`. Os casos de versão futura, checksum e falha de escrita estão na suíte focal.
+4. Na mesa, sinalize prontidão e confirme que o grupo continua em exploração. Comece um combate na visão de Mestre, vença o primeiro encontro e anote a XP exibida na preparação. Depois de reabrir o jogo, use **Retomar aventura** e **Reprocessar recompensas da bancada** duas vezes. Confira que a experiência continua igual. O roteiro automatizado de ARQ-09 também exercita dois ciclos de derrota e retomada no encontro seguinte, seguidos por uma única vitória premiada.
+
+### Reteste após a primeira rodada no Unity
+
+Em 04/12/2026, o teste de João encontrou texto claro sobre controles claros, rolagem voltando ao início e reabertura na função padrão Armas. O perfil local v1 estava íntegro e conservava Proteção, arma e escudo, cinco habilidades e a ordem da barra. O leitor v2 recupera a configuração de arquivos v1 pela ordem gravada, mantém o original durante a leitura e grava a referência explícita à ficha ativa no próximo salvamento. O backup conserva o arquivo anterior.
+
+Os controles agora têm fundo escuro e texto claro. A preparação mantém a posição de rolagem ao refazer os controles. A suíte passou com 667 verificações, 76 no recorte E2. O Play Mode no macOS passou com 23 verificações, incluindo rolagem em área reduzida e restauração da função, equipamento e barra. Na abertura gráfica do Unity, a ficha de Proteção de João reapareceu com suas cinco habilidades. Os builds anteriores continuam associados a `aa98bda`. A correção foi retestada no editor macOS.
+
+### Aceite funcional de E2
+
+Em 04/12/2026, João confirmou no Unity que a ficha salvou e reabriu corretamente após a correção `717ec01` e deu aceite explícito a E2. A etapa está **concluída com teste de polimento pendente**. O aceite cobre o fluxo funcional do recorte experimental. João manteve o polimento visual da preparação como ressalva explícita.
+
+A execução em Windows real segue como pendência de plataforma. A verificação manual de foco, ampliação do texto, contraste e sinais sem cor integra a rodada de polimento descrita no bloco E.
