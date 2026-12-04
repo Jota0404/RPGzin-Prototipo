@@ -1,0 +1,9 @@
+revision=603d3d12bb530915d499fbc28b748e69db09e334
+unity -batchmode -nographics -quit -projectPath <exportacao> -executeMethod RPGzin.Editor.WindowsValidation.BuildLaboratory -logFile E1-editor-full.log
+exit=198 elapsed_ms=3427
+version_manifest_lock_unchanged=True
+
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Module] Error: 'com.unity.editor.headless' was not found.
+No valid Unity Editor license found. Please activate your license.
+Exiting without the bug reporter. Application will terminate with return code 198

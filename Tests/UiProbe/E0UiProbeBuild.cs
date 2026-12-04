@@ -8,10 +8,15 @@ using UnityEngine.UIElements;
 
 public static class E0UiProbeBuild
 {
-    public static void Mac()
+    public static void Mac() => Build(BuildTarget.StandaloneOSX, "Builds/UiProbe/E0UiProbe.app");
+
+    public static void Windows() => Build(BuildTarget.StandaloneWindows64, "Builds/UiProbe/E0UiProbe.exe");
+
+    static void Build(BuildTarget target, string outputPath)
     {
         const string scenePath = "Assets/UiProbe/Probe.unity";
-        const string outputPath = "Builds/UiProbe/E0UiProbe.app";
+        if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
+            throw new InvalidOperationException($"Módulo de build indisponível: {target}.");
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         var camera = new GameObject("Câmera", typeof(Camera)).GetComponent<Camera>();
         camera.clearFlags = CameraClearFlags.SolidColor;
@@ -35,14 +40,16 @@ public static class E0UiProbeBuild
         PlayerSettings.defaultScreenWidth = 960;
         PlayerSettings.defaultScreenHeight = 680;
         PlayerSettings.resizableWindow = true;
+        PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
             scenes = new[] { scenePath },
             locationPathName = outputPath,
-            target = BuildTarget.StandaloneOSX
+            target = target
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new InvalidOperationException($"Build do comparativo: {report.summary.result}");
+        Debug.Log($"RPGzin E0 UI build concluído: {outputPath}");
     }
 }

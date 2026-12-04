@@ -44,6 +44,15 @@ namespace RPGzin.Core
         public bool Inside(int x, int y) => x >= 0 && y >= 0 && x < Width && y < Height;
         public Terrain Get(int x, int y) { if (!Inside(x,y)) throw new ArgumentOutOfRangeException(); return cells[x,y]; }
         public void Set(int x, int y, Terrain terrain) { if (!Inside(x,y)) throw new ArgumentOutOfRangeException(); cells[x,y] = terrain; Revision++; }
+        internal Terrain[,] AuthorityTerrain() => (Terrain[,])cells.Clone();
+        internal void InstallAuthorityTerrain(Terrain[,] saved, int revision)
+        {
+            if (saved == null || saved.GetLength(0) != Width || saved.GetLength(1) != Height || revision < 0)
+                throw new System.IO.InvalidDataException("Grade autoritativa inválida.");
+            Array.Copy(saved, cells, cells.Length);
+            Revision = revision;
+        }
+
         bool Blocks(int x, int y) => !Inside(x,y) || cells[x,y] == Terrain.Empty || cells[x,y] == Terrain.Wall || cells[x,y] == Terrain.ClosedDoor || cells[x,y] == Terrain.LockedDoor;
 
         // Supercover traversal: a ray touching a corner cannot slip between two opaque cells.

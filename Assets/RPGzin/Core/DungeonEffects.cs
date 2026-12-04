@@ -105,7 +105,7 @@ namespace RPGzin.Core
         sealed class Pulse
         {
             public int Source, Target, Remaining;
-            public long Creation, Id;
+            public long Id;
             public PeriodicDamage Definition;
             public int Owner => Definition.Clock == PulseClock.Source ? Source : Target;
         }
@@ -163,7 +163,29 @@ namespace RPGzin.Core
         void SetAbilityEffects(int actor, string abilityId, AbilityEffect[] effects)
         {
             var ability = ConfiguredAbility(actor, abilityId);
+            ValidateAbilityEffects(actor, ability, effects);
+            effectsByAbility[(actor, abilityId)] = effects;
+        }
+
+        void ValidateAbilityEffects(int actor, AbilityDefinition ability, AbilityEffect[] effects)
+        {
             if (effects.Any(effect => effect == null)) throw new ArgumentException(nameof(effects));
+            if (effects.OfType<TurnTaunt>().Any() && (threatRules == null || Find(actor).monster || ability.TargetsAllies))
+                throw new ArgumentException("Provocação exige o perfil de ameaça, um personagem e um alvo hostil.");
+            if (effects.OfType<GrantAbsorption>().Any() && (!ability.TargetsAllies || !HasNumericSheet(Find(actor))))
+                throw new ArgumentException("Absorção exige ficha numérica e alvo aliado.");
+            if (effects.Any(effect => effect is GrantRage || effect is AdoptStance) &&
+                (!MartialWarrior(actor) || !ability.TargetsAllies || ability.Prepared || ability.Resource != ResourceKind.Rage))
+                throw new ArgumentException("Técnica marcial exige guerreiro, alvo próprio e raiva.");
+            if (effects.OfType<AdoptStance>().Any() && ability.Action != AbilityAction.Bonus)
+                throw new ArgumentException("Trocar postura exige ação bônus.");
+            var totems = effects.OfType<PlaceTotem>().ToArray();
+            if (totems.Length > 1 || (totems.Length == 1 && (!ability.TargetsAllies || ability.Action != AbilityAction.Bonus ||
+                ability.Resource != ResourceKind.Mana || ability.Cost == 0 ||
+                !numericActors.TryGetValue(actor, out var shaman) || shaman.actorClass != E1Class.Shaman)))
+                throw new ArgumentException("Colocar um totem exige xamã, alvo próprio, bônus e mana.");
+            if (totems.Length == 1) E1CombatResolver.ValidateDefinition(totems[0].Component, NumericFighter(Find(actor)));
+
             var impacts = effects.OfType<NumericImpact>().ToArray();
             var numericPulses = effects.OfType<PeriodicDamage>().Count(pulse => pulse.Component != null);
             if (impacts.Length + numericPulses > 1)
@@ -186,7 +208,6 @@ namespace RPGzin.Core
                     ability.Resource != ResourceKind.Mana || ability.Cost <= 0))
                     throw new ArgumentException("Colocar um totem exige bônus e mana.");
             }
-            effectsByAbility[(actor, abilityId)] = effects;
         }
 
         public void ConfigureAbilityClock(int actor, string abilityId, int turns)
@@ -227,7 +248,7 @@ namespace RPGzin.Core
                 !ResolveNumeric(PrepareNumeric(Find(ability.Actor), Find(ability.Target), definition.Application)).Applied) return;
             if (definition.Totem.HasValue) RemoveTotem(ability.Actor, definition.Totem.Value);
             pulses.Add(new Pulse { Source = ability.Actor, Target = ability.Target, Definition = definition,
-                Creation = abilityEvents.Count, Id = ++effectId, Remaining = definition.Pulses });
+                Id = ++effectId, Remaining = definition.Pulses });
         }
 
         internal void RemoveTotem(int owner, TotemElement element)
@@ -270,6 +291,7 @@ namespace RPGzin.Core
             pulses.RemoveAll(p => p.Target == actor ||
                 (p.Source == actor && p.Definition.RequiresSource && !p.Definition.Totem.HasValue));
             controls.RemoveAll(c => c.Target == actor);
+            DropFieldTotems(actor);
             revenge.Remove(actor);
         }
 
@@ -287,9 +309,19 @@ namespace RPGzin.Core
         void RegularEffects(DungeonActor actor)
         {
             // Freeze membership, then revalidate dependencies after each indivisible effect.
-            var due = pulses.Where(p => p.Owner == actor.id).OrderBy(p => p.Creation).ThenBy(p => p.Id).ToArray();
-            foreach (var pulse in due)
+            var intervals = pulses.Where(p => p.Owner == actor.id)
+                .Select(p => (Order: p.Id, Pulse: p, Totem: (FieldTotem)null));
+            var field = fieldTotems.Values.Where(t => t.Owner == actor.id)
+                .Select(t => (t.Order, Pulse: (Pulse)null, Totem: t));
+            foreach (var due in intervals.Concat(field).OrderBy(effect => effect.Order).ToArray())
             {
+                if (due.Totem != null)
+                {
+                    ResolveTotemPulse(due.Totem);
+                    if (EndIfFinished()) return;
+                    continue;
+                }
+                var pulse = due.Pulse;
                 if (!pulses.Contains(pulse)) continue;
                 var source = Find(pulse.Source);
                 var target = Find(pulse.Target);
@@ -330,8 +362,10 @@ namespace RPGzin.Core
         void ClearEncounterEffects()
         {
             pulses.Clear();
+            fieldTotems.Clear();
             controls.Clear();
             revenge.Clear();
+            DiscardTemporaryAbsorptions();
         }
     }
 }

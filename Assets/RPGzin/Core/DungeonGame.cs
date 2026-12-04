@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RPGzin.Core
 {
@@ -14,6 +15,16 @@ namespace RPGzin.Core
     }
     [Serializable] public sealed class DungeonTile { public int x,y; public string kind; }
     [Serializable] public sealed class DungeonDamage { public int x,y,amount; }
+    [Serializable] public sealed class DungeonCastNotice
+    {
+        public int actor, readyRound;
+        public string ability;
+    }
+    [Serializable] public sealed class DungeonTotemNotice
+    {
+        public int id, owner, x, y, hp, pulses;
+        public TotemElement element;
+    }
     [Serializable] public sealed class DungeonState
     {
         public int revision, round, turnId, animation, fromX, fromY, toX, toY, encounters;
@@ -26,6 +37,8 @@ namespace RPGzin.Core
         public List<DungeonActor> actors=new List<DungeonActor>();
         public List<string> history=new List<string>();
         public List<DungeonDamage> damageEvents=new List<DungeonDamage>();
+        public List<DungeonCastNotice> casting = new List<DungeonCastNotice>();
+        public List<DungeonTotemNotice> totems = new List<DungeonTotemNotice>();
     }
     [Serializable] public sealed class DungeonCommand
     {
@@ -73,7 +86,9 @@ namespace RPGzin.Core
             this.heroLimit = heroLimit;
             this.timing = timing ?? new SchedulerTiming();
             this.numericProfile = numericProfile ?? E1NumericProfile.Experimental;
-            this.dice = this.timing.RecordReplay ? new JournalDice(dice ?? new SecureDice(), rolls) : dice ?? new SecureDice();
+            IDice source = dice ?? new SecureDice();
+            if (this.timing.RecordReplay) source = new JournalDice(source, rolls);
+            this.dice = new AuthorityDice(this, source);
             this.editorSession = editorSession;
             map=new DungeonMap(editorSession?32:Width,editorSession?24:Height);
             for(int y=0;y<map.Height;y++) for(int x=0;x<map.Width;x++)
@@ -137,7 +152,11 @@ namespace RPGzin.Core
             {
                 if(!master && !(a.owner==viewer && !a.monster) && !visibility.cells.Exists(c=>c.x==a.x && c.y==a.y)) continue;
                 // Enemy statistics and ownership remain on the host.
-                if(master || (!a.monster && a.owner==viewer))
+                bool own = !a.monster && a.owner == viewer;
+                if ((master || own || a.monster) && loadouts.TryGetValue(a.id, out var loadout) && loadout.Pending != null)
+                    state.casting.Add(new DungeonCastNotice { actor = a.id, ability = loadout.Pending.Ability.Id,
+                        readyRound = round + (used.Contains(a.id) ? 1 : 0) });
+                if(master || own)
                 {
                     var visible = Copy(a);
                     visible.movementStepCost = MovementCost(a);
@@ -145,6 +164,14 @@ namespace RPGzin.Core
                     state.actors.Add(visible);
                 }
                 else state.actors.Add(new DungeonActor{id=a.id,x=a.x,y=a.y,name=a.name,kind=a.kind,species=a.species,monster=a.monster,hp=a.hp>0?1:0,health=a.monster?HealthLabel(a):null});
+            }
+            foreach (var totem in fieldTotems.Values.OrderBy(t => t.Id))
+            {
+                if (!master && !visibility.cells.Exists(c => c.x == totem.X && c.y == totem.Y)) continue;
+                bool inspect = master || Find(totem.Owner).owner == viewer;
+                state.totems.Add(new DungeonTotemNotice { id = totem.Id, x = totem.X, y = totem.Y,
+                    element = totem.Definition.Element, owner = inspect ? totem.Owner : 0,
+                    hp = inspect ? totem.Health : -1, pulses = inspect ? totem.Remaining : -1 });
             }
             if(master) { foreach(var e in damageEvents) state.damageEvents.Add(e.damage); state.history.AddRange(history); state.animation=animation; state.effect=effect; state.fromX=fromX; state.fromY=fromY; state.toX=toX; state.toY=toY; }
             else
@@ -257,7 +284,9 @@ namespace RPGzin.Core
                         for(int i=0;i<heroes.Count;i++) if(!Open(spawns[i].x,spawns[i].y) || Occupied(spawns[i].x,spawns[i].y)) return Reject(out error,"A entrada precisa estar livre.");
                         for(int i=0;i<heroes.Count;i++) { heroes[i].x=spawns[i].x; heroes[i].y=spawns[i].y; }
                     }
-                    history.Clear(); playerHistory.Clear(); edits.Clear(); phase="exploração"; Log("Mestre iniciou a aventura."); break;
+                    history.Clear(); playerHistory.Clear(); edits.Clear(); phase="exploração"; Log("Mestre iniciou a aventura.");
+                    SaveRecoveryCheckpoint();
+                    break;
                 case "detect":
                     if (!master || phase != "exploração" || a == null || !a.monster || a.hp <= 0 ||
                         a.encounter != NextEncounterNumber() || !ValidDetection(a, Find(c.target))) return Reject(out error);
@@ -278,11 +307,22 @@ namespace RPGzin.Core
                     a.encounter = encounters;
                     break;
                 case "endcombat":
-                    if (!master || !combat) return Reject(out error);
+                    if (!master || !combat || experimentalRecovery) return Reject(out error);
                     FinishEncounter("exploração", "mestre");
+                    break;
+                case "recover":
+                    if (!master || !RecoverFromWipe()) return Reject(out error);
+                    break;
+                case "revive":
+                    if (!Revive(sender, master, a, c)) return Reject(out error);
+                    break;
+                case "flee":
+                    if (!master || !Flee(c)) return Reject(out error);
                     break;
                 case "hp":
                     if(!master || a==null || c.value==0 || (c.value < -100 || c.value > 100)) return Reject(out error);
+                    if (experimentalRecovery && !preparation && a.hp == 0 && c.value > 0)
+                        return Reject(out error, "Ajuste de PV não ressuscita um participante.");
                     int before=a.hp; a.hp=(int)Math.Max(0L,Math.Min(a.maxHp,(long)a.hp+c.value));
                     if (a.hp == 0) { ResolvePreparation(a); ForgetDeadEffectTarget(a.id); }
                     if(a.monster) Log($"Mestre ajustou PV de {a.name}: {before} → {a.hp}."); else LogVisible($"Mestre ajustou PV de {a.name}: {before} → {a.hp}.",a); break;
@@ -306,9 +346,12 @@ namespace RPGzin.Core
                     break;
                 case "attack":
                     var target=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
+                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !ThreatAllows(a,target) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
                         !TryPrepareBasic(a,target,out var basic)) return Reject(out error);
                     ConsumeBasic(a); ExecuteBasic(a,target,basic); break;
+                case "attacktotem":
+                    if (!combat || !CanAct(sender, master, a, true) || !AttackTotem(a, c.target)) return Reject(out error);
+                    break;
                 case "fireball":
                     if(HasNumericSheet(a) || !CanAct(sender,master,a,true) || !combat || a.kind!="mago" || !a.action || a.fireballs<1 || !map.Inside(c.x,c.y) || Distance(a.x,a.y,c.x,c.y)>30 || !CanSeeCell(a,c.x,c.y)) return Reject(out error);
                     var damage=CombatMath.Roll(dice,8,6); a.fireballs--; a.action=false; Animate("fogo",a.x,a.y,c.x,c.y); LogVisible(a.name+" Bola de Fogo: "+damage,a);
@@ -342,12 +385,24 @@ namespace RPGzin.Core
                     var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=(int)Math.Min(a.maxHp,(long)a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
+                    if (automaticAbilities.TryGetValue(a.id, out var selected))
+                    {
+                        var abilityCommand = c.Snapshot();
+                        abilityCommand.action = "ability";
+                        abilityCommand.choice = selected.ability;
+                        abilityCommand.target = selected.target;
+                        if (!StartAbility(sender, master, a, abilityCommand, out error)) return false;
+                        NextTurn("máquina");
+                        break;
+                    }
                     var units=new List<TacticalUnit>(); TacticalUnit active=null;
                     bool usesLegacyReactions = !a.disengaged && !HasNumericSheet(a);
+                    var focus = ThreatFocus(a);
                     foreach (var unit in actors)
                     {
                         var u = new TacticalUnit { id = unit.id, x = unit.x, y = unit.y, hp = unit.hp,
                             alive = unit.hp > 0, monster = unit.monster, active = !unit.monster || unit.encounter == encounters,
+                            targetable = threatRules == null || !unit.monster && CanSee(a, unit) && (focus == null || unit == focus),
                             reaction = usesLegacyReactions && unit.reaction && !HasNumericSheet(unit) };
                         units.Add(u);
                         if (unit.id == a.id) active = u;
@@ -356,7 +411,7 @@ namespace RPGzin.Core
                     if(plan!=null)
                     {
                         WalkMachine(a, plan.path);
-                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
+                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && ThreatAllows(a,prey) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
                             TryPrepareBasic(a,prey,out var automaticBasic))
                         {
                             ConsumeBasic(a);
@@ -386,7 +441,7 @@ namespace RPGzin.Core
             {
                 Animate(impact.Component.Kind == E1ImpactKind.RangedWeapon ? "flecha" : "espada",
                     actor.x, actor.y, target.x, target.y);
-                ResolveNumeric(impact);
+                if (ResolveNumeric(impact).HealthLost > 0) GainRage(actor.id, 2);
             }
         }
 

@@ -22,6 +22,7 @@
 **/obj/
 
 !Tests/Rules/Rules.csproj
+!Tests/Rules/Core/Core.csproj
 
 !Tests/Playtest/Playtest.csproj
 

@@ -1,1 +1,18 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="../../Assets/RPGzin/Core/*.cs"/><Compile Include="../../Assets/RPGzin/Lab/E1LabSession.cs"/><Compile Include="*.cs"/></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>RPGzin.Rules</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Core/Core.csproj" />
+    <Compile Include="../../Assets/RPGzin/Lab/E1LabSession.cs" />
+    <Compile Include="*.cs" />
+    <Content Include="../../Assets/RPGzin/Resources/E1/brasas-da-vigia.xml" TargetPath="Content/brasas-da-vigia.xml"
+             CopyToOutputDirectory="Always" />
+    <Content Include="Content/brasa-de-bancada.xml" TargetPath="Content/brasa-de-bancada.xml"
+             CopyToOutputDirectory="Always" />
+  </ItemGroup>
+</Project>

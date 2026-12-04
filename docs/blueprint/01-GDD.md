@@ -74,6 +74,8 @@ Etiquetas se aplicam a requisitos e afirmações normativas: **[DECIDIDO]** iden
 | DEC-53 | [DECIDIDO] Kit técnico mínimo por função, sem fixar níveis de desbloqueio final. Catálogo de 32 habilidades no documento 11. Paladino mantém kit Vanilla sem provocação acrescentada. |
 | DEC-54 | [DECIDIDO] Básico complementar opcional, no máximo um por turno regular e separado da ação bônus. Botão direito com alvo explícito válido no alcance; sem busca de outro alvo, proximidade automática ou ataque por timeout. Sem básico durante preparação; compatibilidade por habilidade. Golpe Heroico aprimora o básico sem golpe duplicado. |
 | DEC-55 | [DECIDIDO] Raiva por básico com dano, dano sofrido e geradores explícitos; gastos não geram de volta automaticamente. Zero ao entrar/sair do combate no laboratório. Batalha/Defesa trocáveis por ação bônus. Defesa bem-sucedida libera um uso de Revanche até fim do próximo turno regular; renova sem acumular. |
+| DEC-56 | [DECIDIDO] A sessão usa três personagens. O grupo pode autorizar uma pessoa a controlar mais de um. Se faltar o mestre em uma sessão com mestre, pausar preservando o estado. João aprovou em 03/12/2026. [ADR-0017](adr/ADR-0017-tamanho-de-grupo-e-participantes-ausentes.md) |
+| DEC-57 | [DECIDIDO] Vanilla 1.12, Drums of War, é a referência histórica de Cavernas Ígneas. João aprovou em 03/12/2026. [Inventário de fontes](../REFERENCIA-CAVERNAS-IGNEAS.md) |
 
 **[DECIDIDO] DEC-08 é a única definição de situação da base explorável. [PROPOSTA] BASE-01:** decidir somente depois de testar o lobby funcional; avaliar utilidade, custo e impacto no MVP. Os demais documentos referenciam esses IDs, sem criar outra decisão.
 

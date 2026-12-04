@@ -1,39 +1,41 @@
 # ADR-0005 | Interface do produto
 
-**Versão:** 2.0 | **Data da revisão:** 30/11/2026 | **Natureza:** planejamento
+**Versão:** 2.2 | **Data da revisão:** 04/12/2026 | **Natureza:** planejamento
 
 ## Status
 
-Proposto
+Aceito por João em 04/12/2026 para a primeira versão funcional de menu e ficha.
 
 ## Contexto
 
-O documento-base descreve uma lacuna ou acoplamento pertinente a ARQ-04. Não há evidência de implementação da solução nova.
+O comparativo isolado exercitou menu, preparação, ficha sintética e retorno em uGUI e UI Toolkit. A prontidão é compartilhada pelos dois, e o marcador textual acompanha o foco. Em macOS e no jogador Windows x64 com Unity 6000.3.28f1, o roteiro foi exercitado em 640 × 480 e 960 × 680. UI Toolkit respondeu a Tab, Shift+Tab e Enter. uGUI percorreu o fluxo com setas e Enter. [Prova isolada](../../../Tests/UiProbe/README.md) · [Reteste gráfico Windows](../../VALIDACAO-WINDOWS-E0-E1.md#e0--reteste-gráfico-de-arq-04)
+
+No Windows, o reteste com eventos enviados à janela conservou **Pronta** com um clique em **Voltar ao menu**. Enter abriu a preparação em seguida, confirmando o foco restaurado. Uma ativação adicional sobre o segundo botão acionou **Repor ficha**. A causa do registro inicial de prontidão perdida segue indeterminada. O relatório preserva o roteiro com dispositivos físicos para investigação caso o comportamento reapareça. [Sequência e controle](../../evidence/windows-unity-retomada/arq04-reproducao.txt)
+
+No jogo, `SessionMenu` alterna a apresentação e controla o bloqueio de entrada observado pela mesa. `TableSession` oferece estado e ações da sessão. A prova isolada usa o fluxo do grimório como referência funcional para navegação, foco, escala e atualização de estado. [SessionMenu](../../../Assets/RPGzin/Online/SessionMenu.cs) · [TableSession](../../../Assets/RPGzin/Online/TableSession.cs)
 
 ## Opções consideradas
 
-| Opção | Prós | Contras |
+| Opção | Custo para o primeiro fluxo | Suporte e riscos |
 | --- | --- | --- |
-| UI Toolkit | Candidata para estilos/layout e separação de apresentação | Compatibilidade de runtime, entrada, recursos gráficos e acessibilidade do projeto [A VERIFICAR] |
-| uGUI | Alternativa candidata para UI runtime e fluxo de prefabs | Manutenção de hierarquias, layout e atualização precisa de avaliação |
-| Manter IMGUI | Preserva protótipo e menor custo imediato | Custo contínuo de foco/layout/localização/acessibilidade; não presumir que seja impossível fazer produto |
+| UI Toolkit | Montar o painel runtime de menu e ficha, ligar leitura e ações à sessão e integrar a entrega e a devolução de foco entre painel e mesa. | Validar Input System, ordem de Tab e Shift+Tab, navegação visível, escala, recursos gráficos e acessibilidade em macOS e Windows x64. |
+| uGUI | Montar Canvas e hierarquia de controles, ligar os mesmos estados e ações, integrar seleção da mesa e configurar Tab explicitamente se exigido. | Validar EventSystem/Input System, ordem de navegação, escala e restauração de seleção nas duas plataformas. |
+| Manter IMGUI | Menor custo imediato, com menu e grimório legados servindo de referência. | Mantém o custo recorrente de foco, layout, localização e acessibilidade. |
+
+A estimativa de tempo depende da validação da integração com a mesa. A separação de apresentação e estado é um requisito do fluxo proposto. A escolha de um padrão específico de apresentação pode ser tratada no desenho de E2.
 
 ## Decisão
 
-[PROPOSTA] Avaliar UI Toolkit e uGUI para UI do produto e MVP/MVVM para separar apresentação. Planejar antes de E2; manter grimório IMGUI como protótipo é alternativa com dívida registrada. Nenhum framework é considerado escolhido.
+Usar **UI Toolkit para menu e ficha**. A navegação bidirecional por Tab já funciona no jogador publicado nas duas plataformas e a prova manteve foco, prontidão e escala nos tamanhos observados. Manter uGUI como alternativa técnica se a integração com a mesa revelar falha impeditiva de entrada ou foco. Validar o fluxo com controles mínimos. O polimento visual vem depois do aceite funcional.
 
-Nenhuma opção está aceita. A decisão efetiva precisa registrar autor e fundamento no momento de aprovação.
+## Consequências e verificação da integração
 
-## Consequências
+A decisão orienta os componentes e o vínculo de estado da interface de E2. A primeira entrega pode usar controles funcionais mínimos, preservando os requisitos de navegação e escala. A implementação dependente deve registrar evidências próprias.
 
-[PROPOSTA] Aceitar a opção requer atualizar critérios, testes, documentação e dependências, sem transformar recomendação de produto em decisão aprovada. Custos e riscos da opção escolhida são acompanhados no tracker; o aceite depende de evidência de implementação. Preservar arte, escala e navegação aprovadas; migração tecnológica não autoriza redesenho visual sem critério.
+Na transição menu → mesa → menu, conferir em macOS e Windows x64 que Enter ativa somente o controle focado, que a grade fica bloqueada enquanto o painel captura a entrada, que a mesa recebe o teclado ao assumir a entrada e que o retorno devolve o foco ao primeiro comando do menu. Conferir também prontidão, indicador de foco e escala com a interface integrada. Quadros, escala ampliada e tecnologia assistiva seguem o roteiro de parâmetros. [PARAM-08/09](../../PARAM-08-09.md)
 
-## Critério de aceite e estágio
+## Critério de aceite e revisão
 
-[PROPOSTA] ARQ-04; aceite em E0 por Spike comparativo + revisão. Demonstrar grimório, foco, navegação, escala e atualização de estado em alternativas; registrar decisão, custo de migração e suporte exigido antes de iniciar UI de E2. Critérios canônicos e medição no [roadmap](../03-ROADMAP.md). Parâmetros sem valor são [definir em E0].
+ARQ-04, em E0. O comparativo demonstra o fluxo funcional de menu e ficha inspirado no grimório. A decisão explícita, o custo em componentes e o suporte exigido orientam o início da UI de E2. Revisar o ADR se a integração revelar falha impeditiva, se uma mudança de SDK ou plataforma afetar o fluxo ou se o custo de cumprir o critério exceder o previsto. [Roadmap](../03-ROADMAP.md#arq-04-proposta)
 
-## Critério de revisão
-
-Rever antes de iniciar a implementação dependente, se o spike contradizer premissas, se a versão do SDK/plataforma mudar ou se o critério falhar com custo excessivo.
-
-Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar ADR sucessor; não apagar justificativa anterior.
+Status possíveis: Proposto, Aceito e Substituído. Se substituído, apontar o ADR sucessor e preservar a justificativa anterior.

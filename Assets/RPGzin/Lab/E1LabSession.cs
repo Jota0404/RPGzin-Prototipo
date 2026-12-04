@@ -9,8 +9,9 @@ namespace RPGzin.Lab
         internal const int Seed = 32;
         internal const int ChoiceMilliseconds = 30000;
         internal const int DecisionMilliseconds = 60000;
+        internal const int ExitX = 2, ExitY = 3;
         internal const string Direct = "lab-direta", Prepared = "lab-preparo", Heal = "lab-cura",
-            Periodic = "lab-periodico", Lethal = "lab-letal";
+            Periodic = "lab-periodico", Lethal = "lab-letal", FireTotem = "lab-totem-fogo";
 
         sealed class SeedDice : IDice
         {
@@ -46,18 +47,25 @@ namespace RPGzin.Lab
             Equip(mage, Skill(Direct, 2, 4), Skill(Prepared, 3, 4, prepared: true));
             Impact(mage, Direct, E1ImpactKind.Physical, 6);
             Impact(mage, Prepared, E1ImpactKind.Physical, 9);
-            Equip(shaman, Skill(Heal, 2, 4, allies: true), Skill(Periodic, 2, 4, bonus: true));
+            Equip(shaman, Skill(Heal, 2, 4, allies: true), Skill(Periodic, 2, 4, bonus: true),
+                Skill(FireTotem, 2, 0, allies: true, bonus: true));
             Impact(shaman, Heal, E1ImpactKind.Healing, 9);
             AddPeriodic(shaman);
+            Game.ConfigureAbilityEffects(shaman, FireTotem, new PlaceTotem(TotemElement.Fire, 2, 2, 2,
+                Component(E1ImpactKind.Physical, 4, E1Delivery.Pulse)));
 
             foreach (var enemy in Board.actors.Where(a => a.monster))
             {
-                Equip(enemy.id, Skill(Direct, 1, 4), Skill(Lethal, 4, 4), Skill(Periodic, 2, 4, bonus: true));
+                Equip(enemy.id, Skill(Direct, 1, 4), Skill(Prepared, 2, 4, prepared: true), Skill(Lethal, 4, 4),
+                    Skill(Periodic, 2, 4, bonus: true));
                 Impact(enemy.id, Direct, E1ImpactKind.Physical, 7);
+                Impact(enemy.id, Prepared, E1ImpactKind.Physical, 7);
                 Impact(enemy.id, Lethal, E1ImpactKind.Physical, 90);
                 AddPeriodic(enemy.id);
             }
 
+            Setup(new DungeonCommand { action = "spawn", x = ExitX, y = ExitY });
+            Game.ConfigureExperimentalRecovery();
             Setup(new DungeonCommand { action = "begin" });
             Setup(new DungeonCommand { action = "combat" });
             if (!Game.TryGetCombatNumericProfile(Board.encounters, out var profile) || profile.Id != "e1-num-0")

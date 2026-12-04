@@ -31,9 +31,9 @@ E4 mantém estágio exclusivo. Planejar sua arquitetura primeiro não dispensa E
 | PEND-05 | Entrada tardia antes da primeira ativação, saída/retorno de participantes, invocações e visibilidade filtrada dos blocos | E1/E3 | Especificar vida útil e informação autorizada sem turno extra nem vazamento |
 | PEND-06 | Ressurreição, recuperação de recursos, fuga e estado de totens/efeitos no wipe | Derrota/retomada E1/E3/E5 | Regras + persistência, preservando encontros concluídos e deduplicação |
 | PEND-07 | Comandos na borda do prazo, pausa sobreposta, autenticação, retorno e perda do host; suporte real SDK | Robustez E3 | Rede verifica versões e escreve cenários; 60 s de pausa não é garantia técnica de reconexão |
-| PEND-08 | Manifesto completo de Cavernas Ígneas, patch/fontes e adaptações topológicas/de mecânicas | CON-06 e conteúdo E5 | Conteúdo pesquisa fonte original e registra divergências; nenhum inventário validado nesta revisão |
+| PEND-08 | Patch 1.12 aprovado em DEC-57 e RD02 aprovado para posições e patrulhas. Restam pormenores históricos e adaptações topológicas e de mecânicas no pacote do RPGzin. | Conteúdo E5, CON-07/08 | [Conferência de CON-06](../FECHAMENTO-E0.md#con-06--alcance-da-referência) e [inventário histórico](../REFERENCIA-CAVERNAS-IGNEAS.md). |
 | PEND-09 | Técnica individual de IA, dados de percepção, contratos implementáveis e métricas PARAM-01/02/03 | Aprofundamento E4 | Regras/IA detalha proposta existente em ADR-0006 sem presumir aprovação de pesos/HSM/utility |
-| PEND-10 | Responsáveis, referência técnica atual, CI, plataformas mínimas e demais PARAM; política de faltas e de mestre | Encerramento E0 / aceite de marcos | Equipe registra decisões/evidências; não marcar critérios concluídos por aprovação do design |
+| PEND-10 | Responsáveis nominais dos blocos dependentes, plataformas mínimas e demais limites PARAM em aberto. DEC-56 registra a política de faltas e de mestre. Referência técnica e configuração inicial de CI aceitas. | Início dos blocos dependentes e aceite dos critérios que consomem os parâmetros | [Atribuições de E0](../FECHAMENTO-E0.md#responsáveis) e [condições por parâmetro](../PARAM-E0.md#revisão-do-bloco-e0-03). |
 
 ## Próximo incremento recomendado [PROPOSTA]
 

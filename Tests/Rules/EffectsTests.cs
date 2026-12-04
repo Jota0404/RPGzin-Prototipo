@@ -52,11 +52,15 @@ static class EffectsTests
         var f = new Fixture(vigor: 20);
         f.Game.ConfigureAbilityEffects(f.Enemy, "debuff", new PeriodicDamage(PulseClock.Target, 2, 1, false),
             new PeriodicDamage(PulseClock.Target, 3, 1, false), new TurnControl(1, true, false));
+        var resolved = new ResolvedJournalTests.Proof(f.Game);
         f.Start();
         f.Cast(f.Hero, f.Enemy, "prep");
         f.Pass();
         int before = f.Hp(f.Hero);
         f.Cast(f.Enemy, f.Hero, "debuff");
+        var checkpoint = resolved.Checkpoint();
+        var continued = DungeonGame.RestoreResolved(checkpoint.bytes, Array.Empty<byte[]>(), ResolvedJournalTests.Content,
+            now: () => 0, dice: new SequenceDice(1, 1));
         check(f.Game.AbilityEvents.Count(e => e.Actor == f.Hero) == 1, "impedimento simples preserva a preparação");
         f.Pass();
         var steps = f.Game.TurnTransitions.Where(t => t.Actor == f.Hero && t.Round == 2).ToArray();
@@ -66,6 +70,17 @@ static class EffectsTests
         check(f.Game.View(0, true).turnId == f.Enemy && f.Hp(f.Hero) == before - 5 && f.Mana == 9 &&
             f.Game.CooldownRemaining(f.Hero, "prep") == 1 && f.Game.AbilityEvents.Any(e =>
                 e.Actor == f.Hero && e.Stage == AbilityStage.Completed), "perda automática preserva conclusão e avança relógios uma vez");
+        resolved.Verify(checkpoint, fork => fork.View(0, true).actors.Single(a => a.id == f.Hero).hp == before - 5 &&
+            fork.TryGetResource(f.Hero, out var balance) && balance.Current == 9 &&
+            fork.CooldownRemaining(f.Hero, "prep") == 1 && fork.View(0, true).turnId == f.Enemy,
+            check, "pulsos comuns resolvidos, Vigor, preparo, controle e relógios");
+        check(continued.Apply(0, true, new DungeonCommand { action = "turn", actor = f.Enemy,
+                sequence = 1000, revision = continued.Revision, commandId = "efeitos-continuados" }, out _) &&
+            continued.View(0, true).actors.Single(a => a.id == f.Hero).hp == before - 5 &&
+            continued.TurnTransitions.Count(t => t.Kind == "vigor") == 2 &&
+            continued.AbilityEvents.Single().Stage == AbilityStage.Completed &&
+            continued.CooldownRemaining(f.Hero, "prep") == 1 && continued.View(0, true).turnId == f.Enemy,
+            "ARQ-08 continuidade reativa dois pulsos pendentes e preserva a ordem D1–D3");
         f.Pass();
         check(f.Game.View(0, true).turnId == f.Hero && f.Mana == 10 && f.Game.CooldownRemaining(f.Hero, "prep") == 0,
             "controle expirado libera próxima decisão; mana e recarga respeitam limites");

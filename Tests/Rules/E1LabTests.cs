@@ -13,8 +13,8 @@ static class E1LabTests
         int guard = lab.Board.actors.First(a => a.monster).id;
         int sentinel = lab.Board.actors.Last(a => a.monster).id;
 
-        bool Send(ulong role, string action, int actor, int target = 0, string choice = null, int x = 0, int y = 0)
-            => lab.Send(role, new DungeonCommand { action = action, actor = actor, target = target, choice = choice, x = x, y = y }, out _);
+        bool Send(ulong role, string action, int actor, int target = 0, string choice = null, int x = 0, int y = 0, int value = 0)
+            => lab.Send(role, new DungeonCommand { action = action, actor = actor, target = target, choice = choice, x = x, y = y, value = value }, out _);
         DungeonActor Actor(int id) => lab.Board.actors.Single(a => a.id == id);
         bool Choose(ulong role, int id) => Send(1, "nominate", id) && Send(role, "accept", id);
         bool Pass(ulong role) => Send(role, "turn", lab.Board.turnId);
@@ -80,5 +80,26 @@ static class E1LabTests
             Pass(Actor(lab.Board.turnId).owner), "laboratório expira escolha e usa o primeiro candidato");
         check(Send(0, "choose", guard) && Skill(0, mage, E1LabSession.Lethal) && Actor(mage).hp == 0 &&
             lab.Game.NumericResults.Last().Overkill > 0 && !Pass(1), "laboratório causa morte por impacto do executor");
+
+        lab = new E1LabSession(() => now);
+        check(Choose(3, shaman) && Skill(3, shaman, E1LabSession.FireTotem) &&
+            lab.Game.View(3, false).totems.Single().element == TotemElement.Fire &&
+            lab.Game.View(1, false).totems.Single().hp == -1 && lab.Game.View(0, true).totems.Single().hp == 2,
+            "laboratório instala totem pelo comando normal e filtra PV e pulsos para outras identidades");
+        int totem = lab.Board.totems.Single().id;
+        check(Pass(3) && Choose(1, mage) && Pass(1) && Pass(2) && Send(0, "choose", guard) &&
+            Send(0, "move", guard, x: 3, y: 3) && Send(0, "attacktotem", guard, totem) &&
+            lab.Board.totems.Count == 0, "laboratório seleciona a peça e a destrói pelo básico autorizado");
+
+        lab = new E1LabSession(() => now);
+        check(!Send(1, "flee", 0) && Send(0, "flee", 0) && lab.Board.phase == "exploração" &&
+            lab.Game.RewardedEncounters.Count == 0, "laboratório permite fuga pela saída com confirmação do Mestre");
+        check(Send(0, "hp", mage, value: -100) && Send(3, "move", shaman, x: 1, y: 3) &&
+            Send(3, "revive", shaman, mage) && Actor(mage).hp == 5,
+            "laboratório permite selecionar e ressuscitar um aliado na exploração");
+        check(Send(0, "combat", 0) && Send(0, "hp", mage, value: -100) && Send(0, "hp", warrior, value: -100) &&
+            Send(0, "hp", shaman, value: -100) && Send(0, "recover", 0) && lab.Board.phase == "exploração" &&
+            lab.Board.actors.Where(actor => !actor.monster).All(actor => actor.hp == actor.maxHp),
+            "laboratório pode reentrar, sofrer wipe e retomar a partida pelo checkpoint");
     }
 }

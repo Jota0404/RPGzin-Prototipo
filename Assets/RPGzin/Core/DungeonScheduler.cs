@@ -53,6 +53,8 @@ namespace RPGzin.Core
                 return;
             }
             encounters = next;
+            diagnostics?.StartEncounter();
+            ResetMartial();
             round = 1;
             phase = "combate";
             initiative.Clear();
@@ -136,6 +138,7 @@ namespace RPGzin.Core
             if (!Exceptional)
             {
                 CloseDurations(turnId);
+                CloseTaunt(turnId);
                 if (revenge.TryGetValue(turnId, out long triggered) && triggered < Activation)
                     revenge.Remove(turnId);
             }
@@ -154,11 +157,15 @@ namespace RPGzin.Core
             ClearDeadline(true);
             foreach (var actor in actors) ResolvePreparation(actor);
             ClearEncounterEffects();
+            ResetMartial();
+            threat.Clear();
+            taunts.Clear();
             initiative.Clear();
             blocks.Clear();
             used.Clear();
             nominated = 0;
             phase = result;
+            if (reason == "vitória") RewardAndSaveCheckpoint();
             Log(result == "derrota" ? "O grupo caiu." : "Combate terminou.");
         }
 
@@ -234,6 +241,7 @@ namespace RPGzin.Core
 
         void ExpirePhase()
         {
+            diagnostics?.Add("Info", "deadline.expired", turnId);
             if (turnId != 0) NextTurn("prazo");
             else
             {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abilities schema="1" id="brasa-de-bancada" provenance="RPGzin: dados sintéticos de ARQ-03 e ARQ-15">
+  <ability id="brasa-imobilizadora" resource="Mana" cost="3" range="4" action="Main" cooldown="2">
+    <impact kind="Physical" power="4" />
+    <control turns="1" roots="true" />
+  </ability>
+</abilities>

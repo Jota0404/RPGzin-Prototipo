@@ -1,0 +1,35 @@
+ARQ-04 — reteste no jogador publicado da release teste-windows-e0-e1-20261203
+SHA-256 do ZIP: f1deab27723de690cc212adb06e28a142d923f0aa378c8b5bf33aa430ac88426
+Origem do empacotamento: a32bfedc70a652db93ad98d13a6d8038414ee9d1
+Entrada: eventos de teclado e mouse do Windows na janela real do jogador, DPI 96.
+Lançamento: E0UiProbe.exe -screen-width 960 -screen-height 680 -logFile <log>
+
+Sequência mista anterior, repetida na mesma ordem:
+1. uGUI: F4, Enter, clique (480,334), Enter, seta para baixo, Enter, clique (480,401).
+   A ficha passa a Pronta. Voltar pela preparação conserva Pronta no menu.
+2. F2. O menu do UI Toolkit mostra Pronta. Tab e Enter acionam Repor ficha,
+   produzindo Pendente. Shift+Tab, Enter e clique (480,340) abrem a ficha.
+3. Enter deixa Pronta. F3 produz 640 x 480, F4 retorna a 960 x 680.
+   Tab e Enter voltam à preparação. Pronta segue visível.
+4. Um clique em (480,406), sobre Voltar ao menu, retorna ao menu e conserva
+   Pronta. O indicador de foco volta a Abrir preparação. Um Enter adicional
+   após a captura abriu a preparação, confirmando qual controle estava focado.
+
+As coordenadas são relativas à área cliente. Em cada tecla, o emissor verifica
+o primeiro plano, mantém a tecla pressionada por 110 ms e aguarda 550 ms após
+soltar. A seta usa o sinalizador de tecla estendida. Cada clique é um único par
+pressionar/soltar, separado por 120 ms, seguido de 550 ms de espera. Após
+redimensionamento, o roteiro aguarda a mudança da área cliente antes de clicar.
+
+Controle positivo a 640 x 480:
+1. No UI Toolkit, com Pronta na preparação, clicar uma vez em (320,285)
+   conserva Pronta e põe foco em Abrir preparação no menu.
+2. Clicar novamente em (320,285), agora sobre Repor ficha, deixa Pendente e
+   foca o segundo controle. Essa entrada adicional produz o mesmo estado
+   anteriormente registrado, sem provar que ela ocorreu na execução anterior.
+3. uGUI: marcar Pronta na ficha, voltar pela preparação e conferir Pronta no
+   menu. Um clique separado sobre Repor ficha altera para Pendente.
+
+O jogador encerrou por Esc com código 0. A primeira tentativa da retomada
+perdeu o primeiro plano. Outra sequência iniciou antes de confirmar a
+resolução. Ambas foram excluídas da avaliação funcional.

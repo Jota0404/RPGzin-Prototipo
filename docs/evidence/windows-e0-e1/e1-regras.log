@@ -1,0 +1,586 @@
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+exit=0 elapsed_ms=17898
+
+PASS invariantes de recurso (-1, 10)
+PASS invariantes de recurso (11, 10)
+PASS invariantes de recurso (0, -1)
+PASS alvo visível fora do alcance: posição e visão
+PASS alvo visível fora do alcance: rejeição sem mutação
+PASS alvo ao alcance atrás da parede: posição e visão
+PASS alvo ao alcance atrás da parede: rejeição sem mutação
+PASS morte: inicia preparação
+PASS dano letal encerra o combate e cancela uma vez
+PASS a derrota impede reabrir a preparação cancelada
+PASS preparação iniciada com aliado sobrevivente
+PASS morte individual cancela a preparação com o encontro ainda em curso
+PASS preparação cancelada não reaparece no retorno do autor
+PASS fim do combate: inicia preparação
+PASS encerrar combate cancela uma vez com o autor vivo
+PASS preparação encerrada não conclui no encontro seguinte
+PASS turnos: preparação gasta a ação original
+PASS surto concede uma ação extra
+PASS ação extra é usada sem concluir a preparação
+PASS entrada no turno do oponente não conclui a preparação
+PASS preparação conclui uma vez no início do próximo turno regular do autor
+PASS conclusão preserva a nova ação principal
+PASS autor consegue gastar a nova ação principal
+PASS turno regular posterior não repete a conclusão
+PASS turno passado pelo mestre: inicia preparação
+PASS inicia o turno regular do autor
+PASS turno passado sem ação do autor conclui a preparação na abertura
+PASS saldo insuficiente preserva estado
+PASS rejeita alvo aliado, remetente sem permissão e habilidade ausente
+PASS rejeições preservam revisão, ações e mana
+PASS início preparado debita 3 e apenas a ação principal
+PASS reenvio de início não cobra nem emite eventos
+PASS movimento cancela sem reembolso
+PASS ator fora de turno não inicia habilidade
+PASS preparação cancelada não conclui
+PASS instantânea consome bônus e conclui no mesmo comando
+PASS reenvio e bônus indisponível não repetem a conclusão
+PASS mesmo commandId com nova sequência e revisão não reaplica efeito
+PASS reenvios concorrentes produzem um início e uma conclusão
+PASS preparação válida
+PASS conclusão revalida alcance e preserva a nova ação: False
+PASS preparação válida
+PASS conclusão revalida alcance e preserva a nova ação: True
+PASS detecção exige autoridade e hostil presente
+PASS desempate por Agilidade abre bloco unitário do ranger
+PASS ingressante presente fora da iniciativa até a próxima rodada
+PASS morte do separador não funde nem adianta blocos nesta rodada
+PASS rodada seguinte recompõe blocos sem ressorteio dos sobreviventes
+PASS sorteio registrado desempata Agilidade igual
+PASS dono aceita apenas a indicação vigente
+PASS aceite abre uma ativação e limpa a indicação; novo aceite é recusado
+PASS indicação mantém o prazo do bloco
+PASS igualdade sem aceite abre somente o primeiro elegível original
+PASS aceite depois da expiração preserva a ativação aberta pelo fallback
+PASS cada participante abre exatamente uma vaga na primeira rodada
+PASS snapshot de escolha entrega apenas candidatos visíveis e oculta a indicação fora da visão
+PASS bloco inimigo rejeita escolha de jogador
+PASS mestre pode inverter a ordem do bloco inimigo
+PASS perfil numérico preserva a abertura e deixa o ingressante fora da rodada atual
+PASS morte no bloco intermediário não cria ativação nem antecipa o ingressante no perfil numérico
+PASS perfil numérico recompõe os blocos e sorteia a iniciativa do ingressante na rodada seguinte
+PASS ARQ-08 três caminhos: morte intermediária, inscrição tardia e blocos recomputados
+PASS agendador numérico sem ativações extras ou omitidas na semente 1
+PASS replay reproduz o agendador numérico na semente 1
+PASS agendador numérico sem ativações extras ou omitidas na semente 2
+PASS replay reproduz o agendador numérico na semente 2
+PASS agendador numérico sem ativações extras ou omitidas na semente 3
+PASS replay reproduz o agendador numérico na semente 3
+PASS agendador numérico sem ativações extras ou omitidas na semente 4
+PASS replay reproduz o agendador numérico na semente 4
+PASS agendador numérico sem ativações extras ou omitidas na semente 5
+PASS replay reproduz o agendador numérico na semente 5
+PASS agendador numérico sem ativações extras ou omitidas na semente 6
+PASS replay reproduz o agendador numérico na semente 6
+PASS agendador numérico sem ativações extras ou omitidas na semente 7
+PASS replay reproduz o agendador numérico na semente 7
+PASS agendador numérico sem ativações extras ou omitidas na semente 8
+PASS replay reproduz o agendador numérico na semente 8
+PASS agendador numérico sem ativações extras ou omitidas na semente 9
+PASS replay reproduz o agendador numérico na semente 9
+PASS agendador numérico sem ativações extras ou omitidas na semente 10
+PASS replay reproduz o agendador numérico na semente 10
+PASS agendador numérico sem ativações extras ou omitidas na semente 11
+PASS replay reproduz o agendador numérico na semente 11
+PASS agendador numérico sem ativações extras ou omitidas na semente 12
+PASS replay reproduz o agendador numérico na semente 12
+PASS agendador numérico sem ativações extras ou omitidas na semente 13
+PASS replay reproduz o agendador numérico na semente 13
+PASS agendador numérico sem ativações extras ou omitidas na semente 14
+PASS replay reproduz o agendador numérico na semente 14
+PASS agendador numérico sem ativações extras ou omitidas na semente 15
+PASS replay reproduz o agendador numérico na semente 15
+PASS agendador numérico sem ativações extras ou omitidas na semente 16
+PASS replay reproduz o agendador numérico na semente 16
+PASS agendador numérico sem ativações extras ou omitidas na semente 17
+PASS replay reproduz o agendador numérico na semente 17
+PASS agendador numérico sem ativações extras ou omitidas na semente 18
+PASS replay reproduz o agendador numérico na semente 18
+PASS agendador numérico sem ativações extras ou omitidas na semente 19
+PASS replay reproduz o agendador numérico na semente 19
+PASS agendador numérico sem ativações extras ou omitidas na semente 20
+PASS replay reproduz o agendador numérico na semente 20
+PASS agendador numérico sem ativações extras ou omitidas na semente 21
+PASS replay reproduz o agendador numérico na semente 21
+PASS agendador numérico sem ativações extras ou omitidas na semente 22
+PASS replay reproduz o agendador numérico na semente 22
+PASS agendador numérico sem ativações extras ou omitidas na semente 23
+PASS replay reproduz o agendador numérico na semente 23
+PASS agendador numérico sem ativações extras ou omitidas na semente 24
+PASS replay reproduz o agendador numérico na semente 24
+PASS agendador numérico sem ativações extras ou omitidas na semente 25
+PASS replay reproduz o agendador numérico na semente 25
+PASS agendador numérico sem ativações extras ou omitidas na semente 26
+PASS replay reproduz o agendador numérico na semente 26
+PASS agendador numérico sem ativações extras ou omitidas na semente 27
+PASS replay reproduz o agendador numérico na semente 27
+PASS agendador numérico sem ativações extras ou omitidas na semente 28
+PASS replay reproduz o agendador numérico na semente 28
+PASS agendador numérico sem ativações extras ou omitidas na semente 29
+PASS replay reproduz o agendador numérico na semente 29
+PASS agendador numérico sem ativações extras ou omitidas na semente 30
+PASS replay reproduz o agendador numérico na semente 30
+PASS agendador numérico sem ativações extras ou omitidas na semente 31
+PASS replay reproduz o agendador numérico na semente 31
+PASS agendador numérico sem ativações extras ou omitidas na semente 32
+PASS replay reproduz o agendador numérico na semente 32
+PASS simulação alterna escolhas aceitas (111) e vencimentos do prazo de escolha (111)
+PASS detecção e habilidade concorrentes produzem uma abertura com custo do vencedor
+PASS início inválido não abre combate nem cobra
+PASS habilidade aliada não dispara abertura hostil
+PASS inaugural bônus preserva principal sem conceder básico
+PASS reentrega e detecção posterior não abrem novo combate
+PASS orçamento principal restante pode ser usado na excepcional
+PASS aliado não acompanha o iniciador
+PASS aliado ocupa sua posição natural
+PASS a vaga inaugural não se repete
+PASS abertura preparada cobra principal e recurso
+PASS bônus instantânea pode gastar o restante durante preparação
+PASS preparação espera o próximo turno regular próprio
+PASS conclusão preserva a principal e um único básico regular
+PASS habilidade que incorpora o golpe consome a oportunidade única mesmo com surto
+PASS um básico já usado impede habilidade substitutiva
+PASS prazo sem ação fecha a abertura preparada uma vez
+PASS ordem e terminal da preparação no vencimento e no replay
+PASS ordem e terminal da preparação no vencimento e no replay
+PASS impedimento simples preserva a preparação
+PASS dois danos reais e conclusões antes de perder o turno por controle
+PASS perda automática preserva conclusão e avança relógios uma vez
+PASS ARQ-08 três caminhos: pulsos comuns resolvidos, Vigor, preparo, controle e relógios
+PASS ARQ-08 continuidade reativa dois pulsos pendentes e preserva a ordem D1–D3
+PASS controle expirado libera próxima decisão; mana e recarga respeitam limites
+PASS espera e registros de dano não reaplicam testes de Vigor
+PASS interrupção imediata sem reembolso: TurnControl
+PASS um único cancelamento: TurnControl
+PASS interrupção imediata sem reembolso: ForcedStep
+PASS um único cancelamento: ForcedStep
+PASS um único cancelamento: PeriodicDamage
+PASS morte da fonte entre pulsos impede o dependente e mantém o aplicado independente
+PASS efeito indivisível resolve os dois danos, cancela preparação e registra derrota sem regenerar
+PASS primeiro pulso no turno regular do invocador
+PASS recolocar elemento substitui o pulso anterior
+PASS destruição do totem antes do vencimento impede seu pulso
+PASS periódico criado na conclusão não entra no conjunto congelado
+PASS primeiro pulso do novo efeito ocorre somente na próxima abertura
+PASS controle aplicado no próprio turno fecha o restante sem consumir a duração
+PASS duração aplicada no turno do alvo conta o próximo turno perdido
+PASS expiração devolve a oportunidade seguinte
+PASS limite estrito da autoridade em 59
+PASS callback atrasado/duplicado encerra uma única vez em 59
+PASS reenvio antigo após vencimento em 59
+PASS limite estrito da autoridade em 60
+PASS callback atrasado/duplicado encerra uma única vez em 60
+PASS reenvio antigo após vencimento em 60
+PASS limite estrito da autoridade em 61
+PASS callback atrasado/duplicado encerra uma única vez em 61
+PASS reenvio antigo após vencimento em 61
+PASS inimigo manual recebe o orçamento humano
+PASS troca de controlador preserva tempo já usado na ativação
+PASS assumir por máquina reavalia limite técnico já esgotado
+PASS recepção anterior não valida alvo incorreto
+PASS resolução admitida atravessa limite com dano aplicado
+PASS tempo obrigatório não consome o milissegundo restante
+PASS saldo esgotado preserva a ação anterior
+PASS orçamento técnico da máquina antes do limite
+PASS máquina usa seu limite técnico de fixture
+PASS replay usa recepções, configurações e dados gravados e reproduz estado e ordem
+PASS suspende animação obrigatória
+PASS pausa conserva ator e saldo e ignora callback antigo
+PASS primeira desconexão consome tolerância
+PASS retorno conserva seis milissegundos
+PASS nova desconexão usa o saldo restante
+PASS tolerância esgotada não renova e mantém um milissegundo
+PASS prazo corre automaticamente após esgotar tolerância
+PASS trocar de ator mantém consumida a tolerância do encontro
+PASS N1 reproduz integralmente o exemplo do paladino da seção 7
+PASS N1 diferencia classes e exige que o NPC declare uso de mana
+PASS N1 calibra classes independentemente e congela os coeficientes de entrada
+PASS N1 aplica efeitos assinados, arredondamento e elegibilidade do escudo aos derivados
+PASS N1 recusa coeficientes, versão, nível, atributos e flags inválidos
+PASS N1 detecta overflow de dados, AP e mana e mantém chances brutas em 64 bits
+PASS N1 exige atribuição explícita da ficha
+PASS N1 aumenta máximos sem repor PV ou mana
+PASS N1 reduz os saldos ao novo máximo
+PASS N1 rejeita entrada e recurso incompatíveis sem mutação parcial
+PASS N1 mantém morto com zero PV ao alterar máximo
+PASS N1 não concede mana ao guerreiro
+PASS N1 deixa o saldo de raiva sob as regras existentes
+PASS N1 usa Agilidade bruta no empate, sem herdar desvantagem legada
+PASS N1 preserva iniciativa do participante após alterar atributos
+PASS N1 compara o ingressante com a Agilidade fotografada na entrada
+PASS N1 reproduz perfil calibrado, valores vigentes e iniciativa original no replay
+PASS N1 mantém ficha e máximos consistentes ao desfazer uma edição do mapa
+PASS N1 cria saldo sem reposição implícita
+PASS N1 aplica Espírito somente na próxima abertura regular
+PASS N1 usa Vigor vigente no dano real e Espírito vigente após concluir a preparação
+PASS N2 fronteira 9499/9500 para acerto
+PASS N2 fronteiras consecutivas da tabela 500/500/500
+PASS N2 crítico independente em bloqueio e fronteira 999/1000
+PASS N2 distribuição exata do contrato, com crítico total de 8,55% e soma terminal de 100%
+PASS N2 tabela satura na ordem esquiva, aparo e bloqueio
+PASS N2 saturação 0/100% e crítico inelegível dispensam rolagens
+PASS N2 imunidade explícita precede todas as rolagens
+PASS N2 retirar arma só desliga aparo
+PASS N2 retirar escudo só desliga bloqueio
+PASS N2 equipamento não concede capacidade e alvo incapaz não esquiva ou apara
+PASS N2 arma à distância só permite bloqueio e controle impede todas as defesas
+PASS N2 defesa determinística dispensa dado e esquiva/aparo habilitam Revanche
+PASS N3 armas de mesmo DPS e velocidades distintas têm o mesmo básico
+PASS N3 exemplo do básico, com 13 de dano para Vigor, 9 PV perdidos e 4 de excesso
+PASS N3 teto de armadura, arredondamento em zero e bloqueio integral ainda habilita Revanche
+PASS N3 absorção exata e congelada mantém a ordem de aplicação, desempata por ID e consome só o necessário
+PASS N3 pulso físico usa armadura sem acerto, defesa ou crítico implícito e aceita exceção explícita de armadura
+PASS N3 guerreiro e paladino com a mesma ficha mitigam igualmente e principal, básico e pulso usam o mesmo cálculo
+PASS N2 periódico só critica com permissão explícita
+PASS N3 resistência reduzida usa só a escola, sem armadura, defesa ou rolagem de resistência
+PASS N3 resistência binária tem fronteira 2499/2500 e não mitiga novamente no sucesso
+PASS N3 resistência e absorções fracionárias precedem o único arredondamento
+PASS N3 escolas separadas, sagrado sem resistência com imunidade explícita e teto de 75% não imune
+PASS N3 resistência binária trunca em pontos-base antes do teste
+PASS N2/N3 controle e danos vinculados compartilham acerto e resistência binária do mesmo alvo
+PASS N2/N3 aplicação simples compartilha só acerto e replay vinculado usa o resultado gravado
+PASS N3 pulso mágico declara redução própria e não repete os dados da aplicação
+PASS N3 cura crítica ignora acerto, defesa, resistência e absorção e separa sobrecura
+PASS N2 cura usa a chance crítica mágica de N1
+PASS N3 cura normal arredonda para baixo, respeita o máximo e rejeita alvo morto
+PASS N3 magnitude combina bases e coeficientes explícitos de AP, poder mágico e poder de cura
+PASS N3 alcança os cinco fatores de variação exatos
+PASS N3 dano não cresce com armadura ou resistência e ambas respeitam teto de redução
+PASS N2/N3 replay e resolução repetível preservam dados, resultado e entradas sem nova rolagem
+PASS N2 replay rejeita fita fora de ordem, incompleta, excedente ou com valor inválido
+PASS N3 rejeita configuração inválida, resistência negativa e arma sem velocidade
+PASS N2/N3 resolvedor usa o perfil congelado do combate e rejeita mistura de perfis
+PASS N2/N3 rejeita definições sem escola/modo, controle sem binário e pulso com novo teste binário
+PASS N2 recusa vínculos ausentes, cruzados ou associados a componente independente
+PASS N3 valida inclusive o pior crítico antes das rolagens e rejeita overflow sem mutar PV ou absorções
+PASS E1 comando básico: bloqueio, crítico e absorção ordenada
+PASS E1 reenvio de básico não duplica consequências
+PASS E1 erro consome o único básico
+PASS E1 Revanche expira no fim da próxima ativação regular
+PASS E1 cura crítica sem acerto aplica somente os PV faltantes
+PASS E1 reenvio de habilidade preserva eventos e saldo
+PASS E1 cura comum não ressuscita
+PASS E1 preparação só cobra no início e ainda não sorteia o impacto
+PASS E1 periódico testa acerto na aplicação e interrompe a preparação pelo dano efetivo
+PASS E1 conclusão aplica resistência e absorção uma vez e preserva a principal nova
+PASS E1 Vigor usa dano final antes do limite de PV, inclusive no golpe letal
+PASS E1 diário reproduz perfil, rolagens, resultados, PV e terminais
+PASS E1-A.06 jogador: começa com uma principal, mana 10 e ambos com 20 PV
+PASS E1-A.06 jogador: comando recebido um milissegundo antes do limite
+PASS E1-A.06 jogador: usa a principal e cobra 2 de mana em um comando com início e conclusão
+PASS E1-A.06 jogador: um impacto de 6 PV e duas rolagens de resolução
+PASS E1-A.06 jogador com ID reenviado: rejeita sem efeitos nem gasto
+PASS E1-A.06 jogador: diário reproduz estado, turno, eventos e rolagens sem consultar a fonte original
+PASS E1-A.06 máquina: começa com uma principal, mana 10 e ambos com 20 PV
+PASS E1-A.06 máquina: comando recebido um milissegundo antes do limite
+PASS E1-A.06 máquina: usa a principal e cobra 2 de mana em um comando com início e conclusão
+PASS E1-A.06 máquina: um impacto de 6 PV e duas rolagens de resolução
+PASS E1-A.06 máquina com ID reenviado: rejeita sem efeitos nem gasto
+PASS E1-A.06 máquina: diário reproduz estado, turno, eventos e rolagens sem consultar a fonte original
+PASS E1-A.06 paridade: mesmo resultado numérico, dados e sequência de eventos nos dois caminhos
+PASS E1-A.06 jogador: prazo vence na igualdade e encerra sem executar habilidade
+PASS E1-A.06 jogador no limite do prazo: diário reproduz estado, turno, eventos e rolagens sem consultar a fonte original
+PASS E1-A.06 jogador com visão obstruída: rejeita sem efeitos nem gasto
+PASS E1-A.06 jogador com alvo inválido: diário reproduz estado, turno, eventos e rolagens sem consultar a fonte original
+PASS E1-A.06 jogador fora do alcance: rejeita sem efeitos nem gasto
+PASS E1-A.06 jogador com alvo do próprio lado: rejeita sem efeitos nem gasto
+PASS E1-A.06 jogador sem mana: rejeita sem efeitos nem gasto
+PASS E1-A.06 máquina: prazo vence na igualdade e encerra sem executar habilidade
+PASS E1-A.06 máquina no limite do prazo: diário reproduz estado, turno, eventos e rolagens sem consultar a fonte original
+PASS E1-A.06 máquina com visão obstruída: rejeita sem efeitos nem gasto
+PASS E1-A.06 máquina com alvo inválido: diário reproduz estado, turno, eventos e rolagens sem consultar a fonte original
+PASS E1-A.06 máquina fora do alcance: rejeita sem efeitos nem gasto
+PASS E1-A.06 máquina com alvo do próprio lado: rejeita sem efeitos nem gasto
+PASS E1-A.06 máquina sem mana: rejeita sem efeitos nem gasto
+PASS E1-A.06 máquina: ação já gasta, com mana suficiente
+PASS E1-A.06 máquina sem principal: rejeita sem efeitos nem gasto
+PASS REG-01 tabela completa de raça, classe, papel e equipamento do recorte experimental
+PASS REG-01 Paladin/Tank: rejeita seleção incompatível sem aceitar parte da ficha
+PASS REG-05 Paladin/Tank: congela a ficha instalada e a preserva no diário
+PASS REG-01 Shaman/Healer: rejeita seleção incompatível sem aceitar parte da ficha
+PASS REG-05 Shaman/Healer: congela a ficha instalada e a preserva no diário
+PASS REG-01 Mage/Damage: rejeita seleção incompatível sem aceitar parte da ficha
+PASS REG-05 Mage/Damage: congela a ficha instalada e a preserva no diário
+PASS REG-01 habilidade elegível da ficha ativa usa o executor autoritativo
+PASS REG-01 Warrior/Damage: rejeita seleção incompatível sem aceitar parte da ficha
+PASS REG-05 Warrior/Damage: congela a ficha instalada e a preserva no diário
+PASS REG-01 Warrior/Tank: rejeita seleção incompatível sem aceitar parte da ficha
+PASS REG-05 Warrior/Tank: congela a ficha instalada e a preserva no diário
+PASS REG-01 guerreiro tanque recusa habilidade reservada a dano
+PASS ARQ-15 mesma leitura conserva origem e identidade de dois pacotes
+PASS REG-05 autoridade recusa reinstalar pacote depois do início
+PASS ARQ-15 pacote original usa execução normal e preserva a seleção original
+PASS ARQ-03 arquivo novo compõe dano, raiz e recarga e REG-05 ignora edição do arquivo ativo
+PASS REG-05 nova partida lê o arquivo revisado e o diário anterior mantém os dados originais
+PASS ARQ-03 importação rejeita versão, primitiva ou DTD desconhecidos
+PASS ARQ-03 pacote incompatível falha antes de trocar a seleção
+PASS ARQ-03 falha de importação preserva configuração anterior
+PASS REG-03 dano efetivo gera ameaça e cura divide metade dos PV restaurados entre dois inimigos
+PASS REG-03 provocação alcança o topo e força apenas o inimigo alvo
+PASS REG-03 mestre não pode desviar o básico de um inimigo provocado
+PASS REG-03 máquina ataca o alvo forçado e a provocação expira ao fechar a próxima ativação regular
+PASS ARQ-08 três caminhos: ameaça por alvo, dano recebido e expiração da provocação
+PASS REG-03 diário reproduz ameaça, alvo forçado e expiração
+PASS REG-03 imunidade conserva ameaça e impede alvo forçado
+PASS REG-03 máquina segue a maior ameaça quando não há provocação
+PASS REG-03 pesos de dano e cura vêm do perfil versionado e sobras seguem ordem estável
+PASS REG-08 primeira vitória cria checkpoint e uma recompensa
+PASS REG-08 derrota mantém evidência do encontro inacabado até a retomada
+PASS REG-08 jogador não executa recuperação autoritativa
+PASS REG-08 retorna a posição e mapa do checkpoint, mantém vitória e reinicia combate e recursos perdidos
+PASS REG-08 retomada repetida conserva estado e recompensa
+PASS REG-08 pode iniciar novamente o segundo combate numérico
+PASS ARQ-08 três caminhos: derrota, checkpoint interno, mapa, mana e recompensas únicas
+PASS REG-08 segunda vitória e reaplicação registram cada recompensa uma vez
+PASS ARQ-08 reconstitui grade de preparação e histórico autoritativo de desfazer
+PASS ARQ-08 checkpoint conserva iniciativa, orçamento, recarga e mana sem importar apresentação
+PASS ARQ-08 restaura pausa lógica e conserva o prazo depois da retomada
+PASS ARQ-08 preserva deduplicação e o último milissegundo do relógio
+PASS ARQ-08 prazo restaurado vence na igualdade e invalida callback anterior
+PASS ARQ-08 continuidade conclui preparo uma vez, recupera mana e preserva a nova principal
+PASS ARQ-08 execução, eventos completos e checkpoint com sufixo chegam aos mesmos valores e hash
+PASS ARQ-08 rejeita lacuna, ordem incorreta, prefixo antigo, evento corrompido e checkpoint truncado
+PASS ARQ-08 valida conteúdo, perfil, versão, duplicata conflitante e hash final
+REG-04 controle: rodadas=3 dano=12 cura=0 sobrecura=0 absorção=0 manaGasta=0 manaRestante=30
+REG-04 proteção: rodadas=3 dano=6 cura=0 sobrecura=0 absorção=6 manaGasta=6 manaRestante=26
+REG-04 cura: rodadas=3 dano=12 cura=12 sobrecura=0 absorção=0 manaGasta=4 manaRestante=27
+REG-04 dano: rodadas=2 dano=4 cura=0 sobrecura=0 absorção=0 manaGasta=4 manaRestante=27
+PASS REG-04 quatro variantes concluem o mesmo encontro em até cinco rodadas
+PASS REG-04 proteção reduz PV perdidos de 12 para 6, absorve 6
+PASS REG-04 cura recupera 12 PV com 0 de sobrecura
+PASS REG-04 dano encerra em 2 rodadas frente a 3 no controle
+PASS REG-04 resultado, recursos e efeitos são iguais na repetição da matriz
+PASS OBS-01 sessão de diagnóstico acompanha recepções reais
+PASS OBS-01 registra rejeição com código fixo
+PASS OBS-01 registra o vencimento real de prazo
+PASS OBS-01 JSON Lines versionado identifica sessão, instância e sequência em retenção limitada
+PASS OBS-01 exportação omite conta, tokens, dados de comando e perfil do jogador
+PASS OBS-01 diagnóstico e replay usam registros distintos
+PASS E1 marcial: guerreiro e inimigo entram na fixture
+PASS E1 marcial: combate começa com raiva zero e postura de batalha
+PASS E1 marcial: técnica exige postura e gerador explícito e básico efetivo creditam raiva separadamente
+PASS E1 marcial: postura usa uma única bônus e preserva a raiva
+PASS E1 marcial: dano recebido credita raiva até o teto
+PASS E1 marcial: impacto de habilidade gasta raiva e não gera reembolso automático
+PASS ARQ-08 três caminhos: raiva debitada, postura defensiva e efeito de controle ainda ativo
+PASS E1 marcial: diário preserva saldo e postura e o fim do combate descarta o saldo
+PASS REG-07 visão filtra a peça pela casa e o dono recebe seus relógios
+PASS REG-07 totem fixo cobra bônus e mana e não pulsa ao ser colocado
+PASS REG-07 pulso usa o alcance da casa do totem na abertura regular do xamã
+PASS REG-07 recolocar o mesmo elemento conserva uma única peça na nova casa
+PASS REG-07 ataque autoritativo destrói o totem e consome um básico
+PASS REG-07 totem destruído deixa de pulsar
+PASS REG-07 pulso de água usa o mesmo relógio e cura a partir da casa da peça
+PASS REG-07 elementos diferentes coexistem
+PASS REG-07 água expira e fogo fora de alcance gasta o pulso sem aplicar dano
+PASS ARQ-08 três caminhos: totem ativo, posição, destruição, pulsos e saldos após as curas
+PASS REG-07 diário reproduz posição, pulsos, destruição e resultados numéricos dos totens
+PASS N4 orçamento inicial, quina de terreno e aliado como destino
+PASS N4 prévia atravessa aliado sem oferecer sua casa como destino
+PASS N4 travessia cobra duas arestas e inimigo bloqueia rota e ortogonal da diagonal
+PASS N4 ação extra preserva saldo de movimento
+PASS N4 rota 2+4 esgota o saldo e diagonal custa um ponto
+PASS N4 orçamento configurável admite um comando com sete passos válidos
+PASS N4 morte durante travessia volta à última casa livre, cobra as duas arestas e aplica uma reação legada
+PASS N4 replay reproduz interrupção, posição final, PV e arestas cobradas
+PASS N4 deslocamento forçado cancela preparação sem consumir saldo
+PASS N4 raiz impede deslocamento voluntário sem gastar
+PASS N4 multiplicador 1,5 arredonda cada aresta para dois
+PASS N4 custo alterado permite três passos
+PASS N4 máquina recebe orçamento configurado
+PASS N4 máquina usa rota compartilhada através de aliado e resolve o básico numérico
+PASS laboratório abre e1-num-0 com três candidatos e dois inimigos
+PASS laboratório preserva dono no aceite e na passagem
+PASS laboratório recusa diagonal pela quina e destino ocupado pelo aliado
+PASS laboratório atravessa o aliado pelo comando de rota
+PASS laboratório bloqueia visão por parede e encaminha um único básico numérico
+PASS laboratório inicia preparação e aplica periódico no primeiro bloco
+PASS laboratório recusa básico fora do alcance sem consumir o orçamento
+PASS laboratório resolve pulso na abertura inimiga e conclui a primeira rodada
+PASS laboratório conclui preparação sem consumir a nova ação principal
+PASS laboratório cura os PV perdidos pelo golpe
+PASS laboratório reconstrói o mesmo encontro a partir da semente
+PASS laboratório interrompe preparação por movimento sem devolver mana
+PASS laboratório sai do alcance inimigo sem acionar reação legada
+PASS laboratório expira a decisão pelo relógio do agendador
+PASS laboratório preserva o prazo da nova escolha
+PASS laboratório expira escolha e usa o primeiro candidato
+PASS laboratório causa morte por impacto do executor
+PASS laboratório instala totem pelo comando normal e filtra PV e pulsos para outras identidades
+PASS laboratório seleciona a peça e a destrói pelo básico autorizado
+PASS REG-06 aviso de preparação aparece só para quem vê o inimigo e não denuncia turno oculto
+PASS REG-06 aviso de conjuração omite alvo, área, recurso e dono
+PASS REG-07 aviso expira quando o preparo conclui
+PASS rotação e seleção inversa da grade 0
+PASS rotação e seleção inversa da grade 1
+PASS rotação e seleção inversa da grade 2
+PASS rotação e seleção inversa da grade 3
+PASS rotação e seleção inversa da grade 4
+PASS rotação e seleção inversa da grade 5
+PASS rotação e seleção inversa da grade 6
+PASS rotação e seleção inversa da grade 7
+PASS atalhos giram 45 graus em sentidos opostos
+PASS oito giros retornam à orientação inicial
+PASS projeção intermediária mantém inversa coerente
+PASS cliente não inicia encontro
+PASS observador não move
+PASS recusa fora do mapa
+PASS recusa casa ocupada
+PASS movimento exploração
+PASS Mestre inicia encontro
+PASS limite movimento
+PASS controlador move e consome passos
+PASS controlador lança magia
+PASS rolagem única compartilhada com dados independentes
+PASS não lança duas vezes por turno
+PASS cliente não ajusta PV
+PASS Mestre ajusta PV e registra
+PASS novo turno restaura recursos
+PASS primeiro pedido aceito
+PASS pedido repetido não rola novamente
+PASS recusa revisão antiga
+PASS reinício da demo
+PASS porta bloqueia conteúdo enviado
+PASS Mestre recebe criatura oculta
+PASS jogador sem personagem não recebe mapa
+PASS porta aberta revela criatura
+PASS limite de visão humano
+PASS elfo tem visão maior
+PASS duas paredes impedem visão pela esquina
+PASS 20 natural acerta e dobra apenas os dados
+PASS 1 natural falha mesmo com bônus alto
+PASS desvantagem registra dois dados e usa o menor
+PASS salvamento e resistência reduzem dano arredondando para baixo
+PASS vulnerabilidade e imunidade
+PASS IA escolhe alvo de menor PV entre caminhos equivalentes
+PASS IA desempata pelo número de aliados adjacentes
+PASS grupo futuro não desempata alvo como aliado ativo
+PASS IA não escolhe alvo inalcançável
+PASS Mestre prepara parede e porta
+PASS jogador não prepara monstros
+PASS fichas individuais para dois jogadores
+PASS Mestre prepara monstro
+PASS snapshot omite monstro distante
+PASS aventura não aceita terceira ficha
+PASS snapshot serializado não contém identidade oculta
+PASS mapa congelado após início
+PASS jogador não move ficha alheia
+PASS movimento e porta comum
+PASS abertura atualiza snapshot
+PASS iniciativa e ajuste restrito ao Mestre
+PASS comando duplicado recusado
+PASS porta trancada preparada
+PASS falha mantém porta trancada
+PASS sucesso abre porta trancada
+PASS prepara duelo
+PASS surpresa entra na iniciativa
+PASS desvantagem na iniciativa não elimina turno
+PASS bola de fogo resolve dano e resistência no host
+PASS bola de fogo consome recurso e ação
+PASS dados e total registrados
+PASS ajuste de zero não altera PV
+PASS prepara combate com inimigo oculto
+PASS combate oculto iniciado
+PASS host rejeita ataques forjados contra conteúdo invisível
+PASS iniciativa e histórico não vazam inimigo oculto
+PASS prepara reação
+PASS turno do guerreiro preparado
+PASS sai do alcance inimigo
+PASS oportunidade aplica crítico com dados independentes e gasta reação
+PASS ficha anã e inimigo
+PASS anão recebe PV e inicia combate
+PASS surto repõe principal sem renovar o básico
+PASS segundo fôlego restaura PV
+PASS prepara escudo
+PASS monstro automático ataca mago
+PASS escudo usa reação e espaço para evitar acerto
+PASS ranger e lobo preparados
+PASS turno do ranger preparado
+PASS ranger marca e cura
+PASS três encontros preparados
+PASS surpresa aplicada ao grupo 1
+PASS surpresa aplicada ao grupo 2
+PASS surpresa aplicada ao grupo 3
+PASS aventura de três encontros iniciada
+PASS inicia encontro 1
+PASS encerra encontro 1
+PASS inicia encontro 2
+PASS encerra encontro 2
+PASS inicia encontro 3
+PASS encerra encontro 3
+PASS impede quarto encontro
+PASS prepara porta em combate
+PASS falha ao destrancar gasta ação
+PASS ação na porta preserva o básico disponível
+PASS prepara ataque extra
+PASS básico possui oportunidade própria
+PASS básico preserva principal e só pode ser usado uma vez
+PASS prepara grupos com segundo vazio
+PASS primeiro encontro concluído
+PASS grupo vazio não bloqueia o terceiro encontro
+PASS prepara evento oculto
+PASS posiciona arqueiro fora da visão do alvo pelo observador
+PASS evento oculto não é enviado
+PASS avança para observador
+PASS avança para observador
+PASS observador aproxima-se depois do evento
+PASS aproximação não revela nem reproduz evento secreto antigo
+PASS prepara caminho conhecido
+PASS prévia calcula apenas casas conhecidas sem alterar regras ou dados
+PASS rota reta vence zigue-zague de mesmo custo
+PASS rota mínima contorna parede sem cortar cantos
+PASS diagonal não atravessa canto desconhecido
+PASS primeiro clique não move
+PASS host valida e executa caminho confirmado
+PASS caminho forjado através de parede não move nem gasta
+PASS prepara tentativa de rota oculta
+PASS host recusa caminho até casa não revelada
+PASS prepara caminho em combate
+PASS caminho gasta passos e aplica oportunidade
+PASS arraste preenche casa intermediária
+PASS arraste diagonal inverso não deixa lacunas
+PASS desfazer restaura pintura anterior
+PASS histórico de pintura respeita limite
+PASS ficha exige espécie válida
+PASS primeiro clique apenas cria prévia
+PASS outro destino substitui prévia
+PASS segundo clique confirma mesmo destino
+PASS ação sem alvo exige confirmação
+PASS revisão nova invalida prévia antiga
+PASS cancelamento descarta intenção
+PASS prepara saúde visível
+PASS host envia somente estado aproximado do inimigo
+PASS host classifica inimigo ferido
+PASS host classifica inimigo muito ferido
+PASS histórico de jogador não expõe ajuste de PV do monstro
+PASS prepara dano flutuante visível
+PASS host envia dano causado para observador autorizado
+PASS host não envia dano de área oculta
+PASS editor abre 32 por 24 casas vazias
+PASS jogadores escolhem ficha no lobby
+PASS Mestre não cria personagem no editor
+PASS lobby não recebe mapa, entrada ou ficha alheia
+PASS jogador não edita nem libera aventura
+PASS área invertida cria sala além dos limites antigos
+PASS porta não pode ser colocada em piso sem parede
+PASS porta substitui parede existente
+PASS pintura por área preserva porta e parede
+PASS borracha remove porta e preserva parede
+PASS desfazer restaura porta
+PASS entidades exigem piso livre e não sobrepõem
+PASS borracha apaga entidade sem remover piso
+PASS desfazer restaura entidade
+PASS desfazer restaura todo o arraste
+PASS aventura espera entradas suficientes
+PASS Mestre define entradas distintas
+PASS entrada não pode ser bloqueada por parede ou entidade
+PASS preparação não produz histórico, turnos ou rolagens
+PASS Mestre libera aventura preparada
+PASS jogador entra no spawn somente após liberação
+PASS caminho usa largura real do mapa ampliado
+PASS edição bloqueada após início
+PASS 10 mil dados dentro do intervalo
+578 verificações aprovadas.

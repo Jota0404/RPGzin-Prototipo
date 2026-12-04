@@ -26,6 +26,31 @@ jobs:
         with:
           persist-credentials: false
       - name: Verificar regras
+        shell: bash
         run: |
           dotnet --version
-          dotnet run --project Tests/Rules/Rules.csproj
+          dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers 2>&1 | tee rules.log
+
+      - name: Gerar assinatura da fixture determinística
+        shell: bash
+        run: |
+          dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-06 arq-06.json
+          dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 arq-08.bin
+          sha256sum arq-06.json arq-08.bin | tee fixtures.sha256
+
+      - name: Resumir o resultado
+        if: always()
+        shell: bash
+        run: |
+          printf '### Suíte de regras do núcleo\n\n' >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f rules.log ]]; then
+            grep -E '^[0-9]+ verificações aprovadas[.]$' rules.log >> "$GITHUB_STEP_SUMMARY" ||
+              printf 'A suíte não chegou ao fim. Consulte o log do job.\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'A suíte não iniciou. Consulte o log do job.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -s fixtures.sha256 ]]; then
+            printf '\n### SHA-256 das fixtures ARQ-06 e ARQ-08\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
+            cat fixtures.sha256 >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+          fi

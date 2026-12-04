@@ -50,11 +50,17 @@ O segundo comando é para artefatos existentes com log combinado, como o produzi
 
 - **Núcleo.** Roteiro executado sobre a revisão acima com código zero e 396 verificações aprovadas.
 - **Build macOS.** O Unity registrou `RPGzin build concluída: Builds/Mac/RPGzin.app`. O binário do aplicativo foi confirmado como Mach-O universal para arm64 e x86_64.
-- **Inicialização macOS.** O jogador foi iniciado com `-batchmode -nographics` por 8 s e encerrado pelo teste. O log confirmou inicialização do Unity 6000.3.28f1 e carregamento dos assemblies. O primeiro lançamento dentro da sandbox abortou no registro de aplicativo do macOS. O teste fora da sandbox usou dispositivo gráfico nulo, e a interação com menu e sessão local ainda precisa de teste gráfico.
-- **Build Windows.** O Unity registrou `RPGzin build concluída: Builds/Windows/RPGzin.exe`. O binário foi confirmado como PE32+ x86-64. Os dois builds foram gerados no macOS usando `RPGzin.Editor.BuildGame.Both`, que encerrou com código zero. A execução do jogador no Windows permanece pendente.
-- **Interação gráfica macOS.** Na build existente de `295a870`, abri **Jogar → Jogo local → Jogar como Mestre**, observei a mesa em preparação e voltei ao menu com **Sair da mesa**. Em **Jogar como jogador**, a seleção de raça foi exibida. Foi um teste do protótipo empacotado. A validação gráfica da cena do laboratório E1, a execução em Windows real e a rede nesta revisão continuam pendentes.
+- **Inicialização macOS.** O jogador foi iniciado com `-batchmode -nographics` por 8 s e encerrado pelo teste. O log confirmou inicialização do Unity 6000.3.28f1 e carregamento dos assemblies. O primeiro lançamento dentro da sandbox abortou no registro de aplicativo do macOS. O teste fora da sandbox usou dispositivo gráfico nulo, e a interação com menu e sessão local foi conferida no teste gráfico abaixo.
+- **Build Windows.** O Unity registrou `RPGzin build concluída: Builds/Windows/RPGzin.exe`. O binário foi confirmado como PE32+ x86-64. Os dois builds foram gerados no macOS usando `RPGzin.Editor.BuildGame.Both`, que encerrou com código zero. Na coleta desta data, a execução do jogador no Windows ainda estava pendente.
+- **Interação gráfica macOS.** Na build existente de `295a870`, abri **Jogar → Jogo local → Jogar como Mestre**, observei a mesa em preparação e voltei ao menu com **Sair da mesa**. Em **Jogar como jogador**, a seleção de raça foi exibida. Foi um teste do protótipo empacotado. A coleta de 02/12 se limitou à sessão local no macOS.
 
 O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para Windows no mesmo Mac, em sequência. São duas medições do build do jogador, com etapas e cache distintos. Servem para estimar o custo do job inicial. PARAM-08 ainda precisa de amostras comparáveis, plataformas de aceite e medições em execução.
+
+### Resultados observados no Windows x64 em 03 e 04/12/2026
+
+- **Núcleo.** A suíte registrou 396 verificações aprovadas na exportação de `295a870` e em `2aec6ff`. As fontes da suíte são iguais nas duas revisões. [Log da base](evidence/windows-e0-e1/e0-baseline.log) · [Log de E0](evidence/windows-e0-e1/e0-regras.log)
+- **Build e interação gráfica.** Em 04/12, o Editor gráfico 6000.3.28f1 executou `RPGzin.Editor.BuildGame.Windows` sobre `295a870` e gerou a `SampleScene` para Windows x64/Mono. O jogador completo abriu e percorreu **Jogar → Jogo local → Jogar como Mestre → Sair da mesa**. [Build e abertura](VALIDACAO-WINDOWS-E0-E1.md#e0--build-e-abertura-da-linha-de-base)
+- A retomada preserva os diagnósticos do modo batch (código 198 por licença) e da primeira importação gráfica (arquivo do URP ausente na instalação de caminho longo). A reinstalação do mesmo Editor em caminho curto permitiu o build gráfico. [Histórico da retomada](VALIDACAO-WINDOWS-E0-E1.md#retomada-no-mesmo-windows)
 
 ## Histórico e higiene
 
@@ -65,7 +71,7 @@ O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para W
 
 ## Entrada para CI-01
 
-O [workflow do núcleo](../.github/workflows/core.yml) foi preparado localmente para PRs destinados a `main`, pushes em `main` e execução manual. Usa permissões de leitura, runner hospedado `ubuntu-24.04-arm` e a imagem oficial .NET SDK 11.0.100 fixada por digest. A arquitetura do runner coincide com a prova local. A imagem define o ambiente Ubuntu 26.04.1 do job. A execução no GitHub ainda precisa ser verificada após autorização para publicar. [Runners hospedados do GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Imagens SDK da Microsoft](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)
+O [workflow do núcleo](../.github/workflows/core.yml) atende PRs destinados a `main`, pushes em `main` e execução manual. Usa permissões de leitura, runner hospedado `ubuntu-24.04-arm` e a imagem oficial .NET SDK 11.0.100 fixada por digest. A arquitetura do runner coincide com a prova local. A imagem define o ambiente Ubuntu 26.04.1 do job. O GitHub registrou sucesso para o evento `push` na `main` em `85a5c65`, merge do PR #15 em 03/12/2026. [Execução hospedada do núcleo](https://github.com/Jota0404/RPGzin-Prototipo/actions/runs/47026032533)
 
 ### Evidência Linux local
 
@@ -106,4 +112,4 @@ Em 03/12/2026, a conferência passou no Mac local com Unity 6000.3.28f1 em `3868
 
 Para a configuração futura, o job do núcleo usa a revisão do PR ou commit. O job Unity deve usar a mesma revisão no runner macOS licenciado, executar `check` e `build` e registrar, por plataforma, o log, o resultado e o SHA-256 antes da revisão de integração. A revisão do PR e a ativação dos jobs e das regras de integração dependem de autorização. O script mantém os logs e artefatos na exportação temporária local.
 
-**Decisão pendente de infraestrutura.** A recomendação é manter a conferência local enquanto a publicação estiver restrita. Para ativar a execução automatizada depois, confirmar um runner macOS dedicado com licença, módulos e responsável nominal, além de quem acessa os artefatos e por quanto tempo. Até lá, ficam pendentes o despacho hospedado do núcleo, o job real de Unity e a retenção de artefatos.
+**Configuração inicial aprovada em 03/12/2026.** João aprovou o núcleo no GitHub e os builds Unity locais em E0. Para a revisão que exigir build, rodar `bash Tests/CI/unity-build.sh check <revisão>` e `bash Tests/CI/unity-build.sh build <revisão>` com o SHA do commit ou PR. Registrar o resultado e os logs por plataforma antes da integração. A execução hospedada de Unity aguarda um runner macOS dedicado com licença, módulos e responsável nominal, além de uma política de acesso e retenção de artefatos.
