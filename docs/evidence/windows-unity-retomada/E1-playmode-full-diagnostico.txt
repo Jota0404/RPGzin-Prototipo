@@ -1,0 +1,2 @@
+[Licensing::Client] Successfully resolved entitlement details
+Library\PackageCache\com.unity.render-pipelines.universal@029be7ffa662\Editor\Tools\Converters\ReadonlyMaterialConverter\ReadonlyMaterialConverter.cs(159,18): error CS0246: The type or namespace name 'MaterialReferenceChanger' could not be found (are you missing a using directive or an assembly reference?)
