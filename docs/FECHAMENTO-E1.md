@@ -2,7 +2,7 @@
 
 Auditoria de 04/12/2026. Base publicada `feature/e1-a` em `901cf31ce1fcbfe9652bd6bb0d8acb3c3b45f845`. Trabalho local na branch `audit/fechamento-e1`. A correção de REG-08 está em `4decc3e19be733bc1804f2a4b6697576dc7030b2`.
 
-**Estado proposto: E1 em desenvolvimento.** O recorte de PEND-06 já funciona no núcleo e no controlador do laboratório. A validação manual dos controles novos integra o roteiro. Catálogo, regras experimentais, cenário comparativo e diagnóstico têm decisões ou aceites listados abaixo. Quando os critérios técnicos estiverem satisfeitos, a etapa pode ir **em validação**. A conclusão exige o aceite explícito do idealizador e o fechamento de E0.
+**Estado proposto: E1 em desenvolvimento.** O recorte de PEND-06 já funciona no núcleo e no controlador do laboratório. O Play Mode automatizado no Mac já cobre os comandos dos controles novos. A interação gráfica manual integra o roteiro. Catálogo, regras experimentais, cenário comparativo e diagnóstico têm decisões ou aceites listados abaixo. Quando os critérios técnicos estiverem satisfeitos, a etapa pode ir **em validação**. A conclusão exige o aceite explícito do idealizador e o fechamento de E0.
 
 Referências normativas: [roadmap E1](blueprint/03-ROADMAP.md#e1--regras-e-catálogo-inicial), [contrato de combate](blueprint/09-CONTRATO-COMBATE-E1.md), [D1–D4](blueprint/AGENDADOR-E1.md), [N1–N4](blueprint/CONTRATO-RESOLUCAO-E1.md), [exploração e kits](blueprint/11-REGRAS-EXPLORACAO-E-KITS.md) e [pendências](blueprint/10-PRONTIDAO-E-PENDENCIAS.md). O registro acompanha a revisão integrada no [PR #16](https://github.com/Jota0404/RPGzin-Prototipo/pull/16).
 
@@ -86,10 +86,24 @@ Implementação em `02af7e0c28c6e9b04ea3167e50b206685a2a2d1d`.
 - **Ressurreição.** Na exploração, um aliado vivo e autorizado pode levantar um personagem morto na casa original, se estiver adjacente, com visão, e a casa estiver livre. O custo experimental é 3 de mana e o alvo volta com um quarto dos PV máximos, arredondado para cima. A suíte cobre reenvio, ação em combate, identidade alheia e alvo já vivo.
 - **Fuga.** A primeira entrada da fixture também marca a saída. No laboratório é a casa (2,3) e as adjacentes com visão da saída. O Mestre confirma quando todos os sobreviventes estão nessa área. O núcleo restaura o mapa, as posições e os inimigos do checkpoint, preserva mortos, PV, mana, recargas e recompensas já concedidas, e cancela os efeitos de combate. O encontro abandonado volta a ficar disponível.
 - **Wipe.** O retorno restaura PV e mana, zera as recargas e preserva a recompensa anterior. O cenário em CLI usa dois encontros, com totem e controle ativos antes do wipe. Também cobre autorização, recusa de fuga com um sobrevivente fora da zona, restauração a partir da origem e do checkpoint e reaplicação de comandos.
-- **Verificação local.** 591 verificações CLI no macOS arm64 com .NET 11.0.100. Fixtures ARQ-06/08 iguais byte a byte aos arquivos Windows publicados. Unity 6000.3.28f1 compilou os scripts do laboratório em modo batch no macOS, com os avisos preexistentes CS0108 e CS0414. Os controles novos rodam pelo mesmo controlador exercitado pela CLI. A evidência Windows anterior permanece associada a `603d3d1`. A execução gráfica dos controles novos ainda precisa de uma rodada focada.
+- **Verificação local.** 591 verificações CLI no macOS arm64 com .NET 11.0.100. Fixtures ARQ-06/08 iguais byte a byte aos arquivos Windows publicados. Unity 6000.3.28f1 compilou os scripts do laboratório em modo batch no macOS, com os avisos preexistentes CS0108 e CS0414. Os controles novos rodam pelo mesmo controlador exercitado pela CLI. A evidência Windows anterior permanece associada a `603d3d1`. A rodada automatizada de Play Mode no Mac está registrada abaixo. A interação gráfica por clique permanece para a rodada manual.
 
 ### Roteiro manual dos controles novos
 
 1. Abrir `Assets/Scenes/E1Laboratorio.unity` na worktree de fechamento e entrar em Play Mode. Selecionar Mestre e clicar **Fugir pela saída**. A abertura da fixture deixa os três jogadores dentro do alcance da saída. Conferir a volta à exploração.
 2. Clicar **Iniciar combate**, avançar os turnos e usar a ação **Letal** do inimigo para causar uma morte individual. Retornar pela saída com os sobreviventes. Na exploração, selecionar um aliado com mana, aproximar-se do corpo com **Passo**, selecionar o corpo e clicar **Ressuscitar (3 mana)**. Conferir PV restaurados e mana debitada.
 3. Reentrar, provocar uma derrota total e clicar **Retomar checkpoint** como Mestre. Conferir a exploração com PV e mana repostos. O roteiro do núcleo também verifica preservação do encontro anterior, totem e efeito ativos e recompensa única.
+
+
+### Play Mode automatizado no Mac
+
+Em 04/12/2026, na revisão `08698eddbe40d70d4a98d4210414c33753d95c62`, Unity 6000.3.28f1 abriu `Assets/Scenes/E1Laboratorio.unity` e executou **13 verificações aprovadas** com `E1LabView` ativo. O roteiro temporário chamou os mesmos manipuladores usados pelos controles e leu a resposta exibida pelo laboratório. Usou ajuste controlado de PV para preparar as mortes. O teste ocorreu em modo batch, sem cliques na interface.
+
+| Verificação | Resultado |
+| --- | --- |
+| Iniciativa e identidade | Três candidatos. A identidade alheia indica e recebe recusa ao tentar aceitar a vaga. O dono aceita. |
+| Fuga | Jogador não pode confirmar. O Mestre recebe recusa enquanto há sobrevivente fora da saída. Ao reunir o grupo, o encontro volta ao checkpoint e pode ser iniciado de novo sem conceder prêmio. |
+| Ressurreição | Recusada em combate e à distância. Na exploração, o aliado adjacente restaura 5 PV ao custo de 3 mana. Reenvio para alvo vivo preserva a mana. A fuga preserva quem morreu. |
+| Derrota e retomada | Só o Mestre retoma. O grupo volta com PV e mana no máximo, sem recompensa extra. Nova tentativa de retomada é recusada. |
+
+A suíte CLI da mesma revisão aprovou **591 verificações**. REG-04 manteve as quatro variantes do encontro sintético. Cenário representativo e faixas de aceite continuam com prova própria.
