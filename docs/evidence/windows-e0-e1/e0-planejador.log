@@ -1,0 +1,8 @@
+dotnet run --project Tests/Benchmarks/Planner/Planner.csproj --configuration Release --disable-build-servers
+exit=0 elapsed_ms=24203
+
+Aquecimento=20; amostras/caso=200; percentil=posto mais próximo
+caso,p50_ms,p95_ms,max_ms,bytes_alocados_por_chamada
+arena-7x5,0.0753,0.1318,1.8569,20424
+aberto-32x24,48.6943,59.3755,97.0635,61123032
+isolado-32x24,23.6158,27.4101,30.4938,30548352

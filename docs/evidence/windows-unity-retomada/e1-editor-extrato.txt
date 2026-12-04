@@ -1,0 +1,17 @@
+Initialize engine version: 6000.3.28f1 (8f082d2fe476)
+Assets\RPGzin\Online\DungeonView.cs(21,22): warning CS0108: 'DungeonView.audio' hides inherited member 'Component.audio'. Use the new keyword if hiding was intended.
+Assets\RPGzin\Online\DungeonView.cs(13,16): warning CS0414: The field 'DungeonView.editorHint' is assigned but its value is never used
+*** Tundra build success (208.46 seconds - 0:03:28), 1503 items updated, 1515 evaluated
+Opening scene 'Assets/Scenes/E1Laboratorio.unity'
+Loaded scene 'Assets/Scenes/E1Laboratorio.unity'
+VALIDACAO Unity=6000.3.28f1 cena=Assets/Scenes/E1Laboratorio.unity Windows64=True
+*** Tundra build success (10.79 seconds), 2 items updated, 4 evaluated
+*** Tundra build success (82.72 seconds - 0:01:22), 742 items updated, 904 evaluated
+Build Report
+Build Finished, Result: Success.
+VALIDACAO build=Succeeded plataforma=StandaloneWindows64 erros=0 avisos=2 destino=Builds/WindowsLab/RPGzinE1.exe
+VALIDACAO Play Mode solicitado para Assets/Scenes/E1Laboratorio.unity
+VALIDACAO Play Mode=ExitingEditMode cena=Assets/Scenes/E1Laboratorio.unity
+VALIDACAO Play Mode=EnteredPlayMode cena=Assets/Scenes/E1Laboratorio.unity
+VALIDACAO Play Mode=ExitingPlayMode cena=Assets/Scenes/E1Laboratorio.unity
+VALIDACAO Play Mode=EnteredEditMode cena=Assets/Scenes/E1Laboratorio.unity

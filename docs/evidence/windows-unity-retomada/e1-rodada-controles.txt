@@ -1,0 +1,292 @@
+[e1-01-inicio]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate / escolha • rodada 1 • ativo —
+ 988,  52  Reiniciar
+ 103, 214  JI
+  60, 568  Casa (0,0)
+ 596, 116  Candidatos da identidade: J3 Xamã, J2 Guerreiro, JI Mago
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • vivo
+ 595, 241  J3 Xamã • vivo
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+ 709, 336  di
+ 596, 367  Encontro reiniciado.
+ 596, 408  Histórico visível
+ 595, 440  goblin 5 iniciativa 9+ 0 = 9
+ 596, 474  ranger elfo iniciativa 20 + 0 = 20
+ 595, 503  guerreiro elfo iniciativa 15 + 15
+ 596, 536  mago elfo iniciativa 13 + 0 = 13
+ 143, 573  • alvo —
+identity=J2 Guerreiro
+cell (1,2) click (120,221)
+click 'Indicar' (720,342)
+click 'Aceitar' (975,342)
+[e1-02-rejeicao-identidade]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uermro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 103, 214  JI
+  60, 568  Casa (1
+ 999,  52  eimaar
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate / escolha • rodada 1 • ativo —
+ 596, 116  Candidatos da identidade: J3 Xamã, J2 Guerreiro, JI Mago
+ 596, 147  Indicado: JI Mago
+ 595, 178  JI Mago • vivo
+ 595, 209  J2 Guerreiro • PV 20/20
+ 595, 241  J3 Xamã • vivo
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+ 596, 336  ........oodic„........
+ 596, 367  Recusado • Ação indisponível.
+ 596, 408  Histórico visível
+ 595, 440  goblin 5 iniciativa 9+ 0 = 9
+ 596, 474  ranger elfo iniciativa 20 + 0 = 20
+ 595, 503  guerreiro elfo iniciativa 15 + 15
+ 596, 536  mago elfo iniciativa 13 + 0 = 13
+ 143, 573  • alvo JI Mago
+identity=J1 Mago
+click 'Aceitar' (975,342)
+[e1-03-aceite-dono]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 999,  52  eimaar
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate • rodada 1 • ativo JI Mago
+ 103, 214  JI
+  60, 568  Casa (0,0)
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • vivo
+ 595, 241  J3 Xamã • vivo
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+ 850, 183  • mov 6
+ 143, 573  • alvo —
+ 629, 336  Passo
+ 747, 336  Rota
+ 853, 336  Básico
+ 595, 399  Aceito • accept
+ 596, 440  Histórico visível
+ 596, 472  Rodada 1: turno de mago elfo.
+ 595, 503  goblin 5 iniciativa 9+ 0 = 9
+ 596, 538  ranger elfo iniciativa 20 + 0 = 20
+ 595, 565  guerreiro elfo iniciativa 15 + 15
+ 596, 600  mago elfo iniciativa 13 + 0 = 13
+ 974, 336  Passar turno
+cell (2,1) click (165,176)
+click 'Passo' (652,342)
+[e1-04-quina]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 999,  52  eimaar
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate • rodada 1 • ativo JI Mago
+ 103, 214  JI
+  60, 568  Casa (2,1)
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • vivo
+ 595, 241  J3 Xamã • vivo
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+ 850, 183  • mov 6
+ 629, 336  Passo
+ 747, 336  Rota
+ 853, 336  Básico
+ 974, 336  Passar turno
+ 143, 573  • alvo —
+ 596, 399  Recusado • Ação indisponível.
+ 596, 440  Histórico visível
+ 596, 472  Rodada 1: turno de mago elfo.
+ 595, 503  goblin 5 iniciativa 9+ 0 = 9
+ 596, 538  ranger elfo iniciativa 20 + 0 = 20
+ 595, 565  guerreiro elfo iniciativa 15 + 15
+ 596, 600  mago elfo iniciativa 13 + 0 = 13
+cell (2,2) click (165,221)
+click 'Passo' (652,342)
+[e1-05-ocupacao]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 999,  52  eimaar
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate • rodada 1 • ativo JI Mago
+ 103, 214  JI
+  60, 568  Casa (2,2)
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • vivo
+ 595, 241  J3 Xamã • vivo
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+ 850, 183  • mov 6
+ 629, 336  Passo
+ 747, 336  Rota
+ 853, 336  Básico
+ 974, 336  Passar turno
+ 143, 573  • alvo J2 Guerreiro
+ 596, 399  Recusado • Ação indisponível.
+ 596, 440  Histórico visível
+ 596, 472  Rodada 1: turno de mago elfo.
+ 595, 503  goblin 5 iniciativa 9+ 0 = 9
+ 596, 538  ranger elfo iniciativa 20 + 0 = 20
+ 595, 565  guerreiro elfo iniciativa 15 + 15
+ 596, 600  mago elfo iniciativa 13 + 0 = 13
+cell (3,2) click (209,221)
+click 'Rota' (758,342)
+[e1-06-travessia-aliado]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 999,  52  eimaar
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate • rodada 1 • ativo JI Mago
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • vivo
+ 595, 241  J3 Xamã • vivo
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+ 629, 336  Passo
+ 747, 336  Rota
+ 850, 183  • mov 4
+ 853, 336  Básico
+ 974, 336  Passar turno
+  60, 568  Casa (3,2)
+ 143, 573  • alvo —
+ 595, 399  Aceito •
+ 596, 440  Histórico visível
+ 596, 472  Rodada 1: turno de mago elfo.
+ 595, 503  goblin 5 iniciativa 9+ 0 = 9
+ 596, 538  ranger elfo iniciativa 20 + 0 = 20
+ 595, 565  guerreiro elfo iniciativa 15 + 15
+ 596, 600  mago elfo iniciativa 13 + 0 = 13
+identity=Mestre
+cell (6,4) click (344,310)
+click 'Direta' (660,404)
+[e1-07-linha-de-visao]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 328, 304  12
+ 612,  53  amá
+ 804,  53  estre
+ 999,  52  eimaar
+ 596,  84  Fase combate • rodada 1 • ativo JI Mago
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • PV 20/20
+ 595, 241  J3 Xamã • PV 20/20 • Mana 14/14
+ 596, 272  II Vigia • PV 18/20 • Mana 12/12
+ 850, 183  • mov 4
+ 596, 304  12 Sentinela • PV 20/20 • Mana 12/12
+ 597, 333  "Tempo real
+ 629, 366  Passo
+ 747, 366  Rota
+ 694, 398  Direta
+ 596, 430  Recusado • Alvo inválido.
+ 786, 334  Vencer prazo de decisão (60 s)
+ 853, 366  Básico
+ 974, 366  Passar turno
+ 983, 401  rar
+ 596, 472  Eventos recentes do executor
+  60, 568  Casa (6,4)
+ 143, 573  • alvo 12 Sentinela
+ 595, 503  JI
+ 595, 535  JI
+ 595, 565  JI
+ 619, 508  • movimento • 2,2 3,2 (1)
+ 619, 540  • movimento • 1,2 2,2 (1)
+ 619, 570  • mana • 14
+identity=J1 Mago
+cell (4,2) click (254,221)
+click 'Básico' (880,342)
+click 'Preparar' (970,373)
+[e1-08-basico-e-preparo]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 999,  52  eimaar
+ 612,  53  amá
+ 804,  53  estre
+ 596,  84  Fase combate • rodada 1 • ativo JI Mago
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 11/14
+ 596, 200  preparo (rodada 2)
+ 595, 228  J2 Guerreiro • vivo
+ 595, 260  J3 Xamã • vivo
+ 596, 291  II Vigia • saudável
+ 597, 322  "Tempo real
+ 849, 183  • mov 4
+ 909, 183  • • lab-
+ 974, 355  Passar turno
+ 939, 387  Preparar
+  60, 568  Casa (4,2)
+ 143, 573  • alvo II Vigia
+ 853, 355  Básico
+ 694, 387  Direta
+ 595, 419  Aceito • lab-preparo
+ 596, 459  Histórico visível
+ 596, 494  mago elfo goblin 5: Applied, 3
+ 596, 522  Rodada 1: turno de mago elfo.
+ 595, 554  goblin 5 iniciativa 9+ 0 = 9
+ 596, 588  ranger elfo iniciativa 20 + 0 = 20
+ 595, 616  guerreiro elfo iniciativa 15 + 15
+click 'Passar turno' (1021,361)
+cell (2,4) click (165,310)
+click 'Indicar' (720,342)
+identity=J3 Xamã
+click 'Aceitar' (975,342)
+cell (4,2) click (254,221)
+click 'Periódico' (839,373)
+[e1-09-periodico]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 999,  52  eimaar
+ 804,  53  estre
+ 612,  55  am
+ 596,  84  Fase combate • rodada 1 • ativo J3 Xamã
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • vivo
+ 595, 209  J2 Guerreiro • vivo
+ 595, 241  J3 Xamã • PV 20/20 • Mana 12/14 • mov6 •
+ 596, 272  II Vigia • saudável
+ 597, 303  "Tempo real
+  60, 568  Casa (4,2)
+ 143, 573  • alvo II Vigia
+ 629, 336  Passo
+ 747, 336  Rota
+ 853, 336  Básico
+ 595, 399  Aceito • lab-periodico
+ 596, 440  Histórico visível
+ 596, 472  Rodada 1: turno de ranger elfo.
+ 596, 506  mago elfo goblin 5: Applied, 3
+ 596, 535  Rodada 1: turno de mago elfo.
+ 595, 565  goblin 5 iniciativa 9+ 0 = 9
+ 596, 600  ranger elfo iniciativa 20 + 0 = 20
+ 974, 336  Passar turno
+click 'Passar turno' (1021,342)
+identity=J2 Guerreiro
+cell (4,2) click (254,221)
