@@ -28,6 +28,44 @@ Teste curto com dispositivos físicos: iniciar a prova em 960 × 680, pressionar
 
 `gh api` voltou a retornar zero execuções para `2aec6ffebc3089dcd9b69ff632de11039dfe6fd3` e `603d3d12bb530915d499fbc28b748e69db09e334`. O workflow filtra pushes e PRs por destino `main` e aceita disparo manual. A ausência é compatível com a validação nas branches de feature sem disparo manual para esses SHAs. O resultado histórico em `85a5c65` segue atribuído àquela revisão.
 
+### E0 · Build e abertura da linha de base
+
+**PASSOU** em 04/12. No Editor gráfico 6000.3.28f1, o método canônico `RPGzin.Editor.BuildGame.Windows` compilou a `SampleScene.unity` da linha de base `295a870` para Windows x64/Mono. BuildReport registrou sucesso e 281.094 ms de geração do jogador. O processo do Editor encerrou com código 0 em 932.725 ms, incluindo importação inicial. O primeiro lançamento automatizado começou antes do fim do empacotamento e saiu com código 1. Ao abrir o pacote concluído, o jogador carregou Unity e D3D11, exibiu o menu e aceitou os cliques **Jogar → Jogo local → Jogar como Mestre → Sair da mesa**. A mesa mostrou a preparação de 32 × 24 casas e retornou ao submenu de jogo local. [Editor](evidence/windows-unity-retomada/e0-editor-extrato.txt) · [Player](evidence/windows-unity-retomada/e0-player.log) · [Mesa](evidence/windows-unity-retomada/e0-player-mesa.png) · [Retorno](evidence/windows-unity-retomada/e0-player-retorno.png)
+
+### E1 · Editor, Play Mode e jogador Windows
+
+| Verificação | Resultado em `603d3d1` | Evidência |
+| --- | --- | --- |
+| Compilação e abertura no Editor | **PASSOU.** Compilação de scripts concluída. A cena aberta e incluída explicitamente foi `Assets/Scenes/E1Laboratorio.unity`. | [Editor](evidence/windows-unity-retomada/e1-editor-extrato.txt) |
+| Play Mode | **PASSOU.** O Editor registrou `EnteredPlayMode` para `E1Laboratorio.unity`. A Game View exibiu o encontro, recusou o aceite por J2 e aceitou o de J1. A Console da prova exibiu um registro de entrada em Play Mode, zero avisos e zero erros. | [Game View](evidence/windows-unity-retomada/e1-play-mode-inicio.png) · [Rejeição](evidence/windows-unity-retomada/e1-play-mode-rejeicao.png) · [Aceite](evidence/windows-unity-retomada/e1-play-mode-aceite.png) · [Console](evidence/windows-unity-retomada/e1-editor-console.png) |
+| Build e abertura do jogador | **PASSOU.** Windows x64/Mono, 280.148 ms, zero erros e dois avisos no BuildReport. Abriu no laboratório em vez da cena padrão de E0 e exibiu o perfil e semente esperados. | [Editor](evidence/windows-unity-retomada/e1-editor-extrato.txt) · [Player](evidence/windows-unity-retomada/e1-player.log) · [Tela inicial](evidence/windows-unity-retomada/e1-player-inicio.png) |
+| Roteiro renderizado, rodada | **PASSOU.** J2 indicou J1, foi recusado ao aceitar, e J1 assumiu uma única vez. Quina e ocupação foram recusadas, a rota atravessou J2 e sobraram quatro movimentos. A linha de visão e o alcance do básico foram respeitados. | [Aceite](evidence/windows-unity-retomada/e1-03-aceite-dono.png) · [Rota](evidence/windows-unity-retomada/e1-06-travessia-aliado.png) · [Visão](evidence/windows-unity-retomada/e1-07-linha-de-visao.png) · [Alcance](evidence/windows-unity-retomada/e1-10-alcance.png) |
+| Roteiro renderizado, preparo e cura | **PASSOU.** Básico seguido de preparo consumiu três de mana e a principal. O periódico pulsou na abertura de I1. A magia concluiu na rodada 2, deixando a nova principal disponível. J3 curou J1 de 14 para 20 PV. | [Preparo](evidence/windows-unity-retomada/e1-08-basico-e-preparo.png) · [Pulso](evidence/windows-unity-retomada/e1-11-pulso-na-abertura.png) · [Conclusão](evidence/windows-unity-retomada/e1-13-conclusao-e-principal.png) · [Cura](evidence/windows-unity-retomada/e1-15-cura-inspecao.png) |
+| Roteiro renderizado, situações controladas | **PASSOU.** O aviso do preparo informou rodada 2, o totem em (2,4) gastou dois de mana e uma bônus, seus detalhes ficaram restritos às identidades autorizadas e I1 destruiu a peça pelo básico. O movimento cancelou o preparo sem reembolso. A ação letal levou J1 a zero PV. Reiniciar repôs a rodada, os candidatos, o mapa e os recursos. | [Aviso](evidence/windows-unity-retomada/e1-16-aviso-preparo.png) · [Totem](evidence/windows-unity-retomada/e1-19-totem-destruido.png) · [Interrupção](evidence/windows-unity-retomada/e1-21-interrupcao-evento.png) · [Morte](evidence/windows-unity-retomada/e1-22-morte.png) · [Reinício](evidence/windows-unity-retomada/e1-23-reinicio.png) |
+| Prazos e reinício | **PASSOU.** Os botões manuais avançaram a escolha para J3 e encerraram a decisão por prazo. Com Tempo real ligado, a captura após 31.331 ms mostrou J3 ativo, primeiro candidato, e a de 90.487 ms mostrou `encerramento · prazo`. Reiniciar voltou à escolha inicial com Tempo real desligado e sem eventos de combate da rodada anterior. | [Manual](evidence/windows-unity-retomada/e1-25-prazo-decisao-manual.png) · [Escolha automática](evidence/windows-unity-retomada/e1-26-prazo-escolha-automatico.png) · [Decisão automática](evidence/windows-unity-retomada/e1-27-prazo-decisao-automatico.png) · [Tempos](evidence/windows-unity-retomada/e1-prazos-automaticos.txt) |
+
+Os cliques foram enviados pelo Windows aos controles renderizados. A sequência alternou as três identidades e Mestre, preservando a distinção entre identidade selecionada e turno ativo. A primeira leitura por OCR cortou rótulos de alguns botões. O roteiro passou a identificar a geometria na imagem e voltou a confirmar o estado visual depois de cada ação. Nenhum comando de combate foi chamado diretamente por esse roteiro.
+
+Os avisos C# observados foram `CS0108` e `CS0414` em `DungeonView.cs`, além de avisos de variantes de shader removidas na importação. Os jogadores abriram com D3D11 na Radeon. Os logs de execução coletados não contêm exceções impeditivas. O jogador E1 encerrou com código 0. `ProjectVersion.txt`, `Packages/manifest.json` e `Packages/packages-lock.json` mantiveram o conteúdo das revisões exportadas.
+
+### Reprodução dos builds recuperados
+
+Usar as duas exportações limpas da tabela de revisões e o Editor 6000.3.28f1 com Windows Build Support Mono. Na exportação E1, colocar a [orquestração de Editor](evidence/windows-unity-retomada/WindowsValidation.cs) em `Assets/RPGzin/Editor/WindowsValidation.cs`. No PowerShell, apontar `$unity` para o executável e `$e0` e `$e1` para as exportações. A execução gráfica abaixo usou a licença da conta normal.
+
+```powershell
+& $unity -quit -projectPath $e0 -executeMethod RPGzin.Editor.BuildGame.Windows -logFile E0-editor.log
+& $unity -projectPath $e1 -executeMethod RPGzin.Editor.WindowsValidation.BuildAndPlayLaboratory -logFile E1-editor.log
+```
+
+Conferir o marco de sucesso do build e o pacote completo antes de executar `Builds/Windows/RPGzin.exe` ou `Builds/WindowsLab/RPGzinE1.exe`. Os dois executáveis têm cabeçalho PE32+ x64 (máquina `0x8664`). A Unity gera o mesmo launcher; os arquivos de cena têm hashes diferentes. [Hashes e comandos](evidence/windows-unity-retomada/builds-windows-x64.txt)
+
+### Pendências para aceite
+
+- **E0.** A linha de base no Windows e o reteste isolado de ARQ-04 passaram. A escolha de UI em ADR-0005 aguarda decisão explícita. O roteiro físico acima permite conferir a divergência original caso volte a ocorrer. As medições de PARAM-08/09 que dependem de cena representativa, escala ampliada ou tecnologia assistiva seguem no recorte próprio.
+- **E1.** CLI, restauração autoritativa, Editor, Play Mode, build e roteiro gráfico Windows passaram no recorte do laboratório. A validação de REG-04 numa candidata representativa continua distinta do encontro sintético. O fechamento de E0 e E1 depende do aceite explícito.
+
+A matriz da primeira rodada aparece abaixo como histórico. A retomada de 04/12 substitui seus bloqueios de Editor, Play Mode e jogador Windows. Rede real e reconexão continuam fora desta validação.
+
 ## Ambiente e revisões
 
 - Windows 26H2 x64, build 26300.9974. Ryzen 5 3600, 6 núcleos e 12 processadores lógicos, 15,93 GiB de RAM, Radeon RX590 GME, 1360 × 768 e escala de 100% (96 DPI). Havia 67,29 GiB livres em C: antes dos downloads.

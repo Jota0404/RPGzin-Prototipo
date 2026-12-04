@@ -1,0 +1,92 @@
+click 'Tempo real' (604,340)
+[e1-26-prazo-escolha-automatico]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 612,  53  amá
+ 804,  53  estre
+ 999,  52  eimaar
+ 596,  84  Fase combate • rodada 1 • ativo J3 Xamã
+ 103, 214  JI
+  60, 568  Casa (0,0)
+ 596, 116  Candidatos da identidade: —
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • PV 20/20
+ 595, 241  J3 Xamã • PV 20/20 • Mana 14/14
+ 596, 272  II Vigia • PV 18/20 • Mana 12/12
+ 852, 246  • mov 6
+ 328, 304  12
+ 596, 304  12 Sentinela • PV 20/20 • Mana 12/12
+ 596, 332  'Tempo real
+ 629, 366  Passo
+ 747, 366  Rota
+ 786, 334  Vencer prazo de decisão (60 s)
+ 853, 366  Básico
+ 974, 366  Passar turno
+ 642, 398  Curar
+ 782, 398  Periódico
+ 949, 398  Totem de fo o
+ 596, 430  Prazo vencido. O agendador avançou.
+ 596, 472  Eventos recentes do executor
+ 595, 503  J3 • mana • 14
+ 595, 535  J3 • abertura • regular
+ 143, 573  • alvo —
+t_escolha_ms=31331
+[e1-27-prazo-decisao-automatico]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 612,  53  amá
+ 804,  53  estre
+ 999,  52  eimaar
+ 103, 214  JI
+  60, 568  Casa (0,0)
+ 328, 304  12
+ 596,  84  Fase combate / escolha • rodada 1 • ativo —
+ 596, 116  Candidatos da identidade: J2 Guerreiro, JI Mago
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • PV 20/20
+ 595, 241  J3 Xamã • PV 20/20 • Mana 14/14
+ 596, 272  II Vigia • PV 18/20 • Mana 12/12
+ 596, 304  12 Sentinela • PV 20/20 • Mana 12/12
+ 596, 332  'Tempo real
+ 786, 334  Vencer prazo de escolha (30 s)
+ 642, 366  Indicar
+ 786, 366  Aceitar
+ 934, 366  Escolher inimi o
+ 596, 398  Prazo vencido. O agendador avançou.
+ 596, 440  Eventos recentes do executor
+ 595, 471  J3 • encerramento • prazo
+ 595, 503  J3 • mana • 14
+ 595, 533  J3 • abertura • regular
+ 143, 573  • alvo —
+t_desde_escolha_ms=90487
+Reiniciar
+identity=Mestre
+[e1-28-reinicio-sem-tempo]
+  60,  20  Laboratório El • el-num-0 • semente 32 • fichas e habilidades sintéticas
+ 375,  55  uerrelro
+  59,  84  Tabuleiro de inspeção do laboratório
+ 612,  53  amá
+ 804,  53  estre
+ 999,  52  eimaar
+ 103, 214  JI
+  60, 568  Casa (0,0)
+ 328, 304  12
+ 596,  84  Fase combate / escolha • rodada 1 • ativo —
+ 596, 116  Candidatos da identidade: J3 Xamã, J2 Guerreiro, JI Mago
+ 596, 147  Indicado: —
+ 595, 178  JI Mago • PV 20/20 • Mana 14/14
+ 595, 209  J2 Guerreiro • PV 20/20
+ 595, 241  J3 Xamã • PV 20/20 • Mana 14/14
+ 596, 272  II Vigia • PV 18/20 • Mana 12/12
+ 596, 304  12 Sentinela • PV 20/20 • Mana 12/12
+ 597, 333  "Tempo real
+ 786, 334  Vencer prazo de escolha (30 s)
+ 642, 366  Indicar
+ 786, 366  Aceitar
+ 934, 366  Escolher inimi o
+ 596, 440  Eventos recentes do executor
+ 143, 573  • alvo —

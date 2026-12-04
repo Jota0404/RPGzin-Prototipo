@@ -1,0 +1,11 @@
+Initialize engine version: 6000.3.28f1 (8f082d2fe476)
+Assets\RPGzin\Online\DungeonView.cs(21,22): warning CS0108: 'DungeonView.audio' hides inherited member 'Component.audio'. Use the new keyword if hiding was intended.
+Assets\RPGzin\Online\DungeonView.cs(13,16): warning CS0414: The field 'DungeonView.editorHint' is assigned but its value is never used
+*** Tundra build success (208.45 seconds - 0:03:28), 1474 items updated, 1505 evaluated
+*** Tundra build success (10.73 seconds), 2 items updated, 4 evaluated
+*** Tundra build success (82.96 seconds - 0:01:22), 736 items updated, 894 evaluated
+Opening scene 'Assets/Scenes/SampleScene.unity'
+Loaded scene 'Assets/Scenes/SampleScene.unity'
+Build Report
+Build Finished, Result: Success.
+RPGzin build concluída: Builds/Windows/RPGzin.exe
