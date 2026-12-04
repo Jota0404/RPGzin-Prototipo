@@ -13,8 +13,8 @@ Preservar DEC-01 a DEC-12; mudança de pilar pede decisão explícita do idealiz
 | proposto | Registrado para avaliação, sem aprovação para iniciar nem evidência de aceite |
 | pronto para iniciar | Escopo priorizado e DoR satisfeito |
 | em desenvolvimento | Implementação iniciada pelo responsável |
-| em validação | Implementação apresentada para critérios, testes e revisão |
-| concluído | Critério aceito e DoD satisfeito com evidências |
+| em validação | Implementação em verificação dos critérios técnicos |
+| concluído | Critérios técnicos verificados e evidências registradas, com ressalva de teste de polimento quando houver validação humana pendente |
 | bloqueado | Impedimento registrado impede avançar; causa e condição de desbloqueio identificadas |
 
 **[PROPOSTA]** Usar apenas esses estados para tarefas. ADR tem ciclo próprio Proposto/Aceito/Substituído; rótulo DECIDIDO/PROPOSTA é autoridade de produto, não status de tarefa. Pendência, fase do jogo e estado transacional não são estados do tracker. Status vivo fica no tracker/ferramenta escolhida, não no roadmap.
@@ -25,7 +25,9 @@ Uma subentrega entra em pronto para iniciar somente com ID, critério verificáv
 
 ## Definition of Done — DoD [PROPOSTA]
 
-Uma subentrega entra em concluído somente com critério aceito, versão de código/conteúdo registrada, evidência anexada, testes automatizados pertinentes, revisão por pares, documentação atualizada e ausência de impedimento de aceite. Registrar exceção quando teste não é aplicável; sem testes/evidência não usar linguagem de conclusão. Documento existente não comprova implementação.
+Com os critérios técnicos atendidos, registrar o bloco como concluído, com a revisão de código ou conteúdo, as evidências, os testes automatizados pertinentes e a documentação atualizada. Implementação incompleta, falha conhecida ou verificação técnica faltante permanece registrada no estado aplicável. Registrar exceção quando um teste for inaplicável.
+
+**[DECIDIDO]** Validação humana pendente entra na rodada posterior de **teste de polimento**. Isso inclui aceite humano, revisão por pares pendente, conferência manual da interface e playtest. Registrar **concluído** com a ressalva **teste de polimento pendente**, indicar o que precisa ser exercitado e seguir para o próximo bloco autorizado. Registrar o resultado quando a rodada acontecer. Reabrir o bloco se ela revelar um defeito.
 
 Um componente aceito e uma integração posterior são entregas distintas somente quando têm critérios diferentes. Não repetir contagem do mesmo trabalho em E1/E2/VS/E6. Métricas de avanço usam itens mutuamente exclusivos e pesos acordados após decomposição; alterações de escopo alteram o denominador de forma registrada. Nenhuma porcentagem global é calculada antes disso.
 

@@ -62,7 +62,7 @@ Template de execução: testRunId, criterionId, buildVersion/commit, contentVers
 
 Cada commit/PR proposto executa build/testes do núcleo e builds do projeto Mac/Windows com ferramentas [A DEFINIR]. Escolher runners, licença Unity, caches e credenciais em E0; se inviável, registrar bloqueio e nova decisão de estratégia antes de declarar integração autorizada. Suítes que requerem serviços reais têm custo/credenciais controlados e cobertura explícita por marco. Nenhuma falha é omitida por não caber no runner.
 
-Critérios DoD exigem revisão por pares e testes verdes pertinentes. Compilação cruzada não substitui execução real em Mac/Windows.
+O [guia de contribuição](06-GUIA-DE-CONTRIBUICAO.md#definition-of-done--dod-proposta) exige evidências técnicas e testes automatizados pertinentes para concluir o bloco. Registrar revisão, playtest e outras verificações humanas pendentes na rodada de teste de polimento. Ao registrar evidência de plataforma, distinguir compilação cruzada e execução no sistema-alvo.
 
 ## Suíte do contrato consolidado [PROPOSTA; sem execução nesta revisão]
 
