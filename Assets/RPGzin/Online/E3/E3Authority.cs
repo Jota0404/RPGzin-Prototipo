@@ -10,12 +10,14 @@ namespace RPGzin.Online
 
     internal sealed class E3Capacity
     {
-        internal const int DefaultConnections = 3, MaxMasterConnections = 1, CharacterSlots = 3;
+        internal const int MinConnections = 2, DefaultConnections = 3, MaxMasterConnections = 1, CharacterSlots = 3;
+        internal const int MaxConnections = CharacterSlots + MaxMasterConnections;
         internal int Connections { get; }
+        internal int RelayGuestConnections => Connections - 1; // The allocation already includes the host.
 
         internal E3Capacity(int connections)
         {
-            if (connections < 2 || connections > CharacterSlots + MaxMasterConnections)
+            if (connections < MinConnections || connections > MaxConnections)
                 throw new ArgumentOutOfRangeException(nameof(connections));
             Connections = connections;
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading;
 using RPGzin.Online;
 using UnityEngine.UIElements;
 
@@ -7,10 +8,12 @@ namespace RPGzin.Preparation
 {
     public sealed partial class E2PreparationView
     {
-        bool networkOptions;
+        bool networkOptions, useRelay;
         string networkPort = E3NetworkSession.DefaultPort.ToString();
         int networkCapacity = E3Capacity.DefaultConnections;
         string networkInvite = "";
+        string relayCode = "", networkStatusKey;
+        CancellationTokenSource openingRelay;
         E3NetworkSession network;
 
         internal E3NetworkSession Network => network;
@@ -18,8 +21,14 @@ namespace RPGzin.Preparation
 
         internal void ConnectNetwork(E3Role? hostRole, ushort port, string invite, int capacity, bool audit = false)
         {
-            network = new E3NetworkSession(port, invite, hostRole, hostRole.HasValue ? new E3Capacity(capacity) : null,
-                catalog.Package, audit && hostRole.HasValue ? contentHash : null);
+            var limit = hostRole.HasValue ? new E3Capacity(capacity) : null;
+            AttachNetwork(new E3NetworkSession(port, invite, hostRole, limit, catalog.Package,
+                audit && hostRole.HasValue ? contentHash : null));
+        }
+
+        void AttachNetwork(E3NetworkSession session)
+        {
+            network = session;
             network.Changed += Render;
             networkOptions = true;
             Render();
@@ -27,21 +36,85 @@ namespace RPGzin.Preparation
 
         void ConnectNetwork(E3Role? hostRole)
         {
+            string invite = networkInvite.Trim();
+            if (hostRole == E3Role.Player && !Guid.TryParseExact(invite, "N", out _))
+            {
+                ShowNetworkStatus("network.error.invite");
+                return;
+            }
+            if (hostRole.HasValue && (networkCapacity < E3Capacity.MinConnections || networkCapacity > E3Capacity.MaxConnections))
+            {
+                ShowNetworkStatus("network.error.capacity");
+                return;
+            }
+
+            networkStatusKey = null;
+            if (useRelay)
+            {
+                if (!hostRole.HasValue && string.IsNullOrWhiteSpace(relayCode))
+                    ShowNetworkStatus("network.error.code");
+                else
+                    OpenRelay(hostRole, invite);
+                return;
+            }
+            if (!ushort.TryParse(networkPort, out ushort port) || port == 0)
+            {
+                ShowNetworkStatus("network.error.port");
+                return;
+            }
             try
             {
-                if (!ushort.TryParse(networkPort, out ushort port)) throw new ArgumentException("Porta inválida.");
-                if (hostRole == E3Role.Player && !Guid.TryParseExact(networkInvite.Trim(), "N", out _))
-                    throw new ArgumentException("Gere um convite para o Mestre antes de hospedar como Jogador.");
-                ConnectNetwork(hostRole, port, networkInvite.Trim(), networkCapacity);
+                ConnectNetwork(hostRole, port, invite, networkCapacity);
             }
             catch (Exception failure) when (failure is ArgumentException || failure is InvalidOperationException)
             {
-                Line(failure.Message);
+                ShowNetworkStatus("network.error.local");
             }
+        }
+
+        async void OpenRelay(E3Role? hostRole, string invite)
+        {
+            var limit = hostRole.HasValue ? new E3Capacity(networkCapacity) : null;
+            string code = relayCode;
+            using var attempt = new CancellationTokenSource();
+            openingRelay = attempt;
+            ShowNetworkStatus("network.relayOpening");
+            try
+            {
+                var service = await E3Relay.AuthenticateAsync(attempt.Token);
+                var relay = await E3Relay.PrepareAsync(service, limit, code, attempt.Token);
+                attempt.Token.ThrowIfCancellationRequested();
+                networkStatusKey = null;
+                AttachNetwork(new E3NetworkSession(relay, invite, hostRole, catalog.Package));
+            }
+            catch (OperationCanceledException) when (attempt.IsCancellationRequested) { }
+            catch (Exception failure)
+            {
+                if (attempt.IsCancellationRequested) return;
+                UnityEngine.Debug.LogWarning($"RPGzin Relay: {failure.GetType().Name}");
+                networkStatusKey = "network.error.relay";
+            }
+            finally
+            {
+                if (openingRelay == attempt)
+                {
+                    openingRelay = null;
+                    Render();
+                }
+            }
+        }
+
+        void ShowNetworkStatus(string key)
+        {
+            networkStatusKey = key;
+            Render();
         }
 
         void LeaveNetwork()
         {
+            openingRelay?.Cancel();
+            openingRelay = null;
+            networkStatusKey = null;
             network?.Dispose();
             network = null;
         }
@@ -53,31 +126,58 @@ namespace RPGzin.Preparation
 
         void DrawNetwork()
         {
+            if (networkStatusKey != null)
+                Line(Text(networkStatusKey, E3Capacity.MinConnections, E3Capacity.MaxConnections));
+            if (openingRelay != null)
+            {
+                ActionButton(content, "e3-cancel", Text("network.cancel"), () => { LeaveNetwork(); Render(); });
+                return;
+            }
             if (network == null)
             {
-                ActionButton(content, "e3-options", "Sessão em rede local", () => { networkOptions = !networkOptions; Render(); });
+                ActionButton(content, "e3-options", Text("network.options"), () => { networkOptions = !networkOptions; Render(); });
                 if (!networkOptions) return;
 
-                var port = new TextField("Porta local") { value = networkPort };
-                port.RegisterValueChangedCallback(e => networkPort = e.newValue);
-                content.Add(port);
-                var capacity = new IntegerField("Limite de conexões da bancada (2–4)") { value = networkCapacity };
+                ActionButton(content, "e3-transport", Text(useRelay ? "network.useLocal" : "network.useRelay"), () =>
+                {
+                    useRelay = !useRelay;
+                    ShowNetworkStatus(null);
+                });
+                if (useRelay)
+                {
+                    var code = new TextField(Text("network.relayCode")) { value = relayCode, maxLength = 32 };
+                    code.RegisterValueChangedCallback(e => relayCode = e.newValue);
+                    content.Add(code);
+                }
+                else
+                {
+                    var port = new TextField(Text("network.port")) { value = networkPort };
+                    port.RegisterValueChangedCallback(e => networkPort = e.newValue);
+                    content.Add(port);
+                }
+                var capacity = new IntegerField(Text("network.capacity", E3Capacity.MinConnections, E3Capacity.MaxConnections))
+                    { value = networkCapacity };
                 capacity.RegisterValueChangedCallback(e => networkCapacity = e.newValue);
                 content.Add(capacity);
-                var invite = new TextField("Convite de Mestre") { value = networkInvite, maxLength = 64 };
+                var invite = new TextField(Text("network.masterInvite")) { value = networkInvite, maxLength = 64 };
                 invite.RegisterValueChangedCallback(e => networkInvite = e.newValue);
                 content.Add(invite);
-                ActionButton(content, "e3-generate", "Gerar convite de Mestre",
+                ActionButton(content, "e3-generate", Text("network.generateInvite"),
                     () => invite.value = Guid.NewGuid().ToString("N"));
 
                 var actions = Row();
-                ActionButton(actions, "e3-host-player", "Hospedar como Jogador", () => ConnectNetwork(E3Role.Player));
-                ActionButton(actions, "e3-host-master", "Hospedar como Mestre", () => ConnectNetwork(E3Role.Master));
-                ActionButton(actions, "e3-join", "Conectar à porta local", () => ConnectNetwork(null));
+                ActionButton(actions, "e3-host-player", Text("network.hostPlayer"), () => ConnectNetwork(E3Role.Player));
+                ActionButton(actions, "e3-host-master", Text("network.hostMaster"), () => ConnectNetwork(E3Role.Master));
+                ActionButton(actions, "e3-join", Text(useRelay ? "network.joinRelay" : "network.joinLocal"), () => ConnectNetwork(null));
                 return;
             }
 
-            ActionButton(content, "e3-leave", "Sair da sessão em rede", () => { LeaveNetwork(); Render(); });
+            ActionButton(content, "e3-leave", Text("network.leave"), () => { LeaveNetwork(); Render(); });
+            if (network.RelayJoinCode is string joinCode)
+            {
+                Line(Text("network.shareCode", joinCode));
+                ActionButton(content, "e3-copy", Text("network.copyCode"), () => UnityEngine.GUIUtility.systemCopyBuffer = joinCode);
+            }
             if (!string.IsNullOrEmpty(network.Status)) Line(network.Status);
             var view = network.View;
             if (view == null) return;

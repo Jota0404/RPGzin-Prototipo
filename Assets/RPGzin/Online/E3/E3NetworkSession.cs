@@ -26,15 +26,25 @@ namespace RPGzin.Online
 
         internal E3Snapshot View { get; private set; }
         internal string Status { get; private set; }
+        internal string RelayJoinCode { get; }
         internal event Action Changed;
         // Probe captures the same message bytes passed to deserialization on both routes.
         internal event Action<string> Received;
 
         internal E3NetworkSession(ushort port, string invite, E3Role? hostRole,
             E3Capacity capacity, E1AbilityPackage package, string auditContentHash = null)
+            : this(port, null, invite, hostRole, capacity, package, auditContentHash) { }
+
+        internal E3NetworkSession(E3Relay relay, string invite, E3Role? hostRole, E1AbilityPackage package)
+            : this(0, relay, invite, hostRole, relay.HostCapacity, package, null) { }
+
+        E3NetworkSession(ushort port, E3Relay relay, string invite, E3Role? hostRole,
+            E3Capacity capacity, E1AbilityPackage package, string auditContentHash)
         {
-            if (port == 0 || (invite?.Length ?? 0) > 64) throw new ArgumentException("Porta ou convite inválido.");
+            if ((relay == null && port == 0) || (invite?.Length ?? 0) > 64)
+                throw new ArgumentException("Porta ou convite inválido.");
             if (NetworkManager.Singleton != null) throw new InvalidOperationException("Feche a outra mesa antes de conectar.");
+            RelayJoinCode = hostRole.HasValue ? relay?.JoinCode : null;
             audit = auditContentHash != null;
             if (hostRole.HasValue)
             {
@@ -46,25 +56,30 @@ namespace RPGzin.Online
             host = new GameObject("E3-A · Transporte");
             var transport = host.AddComponent<UnityTransport>();
             network = host.AddComponent<NetworkManager>();
-            transport.SetConnectionData(Endpoint, port, Endpoint);
-            network.NetworkConfig = new NetworkConfig
+            try
             {
-                NetworkTransport = transport, EnableSceneManagement = false, ConnectionApproval = true,
-                ConnectionData = Encoding.UTF8.GetBytes(Protocol + "\n" + (authority == null ? invite : ""))
-            };
-            network.ConnectionApprovalCallback = Approve;
-            network.OnClientConnectedCallback += Connected;
-            network.OnClientDisconnectCallback += Disconnected;
-            network.OnTransportFailure += TransportFailed;
-            bool started = authority != null ? network.StartHost() : network.StartClient();
-            if (!started)
+                if (relay == null) transport.SetConnectionData(Endpoint, port, Endpoint);
+                else transport.SetRelayServerData(relay.Data);
+                network.NetworkConfig = new NetworkConfig
+                {
+                    NetworkTransport = transport, EnableSceneManagement = false, ConnectionApproval = true,
+                    ConnectionData = Encoding.UTF8.GetBytes(Protocol + "\n" + (authority == null ? invite : ""))
+                };
+                network.ConnectionApprovalCallback = Approve;
+                network.OnClientConnectedCallback += Connected;
+                network.OnClientDisconnectCallback += Disconnected;
+                network.OnTransportFailure += TransportFailed;
+                bool started = authority != null ? network.StartHost() : network.StartClient();
+                if (!started) throw new InvalidOperationException("Não foi possível abrir o transporte.");
+                network.CustomMessagingManager.RegisterNamedMessageHandler(RequestMessage, ReceiveRequest);
+                network.CustomMessagingManager.RegisterNamedMessageHandler(ViewMessage, ReceiveView);
+                if (authority != null) Publish();
+            }
+            catch
             {
                 Dispose();
-                throw new InvalidOperationException("Não foi possível abrir o transporte.");
+                throw;
             }
-            network.CustomMessagingManager.RegisterNamedMessageHandler(RequestMessage, ReceiveRequest);
-            network.CustomMessagingManager.RegisterNamedMessageHandler(ViewMessage, ReceiveView);
-            if (authority != null) Publish();
         }
 
         void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)

@@ -93,6 +93,11 @@ if [ "$operation" != build ]; then
     bin=$(player_binary "$project")
     results=$(mktemp -d "$project/evidence.XXXXXX")
     printf 'Evidências E3-A em %s\n' "$results"
+    mkdir -p "$results/relay-offline"
+    "$bin" -batchmode -nographics -logFile "$results/relay-offline/relay.log" \
+        -rpgE3Probe relay-offline "$results/relay-offline" 0 0 --e2-pseudo
+    test -f "$results/relay-offline/relay-offline.pass"
+    rg '^PASS E3-A' "$results/relay-offline/relay.log"
     first_port=${RPGZIN_E3_PORT:-17783}
     run_case "$bin" "$results/limit-3" "$first_port" 3
     run_case "$bin" "$results/limit-2" "$((first_port + 1))" 2

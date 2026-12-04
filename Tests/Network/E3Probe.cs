@@ -1,9 +1,15 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using RPGzin.Online;
 using RPGzin.Preparation;
+using Unity.Networking.Transport.Relay;
+using Unity.Services.Relay;
+using Unity.Services.Relay.Models;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -63,6 +69,12 @@ public sealed class E3Probe : MonoBehaviour
         Check(ui != null, "menu da cena abre a preparação");
         ui.OpenWithProfile(() => {}, Path.Combine(directory, mode + "-profile"));
         yield return null;
+        if (mode == "relay-offline")
+        {
+            var proof = CheckRelay();
+            while (proof.MoveNext()) yield return proof.Current;
+            yield break;
+        }
         E3Role? hostRole = mode == "host" ? E3Role.Player : mode == "capacity-host" ? E3Role.Master : (E3Role?)null;
         ui.ConnectNetwork(hostRole, port, mode is "host" or "master" ? invite : null, capacity, audit: true);
         ui.Network.Received += json => message = json;
@@ -199,6 +211,90 @@ public sealed class E3Probe : MonoBehaviour
         Capture("combat");
         Mark("master.checked");
         while (!Exists("host.release")) yield return null;
+    }
+
+    IEnumerator CheckRelay()
+    {
+        int[] totals = { 2, 3, 4 };
+        int[] guests = { 1, 2, 3 };
+        for (int i = 0; i < totals.Length; i++)
+        {
+            var service = new FakeRelay();
+            var limit = new E3Capacity(totals[i]);
+            var host = E3Relay.PrepareAsync(service, limit, null, CancellationToken.None).GetAwaiter().GetResult();
+            Check(service.RequestedGuests == guests[i] && service.CodeRequestedFor == service.AllocationId &&
+                host.JoinCode == FakeRelay.Code && ReferenceEquals(host.HostCapacity, limit) &&
+                host.Data.IsSecure == 1 && host.Data.Endpoint.Port == FakeRelay.SecurePort,
+                $"Relay isolado: {totals[i]} conexões totais, alocação de {guests[i]} convidados por DTLS");
+        }
+
+        var joining = new FakeRelay();
+        var client = E3Relay.PrepareAsync(joining, null, " abc123 ", CancellationToken.None).GetAwaiter().GetResult();
+        Check(joining.JoinedCode == FakeRelay.Code && joining.RequestedGuests == 0 && joining.CodeRequestedFor == Guid.Empty &&
+            client.HostCapacity == null && client.Data.IsSecure == 1 && client.Data.Endpoint.Port == FakeRelay.SecurePort,
+            "Relay isolado: cliente normaliza código e usa JoinAllocation sem alocar vagas");
+
+        var delayed = new FakeRelay { Pending = new TaskCompletionSource<Allocation>() };
+        using var cancellation = new CancellationTokenSource();
+        var opening = E3Relay.PrepareAsync(delayed, new E3Capacity(2), null, cancellation.Token);
+        cancellation.Cancel();
+        delayed.Pending.SetResult(delayed.HostAllocation());
+        while (!opening.IsCompleted) yield return null;
+        Check(opening.IsCanceled && delayed.CodeRequestedFor == Guid.Empty,
+            "Relay isolado: cancelar alocação em curso impede pedir código ou iniciar o transporte");
+
+        Button("e3-options");
+        Check(ui.NetworkControls.Q<Button>("e3-join").text.StartsWith("⟦"), "controle local segue as chaves de localização");
+        Button("e3-transport");
+        Check(ui.NetworkControls.Q<Button>("e3-join").text.Contains("Conectar pelo Relay") &&
+            ui.NetworkControls.Q<Button>("e3-join").text.StartsWith("⟦"), "seletor de Relay e ação localizada na interface");
+        Button("e3-join");
+        Check(ui.Network == null && ui.NetworkControls.Query<Label>().ToList()
+            .Any(label => label.text.StartsWith("⟦Informe o código Relay")),
+            "interface rejeita código vazio antes de autenticar");
+    }
+
+    sealed class FakeRelay : IRelayService
+    {
+        internal const string Code = "ABC123";
+        internal const int SecurePort = 8071;
+        internal readonly Guid AllocationId = Guid.NewGuid();
+        internal int RequestedGuests;
+        internal string JoinedCode;
+        internal Guid CodeRequestedFor;
+        internal TaskCompletionSource<Allocation> Pending;
+
+        static List<RelayServerEndpoint> Endpoints() => new List<RelayServerEndpoint>
+        {
+            new RelayServerEndpoint("udp", default, false, false, "127.0.0.1", 8070),
+            new RelayServerEndpoint("dtls", default, false, true, "127.0.0.1", SecurePort)
+        };
+
+        static byte[] Key() => new byte[RelayHMACKey.k_Length];
+        static byte[] ConnectionData() => new byte[RelayConnectionData.k_Length];
+        internal Allocation HostAllocation() => new Allocation(AllocationId, Endpoints(), null, Key(), ConnectionData(),
+            AllocationId.ToByteArray(), "fixture");
+
+        public Task<Allocation> CreateAllocationAsync(int maxConnections, string region = null)
+        {
+            RequestedGuests = maxConnections;
+            return Pending?.Task ?? Task.FromResult(HostAllocation());
+        }
+
+        public Task<string> GetJoinCodeAsync(Guid allocationId)
+        {
+            CodeRequestedFor = allocationId;
+            return Task.FromResult(Code);
+        }
+
+        public Task<JoinAllocation> JoinAllocationAsync(string joinCode)
+        {
+            JoinedCode = joinCode;
+            return Task.FromResult(new JoinAllocation(AllocationId, Endpoints(), null, Key(), ConnectionData(),
+                AllocationId.ToByteArray(), "fixture", ConnectionData()));
+        }
+
+        public Task<List<Region>> ListRegionsAsync() => throw new NotSupportedException();
     }
 
     IEnumerator PrepareSheet()
