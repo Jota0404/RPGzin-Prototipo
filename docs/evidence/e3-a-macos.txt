@@ -1,0 +1,113 @@
+RPGzin · Evidência E3-A
+779b9904d51c5c5cf34587dbafeb1d8f0f5c9d63 | Unity 6000.3.28f1 | 27.2.1 | arm64
+Player macOS com Mono, UDP loopback via NGO 2.14.0 e UTP 2.7.4.
+Multiplayer Services 2.4.1 no manifesto e no lockfile. Os limites medidos são do adaptador local.
+Roteiro versionado: bash Tests/Network/smoke-mac.sh all
+Limite 3 em 127.0.0.1:17783, limite 2 em 127.0.0.1:17784.
+
+Mensagens serializadas e efetivamente entregues à interface
+A autoridade local usa a mesma serialização e entrega que os clientes.
+host | preparação | revisão=17 | conexões=3/3 | atores=[1] | próprios=1 | casas=0 | entradas=0 | fichas=0
+host | exploração | revisão=18 | conexões=3/3 | atores=[1,2,3,4] | próprios=1,3 | casas=68 | entradas=0 | fichas=0
+host | combate | revisão=21 | conexões=3/3 | atores=[1,2,3,4] | próprios=1,3 | casas=66 | entradas=0 | fichas=0
+player | preparação | revisão=17 | conexões=2/3 | atores=[2] | próprios=2 | casas=0 | entradas=0 | fichas=1
+player | exploração | revisão=18 | conexões=3/3 | atores=[1,2,3,4] | próprios=2 | casas=44 | entradas=0 | fichas=1
+player | combate | revisão=21 | conexões=3/3 | atores=[1,2,3,4] | próprios=2 | casas=48 | entradas=0 | fichas=1
+master | preparação | revisão=17 | conexões=3/3 | atores=[1,2,3,4,5] | próprios=- | casas=120 | entradas=1 | fichas=0
+master | exploração | revisão=18 | conexões=3/3 | atores=[1,2,3,4,5] | próprios=- | casas=120 | entradas=1 | fichas=0
+master | combate | revisão=21 | conexões=3/3 | atores=[1,2,3,4,5] | próprios=- | casas=120 | entradas=1 | fichas=0
+IDs 4 e 5 são goblin e lobo. O lobo oculto (#5) consta apenas da visão de Mestre.
+Os valores dos GUIDs e dos convites foram omitidos deste extrato. O teste confere os GUIDs com o perfil de E2.
+
+Recortes de stdout do Unity por processo
+[limit-3/host.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A autoridade local inicia como Jogador
+E3-A AUTH Player sheet actor=0 revision=17->17 stateEqual=False result=accepted
+PASS E3-A preparação do Jogador omite mapa, posições e ferramentas do Mestre
+PASS E3-A ficha publicada apenas para seu controlador
+E3-A AUTH Player begin actor=0 revision=17->17 stateEqual=True result=Comando reservado ao Mestre.
+PASS E3-A handler local recusa início de Mestre
+E3-A AUTH Player move actor=2 revision=17->17 stateEqual=True result=Ator fora do controle desta conexão.
+PASS E3-A handler local recusa ator alheio
+E3-A AUTH Player share actor=1 revision=17->17 stateEqual=True result=accepted
+PASS E3-A voto isolado preserva propriedade
+E3-A AUTH Player begin actor=0 revision=17->17 stateEqual=True result=Comando reservado ao Mestre.
+E3-A AUTH Player move actor=1 revision=17->17 stateEqual=True result=Ator fora do controle desta conexão.
+E3-A AUTH Player share actor=1 revision=17->17 stateEqual=True result=accepted
+E3-A CAPACITY refused: Sala no limite de conexões.
+E3-A AUTH Master begin actor=0 revision=17->18 stateEqual=False result=accepted
+PASS E3-A aventura do Jogador omite entrada, inimigo oculto e ferramenta do Mestre
+PASS E3-A campos privados ausentes da publicação
+E3-A AUTH Player move actor=2 revision=18->19 stateEqual=False result=accepted
+PASS E3-A controle múltiplo após autorização do grupo
+E3-A AUTH Player move actor=1 revision=19->20 stateEqual=False result=accepted
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+E3-A AUTH Master combat actor=0 revision=20->21 stateEqual=False result=accepted
+PASS E3-A combate mantém o inimigo oculto no host-jogador
+PASS E3-A host completed
+
+[limit-3/player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Jogador remoto recebe conexão sem controle
+PASS E3-A recebe ficha E2 confirmada, personagem e barra
+PASS E3-A GUIDs persistidos iguais à admissão
+PASS E3-A preparação do Jogador omite mapa, posições e ferramentas do Mestre
+PASS E3-A ficha publicada apenas para seu controlador
+PASS E3-A handler remoto recusa início de Mestre
+PASS E3-A handler remoto recusa ator alheio
+PASS E3-A aventura do Jogador omite entrada, inimigo oculto e ferramenta do Mestre
+PASS E3-A campos privados ausentes da publicação
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+PASS E3-A cliente recebe combate sem o inimigo oculto
+PASS E3-A player completed
+
+[limit-3/master.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Mestre remoto aprovado no limite configurado
+PASS E3-A Mestre recebe visão de preparação e ferramenta reservada
+PASS E3-A Mestre recebe visão de aventura e inicia a aventura
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+PASS E3-A revisão 20 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A Mestre inicia combate autoritativo
+PASS E3-A master completed
+
+[limit-3/excess.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A excedente recusado sem snapshot
+PASS E3-A excess completed
+
+[limit-2/capacity-host.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A limite propagado com trio separado
+E3-A AUTH Player sheet actor=0 revision=17->17 stateEqual=False result=accepted
+E3-A AUTH Master begin actor=0 revision=17->18 stateEqual=False result=accepted
+E3-A AUTH Player move actor=2 revision=18->19 stateEqual=False result=accepted
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+E3-A CAPACITY refused: Sala no limite de conexões.
+PASS E3-A capacity-host completed
+
+[limit-2/capacity-player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A limite propagado com trio separado
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A capacity-player completed
+
+[limit-2/excess.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A excedente recusado sem snapshot
+PASS E3-A excess completed
+
+[Regressão do núcleo .NET 11.0.100]
+667 verificações aprovadas.
+
+[Regressão de E2, Play Mode no Unity]
+PASS E2 SMOKE SampleScene bootstraps E2 entry
+PASS E2 SMOKE E2 panel blocks input behind it
+PASS E2 SMOKE entry focuses the first control
+PASS E2 SMOKE reopening restores saved role, equipment, abilities and bar
+PASS E2 SMOKE table receives its own focus
+PASS E2 SMOKE return releases background input
+E2 SMOKE TOTAL 23
+O editor encerrou com status 0. A inicialização do índice QuickSearch do editor registrou ArgumentOutOfRangeException antes das verificações.

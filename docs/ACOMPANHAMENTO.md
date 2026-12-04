@@ -1,16 +1,17 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 04/12/2026 para E0.** Revisão-base `901cf31` de `feature/e1-a` (merge do PR #16). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 04/12/2026 para E3-A.** Base integrada `99d918c6528da9bd86e24a8cd6e2eb256c2883ee` (merge do [PR #20](https://github.com/Jota0404/RPGzin-Prototipo/pull/20)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
 | Etapa | Estado | Dependência e condição de passagem | Aceite explícito do usuário |
 | --- | --- | --- | --- |
-| E0 | em validação | Sete critérios de saída conferidos. Falta registrar a revisão por pares da consolidação e o aceite da etapa. [Condição de encerramento](FECHAMENTO-E0.md#condição-para-encerrar-e0) | UI de menu e ficha aceita para a primeira versão funcional em 04/12. Aceite da etapa pendente. |
-| E1 | em desenvolvimento | Há implementação anterior de E1-A e extensões. E0 segue como dependência canônica. Completar os critérios de E1 antes de apresentar a etapa em validação. | Pendente para a etapa inteira. O aceite técnico histórico de E1-A.01–05 e o aceite da bancada E1-A.06 estão registrados abaixo. |
+| E0 | concluído com teste de polimento pendente | Sete critérios de saída conferidos. Revisão por pares da consolidação na rodada de polimento, com o [roteiro documental de E0](FECHAMENTO-E0.md#condição-para-encerrar-e0). | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. |
+| E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
+| E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou iniciar E3-A em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
 
-Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04. A simulação de REG-06 é o primeiro recorte. E0 segue aberto, com a dependência canônica para o aceite de E1. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
+Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
 ## E0 · Prontidão e referência
 
@@ -139,7 +140,7 @@ No tabuleiro, colocar um totem usa bônus e mana. O totem nasce na casa do xamã
 | ARQ-15 | Pacote original e fixture pelo mesmo carregador e executor, com proveniência. | Aceite dos dois pacotes mínimos. Escolha de conteúdo original do MVP é decisão posterior. |
 | OBS-01 | Diagnóstico estruturado, limitado e separado do diário. A suíte verifica ausência de conta, token e perfil. | Aceite da política PARAM-10 de retenção e exportação por papel. |
 
-O encerramento formal de E1 depende de E0, incluindo o comparativo ARQ-04 em Windows x64 e a validação de CON-06 em andamento fora deste checkout. E1 segue em desenvolvimento enquanto faltam as validações técnicas, decisões de produto e aceites acima.
+Na revisão da auditoria, E1 dependia do encerramento de E0, incluindo ARQ-04 em Windows x64 e a validação de CON-06. A confirmação de passagem de João em 04/12 está registrada na tabela de etapas. As ressalvas da auditoria conservam o contexto e a revisão de suas evidências.
 
 ### Evidência local da revisão de E1
 
@@ -217,3 +218,60 @@ Os controles agora têm fundo escuro e texto claro. A preparação mantém a pos
 Em 04/12/2026, João confirmou no Unity que a ficha salvou e reabriu corretamente após a correção `717ec01` e deu aceite explícito a E2. A etapa está **concluída com teste de polimento pendente**. O aceite cobre o fluxo funcional do recorte experimental. João manteve o polimento visual da preparação como ressalva explícita.
 
 A execução em Windows real segue como pendência de plataforma. A verificação manual de foco, ampliação do texto, contraste e sinais sem cor integra a rodada de polimento descrita no bloco E.
+
+## E3 · Sessão, papéis e grupo
+
+### E3-A · Adaptador mínimo de sessão em rede
+
+| Campo | Registro |
+| --- | --- |
+| Estado | Concluído tecnicamente no recorte de loopback, com teste de polimento pendente. Apresentado ao Gestor Geral para revisão. |
+| Responsável e aceite | Codex da branch `feature/e3-a` executa. Gestor Geral revisa a entrega. João decide o aceite da etapa e as decisões de produto. |
+| Estimativa registrada | G para E3 no roadmap. Estimativa própria de E3-A ainda sem registro. |
+| Revisão testada e base | `779b9904d51c5c5cf34587dbafeb1d8f0f5c9d63` sobre `99d918c6528da9bd86e24a8cd6e2eb256c2883ee` (PR #20). |
+| Escopo | Abrir mesa local com processos Unity independentes, admitir uma ficha confirmada de E2 revalidada pelo catálogo de E1, executar comandos no `DungeonGame` e publicar os resultados na mesa UI Toolkit. A bancada usa um guerreiro persistente e dois personagens sintéticos de E1. |
+| Configuração verificada | macOS 27.2.1 arm64, Unity 6000.3.28f1, Mono, Netcode for GameObjects 2.14.0 e Unity Transport 2.7.4. O manifesto referencia Multiplayer Services 2.4.1, cuja dependência fixa o Transport resolvido no lockfile. A prova usa UDP em loopback nas portas 17783 e 17784. |
+| Decisões pendentes | Faixa final de conexões, limites de serviço e carga pelo PARAM-07, janela técnica e prova de identidade de retorno pelo PARAM-06. Os ADRs 0002/0003/0009/0011/0013/0014 seguem como propostas. O trio, o controle múltiplo autorizado pelo grupo e a pausa se faltar o Mestre seguem o ADR-0017 aceito. |
+
+A autoridade reserva a conexão no callback de aprovação, atribui o papel de jogo e concede o controle de atores. Em sessão hospedada por Jogador, o Mestre entra por convite configurado pelo anfitrião antes da abertura. Identidade persistente (`profileId`, `characterId`) é transportada com a ficha confirmada. O controle decorre do vínculo com a conexão efetiva, e os GUIDs não servem como credencial de retorno. A autoridade revalida raça, classe, papel da ficha, equipamento e seleção da barra no pacote E1. A confirmação E2 verifica a seleção e a propriedade local. A prova de procedência do inventário e a validação completa do envelope pertencem a ARQ-10.
+
+### Matriz de permissões e informação · SES-01/03 e ARQ-01
+
+| Caso | Esperado | Observado |
+| --- | --- | --- |
+| Host com papel Jogador, comando reservado e ator alheio | Recusar `begin` e o movimento do guerreiro remoto pelo handler. | Duas recusas com revisão 17 → 17 e hash canônico do estado idêntico antes e depois. |
+| Jogador remoto, comando reservado e ator alheio | Recusar `begin` e o movimento do mago do host pelo handler. | Duas recusas com revisão 17 → 17 e hash canônico do estado idêntico antes e depois. |
+| Jogador remoto, ator próprio | Aceitar movimento de #2 confirmado em E2 e aplicar no núcleo. | E1 moveu #2 para (3,2), revisão 18 → 19. A posição e a revisão chegaram à grade UI Toolkit do cliente. |
+| Host-Jogador, ator próprio | Aceitar movimento de #1. Publicar aos destinatários autorizados. | E1 moveu #1 para (1,3), revisão 19 → 20. A posição chegou à grade do host, do Jogador remoto e do Mestre. |
+| Mestre remoto, controle positivo | Iniciar a aventura e abrir o combate com os comandos reservados. | `begin` aceito na revisão 17 → 18, `combat` aceito na revisão 20 → 21. |
+| Preparação por destinatário | Jogadores recebem atores próprios sem coordenadas e sem mapa, entradas ou ferramentas do Mestre. O controlador da ficha recebe seus próprios dados persistentes. O Mestre recebe mapa, entradas e atores preparados. | Conferidos os JSONs efetivamente entregues à UI e os controles da tela. A ficha com seus GUIDs e a barra apareceu somente na projeção do Jogador que a confirmou. |
+| Aventura por destinatário | Jogadores recebem casas e atores conhecidos pelo filtro de E1, sem dados privados de inimigos ou ferramentas reservadas. O Mestre vê o mapa completo, entrada, cinco atores e controles reservados. | Host-Jogador e Jogador remoto usaram a mesma projeção e a mesma etapa de desserialização. O lobo atrás da parede ficou ausente das duas projeções de Jogador em exploração e combate. |
+| Controle múltiplo | Conservar três vagas de personagem. Atribuir o terceiro personagem ao Jogador indicado somente com aprovação do grupo. | O voto isolado manteve o host com #1. A concordância dos dois Jogadores atribuiu #3 ao mesmo controlador. O Mestre continuou sem ocupar uma vaga. |
+
+O extrato também registra a execução com dois participantes, na qual o host-Mestre abriu a aventura após a admissão de E2 e ambos os processos observaram #2 em (3,2), revisão 19. Com um único Jogador nessa prova, os dois personagens sintéticos ficaram sem controlador. O teste verifica o estado publicado pela aplicação e a UI. A suíte de regressão passou com 667 verificações em .NET 11.0.100 e com 23 verificações de preparação de E2 em Play Mode. [Logs e inspeção das mensagens](evidence/e3-a-macos.txt).
+
+### Capacidade · SES-02 e ARQ-02
+
+| Limite de bancada | Entrada no limite | Excedente |
+| --- | --- | --- |
+| 2 conexões | Host-Mestre e Jogador remoto, 2/2. | A 3ª conexão foi recusada na aprovação do Netcode e recebeu o motivo, sem snapshot. |
+| 3 conexões | Host-Jogador, Jogador remoto e Mestre remoto, 3/3. | A 4ª conexão foi recusada da mesma forma. |
+
+A capacidade é configurada uma vez no adaptador, inclui a conexão local da autoridade e é aplicada na aprovação. O papel de Mestre tem teto de uma conexão e as vagas de personagem permanecem três. O intervalo de 2–4 oferecido pela interface é de bancada. A evidência de SES-02/ARQ-02 é parcial até a prova com Relay real.
+
+### Reprodução e polimento
+
+1. Na raiz da cópia de E3-A, execute `bash Tests/Network/smoke-mac.sh all`. O roteiro exporta a revisão, compila o player macOS e executa os processos com perfis descartáveis. A pasta impressa contém o SHA, os logs por processo e os JSONs recebidos. Confirme a matriz, as revisões, os dois limites e as recusas no extrato.
+2. Para o teste manual de polimento, abra dois players em janela. Em **Jogar → Preparar personagem → Sessão em rede local**, hospede como Mestre com limite 2 e conecte o segundo player à mesma porta. No cliente, crie uma ficha de teste, adicione o equipamento da bancada, selecione arma de duas mãos e **Corte do Braseiro**, salve, confirme e envie. Inicie a aventura no Mestre e mova o guerreiro um quadrado no cliente. Confira a mesma revisão e posição nas duas janelas.
+3. Repita com três players. Antes de hospedar como Jogador, gere um convite de Mestre. Conecte o Jogador sem convite para confirmar a ficha e entre como Mestre no terceiro processo com o convite. Confira as duas visões de Jogador e os controles do Mestre. Revise Tab/Shift+Tab, ativação por teclado, foco ao abrir e fechar a mesa, contraste, escala e leitura dos quadrados e das posições.
+
+### Trabalho restante em E3
+
+- **SES-02/ARQ-02** · Capacidade com Relay real, limites do serviço e medição em duas redes distintas conforme PARAM-07.
+- **ARQ-10** · Corpus completo de entradas inválidas, fronteiras de esquema e limites medidos.
+- **SES-04/ARQ-13** · Janela técnica, mecanismo de retorno e prova de propriedade na reconexão. O saldo aprovado permanece em 60 s por jogador por combate, sem renovação.
+- **SES-05** · Perda de cliente ou de host, mensagens, retomada e checkpoint. A bancada bloqueia comandos quando o Mestre sai e mantém a política de pausa da sessão com Mestre. A prova completa de falhas fica no critério pai.
+- **OBS-02** · Observabilidade por papel, métricas e reconexão. O extrato de teste cobre apenas as mensagens desta bancada.
+- **SES-07** · Fluxo completo de iniciativa, prazos e pausas. A bancada usa os relógios E1 com janela inicial de escolha de 10 s e decisão de 60 s. A prova integrada de expiração e pausas sobrepostas e as decisões PEND-05/07 seguem neste critério.
+
+Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica pendente. Foco, ampliação, contraste e sinais sem cor continuam na rodada manual de polimento de E2. A evidência de E3-A vale para o macOS e para os limites locais testados. A fatia vertical aguarda a conclusão e o aceite explícito de E3.
