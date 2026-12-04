@@ -114,4 +114,12 @@
   <text id="board.ally">Aliado {0}</text>
   <text id="board.auto">Executar turno automático (Mestre)</text>
   <text id="board.enemyCast">Preparar conjuração inimiga (Mestre)</text>
+  <text id="profile.experience">Experiência: {0} XP</text>
+  <text id="prep.newAdventure">Iniciar nova aventura de bancada</text>
+  <text id="board.resume">Retomar aventura de {0}</text>
+  <text id="board.recoveryRequired">A aventura salva não pôde ser aberta.</text>
+  <text id="board.restore">Restaurar backup da aventura</text>
+  <text id="board.rewardReview">Reprocessar recompensas da bancada</text>
+  <text id="board.rewardGranted">Recompensa experimental registrada: 1 XP por vitória.</text>
+  <text id="board.rewardUnchanged">Recompensas já registradas. O total permaneceu igual.</text>
 </strings>

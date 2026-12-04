@@ -36,7 +36,7 @@ namespace RPGzin.Core
         public PlayerProfile Open()
         {
             using var lease = Acquire();
-            return LoadOrCreate();
+            return RecoverRewards(LoadOrCreate());
         }
 
         public PlayerProfile Update(Guid expectedRevision, Action<PlayerProfile> edit)
@@ -67,6 +67,7 @@ namespace RPGzin.Core
             if (current != null) throw new ProfileStorageException(ProfileStorageError.HealthyFile);
 
             var backup = Read(Backup) ?? throw new ProfileStorageException(ProfileStorageError.NoBackup);
+            RecoverRewards(backup, commit: false);
             backup.Revision = Guid.NewGuid();
             string preserved = Primary + ".rejected-" + Guid.NewGuid().ToString("N");
             Write(Primary, preserved, "profileFile", ProfileFormat.Write(backup));

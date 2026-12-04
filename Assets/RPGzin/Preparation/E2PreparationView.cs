@@ -27,8 +27,11 @@ namespace RPGzin.Preparation
         E1Role role = E1Role.Damage;
         string newName, messageKey, focusedKey;
         ProfileStorageError? storageError;
-        E1LabSession adventure;
-        ConfirmedCharacter started;
+        E2LocalAdventure adventure;
+        LocalAdventureCheckpoint resumable;
+        string contentHash;
+        ProfileStorageError? adventureError;
+        bool unreadableAdventure;
         bool stale;
         int textScale = 100;
 
@@ -61,7 +64,9 @@ namespace RPGzin.Preparation
             focusedKey = "back";
             Run(() =>
             {
-                using var source = new MemoryStream(Resources.Load<TextAsset>("E1/" + PreparationCatalog.PackageId).bytes);
+                byte[] bytes = Resources.Load<TextAsset>("E1/" + PreparationCatalog.PackageId).bytes;
+                contentHash = E2LocalAdventure.HashContent(bytes);
+                using var source = new MemoryStream(bytes);
                 catalog = new PreparationCatalog(E1AbilityPackage.Read(source));
                 preparation = new CharacterPreparation(store, catalog);
                 Reload();
@@ -76,9 +81,7 @@ namespace RPGzin.Preparation
             Destroy(inputHost);
             Destroy(panel);
             host = null;
-            clock.Stop();
-            adventure = null;
-            started = null;
+            StopAdventure();
             onClose?.Invoke();
         }
 
@@ -98,15 +101,17 @@ namespace RPGzin.Preparation
             }
             catch (ProfileStorageException failure)
             {
+                StopAdventure();
                 storageError = failure.Error;
                 stale = true;
                 preparation?.Clear();
                 messageKey = "error." + failure.Error;
                 Render();
             }
-            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException)
+            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException || failure is InvalidDataException)
             {
                 UnityEngine.Debug.LogWarning(failure);
+                StopAdventure();
                 stale = true;
                 messageKey = "error.io";
                 Render();
@@ -122,8 +127,9 @@ namespace RPGzin.Preparation
         void Reload()
         {
             profile = null;
-            profile = store.Open();
-            LoadSelection(profile);
+            var loaded = store.Open();
+            ReadAdventure();
+            LoadSelection(resumable == null ? loaded : store.Open());
         }
 
         void LoadSelection(PlayerProfile loaded)
@@ -176,10 +182,24 @@ namespace RPGzin.Preparation
                 if (storageError is ProfileStorageError.Corrupt or ProfileStorageError.IncompatibleVersion or ProfileStorageError.RecoveryRequired)
                     ActionButton(content, "restore", Text("profile.recover"), () => Run(() =>
                     {
-                        LoadSelection(store.RestoreBackup());
+                        store.RestoreBackup();
+                        Reload();
                         messageKey = "profile.recovered";
                     }));
                 return;
+            }
+
+            if (resumable != null)
+                ActionButton(content, "resume", Text("board.resume", resumable.CharacterName), ResumeAdventure);
+            if (unreadableAdventure)
+            {
+                Line(Text("board.recoveryRequired"));
+                if (adventureError.HasValue)
+                    ActionButton(content, "restore-adventure", Text("board.restore"), () => Run(() =>
+                    {
+                        store.RestoreAdventureBackup();
+                        Reload();
+                    }));
             }
 
             Line(Text("profile.font", textScale));
@@ -209,6 +229,7 @@ namespace RPGzin.Preparation
                 }));
             }
             Line(Text("profile.identity", hero.Name, hero.Id));
+            Line(Text("profile.experience", hero.Experience));
             Line(Text("profile.owned", Describe(hero.Inventory.Keys.Select(GearLabel)), Describe(hero.Unlocks.Select(AbilityLabel))));
             ActionButton(content, "fixture", Text("profile.fixture"), () => Run(() =>
             {
@@ -293,7 +314,7 @@ namespace RPGzin.Preparation
                 messageKey = "prep.saved";
             }));
             ActionButton(actions, "confirm", Text("prep.confirm"), () => Run(() => preparation.Confirm()), issues.Count == 0);
-            ActionButton(actions, "start", Text("prep.start"), Launch, preparation.IsReady);
+            ActionButton(actions, "start", Text(resumable == null ? "prep.start" : "prep.newAdventure"), Launch, preparation.IsReady && !unreadableAdventure);
         }
 
         void CreateCharacter()

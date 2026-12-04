@@ -14,21 +14,68 @@ namespace RPGzin.Preparation
 
         void Launch() => Run(() =>
         {
+            var prepared = preparation.Start(snapshot => snapshot);
             clock.Restart();
-            adventure = preparation.Start(snapshot =>
+            adventure = E2LocalAdventure.Begin(store, prepared, catalog.Package, contentHash, () => clock.ElapsedMilliseconds);
+            ResetBoardFocus();
+        });
+
+        void ReadAdventure()
+        {
+            resumable = null;
+            adventureError = null;
+            unreadableAdventure = false;
+            try
             {
-                var session = new E1LabSession(() => clock.ElapsedMilliseconds, snapshot, catalog.Package);
-                started = snapshot;
-                return session;
-            });
+                var checkpoint = store.ReadAdventure();
+                if (checkpoint == null) return;
+                E2LocalAdventure.Resume(store, checkpoint, contentHash, () => 0);
+                resumable = checkpoint;
+            }
+            catch (ProfileStorageException failure)
+            {
+                adventureError = failure.Error;
+                unreadableAdventure = true;
+            }
+            catch (System.IO.InvalidDataException failure)
+            {
+                UnityEngine.Debug.LogWarning(failure);
+                unreadableAdventure = true;
+            }
+        }
+
+        void ResumeAdventure() => Run(() =>
+        {
+            clock.Restart();
+            adventure = E2LocalAdventure.Resume(store, resumable, contentHash, () => clock.ElapsedMilliseconds);
+            ResetBoardFocus();
+        });
+
+        void ResetBoardFocus()
+        {
             master = explorationReady = false;
             x = y = target = 0;
             focusedKey = "board-return";
-        });
+        }
+
+        void StopAdventure()
+        {
+            clock.Stop();
+            adventure = null;
+        }
 
         void Update()
         {
-            if (adventure != null && adventure.PollDeadline()) Render();
+            if (adventure == null) return;
+            try
+            {
+                if (adventure.PollDeadline()) Render();
+            }
+            catch (Exception failure) when (failure is System.IO.IOException || failure is UnauthorizedAccessException
+                || failure is System.IO.InvalidDataException)
+            {
+                Run(() => throw failure);
+            }
         }
 
         void DrawBoard()
@@ -39,12 +86,11 @@ namespace RPGzin.Preparation
             int hero = adventure.UnitFor(Player);
             var active = board.actors.Find(actor => actor.id == board.turnId);
             var selectedActor = board.actors.Find(actor => actor.id == target);
-            Heading(Text("board.title", started.Name, RoleLabel(started.Sheet.Role)));
+            game.TryGetPlayableProfile(hero, out var sheet);
+            Heading(Text("board.title", adventure.Progress.CharacterName, RoleLabel(sheet.Role)));
             ActionButton(content, "board-return", Text("board.return"), () => Run(() =>
             {
-                clock.Stop();
-                adventure = null;
-                started = null;
+                StopAdventure();
                 Reload();
                 focusedKey = "back";
             }));
@@ -69,6 +115,9 @@ namespace RPGzin.Preparation
             }
             if (board.phase == "derrota" && master) Command(content, "recover", "board.recover", 0);
 
+            if (game.RewardedEncounters.Count != 0)
+                ActionButton(content, "review-rewards", Text("board.rewardReview"), () => Run(() =>
+                    messageKey = adventure.SettleVictories() ? "board.rewardGranted" : "board.rewardUnchanged"));
             DrawGrid(board, hero);
             Line(Text("board.target", selectedActor == null ? Text("board.noTarget") : ActorLabel(selectedActor, hero)));
             if (master && selectedActor?.monster == true)
@@ -109,7 +158,7 @@ namespace RPGzin.Preparation
 
             if (board.phase == "exploração" || active?.id == hero)
             {
-                foreach (string id in started.Bar)
+                foreach (string id in adventure.Progress.Bar)
                 {
                     if (!game.TryGetInstalledAbility(hero, id, out var definition)) continue;
                     int destination = definition.Range == 0 ? hero : target;
@@ -128,6 +177,7 @@ namespace RPGzin.Preparation
             var grid = new ScrollView(ScrollViewMode.Horizontal);
             content.Add(grid);
             var tiles = board.tiles.ToDictionary(tile => (tile.x, tile.y));
+            float tileWidth = 34 * Math.Max(1f, textScale / 100f);
             for (int rowIndex = 0; rowIndex < board.height; rowIndex++)
             {
                 var row = new VisualElement();
@@ -140,6 +190,7 @@ namespace RPGzin.Preparation
                     {
                         var empty = new VisualElement();
                         empty.AddToClassList("e2-tile");
+                        empty.style.width = tileWidth;
                         row.Add(empty);
                         continue;
                     }
@@ -158,13 +209,15 @@ namespace RPGzin.Preparation
                     });
                     button.tooltip = Text("board.cell", cx, cy, actor == null ? Text("board.tile." + kind) : ActorLabel(actor, hero));
                     button.AddToClassList("e2-tile");
-                    button.style.fontSize = 13;
+                    button.style.width = tileWidth;
+                    button.style.height = tileWidth;
+                    button.style.fontSize = 13 * textScale / 100f;
                 }
             }
         }
 
         string ActorLabel(DungeonActor actor, int hero) =>
-            actor.id == hero ? started.Name : Text(actor.monster ? "board.enemy" : "board.ally", actor.id);
+            actor.id == hero ? adventure.Progress.CharacterName : Text(actor.monster ? "board.enemy" : "board.ally", actor.id);
 
         void Command(VisualElement row, string action, string label, int actor) =>
             ActionButton(row, action, Text(label), () => Send(action, actor));
@@ -176,8 +229,8 @@ namespace RPGzin.Preparation
                 bool ok = adventure.Send(master ? 0 : Player, new DungeonCommand
                 {
                     action = action, actor = actor, choice = choice, x = x, y = y, target = destination ?? target
-                }, out _);
-                messageKey = ok ? "board.success" : "board.rejected";
+                }, out bool newReward);
+                messageKey = newReward ? "board.rewardGranted" : ok ? "board.success" : "board.rejected";
             });
         }
     }

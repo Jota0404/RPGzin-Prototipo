@@ -23,6 +23,11 @@ class Program
    ProfileTests.WriteIdentity(profileDirectory);
    return;
   }
+  if (args is ["--e2-reward-crash", string rewardDirectory])
+  {
+   E2RewardTests.InterruptReward(rewardDirectory);
+   return;
+  }
   if (args.Length != 0) throw new ArgumentException("Uso: Rules [--arq-06 arquivo.json | --arq-08 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
@@ -46,6 +51,7 @@ class Program
   VisibilityCombatTests.Run(Check);
   ProfileTests.Run(Check);
   PreparationTests.Run(Check);
+  E2RewardTests.Run(Check);
   for(int rotation=0;rotation<8;rotation++) {
    float angle=(float)(rotation*Math.PI/4); CameraGrid.Rotate(3,7,angle,out float x,out float y); CameraGrid.Unrotate(x,y,angle,out float xx,out float yy);
    Check(Math.Abs(xx-3)<.0001f && Math.Abs(yy-7)<.0001f,"rotação e seleção inversa da grade "+rotation);

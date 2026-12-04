@@ -23,7 +23,7 @@ namespace RPGzin.Preparation
         {
             string source = portuguese.TryGetValue(key, out var value) ? value : "[" + key + "]";
             string formatted = string.Format(CultureInfo.GetCultureInfo("pt-BR"), source, arguments);
-            return pseudo ? "⟦" + formatted + " · " + formatted + "⟧" : formatted;
+            return pseudo && !key.StartsWith("board.marker.", StringComparison.Ordinal) ? "⟦" + formatted + " · " + formatted + "⟧" : formatted;
         }
 
         static Dictionary<string, string> ProfileText(Stream stream) =>

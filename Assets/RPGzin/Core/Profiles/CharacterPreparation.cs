@@ -7,6 +7,7 @@ namespace RPGzin.Core
     public sealed class ConfirmedCharacter
     {
         public Guid ProfileId { get; }
+        public Guid ProfileRevision { get; }
         public Guid CharacterId { get; }
         public Guid LoadoutId { get; }
         public string Name { get; }
@@ -17,6 +18,7 @@ namespace RPGzin.Core
             E1PlayableProfile sheet)
         {
             ProfileId = profile.Id;
+            ProfileRevision = profile.Revision;
             CharacterId = character.Id;
             LoadoutId = loadout.Id;
             Name = character.Name;
