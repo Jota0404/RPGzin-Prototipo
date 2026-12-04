@@ -50,11 +50,17 @@ O segundo comando é para artefatos existentes com log combinado, como o produzi
 
 - **Núcleo.** Roteiro executado sobre a revisão acima com código zero e 396 verificações aprovadas.
 - **Build macOS.** O Unity registrou `RPGzin build concluída: Builds/Mac/RPGzin.app`. O binário do aplicativo foi confirmado como Mach-O universal para arm64 e x86_64.
-- **Inicialização macOS.** O jogador foi iniciado com `-batchmode -nographics` por 8 s e encerrado pelo teste. O log confirmou inicialização do Unity 6000.3.28f1 e carregamento dos assemblies. O primeiro lançamento dentro da sandbox abortou no registro de aplicativo do macOS. O teste fora da sandbox usou dispositivo gráfico nulo, e a interação com menu e sessão local ainda precisa de teste gráfico.
-- **Build Windows.** O Unity registrou `RPGzin build concluída: Builds/Windows/RPGzin.exe`. O binário foi confirmado como PE32+ x86-64. Os dois builds foram gerados no macOS usando `RPGzin.Editor.BuildGame.Both`, que encerrou com código zero. A execução do jogador no Windows permanece pendente.
-- **Interação gráfica macOS.** Na build existente de `295a870`, abri **Jogar → Jogo local → Jogar como Mestre**, observei a mesa em preparação e voltei ao menu com **Sair da mesa**. Em **Jogar como jogador**, a seleção de raça foi exibida. Foi um teste do protótipo empacotado. A validação gráfica da cena do laboratório E1, a execução em Windows real e a rede nesta revisão continuam pendentes.
+- **Inicialização macOS.** O jogador foi iniciado com `-batchmode -nographics` por 8 s e encerrado pelo teste. O log confirmou inicialização do Unity 6000.3.28f1 e carregamento dos assemblies. O primeiro lançamento dentro da sandbox abortou no registro de aplicativo do macOS. O teste fora da sandbox usou dispositivo gráfico nulo, e a interação com menu e sessão local foi conferida no teste gráfico abaixo.
+- **Build Windows.** O Unity registrou `RPGzin build concluída: Builds/Windows/RPGzin.exe`. O binário foi confirmado como PE32+ x86-64. Os dois builds foram gerados no macOS usando `RPGzin.Editor.BuildGame.Both`, que encerrou com código zero. Na coleta desta data, a execução do jogador no Windows ainda estava pendente.
+- **Interação gráfica macOS.** Na build existente de `295a870`, abri **Jogar → Jogo local → Jogar como Mestre**, observei a mesa em preparação e voltei ao menu com **Sair da mesa**. Em **Jogar como jogador**, a seleção de raça foi exibida. Foi um teste do protótipo empacotado. A coleta de 02/12 se limitou à sessão local no macOS.
 
 O relatório do Unity registrou cerca de 298 s para o build macOS e 155 s para Windows no mesmo Mac, em sequência. São duas medições do build do jogador, com etapas e cache distintos. Servem para estimar o custo do job inicial. PARAM-08 ainda precisa de amostras comparáveis, plataformas de aceite e medições em execução.
+
+### Resultados observados no Windows x64 em 03 e 04/12/2026
+
+- **Núcleo.** A suíte registrou 396 verificações aprovadas na exportação de `295a870` e em `2aec6ff`. As fontes da suíte são iguais nas duas revisões. [Log da base](evidence/windows-e0-e1/e0-baseline.log) · [Log de E0](evidence/windows-e0-e1/e0-regras.log)
+- **Build e interação gráfica.** Em 04/12, o Editor gráfico 6000.3.28f1 executou `RPGzin.Editor.BuildGame.Windows` sobre `295a870` e gerou a `SampleScene` para Windows x64/Mono. O jogador completo abriu e percorreu **Jogar → Jogo local → Jogar como Mestre → Sair da mesa**. [Build e abertura](VALIDACAO-WINDOWS-E0-E1.md#e0--build-e-abertura-da-linha-de-base)
+- A retomada preserva os diagnósticos do modo batch (código 198 por licença) e da primeira importação gráfica (arquivo do URP ausente na instalação de caminho longo). A reinstalação do mesmo Editor em caminho curto permitiu o build gráfico. [Histórico da retomada](VALIDACAO-WINDOWS-E0-E1.md#retomada-no-mesmo-windows)
 
 ## Histórico e higiene
 
