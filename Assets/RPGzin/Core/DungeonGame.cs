@@ -313,6 +313,12 @@ namespace RPGzin.Core
                 case "recover":
                     if (!master || !RecoverFromWipe()) return Reject(out error);
                     break;
+                case "revive":
+                    if (!Revive(sender, master, a, c)) return Reject(out error);
+                    break;
+                case "flee":
+                    if (!master || !Flee(c)) return Reject(out error);
+                    break;
                 case "hp":
                     if(!master || a==null || c.value==0 || (c.value < -100 || c.value > 100)) return Reject(out error);
                     if (experimentalRecovery && !preparation && a.hp == 0 && c.value > 0)
