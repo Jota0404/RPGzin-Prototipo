@@ -1,0 +1,118 @@
+using System;
+using System.IO;
+using System.Linq;
+using RPGzin.Core;
+
+static class PreparationTests
+{
+    internal const string Arms = "corte-do-braseiro";
+    internal const string Taunt = "desafiar-da-vigia";
+    internal const string Defense = "defesa-da-vigia";
+
+    internal static PreparationCatalog Catalog()
+    {
+        using var source = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Content", "brasas-da-vigia.xml"));
+        return new PreparationCatalog(E1AbilityPackage.Read(source));
+    }
+
+    internal static void Run(Action<bool, string> check)
+    {
+        ProfileTests.WithDirectory(directory =>
+        {
+            var store = new LocalProfileStore(directory);
+            var catalog = Catalog();
+            var id = Guid.NewGuid();
+            var profile = store.Update(store.Open().Revision, data => data.Characters.Add(new CharacterProfile
+            {
+                Id = id, Name = "Guerreiro", ClassId = "Warrior", RaceId = "Human"
+            }));
+            var preparation = new CharacterPreparation(store, catalog);
+            preparation.Select(id, E1Role.Damage);
+            preparation.Edit(config => Configure(config, E1Gear.TwoHandedWeapon, Arms));
+            check(!preparation.Confirm() && CannotStart(preparation) &&
+                preparation.Issues().Any(item => item.Issue == PreparationIssue.UnownedEquipment) &&
+                preparation.Issues().Any(item => item.Issue == PreparationIssue.LockedAbility),
+                "E2 PER-03/04 recusa ficha sem posse e informa os requisitos");
+            preparation.Select(id, E1Role.Tank);
+            check(store.Open().Characters.Single().Inventory.Count == 0 &&
+                store.Open().Characters.Single().Unlocks.Count == 0, "E2 PER-04 trocar função não concede nada");
+            profile = store.Update(profile.Revision, data =>
+            {
+                catalog.InstallWarriorFixture(data.Characters.Single());
+                catalog.InstallWarriorFixture(data.Characters.Single());
+            });
+            var grants = profile.Characters.Single();
+            check(grants.Inventory.Count == 2 && grants.Inventory.Values.All(value => value == 1) &&
+                grants.Unlocks.Count == grants.Unlocks.Distinct().Count(), "E2 PER-04 importação explícita da bancada é idempotente");
+
+            preparation.Select(id, E1Role.Damage);
+            preparation.Edit(config => Configure(config, E1Gear.TwoHandedWeapon, Arms));
+            preparation.Save();
+            Guid armsId = preparation.Draft.Id;
+            check(preparation.Confirm(), "E2 PER-03 confirma Armas validado pelo pacote");
+            var arms = preparation.Start(snapshot => snapshot);
+            check(arms.CharacterId == id && arms.ProfileId == profile.Id && arms.LoadoutId == armsId &&
+                arms.Sheet.Role == E1Role.Damage && arms.Bar.SequenceEqual(new[] { Arms }),
+                "E2 PER-02 usa a configuração Armas confirmada");
+
+            preparation.Select(id, E1Role.Tank);
+            preparation.Edit(config => Configure(config, E1Gear.WeaponAndShield, Taunt, Defense));
+            preparation.Edit(config => config.Bar.Reverse());
+            preparation.Save();
+            var tankId = preparation.Draft.Id;
+            var reopened = new CharacterPreparation(new LocalProfileStore(directory), catalog);
+            reopened.Select(id, E1Role.Tank, tankId);
+            check(reopened.Confirm(), "E2 PER-02 restaura configuração Proteção após reabertura");
+            var tank = reopened.Start(snapshot => snapshot);
+            check(tank.CharacterId == arms.CharacterId && tank.ProfileId == arms.ProfileId &&
+                tank.Sheet.Gear == E1Gear.WeaponAndShield && tank.Bar.SequenceEqual(new[] { Defense, Taunt }) &&
+                store.Open().Characters.Single().Inventory.SequenceEqual(grants.Inventory),
+                "E2 PER-02 mesmo guerreiro em Proteção, barra ordenada e inventário preservado");
+
+            foreach (Action<SavedLoadout> edit in new Action<SavedLoadout>[]
+            {
+                config => config.Equipment.Clear(), config => config.Abilities.Clear(), config => config.Bar.Reverse(),
+                config => config.RoleId = "Damage", config => config.SpecializationId = "arms",
+                config => config.Talents.Add("future")
+            })
+            {
+                reopened.Select(id, E1Role.Tank, tankId);
+                if (!reopened.Confirm()) throw new Exception("E2 fixture not valid");
+                reopened.Edit(edit);
+                check(!reopened.IsReady && CannotStart(reopened), "E2 PER-03 edição de configuração cancela a confirmação");
+            }
+
+            reopened.Select(id, E1Role.Tank, tankId);
+            reopened.Confirm();
+            store.Update(store.Open().Revision, data => data.Characters.Single().Inventory.Remove("WeaponAndShield"));
+            try { reopened.Start<bool>(_ => throw new Exception("stale snapshot launched")); }
+            catch (ProfileStorageException failure) when (failure.Error == ProfileStorageError.StaleRevision) { }
+            check(!reopened.IsReady && CannotStart(reopened), "E2 PER-03 escrita concorrente impede início antigo");
+
+            reopened.Select(id, E1Role.Tank, tankId);
+            reopened.Edit(config => Configure(config, E1Gear.WeaponAndShield, Arms));
+            check(reopened.Issues().Any(issue => issue.Issue == PreparationIssue.IncompatibleSelection),
+                "E2 REG-01 E1 recusa habilidade de Armas em Proteção");
+            reopened.Edit(config => Configure(config, E1Gear.WeaponAndShield, "removed"));
+            check(reopened.Issues().Any(issue => issue.Issue == PreparationIssue.UnknownAbility && issue.ContentId == "removed"),
+                "E2 PER-04 identifica ID de habilidade não instalada");
+        });
+    }
+
+    internal static void Configure(SavedLoadout config, E1Gear gear, params string[] abilities)
+    {
+        config.Equipment.Clear();
+        config.Equipment.Add(gear.ToString());
+        config.Abilities.Clear();
+        config.Abilities.AddRange(abilities);
+        config.Bar.Clear();
+        config.Bar.AddRange(abilities);
+    }
+
+    static bool CannotStart(CharacterPreparation preparation)
+    {
+        try { preparation.Start(snapshot => snapshot); }
+        catch (InvalidOperationException) { return true; }
+        return false;
+    }
+}

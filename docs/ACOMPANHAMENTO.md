@@ -173,6 +173,8 @@ UI Toolkit é a tecnologia aprovada para menu e ficha ([ADR-0005](blueprint/adr/
 
 **Bloco A.** Armazenamento local versionado com GUIDs separados, revisão por gravação, checksum, troca do arquivo e restauração explícita que preserva os bytes rejeitados e o backup. No macOS arm64, a base integrada passou com 591 verificações e a suíte com persistência passou com 612, incluindo reabertura em outro processo, falhas injetadas antes e depois da troca e arquivos truncados, corrompidos e incompatíveis. A execução desse bloco em Windows continua pendente.
 
+**Bloco B.** Configurações salvas por personagem e papel, com barra ordenada e confirmação por revisão. Reutiliza a seleção de habilidades e a compatibilidade de E1. A instalação da fixture é uma ação explícita e idempotente. O macOS arm64 aprovou 628 verificações, incluindo o mesmo personagem nas duas funções, conteúdo ausente, troca sem concessão e início recusado após gravação concorrente.
+
 ### Pontos de integração
 
 - Na revisão observada, [`ConfigurePlayableProfile`](../Assets/RPGzin/Core/E1PlayableProfile.cs) aplica a ficha na autoridade durante a preparação e verifica o pacote instalado. Confirmar a entrada final e como obter diagnósticos estruturados de incompatibilidade. O recorte experimental autorizado usa arma de duas mãos para guerreiro de dano e arma com escudo para tanque. Confirmar versão, proveniência, IDs e capacidades do pacote antes de montar as duas configurações de teste. A matriz e os requisitos continuam pertencendo a REG-01.

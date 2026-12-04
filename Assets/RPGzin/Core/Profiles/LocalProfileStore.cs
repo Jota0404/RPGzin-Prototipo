@@ -50,6 +50,14 @@ namespace RPGzin.Core
             return profile;
         }
 
+        internal T WithRevision<T>(Guid expectedRevision, Func<PlayerProfile, T> action)
+        {
+            using var lease = Acquire();
+            var profile = LoadOrCreate();
+            if (profile.Revision != expectedRevision) throw new ProfileStorageException(ProfileStorageError.StaleRevision);
+            return action(profile);
+        }
+
         public PlayerProfile RestoreBackup()
         {
             using var lease = Acquire();

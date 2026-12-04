@@ -86,6 +86,19 @@ namespace RPGzin.Core
             return new E1AbilityPackage(Required(root, "id"), Required(root, "provenance"), definitions, threatRules);
         }
 
+        public bool Contains(string id) => id != null && entries.ContainsKey(id);
+
+        public IReadOnlyList<string> PlayableAbilities(E1PlayableProfile profile) => entries.Values
+            .Where(entry => entry.Matches(profile)).Select(entry => entry.Ability.Id)
+            .OrderBy(id => id, StringComparer.Ordinal).ToArray();
+
+        internal static bool IsPlayableSelection(E1PlayableProfile profile, IEnumerable<Entry> selected) =>
+            profile.IsCompatible && selected.All(entry => entry.Matches(profile));
+
+        public bool IsPlayableSelection(E1PlayableProfile profile, IReadOnlyList<string> abilities) =>
+            abilities.Count > 0 && abilities.All(Contains) &&
+            IsPlayableSelection(profile, abilities.Select(id => entries[id]));
+
         Entry Select(string id)
         {
             if (id == null || !entries.TryGetValue(id, out var entry))
