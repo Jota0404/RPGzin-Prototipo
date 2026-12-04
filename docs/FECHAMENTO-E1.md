@@ -2,7 +2,7 @@
 
 Auditoria de 04/12/2026. Base publicada `feature/e1-a` em `901cf31ce1fcbfe9652bd6bb0d8acb3c3b45f845`. Trabalho local na branch `audit/fechamento-e1`. A correção de REG-08 está em `4decc3e19be733bc1804f2a4b6697576dc7030b2`.
 
-**Estado proposto: E1 em desenvolvimento.** O recorte de PEND-06 já funciona no núcleo e no controlador do laboratório. O Play Mode automatizado no Mac já cobre os comandos dos controles novos. A interação gráfica manual integra o roteiro. Catálogo, regras experimentais, cenário comparativo e diagnóstico têm decisões ou aceites listados abaixo. Quando os critérios técnicos estiverem satisfeitos, a etapa pode ir **em validação**. A conclusão exige o aceite explícito do idealizador e o fechamento de E0.
+**Estado na auditoria inicial: E1 em desenvolvimento.** O recorte de PEND-06 já funciona no núcleo e no controlador do laboratório. O Play Mode automatizado no Mac já cobre os comandos dos controles novos. A interação gráfica manual integra o roteiro. Catálogo, regras experimentais, cenário comparativo e diagnóstico têm decisões ou aceites listados abaixo. Quando os critérios técnicos estiverem satisfeitos, a etapa pode ir **em validação**. A conclusão exige o aceite explícito do idealizador e o fechamento de E0.
 
 Referências normativas: [roadmap E1](blueprint/03-ROADMAP.md#e1--regras-e-catálogo-inicial), [contrato de combate](blueprint/09-CONTRATO-COMBATE-E1.md), [D1–D4](blueprint/AGENDADOR-E1.md), [N1–N4](blueprint/CONTRATO-RESOLUCAO-E1.md), [exploração e kits](blueprint/11-REGRAS-EXPLORACAO-E-KITS.md) e [pendências](blueprint/10-PRONTIDAO-E-PENDENCIAS.md). O registro acompanha a revisão integrada no [PR #16](https://github.com/Jota0404/RPGzin-Prototipo/pull/16).
 
@@ -107,3 +107,8 @@ Em 04/12/2026, na revisão `08698eddbe40d70d4a98d4210414c33753d95c62`, Unity 600
 | Derrota e retomada | Só o Mestre retoma. O grupo volta com PV e mana no máximo, sem recompensa extra. Nova tentativa de retomada é recusada. |
 
 A suíte CLI da mesma revisão aprovou **591 verificações**. REG-04 manteve as quatro variantes do encontro sintético. Cenário representativo e faixas de aceite continuam com prova própria.
+
+
+## Atualização para publicação
+
+Em 04/12/2026, o idealizador autorizou publicar a entrega de E1 e considerar concluídos os blocos entregues com a ressalva **teste de polimento pendente** para validações humanas. A interação manual com os controles novos entra nessa rodada posterior. As 591 verificações CLI e as 13 verificações automatizadas em Play Mode demonstram o recorte implementado. A matriz de catálogo e o encontro comparativo representativo de REG-04 continuam registrados acima com as suas lacunas técnicas e de evidência.
