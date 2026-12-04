@@ -47,12 +47,14 @@ namespace RPGzin.Preparation
             return new E2Text(source, Environment.GetCommandLineArgs().Contains("--e2-pseudo") ? "qps-ploc" : "pt-BR");
         }
 
-        internal void Open(Action closed)
+        internal void Open(Action closed) => OpenWithProfile(closed, Path.Combine(Application.persistentDataPath, "E2"));
+
+        internal void OpenWithProfile(Action closed, string profilePath)
         {
             if (IsOpen) return;
             onClose = closed;
             text ??= LoadText();
-            store = new LocalProfileStore(Path.Combine(Application.persistentDataPath, "E2"));
+            store = new LocalProfileStore(profilePath);
             if (EventSystem.current == null)
                 inputHost = new GameObject(nameof(E2PreparationView), typeof(EventSystem), typeof(InputSystemUIInputModule));
             panel = ScriptableObject.CreateInstance<PanelSettings>();
@@ -92,12 +94,14 @@ namespace RPGzin.Preparation
             Destroy(inputHost);
             Destroy(panel);
             host = null;
+            LeaveNetwork();
             StopAdventure();
             onClose?.Invoke();
         }
 
         void OnDestroy()
         {
+            LeaveNetwork();
             if (inputHost != null) Destroy(inputHost);
             if (panel != null) Destroy(panel);
         }
@@ -165,14 +169,16 @@ namespace RPGzin.Preparation
         void Render()
         {
             if (!IsOpen) return;
-            bool board = adventure != null;
+            bool networkBoard = network?.View is { phase: not "preparação" };
+            bool board = adventure != null || networkBoard;
             bool changedScreen = board != renderedBoard;
             Vector2 previousOffset = changedScreen ? Vector2.zero : scroll.scrollOffset;
             renderedBoard = board;
 
             content.Clear();
             content.style.fontSize = Math.Max(1, 16f * textScale / 100f);
-            if (board) DrawBoard();
+            if (networkBoard) DrawNetwork();
+            else if (board) DrawBoard();
             else DrawPreparation();
             if (messageKey != null) Line(Text(messageKey));
 
@@ -190,6 +196,7 @@ namespace RPGzin.Preparation
             ActionButton(content, "back", Text("menu.back"), Close);
             Heading(Text("profile.title"));
             Line(Text("profile.experimental"));
+            DrawNetwork();
             if (profile == null || stale)
             {
                 ActionButton(content, "reload", Text("profile.reload"), () => Run(Reload));
@@ -203,9 +210,9 @@ namespace RPGzin.Preparation
                 return;
             }
 
-            if (resumable != null)
+            if (network == null && resumable != null)
                 ActionButton(content, "resume", Text("board.resume", resumable.CharacterName), ResumeAdventure);
-            if (unreadableAdventure)
+            if (network == null && unreadableAdventure)
             {
                 Line(Text("board.recoveryRequired"));
                 if (adventureError.HasValue)
@@ -333,7 +340,10 @@ namespace RPGzin.Preparation
                 messageKey = "prep.saved";
             }));
             ActionButton(actions, "confirm", Text("prep.confirm"), () => Run(() => preparation.Confirm()), issues.Count == 0);
-            ActionButton(actions, "start", Text(resumable == null ? "prep.start" : "prep.newAdventure"), Launch, preparation.IsReady && !unreadableAdventure);
+            if (network == null)
+                ActionButton(actions, "start", Text(resumable == null ? "prep.start" : "prep.newAdventure"), Launch, preparation.IsReady && !unreadableAdventure);
+            else if (network.View is { role: Online.E3Role.Player, sheetAdmitted: false } view && view.ownedActors.Length == 0)
+                ActionButton(actions, "e3-sheet", "Enviar ficha confirmada à mesa", SubmitNetworkSheet, preparation.IsReady);
         }
 
         void CreateCharacter()

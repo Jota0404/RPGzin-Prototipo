@@ -32,9 +32,10 @@ namespace RPGzin.Lab
         internal E1NumericProfile Profile { get; }
         internal DungeonState Board => Game.View(0, true);
 
-        internal E1LabSession(Func<long> now, ConfirmedCharacter prepared = null, E1AbilityPackage package = null)
+        internal E1LabSession(Func<long> now, ConfirmedCharacter prepared = null, E1AbilityPackage package = null,
+            bool networkPreparation = false)
         {
-            var timing = new SchedulerTiming(now, ChoiceMilliseconds, DecisionMilliseconds);
+            var timing = new SchedulerTiming(now, networkPreparation ? 10000 : ChoiceMilliseconds, DecisionMilliseconds);
             dice = new SeedDice();
             Game = new DungeonGame(dice, false, timing, E1NumericProfile.Experimental, heroLimit: 3);
 
@@ -42,10 +43,10 @@ namespace RPGzin.Lab
                 Setup(new DungeonCommand { action = "tile", x = wall.Item1, y = wall.Item2, choice = "Wall" });
 
             AddHero(1, 1, 2, "mago", E1Class.Mage, 3);
-            AddHero(2, 2, 2, "guerreiro", E1Class.Warrior, 1, prepared == null ? "elfo" : "humano");
+            AddHero(2, 2, 2, "guerreiro", E1Class.Warrior, 1, prepared == null && !networkPreparation ? "elfo" : "humano");
             AddHero(3, 2, 4, "ranger", E1Class.Shaman, 3);
             AddEnemy(4, 2, "goblin");
-            AddEnemy(6, 4, "lobo", prepared == null ? 1 : 2);
+            AddEnemy(6, 4, "lobo", prepared == null && !networkPreparation ? 1 : 2);
 
             var mage = UnitFor(1);
             var shaman = UnitFor(3);
@@ -71,22 +72,27 @@ namespace RPGzin.Lab
 
             if (prepared != null)
             {
-                int warrior = UnitFor(2);
-                Game.ConfigureExperimentalMartial();
-                if (package.ThreatRules != null) Game.ConfigureThreat(package.ThreatRules);
-                Game.ConfigurePlayableProfile(warrior, prepared.Sheet, new CombatResource(ResourceKind.Rage, 0, 100),
-                    package, prepared.Bar.ToArray());
+                InstallPrepared(prepared.Sheet, package, prepared.Bar.ToArray());
             }
             Setup(new DungeonCommand { action = "spawn", x = ExitX, y = ExitY });
             Game.ConfigureExperimentalRecovery();
-            Setup(new DungeonCommand { action = "begin" });
             Profile = E1NumericProfile.Experimental;
+            if (networkPreparation) return;
+            Setup(new DungeonCommand { action = "begin" });
             if (prepared == null)
             {
                 Setup(new DungeonCommand { action = "combat" });
                 if (!Game.TryGetCombatNumericProfile(Board.encounters, out var profile) || profile.Id != Profile.Id)
                     throw new InvalidOperationException("O encontro de laboratório exige e1-num-0.");
             }
+        }
+
+        internal void InstallPrepared(E1PlayableProfile sheet, E1AbilityPackage package, string[] bar)
+        {
+            Game.ConfigureExperimentalMartial();
+            if (package.ThreatRules != null) Game.ConfigureThreat(package.ThreatRules);
+            Game.ConfigurePlayableProfile(UnitFor(2), sheet, new CombatResource(ResourceKind.Rage, 0, 100),
+                package, bar);
         }
 
         internal E1LabSession(Func<long> now, string contentHash, LocalAdventureCheckpoint checkpoint)
@@ -152,6 +158,9 @@ namespace RPGzin.Lab
 
         internal bool Send(ulong identity, DungeonCommand command, out string error) =>
             Apply(identity, identity == 0, command, out error);
+
+        internal bool Send(ulong identity, bool master, DungeonCommand command, out string error) =>
+            Apply(identity, master, command, out error);
 
         bool Apply(ulong sender, bool master, DungeonCommand command, out string error)
         {
