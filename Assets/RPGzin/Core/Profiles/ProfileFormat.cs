@@ -11,16 +11,18 @@ namespace RPGzin.Core
     internal static class ProfileFormat
     {
         internal const int Version = 1;
+        internal const int ProfileVersion = 2;
 
         internal static XElement Write(PlayerProfile profile) => new XElement("profile",
             new XAttribute("id", profile.Id), new XAttribute("revision", profile.Revision),
-            new XAttribute("textScale", profile.TextScale), profile.Characters.Select(WriteCharacter));
+            new XAttribute("textScale", profile.TextScale), new XAttribute("activeCharacter", profile.ActiveCharacterId),
+            profile.Characters.Select(WriteCharacter));
 
         static XElement WriteCharacter(CharacterProfile c) => new XElement("character",
             new XAttribute("id", c.Id), new XAttribute("name", c.Name), new XAttribute("portrait", c.PortraitId),
             new XAttribute("appearance", c.AppearanceId), new XAttribute("race", c.RaceId),
             new XAttribute("class", c.ClassId), new XAttribute("level", c.Level),
-            new XAttribute("experience", c.Experience), WriteIds("unlocks", c.Unlocks),
+            new XAttribute("experience", c.Experience), new XAttribute("activeLoadout", c.ActiveLoadoutId), WriteIds("unlocks", c.Unlocks),
             new XElement("inventory", c.Inventory.OrderBy(item => item.Key, StringComparer.Ordinal).Select(item =>
                 new XElement("item", new XAttribute("id", item.Key), new XAttribute("quantity", item.Value)))),
             WriteIds("receipts", c.RewardReceipts), new XElement("loadouts", c.Loadouts.Select(WriteLoadout)));
@@ -33,24 +35,36 @@ namespace RPGzin.Core
         static XElement WriteIds(string name, IEnumerable<string> ids) =>
             new XElement(name, ids.Select(id => new XElement("id", new XAttribute("value", id))));
 
-        internal static PlayerProfile Read(XElement node)
+        internal static PlayerProfile Read(XElement node) => Read(node, legacy: false);
+
+        internal static PlayerProfile ReadLegacy(XElement node) => Read(node, legacy: true);
+
+        static PlayerProfile Read(XElement node, bool legacy)
         {
-            Attributes(node, "profile", "id", "revision", "textScale");
+            if (legacy) Attributes(node, "profile", "id", "revision", "textScale");
+            else Attributes(node, "profile", "id", "revision", "textScale", "activeCharacter");
             var profile = new PlayerProfile
             {
                 Id = GuidValue(node, "id"), Revision = GuidValue(node, "revision"),
                 TextScale = (int)node.Attribute("textScale")
             };
             if (profile.TextScale <= 0) throw Invalid();
-            profile.Characters.AddRange(node.Elements().Select(ReadCharacter));
+            profile.Characters.AddRange(node.Elements().Select(character => ReadCharacter(character, legacy)));
+            profile.ActiveCharacterId = legacy
+                ? profile.Characters.LastOrDefault(character => character.Loadouts.Count > 0)?.Id
+                    ?? profile.Characters.FirstOrDefault()?.Id ?? Guid.Empty
+                : OptionalGuid(node, "activeCharacter");
+            if (profile.ActiveCharacterId != Guid.Empty &&
+                !profile.Characters.Any(character => character.Id == profile.ActiveCharacterId)) throw Invalid();
             Distinct(profile.Characters.Select(character => character.Id));
             Distinct(profile.Characters.SelectMany(character => character.RewardReceipts));
             return profile;
         }
 
-        static CharacterProfile ReadCharacter(XElement node)
+        static CharacterProfile ReadCharacter(XElement node, bool legacy)
         {
-            Attributes(node, "character", "id", "name", "portrait", "appearance", "race", "class", "level", "experience");
+            var attributes = new[] { "id", "name", "portrait", "appearance", "race", "class", "level", "experience" };
+            Attributes(node, "character", legacy ? attributes : attributes.Append("activeLoadout").ToArray());
             var fields = Fields(node, "unlocks", "inventory", "receipts", "loadouts");
             var c = new CharacterProfile
             {
@@ -72,6 +86,8 @@ namespace RPGzin.Core
             Attributes(fields[3], "loadouts");
             c.Loadouts.AddRange(fields[3].Elements().Select(ReadLoadout));
             Distinct(c.Loadouts.Select(loadout => loadout.Id));
+            c.ActiveLoadoutId = legacy ? c.Loadouts.LastOrDefault()?.Id ?? Guid.Empty : OptionalGuid(node, "activeLoadout");
+            if (c.ActiveLoadoutId != Guid.Empty && !c.Loadouts.Any(loadout => loadout.Id == c.ActiveLoadoutId)) throw Invalid();
             return c;
         }
 
@@ -123,7 +139,14 @@ namespace RPGzin.Core
 
         internal static Guid GuidValue(XElement node, string name)
         {
-            if (!Guid.TryParseExact(Value(node, name), "D", out var id) || id == Guid.Empty) throw Invalid();
+            var id = OptionalGuid(node, name);
+            if (id == Guid.Empty) throw Invalid();
+            return id;
+        }
+
+        static Guid OptionalGuid(XElement node, string name)
+        {
+            if (!Guid.TryParseExact(Value(node, name), "D", out var id)) throw Invalid();
             return id;
         }
 

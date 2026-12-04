@@ -53,22 +53,28 @@ namespace RPGzin.Core
             get { lock (gate) return draft == null ? null : Copy(draft); }
         }
 
-        public void Select(Guid character, E1Role role, Guid? loadoutId = null, bool newLoadout = false)
+        public void Select(Guid character, E1Role? role = null, Guid? loadoutId = null, bool newLoadout = false)
         {
             lock (gate)
             {
-                Clear();
                 var profile = store.Open();
                 var hero = profile.Characters.Single(entry => entry.Id == character);
-                var saved = newLoadout ? null : hero.Loadouts.FirstOrDefault(entry => entry.RoleId == role.ToString() &&
-                    (!loadoutId.HasValue || entry.Id == loadoutId.Value));
+                var preferred = hero.Loadouts.Find(entry => entry.Id == hero.ActiveLoadoutId);
+                E1Role chosen = role ?? SavedRole(preferred);
+                Guid? desired = loadoutId ?? (SavedRole(preferred) == chosen ? preferred?.Id : null);
+                var saved = newLoadout ? null : hero.Loadouts.FirstOrDefault(entry => entry.RoleId == chosen.ToString() &&
+                    (!desired.HasValue || entry.Id == desired.Value));
                 if (loadoutId.HasValue && saved == null) throw new InvalidOperationException(nameof(loadoutId));
-                draft = saved == null ? new SavedLoadout { Id = Guid.NewGuid(), RoleId = role.ToString(),
-                    SpecializationId = PreparationCatalog.Specialization(role) ?? role.ToString() } : Copy(saved);
+                draft = saved == null ? new SavedLoadout { Id = Guid.NewGuid(), RoleId = chosen.ToString(),
+                    SpecializationId = PreparationCatalog.Specialization(chosen) ?? chosen.ToString() } : Copy(saved);
+                confirmed = null;
                 characterId = hero.Id;
                 revision = profile.Revision;
             }
         }
+
+        static E1Role SavedRole(SavedLoadout loadout) =>
+            loadout?.RoleId == nameof(E1Role.Tank) ? E1Role.Tank : E1Role.Damage;
 
         public void Clear()
         {
@@ -98,10 +104,13 @@ namespace RPGzin.Core
                 confirmed = null;
                 revision = store.Update(revision, profile =>
                 {
-                    var loadouts = Character(profile).Loadouts;
+                    var hero = Character(profile);
+                    var loadouts = hero.Loadouts;
                     int index = loadouts.FindIndex(entry => entry.Id == draft.Id);
                     if (index < 0) loadouts.Add(draft);
                     else loadouts[index] = draft;
+                    hero.ActiveLoadoutId = draft.Id;
+                    profile.ActiveCharacterId = hero.Id;
                 }).Revision;
             }
         }

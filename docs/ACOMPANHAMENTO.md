@@ -206,4 +206,10 @@ bash Tests/Preparation/smoke-mac.sh
 3. Em um perfil descartável, feche o jogo depois de duas gravações. Na pasta `E2` de `Application.persistentDataPath`, trunque **apenas a cópia de teste** de `profile.xml`. Preserve `profile.xml.bak`. Reabra, aceite a restauração e confira o GUID recuperado e a existência de `profile.xml.rejected-…`. Os casos de versão futura, checksum e falha de escrita estão na suíte focal.
 4. Na mesa, sinalize prontidão e confirme que o grupo continua em exploração. Comece um combate na visão de Mestre, vença o primeiro encontro e anote a XP exibida na preparação. Depois de reabrir o jogo, use **Retomar aventura** e **Reprocessar recompensas da bancada** duas vezes. Confira que a experiência continua igual. O roteiro automatizado de ARQ-09 também exercita dois ciclos de derrota e retomada no encontro seguinte, seguidos por uma única vitória premiada.
 
+### Reteste após a primeira rodada no Unity
+
+Em 04/12/2026, o teste de João encontrou texto claro sobre controles claros, rolagem voltando ao início e reabertura na função padrão Armas. O perfil local v1 estava íntegro e conservava Proteção, arma e escudo, cinco habilidades e a ordem da barra. O leitor v2 recupera a configuração de arquivos v1 pela ordem gravada, mantém o original durante a leitura e grava a referência explícita à ficha ativa no próximo salvamento. O backup conserva o arquivo anterior.
+
+Os controles agora têm fundo escuro e texto claro. A preparação mantém a posição de rolagem ao refazer os controles. A suíte passou com 667 verificações, 76 no recorte E2. O Play Mode no macOS passou com 23 verificações, incluindo rolagem em área reduzida e restauração da função, equipamento e barra. Na abertura gráfica do Unity, a ficha de Proteção de João reapareceu com suas cinco habilidades. Os builds anteriores continuam associados a `aa98bda`. A correção foi retestada no editor macOS.
+
 E2 fica **em validação**, aguardando aceite de João.

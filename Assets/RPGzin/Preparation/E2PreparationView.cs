@@ -17,6 +17,9 @@ namespace RPGzin.Preparation
         GameObject host, inputHost;
         PanelSettings panel;
         VisualElement root, content;
+        ScrollView scroll;
+        IVisualElementScheduledItem restoreFocus;
+        bool renderedBoard;
         Action onClose;
         E2Text text;
         LocalProfileStore store;
@@ -61,6 +64,13 @@ namespace RPGzin.Preparation
             root = document.rootVisualElement;
             root.styleSheets.Add(Resources.Load<StyleSheet>("E2/Preparation"));
             root.AddToClassList("e2-screen");
+            scroll = new ScrollView { name = "e2-scroll" };
+            scroll.style.flexGrow = 1;
+            content = new VisualElement();
+            content.AddToClassList("e2-content");
+            scroll.Add(content);
+            root.Add(scroll);
+            renderedBoard = false;
             focusedKey = "back";
             Run(() =>
             {
@@ -75,6 +85,7 @@ namespace RPGzin.Preparation
 
         void Close()
         {
+            restoreFocus?.Pause();
             host.SetActive(false);
             if (inputHost != null) inputHost.SetActive(false);
             Destroy(host);
@@ -138,36 +149,39 @@ namespace RPGzin.Preparation
             storageError = null;
             stale = false;
             textScale = profile.TextScale;
-            if (!profile.Characters.Any(character => character.Id == selected))
-                selected = profile.Characters.FirstOrDefault()?.Id ?? Guid.Empty;
-            if (selected != Guid.Empty) preparation.Select(selected, role);
+            selected = profile.ActiveCharacterId != Guid.Empty ? profile.ActiveCharacterId :
+                profile.Characters.FirstOrDefault()?.Id ?? Guid.Empty;
+            if (selected == Guid.Empty) preparation.Clear();
+            else SelectCharacter(selected);
+        }
+
+        void SelectCharacter(Guid character)
+        {
+            preparation.Select(character);
+            selected = character;
+            role = preparation.Draft.RoleId == nameof(E1Role.Tank) ? E1Role.Tank : E1Role.Damage;
         }
 
         void Render()
         {
             if (!IsOpen) return;
-            root.Clear();
-            var scroll = new ScrollView();
-            root.Add(scroll);
-            scroll.style.flexGrow = 1;
-            content = new VisualElement();
-            content.AddToClassList("e2-content");
+            bool board = adventure != null;
+            bool changedScreen = board != renderedBoard;
+            Vector2 previousOffset = changedScreen ? Vector2.zero : scroll.scrollOffset;
+            renderedBoard = board;
+
+            content.Clear();
             content.style.fontSize = Math.Max(1, 16f * textScale / 100f);
-            scroll.Add(content);
-            if (adventure == null) DrawPreparation();
-            else DrawBoard();
+            if (board) DrawBoard();
+            else DrawPreparation();
             if (messageKey != null) Line(Text(messageKey));
-            string focus = focusedKey;
-            var first = content.Q<Button>(adventure == null ? "back" : "board-return");
-            var preferred = focus == null ? null : content.Q<VisualElement>(focus);
-            root.schedule.Execute(() =>
+
+            var preferred = focusedKey == null ? null : content.Q<VisualElement>(focusedKey);
+            restoreFocus?.Pause();
+            restoreFocus = root.schedule.Execute(() =>
             {
-                var target = preferred != null && preferred.panel != null && preferred.enabledInHierarchy ? preferred : first;
-                if (target?.panel != null)
-                {
-                    target.Focus();
-                    scroll.ScrollTo(target);
-                }
+                if (preferred?.panel != null && preferred.enabledInHierarchy) preferred.Focus();
+                scroll.scrollOffset = previousOffset;
             });
         }
 
@@ -208,8 +222,13 @@ namespace RPGzin.Preparation
             ActionButton(scaling, "font-up", Text("profile.fontUp"), () => Scale(checked(textScale + 10)));
             ActionButton(scaling, "font-reset", Text("profile.fontReset"), () => Scale(100), textScale != 100);
 
-            var field = new TextField(Text("profile.name")) { value = newName ?? "" };
-            field.RegisterCallback<FocusInEvent>(_ => field.AddToClassList("e2-field-focused"));
+            var field = new TextField(Text("profile.name")) { name = "character-name", value = newName ?? "" };
+            field.AddToClassList("e2-field");
+            field.RegisterCallback<FocusInEvent>(_ =>
+            {
+                focusedKey = field.name;
+                field.AddToClassList("e2-field-focused");
+            });
             field.RegisterCallback<FocusOutEvent>(_ => field.RemoveFromClassList("e2-field-focused"));
             field.AddToClassList("unity-base-field__aligned");
             field.RegisterValueChangedCallback(change => newName = change.newValue);
@@ -225,8 +244,7 @@ namespace RPGzin.Preparation
                 string label = character.Id == selected ? Text("prep.selected", character.Name) : character.Name;
                 ActionButton(characters, "hero-" + character.Id.ToString("N"), label, () => Run(() =>
                 {
-                    selected = character.Id;
-                    preparation.Select(selected, role);
+                    SelectCharacter(character.Id);
                 }));
             }
             Line(Text("profile.identity", hero.Name, hero.Id));
@@ -330,10 +348,13 @@ namespace RPGzin.Preparation
             {
                 var character = new CharacterProfile { Id = Guid.NewGuid(), Name = newName.Trim(),
                     ClassId = nameof(E1Class.Warrior), RaceId = nameof(E1Race.Human), PortraitId = "square" };
-                profile = store.Update(profile.Revision, data => data.Characters.Add(character));
-                selected = character.Id;
+                profile = store.Update(profile.Revision, data =>
+                {
+                    data.Characters.Add(character);
+                    data.ActiveCharacterId = character.Id;
+                });
                 newName = "";
-                preparation.Select(selected, role);
+                SelectCharacter(character.Id);
                 messageKey = "profile.created";
             });
         }
@@ -414,6 +435,7 @@ namespace RPGzin.Preparation
                 action();
             }) { text = label, name = key };
             button.AddToClassList("e2-button");
+            button.RegisterCallback<FocusInEvent>(_ => focusedKey = key);
             button.SetEnabled(enabled);
             parent.Add(button);
             return button;

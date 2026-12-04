@@ -85,14 +85,31 @@ public static class E2Smoke
         Check(!root.Q<Button>("start").enabledSelf, "switching role clears confirmation");
         Click("gear-WeaponAndShield");
         yield return null;
+        var scroll = root.Q<ScrollView>("e2-scroll");
+        scroll.style.flexGrow = 0;
+        scroll.style.flexShrink = 0;
+        scroll.style.height = 196;
+        yield return null;
+        Check(scroll.verticalScroller.highValue > 120, "test viewport has scrollable preparation controls");
+        scroll.scrollOffset = new Vector2(0, 120);
         Click("ability-desafiar-da-vigia");
         yield return null;
+        Check(root.Q<ScrollView>("e2-scroll") == scroll && Math.Abs(scroll.scrollOffset.y - 120) < 2,
+            "changing a selection keeps the current scroll position");
         Click("ability-defesa-da-vigia");
         yield return null;
         Click("down-0");
         yield return null;
         Click("save");
         yield return null;
+        Click("back");
+        yield return null;
+        Open();
+        yield return null;
+        Check(root.Q<Button>("role-Tank").text.Contains("Selecionado") &&
+            root.Q<Button>("gear-WeaponAndShield").text.Contains("Selecionado") &&
+            root.Query<Label>().ToList().Any(label => label.text == "1. Defesa da Vigia"),
+            "reopening restores saved role, equipment, abilities and bar");
         Click("confirm");
         yield return null;
         Click("start");

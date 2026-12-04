@@ -7,6 +7,7 @@ namespace RPGzin.Core
     {
         public Guid Id { get; internal set; }
         public Guid Revision { get; internal set; }
+        public Guid ActiveCharacterId { get; set; }
         public int TextScale { get; set; } = 100;
         public List<CharacterProfile> Characters { get; } = new List<CharacterProfile>();
     }
@@ -23,6 +24,7 @@ namespace RPGzin.Core
         public long Experience { get; set; }
         public List<string> Unlocks { get; } = new List<string>();
         public Dictionary<string, int> Inventory { get; } = new Dictionary<string, int>(StringComparer.Ordinal);
+        public Guid ActiveLoadoutId { get; internal set; }
         public List<SavedLoadout> Loadouts { get; } = new List<SavedLoadout>();
         internal List<string> RewardReceipts { get; } = new List<string>();
     }
