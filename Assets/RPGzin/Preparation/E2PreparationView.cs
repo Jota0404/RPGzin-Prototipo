@@ -209,7 +209,8 @@ namespace RPGzin.Preparation
             ActionButton(scaling, "font-reset", Text("profile.fontReset"), () => Scale(100), textScale != 100);
 
             var field = new TextField(Text("profile.name")) { value = newName ?? "" };
-            field.AddToClassList("e2-field");
+            field.RegisterCallback<FocusInEvent>(_ => field.AddToClassList("e2-field-focused"));
+            field.RegisterCallback<FocusOutEvent>(_ => field.RemoveFromClassList("e2-field-focused"));
             field.AddToClassList("unity-base-field__aligned");
             field.RegisterValueChangedCallback(change => newName = change.newValue);
             content.Add(field);

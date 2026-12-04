@@ -1,10 +1,10 @@
 .e2-screen { flex-grow: 1; color: #f6f6f6; background-color: #171b21; }
 .e2-content { width: 100%; max-width: 760px; align-self: center; padding: 12px; }
-.e2-line { white-space: normal; margin-bottom: 6px; }
+.e2-line { color: #f6f6f6; white-space: normal; margin-bottom: 6px; }
 .e2-heading { -unity-font-style: bold; margin-top: 6px; }
 .e2-actions { flex-direction: row; flex-wrap: wrap; }
 .e2-button { white-space: normal; min-height: 32px; margin: 3px; }
-.e2-button:focus, .e2-field:focus, .e2-field:focus-within {
+.e2-button:focus, .e2-field-focused {
     border-top-color: white; border-right-color: white; border-bottom-color: white; border-left-color: white;
     border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;
 }
