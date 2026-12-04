@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | E0 | em validação | Sete critérios de saída conferidos. Falta registrar a revisão por pares da consolidação e o aceite da etapa. [Condição de encerramento](FECHAMENTO-E0.md#condição-para-encerrar-e0) | UI de menu e ficha aceita para a primeira versão funcional em 04/12. Aceite da etapa pendente. |
 | E1 | em desenvolvimento | Há implementação anterior de E1-A e extensões. E0 segue como dependência canônica. Completar os critérios de E1 antes de apresentar a etapa em validação. | Pendente para a etapa inteira. O aceite técnico histórico de E1-A.01–05 e o aceite da bancada E1-A.06 estão registrados abaixo. |
-| E2 | em validação | Blocos A–E verificados no macOS sobre o recorte experimental. Build Windows x64 e roteiro de aceite registrados abaixo. Execução em Windows real pendente. | Pendente. |
+| E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04. A simulação de REG-06 é o primeiro recorte. E0 segue aberto, com a dependência canônica para o aceite de E1. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -212,4 +212,8 @@ Em 04/12/2026, o teste de João encontrou texto claro sobre controles claros, ro
 
 Os controles agora têm fundo escuro e texto claro. A preparação mantém a posição de rolagem ao refazer os controles. A suíte passou com 667 verificações, 76 no recorte E2. O Play Mode no macOS passou com 23 verificações, incluindo rolagem em área reduzida e restauração da função, equipamento e barra. Na abertura gráfica do Unity, a ficha de Proteção de João reapareceu com suas cinco habilidades. Os builds anteriores continuam associados a `aa98bda`. A correção foi retestada no editor macOS.
 
-E2 fica **em validação**, aguardando aceite de João.
+### Aceite funcional de E2
+
+Em 04/12/2026, João confirmou no Unity que a ficha salvou e reabriu corretamente após a correção `717ec01` e deu aceite explícito a E2. A etapa está **concluída com teste de polimento pendente**. O aceite cobre o fluxo funcional do recorte experimental. João manteve o polimento visual da preparação como ressalva explícita.
+
+A execução em Windows real segue como pendência de plataforma. A verificação manual de foco, ampliação do texto, contraste e sinais sem cor integra a rodada de polimento descrita no bloco E.
