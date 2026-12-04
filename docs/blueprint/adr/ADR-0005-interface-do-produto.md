@@ -1,10 +1,10 @@
 # ADR-0005 | Interface do produto
 
-**Versão:** 2.1 | **Data da revisão:** 04/12/2026 | **Natureza:** planejamento
+**Versão:** 2.2 | **Data da revisão:** 04/12/2026 | **Natureza:** planejamento
 
 ## Status
 
-Proposto. A escolha aguarda aceite explícito de João.
+Aceito por João em 04/12/2026 para a primeira versão funcional de menu e ficha.
 
 ## Contexto
 
@@ -24,13 +24,13 @@ No jogo, `SessionMenu` alterna a apresentação e controla o bloqueio de entrada
 
 A estimativa de tempo depende da validação da integração com a mesa. A separação de apresentação e estado é um requisito do fluxo proposto. A escolha de um padrão específico de apresentação pode ser tratada no desenho de E2.
 
-## Decisão proposta
+## Decisão
 
-Usar **UI Toolkit para menu e ficha**. A navegação bidirecional por Tab já funciona no jogador publicado nas duas plataformas e a prova manteve foco, prontidão e escala nos tamanhos observados. Manter uGUI como alternativa técnica se a integração com a mesa revelar falha impeditiva de entrada ou foco. Registrar autor, data e fundamento quando houver aceite.
+Usar **UI Toolkit para menu e ficha**. A navegação bidirecional por Tab já funciona no jogador publicado nas duas plataformas e a prova manteve foco, prontidão e escala nos tamanhos observados. Manter uGUI como alternativa técnica se a integração com a mesa revelar falha impeditiva de entrada ou foco. Validar o fluxo com controles mínimos. O polimento visual vem depois do aceite funcional.
 
 ## Consequências e verificação da integração
 
-A aprovação orienta os componentes e o vínculo de estado da interface de E2. A primeira entrega pode usar controles funcionais mínimos, preservando os requisitos de navegação e escala. A implementação dependente deve registrar evidências próprias.
+A decisão orienta os componentes e o vínculo de estado da interface de E2. A primeira entrega pode usar controles funcionais mínimos, preservando os requisitos de navegação e escala. A implementação dependente deve registrar evidências próprias.
 
 Na transição menu → mesa → menu, conferir em macOS e Windows x64 que Enter ativa somente o controle focado, que a grade fica bloqueada enquanto o painel captura a entrada, que a mesa recebe o teclado ao assumir a entrada e que o retorno devolve o foco ao primeiro comando do menu. Conferir também prontidão, indicador de foco e escala com a interface integrada. Quadros, escala ampliada e tecnologia assistiva seguem o roteiro de parâmetros. [PARAM-08/09](../../PARAM-08-09.md)
 
