@@ -136,10 +136,18 @@ namespace RPGzin.Preparation
             {
                 if (active == null)
                 {
-                    int candidate = board.nominated != 0 ? board.nominated : target;
                     var actions = Row();
-                    if (master) Command(actions, "choose", "board.choose", target);
-                    else Command(actions, "accept", "board.accept", candidate);
+                    if (master && selectedActor?.monster == true)
+                        Command(actions, "choose", "board.choose", selectedActor.id);
+                    var candidate = master ? selectedActor : board.actors.Find(actor => actor.id == hero);
+                    if (candidate != null && !candidate.monster && board.eligible.Contains(candidate.id))
+                    {
+                        ulong owner = master ? candidate.owner : Player;
+                        if (board.nominated == candidate.id)
+                            ActionButton(actions, "accept", Text("board.accept"), () => Send("accept", candidate.id, sender: owner));
+                        else
+                            ActionButton(actions, "nominate", Text("board.nominate"), () => Send("nominate", candidate.id, sender: owner));
+                    }
                 }
                 else if (master || active.id == hero)
                 {
@@ -222,11 +230,11 @@ namespace RPGzin.Preparation
         void Command(VisualElement row, string action, string label, int actor) =>
             ActionButton(row, action, Text(label), () => Send(action, actor));
 
-        void Send(string action, int actor, string choice = null, int? destination = null)
+        void Send(string action, int actor, string choice = null, int? destination = null, ulong? sender = null)
         {
             Run(() =>
             {
-                bool ok = adventure.Send(master ? 0 : Player, new DungeonCommand
+                bool ok = adventure.Send(sender ?? (master ? 0 : Player), new DungeonCommand
                 {
                     action = action, actor = actor, choice = choice, x = x, y = y, target = destination ?? target
                 }, out bool newReward);

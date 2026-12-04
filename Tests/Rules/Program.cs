@@ -28,7 +28,15 @@ class Program
    E2RewardTests.InterruptReward(rewardDirectory);
    return;
   }
-  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--arq-06 arquivo.json | --arq-08 arquivo.bin]");
+  if (args is ["--e2"])
+  {
+   ProfileTests.Run(Check);
+   PreparationTests.Run(Check);
+   E2RewardTests.Run(Check);
+   Console.WriteLine($"{checks} verificações de E2 aprovadas.");
+   return;
+  }
+  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --arq-06 arquivo.json | --arq-08 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
   OpeningTests.Run(Check);

@@ -101,6 +101,8 @@
   <text id="board.reach">Alcance de {0}: {1} casas · {2}</text>
   <text id="board.near">alvo ao alcance e visível</text>
   <text id="board.far">alvo fora do alcance ou da visão</text>
+  <text id="board.phase.concluída">Aventura concluída</text>
+  <text id="board.nominate">Indicar ativação</text>
   <text id="board.accept">Aceitar ativação</text>
   <text id="board.choose">Escolher ativação (Mestre)</text>
   <text id="board.move">Mover um passo</text>
