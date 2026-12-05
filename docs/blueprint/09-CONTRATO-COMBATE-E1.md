@@ -54,6 +54,8 @@ Um totem ativo por elemento: terra, fogo, água e ar. Recolocar o mesmo elemento
 
 Cada inimigo acumula ameaça conforme regras de dano e cura. Cura considera PV efetivamente restaurados, sem sobrecura. Provocação eleva ao topo se necessário e força o alvo temporariamente; ao terminar, volta a regra normal de ameaça. Valores, margem de troca, divisão da ameaça de cura, duração, imunidades e exceções explícitas permanecem pendentes. Menor PV não substitui universalmente ameaça.
 
+**[DECIDIDO em 05/12/2026; DEC-19 e IA-05]** Perder a visão do alvo atual, por si só, preserva a ameaça acumulada e o foco enquanto a regra de ameaça ou de provocação o mantiver. O monstro pode se deslocar legalmente até a última casa em que viu o alvo. Ataques contra esse alvo exigem que a linha de visão seja restabelecida e que os demais requisitos da ação sejam atendidos. A última posição só é atualizada quando o alvo está visível. Se o monstro chegar à última casa sem recuperar a visão, ele espera enquanto o foco continuar válido. Os relógios e a expiração da provocação continuam seguindo as regras vigentes.
+
 ## Morte, derrota e retorno [DEC-21]
 
 A zero PV, o personagem está morto; cura comum não ressuscita. Retorno depende de ressurreição apropriada ou recuperação após derrota total. Wipe retorna ao último checkpoint, preservando encontros concluídos, reiniciando os inacabados e impedindo recompensa duplicada. Recursos recuperados, posição exata de retorno, condições/custos da ressurreição, efeitos sobre preparação/totens e regras de fuga ainda precisam de especificação.

@@ -10,6 +10,7 @@
     <ProjectReference Include="Core/Core.csproj" />
     <Compile Include="../../Assets/RPGzin/Lab/E1LabSession.cs" />
     <Compile Include="../../Assets/RPGzin/Lab/E2LocalAdventure.cs" />
+    <Compile Include="../../Assets/RPGzin/Lab/E4PerceptionLab.cs" />
     <Compile Include="../../Assets/RPGzin/Preparation/E2Text.cs" />
     <Compile Include="*.cs" />
     <Content Include="../../Assets/RPGzin/Resources/E2/pt-BR.xml" TargetPath="Content/e2-pt-BR.xml"

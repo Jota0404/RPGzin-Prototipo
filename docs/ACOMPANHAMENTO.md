@@ -10,6 +10,7 @@
 | E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
 | E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. O bloco Relay amplia o transporte do adaptador. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou E3-A e o bloco Relay em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
+| E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida pendente. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -320,3 +321,34 @@ Na preparação da rodada, foi confirmada uma única rota padrão disponível no
 Na revisão manual de polimento, conferir teclado e contraste ao saber que a mesa pausou, reabrir a mesma sessão pelo controle de retorno, conferir a indicação e o prazo nas duas visões e verificar a projeção dos diagnósticos. LOC-01 dos textos legados é uma pendência separada. A passagem para VS exige conclusão da rodada técnica, resolução das decisões de produto aplicáveis e aceite explícito de João.
 
 Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica pendente. Foco, ampliação, contraste e sinais sem cor continuam na rodada manual de polimento de E2. A evidência de E3-A vale para o macOS e para os limites locais testados. A fatia vertical aguarda a conclusão e o aceite explícito de E3.
+
+## E4 · Fundação de IA
+
+### E4-A · Percepção em laboratório
+
+João autorizou começar somente este bloco em 05/12/2026 enquanto a [rodada Relay em duas redes](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) aguarda um segundo dispositivo. A execução foi do Codex na branch local `feature/e4-a-percepcao`, a partir da `main` em `56fe1fe`. A estimativa registrada no roadmap é GG para E4. João aceitou o recorte de laboratório em 05/12/2026 com base na entrega `c1f083c`.
+
+#### IA-05 · Fronteira e memória da bancada
+
+A autoridade produz um instantâneo somente leitura para um monstro vivo. A revisão identifica a captura. A geometria, as portas e a distância seguem a linha de visão do núcleo. Cada oponente vivo visível entra com a ameaça e a provocação que o núcleo calcula para o par observador–alvo. O recorte entrega aos aliados visíveis só identidade, posição e relação de lado, com os campos de ameaça neutros. PV, reações privadas e indicações ainda sem aceite ficam fora da observação.
+
+A bancada recebe a observação e o orçamento de passos. A prova de geometria usa apenas a visão atual. A prova de perseguição recebe também o ID do foco vigente, fornecido pelo cenário, e a última casa vista desse alvo. A bancada devolve a lembrança atualizada ao cenário e refaz a grade a cada chamada, tratando células desconhecidas como opacas e intransitáveis. O alcance da decisão de bancada é de uma casa. A decisão de movimento usa PV neutro e risco de reação desativado. [Observação](../Assets/RPGzin/Core/DungeonPerception.cs) · [Bancada](../Assets/RPGzin/Lab/E4PerceptionLab.cs).
+
+#### Evidência e reprodução
+
+A revisão atual de E4-A nesta branch, sobre `ff14f5a`, passou com **693 verificações**, incluindo **26 de IA-05**, no macOS arm64 com .NET SDK 11.0.100. As assinaturas de ARQ-06 e ARQ-08 coincidiram com os SHA-256 do manifesto integrado. A regressão da primeira entrega ainda cobre portas abertas e fechadas, posição e PV de outro oponente oculto, terreno oculto e indicação de turno sem aceite. [Cenários CLI](../Tests/Rules/PerceptionTests.cs) · [Manifesto](evidence/e1-fixtures.sha256).
+
+Da raiz do repositório, execute `dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers`. Confira as 26 linhas `PASS IA-05` e o total de 693. Para repetir a comparação de arquitetura, gere as fixtures passando `-- --arq-06 arq-06.json` e `-- --arq-08 arq-08.bin` em duas execuções e compare com `docs/evidence/e1-fixtures.sha256`.
+
+#### Prova de aggro sem linha de visão · 05/12/2026
+
+João definiu que o monstro conserva o aggro enquanto o foco for válido e segue até a última casa em que viu o alvo. Ao chegar sem recuperar a visão, ele espera e passa o turno. A última posição acompanha somente o alvo visível. Para atacar, o monstro precisa recuperar a visão e cumprir os requisitos da ação. [Contrato de ameaça](blueprint/09-CONTRATO-COMBATE-E1.md#totens-e-ameaça-dec-1819).
+
+- **Perseguição e troca de foco.** O deslocamento oculto preservou a lembrança e o caminho do provocador. Um cenário com orçamento de um passo iniciou o contorno de uma quina bloqueada mesmo com a distância até a última casa ainda igual. Ao mudar o foco para o mago visível, a decisão passou a usar a casa do mago.
+- **Visão e alcance.** O ataque foi recusado contra alvo oculto dentro do alcance e contra alvo visível fora do alcance, com o estado autoritativo preservado. Após recuperar visão e alcance, o executor aplicou o ataque e registrou 8 PV de dano.
+- **Espera e expiração.** Ao chegar à última casa, o monstro passou dois turnos na mesma posição, sem atacar. A provocação seguiu válida depois da primeira passagem e expirou normalmente na segunda. Sem foco vigente no cenário, a próxima decisão descartou a lembrança antiga.
+
+#### Pendências antes da partida
+
+- **Aceite de laboratório.** João aceitou a percepção, a perseguição até a última casa vista e a espera enquanto o foco estiver válido. O roteiro acima conserva a execução reproduzível da revisão aceita.
+- **Integração.** Aguardar autorização para ligar a decisão ao `runauto`. A partida precisa fornecer o foco vigente sem revelar a posição oculta, reavaliar observação e requisitos quando o deslocamento mudar a visibilidade, revalidar alvo e caminho no executor autoritativo e exercitar a resposta a rejeição ou ausência de plano. A memória existe no cenário de laboratório. O ciclo de vida da memória na partida e seu tratamento em recuperação e replay ficam para a integração. E3 continua pendente na issue #22, e a VS ainda vai começar.
