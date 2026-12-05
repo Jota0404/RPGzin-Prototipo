@@ -33,9 +33,10 @@ namespace RPGzin.Lab
         internal DungeonState Board => Game.View(0, true);
 
         internal E1LabSession(Func<long> now, ConfirmedCharacter prepared = null, E1AbilityPackage package = null,
-            bool networkPreparation = false)
+            SchedulerTiming networkTiming = null)
         {
-            var timing = new SchedulerTiming(now, networkPreparation ? 10000 : ChoiceMilliseconds, DecisionMilliseconds);
+            bool networkPreparation = networkTiming != null;
+            var timing = networkTiming ?? new SchedulerTiming(now, ChoiceMilliseconds, DecisionMilliseconds);
             dice = new SeedDice();
             Game = new DungeonGame(dice, false, timing, E1NumericProfile.Experimental, heroLimit: 3);
 

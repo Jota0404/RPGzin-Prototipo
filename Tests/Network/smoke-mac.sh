@@ -69,6 +69,7 @@ run_case() (
         await_file capacity-player.limit
     fi
     launch excess
+    if [ "$limit" -eq 3 ]; then launch wrong-return; fi
     for pid in "${pids[@]}"; do wait "$pid"; done
     rg '^PASS E3-A' "$evidence" -g '*.log'
     rg '^E3-A CAPACITY refused: Sala no limite' "$evidence" -g '*.log'

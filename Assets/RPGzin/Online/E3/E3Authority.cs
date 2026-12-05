@@ -123,13 +123,15 @@ namespace RPGzin.Online
         string publishedPause = "";
 
         internal E3Authority(E3Capacity capacity, E1AbilityPackage package, Func<long> now,
-            E3Role hostRole, string masterInvite, string auditContentHash)
+            E3Role hostRole, string masterInvite, string auditContentHash,
+            long choiceMilliseconds = 10000, long decisionMilliseconds = 60000)
         {
             this.capacity = capacity;
             this.package = package;
             this.masterInvite = masterInvite;
             clock = new E3PauseClock(now);
-            lab = new E1LabSession(clock.Advance, networkPreparation: true);
+            var timing = new SchedulerTiming(clock.Advance, choiceMilliseconds, decisionMilliseconds);
+            lab = new E1LabSession(clock.Advance, networkTiming: timing);
             actorsBySlot = new[] { Mage, Warrior, Shaman }.ToDictionary(slot => slot, lab.UnitFor);
             if (auditContentHash != null) lab.Game.StartResolvedJournal(auditContentHash);
             var host = new Participant { Role = hostRole };

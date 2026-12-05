@@ -84,13 +84,20 @@ public sealed class E3Probe : MonoBehaviour
         }
         E3Role? hostRole = mode == "host" ? E3Role.Player :
             mode is "capacity-host" or "loss-host" ? E3Role.Master : (E3Role?)null;
-        ui.ConnectNetwork(hostRole, port, mode is "host" or "master" ? invite : null, capacity, audit: true);
+        ui.ConnectNetwork(hostRole, port, mode is "host" or "master" ? invite : null, capacity, audit: true,
+            ticket: mode == "wrong-return" ? new string('A', 64) : null);
         ui.Network.Received += json => message = json;
 
         if (mode == "excess")
         {
             while (ui.Network.Status != E3Authority.Full) yield return null;
             Check(View == null, "excedente recusado sem snapshot");
+            yield break;
+        }
+        if (mode == "wrong-return")
+        {
+            while (ui.Network.Status != E3Authority.InvalidReturn) yield return null;
+            Check(View == null, "aprovação em loopback recusa credencial inválida sem snapshot");
             yield break;
         }
 
@@ -127,6 +134,10 @@ public sealed class E3Probe : MonoBehaviour
             {
                 yield return PrepareSheet();
                 while (View.phase != "exploração") yield return null;
+                int previous = View.revision;
+                Send("move", 2, -1, 2);
+                while (View.error != E3Wire.Invalid) yield return null;
+                Check(View.revision == previous, "handler de rede recusa coordenada inválida sem mudança de revisão");
                 Button("e3-cell-3-2");
                 while (View.actors.All(a => a.id != 2 || a.x != 3)) yield return null;
                 VerifyPosition(2, 3, 2);
@@ -413,6 +424,17 @@ public sealed class E3Probe : MonoBehaviour
             "saldos sobrepostos correm em paralelo");
         elapsed = 152000;
         Check(clock.Advance() == 2000 && !clock.PlayerPause, "retoma após o último saldo, com excedente de tempo exato");
+
+        var configured = new E3Authority(new E3Capacity(2), package, () => 0, E3Role.Master, null, null,
+            choiceMilliseconds: 4000, decisionMilliseconds: 9000);
+        configured.Connected(0);
+        configured.Reserve(1, null);
+        configured.Connected(1);
+        string Configure(ulong sender, string action, int sequence) => configured.Execute(sender,
+            new E3Request { action = action, sequence = sequence, revision = configured.Game.Revision, sheet = sheet });
+        Check(Configure(1, "sheet", 1) == null && Configure(0, "begin", 1) == null &&
+            Configure(0, "combat", 2) == null && configured.Game.RemainingDecisionMilliseconds is 4000 or 9000,
+            "configuração alternativa de prazos chega ao agendador autoritativo");
     }
     IEnumerator CheckRelay()
     {
