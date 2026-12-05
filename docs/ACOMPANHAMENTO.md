@@ -10,7 +10,7 @@
 | E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
 | E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. O bloco Relay amplia o transporte do adaptador. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou E3-A e o bloco Relay em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
-| E4-A | em validação | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida pendente. | João autorizou antecipar somente E4-A em 05/12/2026 e escolheu testar a regra antes do aceite. |
+| E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida pendente. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -326,7 +326,7 @@ Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica 
 
 ### E4-A · Percepção em laboratório
 
-João autorizou começar somente este bloco em 05/12/2026 enquanto a [rodada Relay em duas redes](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) aguarda um segundo dispositivo. A execução é do Codex na branch local `feature/e4-a-percepcao`, a partir da `main` em `56fe1fe`. A estimativa registrada no roadmap é GG para E4. O aceite de E4-A e a estimativa do bloco seguem pendentes.
+João autorizou começar somente este bloco em 05/12/2026 enquanto a [rodada Relay em duas redes](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) aguarda um segundo dispositivo. A execução foi do Codex na branch local `feature/e4-a-percepcao`, a partir da `main` em `56fe1fe`. A estimativa registrada no roadmap é GG para E4. João aceitou o recorte de laboratório em 05/12/2026 com base na entrega `c1f083c`.
 
 #### IA-05 · Fronteira e memória da bancada
 
@@ -350,5 +350,5 @@ João definiu que o monstro conserva o aggro enquanto o foco for válido e segue
 
 #### Pendências antes da partida
 
-- **Teste de polimento pendente.** O gestor pode reproduzir a prova pelo comando acima e encaminhar o recorte para aceite explícito de João.
+- **Aceite de laboratório.** João aceitou a percepção, a perseguição até a última casa vista e a espera enquanto o foco estiver válido. O roteiro acima conserva a execução reproduzível da revisão aceita.
 - **Integração.** Aguardar autorização para ligar a decisão ao `runauto`. A partida precisa fornecer o foco vigente sem revelar a posição oculta, reavaliar observação e requisitos quando o deslocamento mudar a visibilidade, revalidar alvo e caminho no executor autoritativo e exercitar a resposta a rejeição ou ausência de plano. A memória existe no cenário de laboratório. O ciclo de vida da memória na partida e seu tratamento em recuperação e replay ficam para a integração. E3 continua pendente na issue #22, e a VS ainda vai começar.
