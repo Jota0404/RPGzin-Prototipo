@@ -1,4 +1,4 @@
-# ADR-0018 | Retorno à mesa na alocação Relay
+# ADR-0023 | Retorno à mesa na alocação Relay
 
 **Status:** Proposto para E3. A janela final de produto e a prova em serviço real seguem abertas.
 
