@@ -1,0 +1,162 @@
+RPGzin · E3 · Robustez local
+caa20f20ea6685d44c3ada4dc5c31c280885e127 | Unity 6000.3.28f1 | 27.2.1 | arm64
+Player macOS Mono, NGO 2.14.0, UTP 2.7.4, MPS 2.4.1, Newtonsoft JSON 3.2.2.
+Comando: bash Tests/Network/smoke-mac.sh all. Status final 0.
+Provas isoladas com relógio simulado e Relay substituído. Portas UDP 17783–17785 para testes em loopback.
+11 projeções capturadas no cenário de 3 conexões, de 525 a 4703 bytes UTF-8.
+Os logs a seguir omitem os GUIDs e não exportam credenciais. A issue #22 cobre a rodada em redes distintas.
+
+[relay-offline/relay.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Relay isolado: 2 conexões totais, alocação de 1 convidados por DTLS
+PASS E3-A Relay isolado: 3 conexões totais, alocação de 2 convidados por DTLS
+PASS E3-A Relay isolado: 4 conexões totais, alocação de 3 convidados por DTLS
+PASS E3-A Relay isolado: cliente normaliza código e usa JoinAllocation sem alocar vagas
+PASS E3-A Relay isolado: cancelar alocação em curso impede pedir código ou iniciar o transporte
+PASS E3-A controle local segue as chaves de localização
+PASS E3-A seletor de Relay e ação localizada na interface
+PASS E3-A interface rejeita código vazio antes de autenticar
+PASS E3-A relay-offline completed
+
+[contracts-offline/contracts.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A conexão inicial reservada
+PASS E3-A ARQ-10: 22 envelopes recusados e hash autoritativo preservado
+PASS E3-A habilidade inelegível recusada sem alterar estado
+PASS E3-A ficha válida admite o ator confirmado
+PASS E3-A repetição da ficha não altera propriedade
+PASS E3-A retorno sem credencial não reassocia o guerreiro
+PASS E3-A retorno legítimo reassocia e descarta uso concorrente
+PASS E3-A Mestre inicia combate
+PASS E3-A núcleo abre decisão de 10 ou 60 segundos
+PASS E3-A perda no combate suspende decisão no adaptador
+PASS E3-A retorno restaura participante
+PASS E3-A segunda queda esgota saldo sem renovação
+PASS E3-A núcleo resolve a borda do prazo após suspensão
+PASS E3-A retorno após gastar o saldo ainda recupera propriedade na alocação viva
+PASS E3-A indicação de aliado chega ao controlador durante escolha
+PASS E3-A aceite exclusivo do controlador abre decisão de 60 s
+PASS E3-A passagem de turno autorizada pelo adaptador
+PASS E3-A duplicata de turno não exerce segunda ação
+PASS E3-A bancada de E1 acumula derrota sem alterar o save pessoal
+PASS E3-A Mestre recupera o checkpoint vivo após derrota e mantém controle de personagem
+PASS E3-A vitória gera um registro de recompensa na mesa
+PASS E3-A saída e retorno após recompensa preservam o registro sem duplicá-lo
+PASS E3-A pausa do Mestre preserva saldos dos Jogadores
+PASS E3-A saldos sobrepostos correm em paralelo
+PASS E3-A retoma após o último saldo, com excedente de tempo exato
+PASS E3-A configuração alternativa de prazos chega ao agendador autoritativo
+PASS E3-A contracts-offline completed
+
+[limit-3/host.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A autoridade local inicia como Jogador
+E3-A AUTH Player sheet actor=0 revision=17->17 stateEqual=False result=accepted
+PASS E3-A preparação do Jogador omite mapa, posições e ferramentas do Mestre
+PASS E3-A ficha publicada apenas para seu controlador
+E3-A AUTH Player begin actor=0 revision=17->17 stateEqual=True result=Comando reservado ao Mestre.
+PASS E3-A handler local recusa início de Mestre
+E3-A AUTH Player move actor=2 revision=17->17 stateEqual=True result=Ator fora do controle desta conexão.
+PASS E3-A handler local recusa ator alheio
+E3-A AUTH Player share actor=1 revision=17->17 stateEqual=True result=accepted
+PASS E3-A voto isolado preserva propriedade
+E3-A AUTH Player begin actor=0 revision=17->17 stateEqual=True result=Comando reservado ao Mestre.
+E3-A AUTH Player move actor=1 revision=17->17 stateEqual=True result=Ator fora do controle desta conexão.
+E3-A AUTH Player share actor=1 revision=17->17 stateEqual=True result=accepted
+E3-A CAPACITY refused: Sala no limite de conexões.
+E3-A CAPACITY refused: Credencial de retorno inválida ou sessão indisponível.
+E3-A AUTH Master begin actor=0 revision=17->18 stateEqual=False result=accepted
+PASS E3-A aventura do Jogador omite entrada, inimigo oculto e ferramenta do Mestre
+PASS E3-A campos privados ausentes da publicação
+E3-A AUTH Player move actor=2 revision=18->19 stateEqual=False result=accepted
+PASS E3-A controle múltiplo após autorização do grupo
+E3-A AUTH Player move actor=1 revision=19->20 stateEqual=False result=accepted
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+E3-A AUTH Master combat actor=0 revision=20->21 stateEqual=False result=accepted
+PASS E3-A combate mantém o inimigo oculto no host-jogador
+PASS E3-A host-Jogador recebe pausa e omite diagnósticos do Mestre
+PASS E3-A saída do Mestre pausa combate com host-Jogador vivo
+PASS E3-A host completed
+
+[limit-3/player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Jogador remoto recebe conexão sem controle
+PASS E3-A recebe ficha E2 confirmada, personagem e barra
+PASS E3-A GUIDs persistidos iguais à admissão
+PASS E3-A preparação do Jogador omite mapa, posições e ferramentas do Mestre
+PASS E3-A ficha publicada apenas para seu controlador
+PASS E3-A handler remoto recusa início de Mestre
+PASS E3-A handler remoto recusa ator alheio
+PASS E3-A aventura do Jogador omite entrada, inimigo oculto e ferramenta do Mestre
+PASS E3-A campos privados ausentes da publicação
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+PASS E3-A cliente recebe combate sem o inimigo oculto
+PASS E3-A Jogador recebe credencial individual fora do snapshot
+PASS E3-A retorno do Jogador recupera mesmo ator, revisão e projeção sem segredo
+PASS E3-A player completed
+E3 métricas região=loopback rttSdkMs=153 rttAmostraMs=6 jitterMs=0.0 semEco=0/1 bytesRecebidos=5658 bytesEnviados=754 comandoAteUiMs=154
+E3 métricas região=loopback rttSdkMs=19 rttAmostraMs=8 jitterMs=0.1 semEco=0/2 bytesRecebidos=10440 bytesEnviados=1056 comandoAteUiMs=17
+E3 métricas região=loopback rttSdkMs=19 rttAmostraMs=9 jitterMs=0.2 semEco=0/3 bytesRecebidos=10444 bytesEnviados=1060 comandoAteUiMs=17
+
+[limit-3/master.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Mestre remoto aprovado no limite configurado
+PASS E3-A Mestre recebe visão de preparação e ferramenta reservada
+PASS E3-A Mestre recebe visão de aventura e inicia a aventura
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+PASS E3-A revisão 20 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A Mestre inicia combate autoritativo
+PASS E3-A Mestre recebe credencial individual fora do snapshot
+PASS E3-A Mestre retoma com estado preservado e recebe métricas agregadas
+PASS E3-A master completed
+E3 métricas região=loopback rttSdkMs=14 rttAmostraMs=10 jitterMs=0.0 semEco=0/1 bytesRecebidos=27004 bytesEnviados=4 comandoAteUiMs=-
+
+[limit-3/wrong-return.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A aprovação em loopback recusa credencial inválida sem snapshot
+PASS E3-A wrong-return completed
+
+[limit-3/excess.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A excedente recusado sem snapshot
+PASS E3-A excess completed
+
+[limit-2/capacity-host.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A limite propagado com trio separado
+E3-A AUTH Player sheet actor=0 revision=17->17 stateEqual=False result=accepted
+E3-A AUTH Master begin actor=0 revision=17->18 stateEqual=False result=accepted
+E3 ARQ-10: formato rejeitado antes da autoridade.
+E3-A AUTH Player move actor=2 revision=18->19 stateEqual=False result=accepted
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+E3-A CAPACITY refused: Sala no limite de conexões.
+PASS E3-A capacity-host completed
+
+[limit-2/capacity-player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A limite propagado com trio separado
+PASS E3-A handler de rede recusa coordenada inválida sem mudança de revisão
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A capacity-player completed
+
+[limit-2/excess.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A excedente recusado sem snapshot
+PASS E3-A excess completed
+
+[host-loss/player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A cliente obteve credencial individual
+PASS E3-A telemetria recebe ecos e contabiliza a projeção do cliente
+PASS E3-A perda do host termina mesa local com opção de retorno
+PASS E3-A loss-player completed
+E3 métricas região=loopback rttSdkMs=17 rttAmostraMs=7 jitterMs=0.0 semEco=0/1 bytesRecebidos=996 bytesEnviados=4 comandoAteUiMs=-
+E3 métricas região=loopback rttSdkMs=17 rttAmostraMs=3 jitterMs=0.3 semEco=0/2 bytesRecebidos=1000 bytesEnviados=8 comandoAteUiMs=-
+E3 métricas região=loopback rttSdkMs=17 rttAmostraMs=3 jitterMs=0.3 semEco=1/3 bytesRecebidos=1000 bytesEnviados=12 comandoAteUiMs=-
+E3 métricas região=loopback rttSdkMs=17 rttAmostraMs=3 jitterMs=0.3 semEco=29/31 bytesRecebidos=1000 bytesEnviados=124 comandoAteUiMs=-
+
+[Regressões]
+667 verificações aprovadas.
+E2 SMOKE TOTAL 23. O Editor encerrou com status 0 e registrou a exceção já conhecida do índice QuickSearch.
+As regressões foram executadas em 414acb1. O commit posterior altera somente a telemetria de sessão e seu teste.
