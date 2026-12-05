@@ -41,7 +41,7 @@ run_case() (
     launch() {
         local role=$1
         "$player" -batchmode -nographics -logFile "$evidence/$role.log" \
-            -rpgE3Probe "$role" "$evidence" "$port" "$limit" > "$evidence/$role.console" 2>&1 &
+            -rpgE3Probe "$role" "$evidence" "$port" "$limit" --e3-metrics > "$evidence/$role.console" 2>&1 &
         pids+=("$!")
     }
     await_file() {
@@ -69,6 +69,7 @@ run_case() (
         await_file capacity-player.limit
     fi
     launch excess
+    if [ "$limit" -eq 3 ]; then launch wrong-return; fi
     for pid in "${pids[@]}"; do wait "$pid"; done
     rg '^PASS E3-A' "$evidence" -g '*.log'
     rg '^E3-A CAPACITY refused: Sala no limite' "$evidence" -g '*.log'
@@ -78,6 +79,35 @@ run_case() (
         rg '^E3-A AUTH Master combat .*stateEqual=False result=accepted' "$evidence/host.log"
         test "$(rg -c '^E3-A AUTH Player move .*stateEqual=False result=accepted' "$evidence/host.log")" -eq 2
     fi
+)
+
+run_host_loss() (
+    local bin=$1 evidence=$2 port=$3 host_pid peer_pid
+    mkdir -p "$evidence"
+    "$bin" -batchmode -nographics -logFile "$evidence/host.log" \
+        -rpgE3Probe loss-host "$evidence" "$port" 2 &
+    host_pid=$!
+    trap 'kill "$host_pid" ${peer_pid:-} 2>/dev/null || true' EXIT
+    for ((attempt=0; attempt<160; attempt++)); do
+        if [ -f "$evidence/loss-host.ready" ]; then break; fi
+        sleep 0.25
+    done
+    test -f "$evidence/loss-host.ready"
+    "$bin" -batchmode -nographics -logFile "$evidence/player.log" \
+        -rpgE3Probe loss-player "$evidence" "$port" 2 --e3-metrics &
+    peer_pid=$!
+    for ((attempt=0; attempt<160; attempt++)); do
+        if [ -f "$evidence/loss-player.ready" ]; then break; fi
+        sleep 0.25
+    done
+    test -f "$evidence/loss-player.ready"
+    kill -KILL "$host_pid"
+    local code=0
+    wait "$host_pid" || code=$?
+    test "$code" -eq 137
+    wait "$peer_pid"
+    test -f "$evidence/loss-player.pass"
+    rg '^PASS E3-A|^E3 métricas' "$evidence/player.log"
 )
 
 case "$operation" in
@@ -93,7 +123,18 @@ if [ "$operation" != build ]; then
     bin=$(player_binary "$project")
     results=$(mktemp -d "$project/evidence.XXXXXX")
     printf 'Evidências E3-A em %s\n' "$results"
+    mkdir -p "$results/relay-offline"
+    "$bin" -batchmode -nographics -logFile "$results/relay-offline/relay.log" \
+        -rpgE3Probe relay-offline "$results/relay-offline" 0 0 --e2-pseudo
+    test -f "$results/relay-offline/relay-offline.pass"
+    rg '^PASS E3-A' "$results/relay-offline/relay.log"
+    mkdir -p "$results/contracts-offline"
+    "$bin" -batchmode -nographics -logFile "$results/contracts-offline/contracts.log" \
+        -rpgE3Probe contracts-offline "$results/contracts-offline" 0 0
+    test -f "$results/contracts-offline/contracts-offline.pass"
+    rg '^PASS E3-A' "$results/contracts-offline/contracts.log"
     first_port=${RPGZIN_E3_PORT:-17783}
     run_case "$bin" "$results/limit-3" "$first_port" 3
     run_case "$bin" "$results/limit-2" "$((first_port + 1))" 2
+    run_host_loss "$bin" "$results/host-loss" "$((first_port + 2))"
 fi

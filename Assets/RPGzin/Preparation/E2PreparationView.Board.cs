@@ -67,6 +67,7 @@ namespace RPGzin.Preparation
         void Update()
         {
             network?.Tick();
+            UpdateNetworkDeadline();
             if (adventure == null) return;
             try
             {

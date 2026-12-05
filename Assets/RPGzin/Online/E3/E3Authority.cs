@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using RPGzin.Core;
 using RPGzin.Lab;
 
@@ -10,12 +11,14 @@ namespace RPGzin.Online
 
     internal sealed class E3Capacity
     {
-        internal const int DefaultConnections = 3, MaxMasterConnections = 1, CharacterSlots = 3;
+        internal const int MinConnections = 2, DefaultConnections = 3, MaxMasterConnections = 1, CharacterSlots = 3;
+        internal const int MaxConnections = CharacterSlots + MaxMasterConnections;
         internal int Connections { get; }
+        internal int RelayGuestConnections => Connections - 1; // The allocation already includes the host.
 
         internal E3Capacity(int connections)
         {
-            if (connections < 2 || connections > CharacterSlots + MaxMasterConnections)
+            if (connections < MinConnections || connections > MaxConnections)
                 throw new ArgumentOutOfRangeException(nameof(connections));
             Connections = connections;
         }
@@ -69,16 +72,25 @@ namespace RPGzin.Online
     internal sealed class E3Snapshot
     {
         public E3Role role;
-        public string phase, error;
-        public int revision, connections, maxConnections, characterSlots, activeActor, turn;
+        public string phase, error, pause;
+        public int revision, connections, maxConnections, characterSlots, activeActor, turn, nominated, actionActor;
+        public long decisionMilliseconds;
         public bool masterPresent, sheetAdmitted;
+        public int acknowledged;
+        public E3Diagnostics[] diagnostics;
         public int[] ownedActors, eligible, controllerCandidates;
         public E3Actor[] actors;
         public DungeonTile[] tiles, spawns;
         public DungeonCastNotice[] casting;
-        public string[] history;
+        public string[] history, actionBar;
         public E3Sheet[] ownedSheets;
         internal E3Sheet OwnSheet => ownedSheets.FirstOrDefault();
+    }
+
+    [Serializable]
+    internal sealed class E3Diagnostics
+    {
+        public long sentBytes, receivedBytes, receivedCommands, accepted, rejected, departures, returns;
     }
 
     internal sealed class E3Authority
@@ -87,32 +99,39 @@ namespace RPGzin.Online
         {
             internal E3Role Role;
             internal readonly HashSet<ulong> Slots = new HashSet<ulong>();
-            internal ulong Active;
-            internal bool Connected;
+            internal ulong Active, Identity;
+            internal bool Connected, Returning;
+            internal string ReturnTicket;
             internal int Sequence, Vote;
         }
 
         internal const string Full = "Sala no limite de conexões.";
         internal const string Denied = "Comando reservado ao Mestre.";
         internal const string NotOwned = "Ator fora do controle desta conexão.";
+        internal const string InvalidReturn = "Credencial de retorno inválida ou sessão indisponível.";
         const ulong Mage = 1, Warrior = 2, Shaman = 3;
         readonly Dictionary<ulong, Participant> participants = new Dictionary<ulong, Participant>();
+        readonly Dictionary<string, Participant> absent = new Dictionary<string, Participant>(StringComparer.Ordinal);
         readonly Dictionary<ulong, int> actorsBySlot;
         readonly E3Capacity capacity;
         readonly E1LabSession lab;
         readonly E1AbilityPackage package;
         readonly string masterInvite;
+        readonly E3PauseClock clock;
         E3Sheet admitted;
-        bool awaitingMaster;
         bool masterInviteUsed;
+        string publishedPause = "";
 
         internal E3Authority(E3Capacity capacity, E1AbilityPackage package, Func<long> now,
-            E3Role hostRole, string masterInvite, string auditContentHash)
+            E3Role hostRole, string masterInvite, string auditContentHash,
+            long choiceMilliseconds = 10000, long decisionMilliseconds = 60000)
         {
             this.capacity = capacity;
             this.package = package;
             this.masterInvite = masterInvite;
-            lab = new E1LabSession(now, networkPreparation: true);
+            clock = new E3PauseClock(now);
+            var timing = new SchedulerTiming(clock.Advance, choiceMilliseconds, decisionMilliseconds);
+            lab = new E1LabSession(clock.Advance, networkTiming: timing);
             actorsBySlot = new[] { Mage, Warrior, Shaman }.ToDictionary(slot => slot, lab.UnitFor);
             if (auditContentHash != null) lab.Game.StartResolvedJournal(auditContentHash);
             var host = new Participant { Role = hostRole };
@@ -124,39 +143,71 @@ namespace RPGzin.Online
         int ActorFor(ulong slot) => actorsBySlot[slot];
         bool MasterPresent => participants.Values.Any(p => p.Connected && p.Role == E3Role.Master);
         bool Preparing => lab.Board.phase == "preparação";
+        string Pause => clock.MasterMissing ? "master" : clock.PlayerPause ? "player" : "";
         static void Assign(Participant participant, ulong slot)
         {
             participant.Slots.Add(slot);
             if (participant.Active == 0) participant.Active = slot;
         }
 
-        internal string Reserve(ulong connection, string invite)
+        internal string Reserve(ulong connection, string invite, string returnTicket = null)
         {
-            if (participants.Count >= capacity.Connections) return Full;
+            if (returnTicket != null)
+            {
+                if (!IsTicket(returnTicket) || !absent.Remove(returnTicket, out var original)) return InvalidReturn;
+                original.Returning = true;
+                participants.Add(connection, original);
+                return null;
+            }
+            if (participants.Count + absent.Count >= capacity.Connections) return Full;
             bool wantsMaster = !string.IsNullOrEmpty(invite);
             if (wantsMaster && (masterInviteUsed || masterInvite == null || invite != masterInvite ||
                 participants.Values.Count(p => p.Role == E3Role.Master) >= E3Capacity.MaxMasterConnections))
                 return "Convite de Mestre indisponível.";
-            participants.Add(connection, new Participant { Role = wantsMaster ? E3Role.Master : E3Role.Player });
-            if (wantsMaster) masterInviteUsed = true;
+            participants.Add(connection, new Participant { Identity = connection, Role = wantsMaster ? E3Role.Master : E3Role.Player });
             return null;
         }
 
-        internal void Connected(ulong connection)
+        internal (string Ticket, bool Returned) Connected(ulong connection)
         {
             var participant = participants[connection];
+            bool returned = participant.Returning;
+            participant.Returning = false;
             participant.Connected = true;
+            if (connection != 0) participant.ReturnTicket ??= NewTicket();
+            if (participant.Role == E3Role.Master)
+            {
+                masterInviteUsed = true;
+                clock.SetMasterMissing(false);
+            }
+            else if (returned) clock.SetPlayerMissing(participant.Identity, false);
             ClearVotes();
             FillOpenSlots();
+            return (participant.ReturnTicket, returned);
         }
 
         internal void Disconnected(ulong connection)
         {
             if (!participants.Remove(connection, out var participant)) return;
+            bool wasConnected = participant.Connected;
+            participant.Connected = false;
+            participant.Returning = false;
+            if (participant.ReturnTicket != null) absent.Add(participant.ReturnTicket, participant);
             ClearVotes();
-            if (participant.Role != E3Role.Master || !participant.Connected) return;
-            awaitingMaster = true;
-            Game.SetResolutionPaused(Game.DeadlineToken, true);
+            if (!wasConnected) return;
+            if (participant.Role == E3Role.Master) clock.SetMasterMissing(true);
+            else if (participant.Slots.Count != 0) clock.SetPlayerMissing(participant.Identity, true);
+        }
+
+        internal static bool IsTicket(string value) => value?.Length == 64 &&
+            value.All(c => c >= '0' && c <= '9' || c >= 'A' && c <= 'F');
+
+        static string NewTicket()
+        {
+            using var source = RandomNumberGenerator.Create();
+            var bytes = new byte[32];
+            source.GetBytes(bytes);
+            return BitConverter.ToString(bytes).Replace("-", "");
         }
 
         void ClearVotes()
@@ -167,13 +218,22 @@ namespace RPGzin.Online
         void FillOpenSlots()
         {
             if (admitted == null || !Preparing) return;
-            var available = new[] { Mage, Shaman }.Where(slot => !participants.Values.Any(p => p.Slots.Contains(slot)));
+            var available = new[] { Mage, Shaman }.Where(slot =>
+                !participants.Values.Concat(absent.Values).Any(p => p.Slots.Contains(slot)));
             var waiting = participants.Values.Where(p => p.Connected && p.Role == E3Role.Player && p.Active == 0);
             foreach (var entry in waiting.Zip(available, (participant, slot) => (participant, slot)).ToArray())
                 Assign(entry.participant, entry.slot);
         }
 
-        internal bool Poll() => !awaitingMaster && lab.PollDeadline();
+        internal bool Poll()
+        {
+            clock.Advance();
+            string before = publishedPause;
+            publishedPause = Pause;
+            bool changed = publishedPause.Length == 0 && lab.PollDeadline();
+            if (changed) clock.SetCombat(lab.Board.phase == "combate");
+            return changed || before != publishedPause;
+        }
 
         internal string Execute(ulong connection, E3Request request)
         {
@@ -182,6 +242,7 @@ namespace RPGzin.Online
                 return "Pedido indisponível ou repetido.";
             if (request.revision != Game.Revision) return "A mesa mudou; tente novamente.";
 
+            clock.Advance();
             string error = Apply(sender, request);
             if (error == null) sender.Sequence = request.sequence;
             return error;
@@ -190,7 +251,7 @@ namespace RPGzin.Online
         string Apply(Participant sender, E3Request request)
         {
             bool master = sender.Role == E3Role.Master;
-            if (awaitingMaster) return "Mesa pausada. O Mestre saiu.";
+            if (Pause.Length != 0 && request.action != "view") return "Mesa pausada.";
             switch (request.action)
             {
                 case "sheet": return Admit(sender, request.sheet);
@@ -203,6 +264,7 @@ namespace RPGzin.Online
                 case "begin":
                 case "combat":
                 case "choose":
+                case "recover":
                     if (!master) return Denied;
                     if (request.action == "begin" && admitted == null) return "Aguarde a ficha confirmada.";
                     break;
@@ -227,12 +289,18 @@ namespace RPGzin.Online
             ulong actorOwner = sender.Slots.FirstOrDefault(slot => ActorFor(slot) == request.actor);
             ulong identity = master ? 0 : actorOwner != 0 ? actorOwner : sender.Active;
             if (!master && identity == 0) return NotOwned;
+            if (request.target > 0 && !Game.View(identity, master).actors.Any(a => a.id == request.target))
+                return "Ação indisponível.";
+            if (request.action == "ability" && !Game.TryGetInstalledAbility(request.actor, request.ability, out _))
+                return "Ação indisponível.";
             var command = new DungeonCommand
             {
                 action = request.action, actor = request.actor, target = request.target,
                 x = request.x, y = request.y, choice = request.ability
             };
-            return lab.Send(identity, master, command, out var error) ? null : error;
+            bool accepted = lab.Send(identity, master, command, out var error);
+            clock.SetCombat(lab.Board.phase == "combate");
+            return accepted ? null : error;
         }
 
         string Admit(Participant sender, E3Sheet sheet)
@@ -250,7 +318,8 @@ namespace RPGzin.Online
 
         string Vote(Participant sender, int actor)
         {
-            if (!Preparing || sender.Role != E3Role.Player || participants.Values.Any(p => p.Slots.Contains(Shaman)))
+            if (!Preparing || sender.Role != E3Role.Player ||
+                participants.Values.Concat(absent.Values).Any(p => p.Slots.Contains(Shaman)))
                 return "Controle adicional indisponível.";
             var group = participants.Values.Where(p => p.Connected && p.Role == E3Role.Player).ToArray();
             var candidate = group.SingleOrDefault(p => p.Active != 0 && ActorFor(p.Active) == actor);
@@ -273,15 +342,21 @@ namespace RPGzin.Online
             int[] owned = recipient.Slots.Select(ActorFor).OrderBy(id => id).ToArray();
             int warriorId = ActorFor(Warrior);
             var ownSheet = recipient.Slots.Contains(Warrior) ? admitted : null;
+            int active = recipient.Active == 0 ? 0 : ActorFor(recipient.Active);
+            int actionActor = master ? (view.actors.Any(a => a.id == view.turnId && a.monster) ? view.turnId : 0) : active;
             var visible = view.actors.Where(a => master || (preparation ? owned.Contains(a.id) : true));
             return new E3Snapshot
             {
-                role = recipient.Role, phase = view.phase, error = error, revision = view.revision,
+                role = recipient.Role, phase = view.phase, error = error, revision = view.revision, pause = Pause,
+                decisionMilliseconds = Game.RemainingDecisionMilliseconds,
                 connections = participants.Values.Count(p => p.Connected), maxConnections = capacity.Connections,
                 characterSlots = E3Capacity.CharacterSlots, masterPresent = MasterPresent, sheetAdmitted = admitted != null,
-                ownedActors = owned, activeActor = recipient.Active == 0 ? 0 : ActorFor(recipient.Active),
+                ownedActors = owned, activeActor = active, actionActor = actionActor,
+                actionBar = view.phase == "combate" && actionActor != 0 && actionActor == view.turnId
+                    ? (actionActor == warriorId && ownSheet != null ? ownSheet.bar : Game.InstalledAbilityIds(actionActor))
+                    : Array.Empty<string>(),
                 ownedSheets = ownSheet == null ? Array.Empty<E3Sheet>() : new[] { ownSheet },
-                turn = view.turnId, eligible = view.eligible.ToArray(),
+                turn = view.turnId, eligible = view.eligible.ToArray(), nominated = view.nominated,
                 tiles = preparation && !master ? Array.Empty<DungeonTile>() : view.tiles.ToArray(),
                 spawns = view.spawns.ToArray(), casting = view.casting.ToArray(), history = view.history.ToArray(),
                 controllerCandidates = preparation && !master && !participants.Values.Any(p => p.Slots.Contains(Shaman))

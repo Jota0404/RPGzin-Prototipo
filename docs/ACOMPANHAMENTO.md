@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 04/12/2026 para E3-A.** Base integrada `99d918c6528da9bd86e24a8cd6e2eb256c2883ee` (merge do [PR #20](https://github.com/Jota0404/RPGzin-Prototipo/pull/20)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 04/12/2026 para as provas locais de E3.** Base integrada `03429e6a7bfe732d5cb6d2663582622a1bf9d3ad` (merge do [PR #21](https://github.com/Jota0404/RPGzin-Prototipo/pull/21)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -9,7 +9,7 @@
 | E0 | concluído com teste de polimento pendente | Sete critérios de saída conferidos. Revisão por pares da consolidação na rodada de polimento, com o [roteiro documental de E0](FECHAMENTO-E0.md#condição-para-encerrar-e0). | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. |
 | E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
-| E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou iniciar E3-A em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
+| E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. O bloco Relay amplia o transporte do adaptador. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou E3-A e o bloco Relay em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -262,16 +262,61 @@ A capacidade é configurada uma vez no adaptador, inclui a conexão local da aut
 ### Reprodução e polimento
 
 1. Na raiz da cópia de E3-A, execute `bash Tests/Network/smoke-mac.sh all`. O roteiro exporta a revisão, compila o player macOS e executa os processos com perfis descartáveis. A pasta impressa contém o SHA, os logs por processo e os JSONs recebidos. Confirme a matriz, as revisões, os dois limites e as recusas no extrato.
-2. Para o teste manual de polimento, abra dois players em janela. Em **Jogar → Preparar personagem → Sessão em rede local**, hospede como Mestre com limite 2 e conecte o segundo player à mesma porta. No cliente, crie uma ficha de teste, adicione o equipamento da bancada, selecione arma de duas mãos e **Corte do Braseiro**, salve, confirme e envie. Inicie a aventura no Mestre e mova o guerreiro um quadrado no cliente. Confira a mesma revisão e posição nas duas janelas.
+2. Para o teste manual de polimento, abra dois players em janela. Em **Jogar → Preparar personagem → Sessão em rede**, use a conexão local, hospede como Mestre com limite 2 e conecte o segundo player à mesma porta. No cliente, crie uma ficha de teste, adicione o equipamento da bancada, selecione arma de duas mãos e **Corte do Braseiro**, salve, confirme e envie. Inicie a aventura no Mestre e mova o guerreiro um quadrado no cliente. Confira a mesma revisão e posição nas duas janelas.
 3. Repita com três players. Antes de hospedar como Jogador, gere um convite de Mestre. Conecte o Jogador sem convite para confirmar a ficha e entre como Mestre no terceiro processo com o convite. Confira as duas visões de Jogador e os controles do Mestre. Revise Tab/Shift+Tab, ativação por teclado, foco ao abrir e fechar a mesa, contraste, escala e leitura dos quadrados e das posições.
 
-### Trabalho restante em E3
+### Relay · Capacidade do adaptador (SES-02 e ARQ-02)
 
-- **SES-02/ARQ-02** · Capacidade com Relay real, limites do serviço e medição em duas redes distintas conforme PARAM-07.
-- **ARQ-10** · Corpus completo de entradas inválidas, fronteiras de esquema e limites medidos.
-- **SES-04/ARQ-13** · Janela técnica, mecanismo de retorno e prova de propriedade na reconexão. O saldo aprovado permanece em 60 s por jogador por combate, sem renovação.
-- **SES-05** · Perda de cliente ou de host, mensagens, retomada e checkpoint. A bancada bloqueia comandos quando o Mestre sai e mantém a política de pausa da sessão com Mestre. A prova completa de falhas fica no critério pai.
-- **OBS-02** · Observabilidade por papel, métricas e reconexão. O extrato de teste cobre apenas as mensagens desta bancada.
-- **SES-07** · Fluxo completo de iniciativa, prazos e pausas. A bancada usa os relógios E1 com janela inicial de escolha de 10 s e decisão de 60 s. A prova integrada de expiração e pausas sobrepostas e as decisões PEND-05/07 seguem neste critério.
+| Campo | Registro |
+| --- | --- |
+| Estado | Implementação concluída com verificação local e teste de polimento pendente. A verificação técnica do serviço real continua aberta em SES-02/ARQ-02. |
+| Escopo | Adicionar Relay ao mesmo adaptador de E3-A, preservar loopback e conferir localmente a propagação da capacidade. Os dois transportes usam as mesmas regras de aprovação, papel, atribuição de atores e projeção. |
+| Responsáveis e estimativa | Codex da branch `feature/e3-relay` executa. Gestor Geral revisa. João decide sobre aceite e parâmetros de produto. O roadmap estima E3 em G, com estimativa própria do bloco ainda sem registro. |
+| Base e revisão testada | `e5d79667b2aea0c4c35b1a31fee89492148715f9` sobre o merge do PR #21 em `03429e6a7bfe732d5cb6d2663582622a1bf9d3ad`. |
+| Versões | Unity 6000.3.28f1, Netcode for GameObjects 2.14.0 e Multiplayer Services 2.4.1 no manifesto. Unity Transport 2.7.4 e Unity Authentication 3.8.1 resolvidos no lockfile. |
+| Parâmetros experimentais | 2–4 conexões totais contando o host, padrão 3. Uma conexão pode assumir o papel de Mestre. São três vagas de personagem, sujeitas à atribuição de controle da sessão. Faixa de produto, carga efetiva, custos e limites do projeto seguem pendentes. O ADR-0003 permanece como proposta. |
+
+Uma configuração de capacidade alimenta a autoridade, a restrição de entrada do Netcode, o limite exibido na interface e a alocação do Relay. `CreateAllocationAsync` recebe o total menos a conexão do host. A API de Multiplayer Services 2.4.1 encaminha esse número para `AllocationRequest`, e a documentação reserva o host além dos convidados pedidos. O serviço documenta um teto de 150 convidados, fora da faixa de bancada. [Alocação e entrada](https://docs.unity.com/en-us/mps-sdk/advanced-config/allocating-binding-joining) · [Limites do Relay](https://docs.unity.com/en-us/mps-sdk/relay-limitations)
+
+O caminho Relay usa DTLS por Unity Transport e o fluxo de código de entrada do Relay. O convite de Mestre permanece na aprovação de jogo da sessão. Unity Authentication é usada de forma anônima para acessar a alocação, sem cadastro no RPGzin. O save `E2/profile.xml` continua no computador do jogador. A mesa recebe os dados da ficha confirmada, incluindo os GUIDs, pelo fluxo de E3-A. [Relay com Netcode](https://docs.unity.com/en-us/mps-sdk/tutorials/relay-and-ngo) · [Autenticação anônima](https://docs.unity.com/en-us/authentication/use-anon-sign-in)
+
+Para reproduzir a verificação local, execute `bash Tests/Network/smoke-mac.sh all`. O roteiro compila o player, executa a alocação e a entrada contra um substituto de `IRelayService` com os modelos do SDK e depois roda a matriz de E3-A por UDP loopback. A verificação do serviço real, inclusive recusa de excedentes em duas redes, fica na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) no fechamento de E3, junto das medições PARAM-07.
+
+| Verificação local | Resultado observado |
+| --- | --- |
+| Alocação isolada nos limites configurados 2, 3 e 4 | O SDK recebeu 1, 2 e 3 convidados, respectivamente, no substituto de serviço. O host conservou a mesma configuração e recebeu dados DTLS. O cliente normalizou o código e usou a operação de entrada. |
+| Cancelamento e UI Toolkit | A alocação simulada cancelada não solicitou código. Os novos controles passaram pelo pseudolocale, que também exibiu o erro de código vazio antes da autenticação. |
+| Aprovação e regressão de E3-A em loopback | 2/2 e 3/3 aceitos. O primeiro excedente foi recusado sem snapshot nos dois casos. Ficha de E2, papéis, propriedade, quatro recusas sem alterar hash ou revisão e projeções por destinatário passaram. |
+| Regressões de núcleo e preparação | 667 verificações CLI e 23 de E2 em Play Mode passaram. |
+
+O extrato registra a execução em macOS 27.2.1 arm64 com Unity 6000.3.28f1 e distingue os cenários isolados dos ensaios entre processos. [Evidência local do bloco Relay](evidence/e3-relay-macos.txt).
+
+Os controles de escolha e abertura da conexão, código Relay e mensagens novas usam as chaves de localização da preparação. A rodada de polimento confere estados e rótulos no pseudolocale, navegação por teclado e foco ao alternar o transporte e cancelar. A pendência LOC-01 apontada no PR #21 continua para os textos de mesa e mensagens legadas de E3-A fora deste diff.
+
+### Robustez de sessão · ARQ-10, SES-04/05/07, ARQ-13 e OBS-02
+
+Codex executa na linhagem `feature/e3-relay`, com revisão do Gestor Geral e aceite de João para E3. A estimativa registrada é G para E3. A etapa está em desenvolvimento enquanto a rodada em redes distintas e as decisões de produto estiverem pendentes.
+
+Revisão da bancada local `caa20f20ea6685d44c3ada4dc5c31c280885e127`, sobre E3-A integrado e o bloco Relay local. A configuração usa macOS 27.2.1 arm64, Unity 6000.3.28f1 Mono, NGO 2.14.0, UTP 2.7.4 e MPS 2.4.1. Portas UDP de loopback 17783–17785. O pacote Newtonsoft JSON 3.2.2 já presente no lockfile passou a ser dependência direta do codec v2.
+
+| Bloco | Implementação e limite local | Decisão ou verificação pendente |
+| --- | --- | --- |
+| ARQ-10 | O envelope de comando v2 exige campos exatos por ação, tipos e versão. Checa 8 KiB de UTF-8, nome até 80 caracteres, IDs de habilidade até 128, barra de 1 a 32 IDs distintos e coordenadas da grade 12 × 10. GUIDs da ficha seguem o formato canônico. A autoridade revalida a elegibilidade E1, propriedade e revisão antes de executar ações. A conexão usa esquema próprio para ingresso e retorno. | Tamanho e orçamento de tráfego do produto seguem PARAM-07. A validação da ficha cobre elegibilidade e preserva a confirmação de E2. A procedência do inventário depende de evidência própria. |
+| SES-04/ARQ-13 | A autoridade emite 32 bytes aleatórios por participante. O retorno à alocação viva reserva o mesmo papel e propriedade para uma nova conexão, inclusive depois de esgotar o saldo de pausa. O segredo é entregue individualmente e fica em memória. | A reserva por toda a vida da mesa é proposta de bancada. Medir a janela técnica em Relay e decidir política de expiração e liberação de vaga. [ADR-0023](blueprint/adr/ADR-0023-retorno-na-alocacao-relay.md) |
+| SES-05 | Queda de Jogador suspende o combate dentro do saldo. Queda de Mestre mantém a mesa pausada até o retorno autenticado. O cliente interrompido volta à preparação e pode retentar enquanto o host estiver ativo. Na derrota com autoridade viva, o Mestre pode restaurar o checkpoint de E1. | Recuperação usa o checkpoint em memória da autoridade viva. A perda do processo do host fecha a mesa, e os clientes preservam seus saves E2 locais. A bancada não persiste checkpoint E3 nem transfere autoridade ou recompensas para outra instância. Validar perdas em Relay e a apresentação manual das mensagens. |
+| SES-07 | Negociação de escolha, indicação, aceite exclusivo, expiração e ações usam o agendador de E1. A autoridade recebe parâmetros de escolha e execução, com padrões de 10 e 60 s. O saldo de 60 s por Jogador por combate permanece fixo e não renova. O relógio da mesa preserva saldos enquanto falta Mestre e consome em paralelo os saldos dos Jogadores ausentes nas demais pausas. | A política de sobreposição segue proposta no [ADR-0023](blueprint/adr/ADR-0023-retorno-na-alocacao-relay.md). PEND-05/07 ainda incluem regras finais de ingresso durante combate e amarração com animações. A bancada instantânea não introduz animações que bloqueiem decisão. |
+| OBS-02 | O Mestre recebe contadores agregados de comandos, saídas, retornos e bytes de aplicação. Jogadores recebem sua projeção de jogo e o estado público da pausa. `--e3-metrics` ativa amostras locais de região, RTT de transporte e de aplicação, variação suavizada do RTT, sondas sem eco, bytes por direção e tempo entre comando e aplicação da confirmação à UI. | Percentis, orçamentos, retenção e medições em duas redes seguem PARAM-07/PARAM-10. A sonda sem eco mede perda de ida e volta da amostra e os bytes cobrem o payload da aplicação. |
+
+O corpus isolado rejeitou 22 envelopes sem mudar o hash ou revisão da autoridade. A bancada em processos separados também recusou coordenada fora da grade e uma entrada de retorno por credencial inválida. A matriz observou retorno do Jogador ao mesmo ator e revisão, pausa seguida de retorno do Mestre, recusa de comandos indevidos sem mutação, projeções por papel e entrada no limite com recusa do excedente em 2/2 e 3/3 conexões. A prova de relógio exercitou 10/60 s, configuração alternativa, indicação e aceite pelo dono, passagem idempotente, expiração, duas quedas sem renovação, saldos sobrepostos e suspensão durante a falta do Mestre. O checkpoint vivo recuperou uma derrota e o registro de recompensa sobreviveu ao retorno. [Extrato da bancada de robustez](evidence/e3-robustez-macos.txt)
+
+### Rodada de encerramento de E3 · issue #22
+
+Para verificar a mesma revisão, execute `bash Tests/Network/smoke-mac.sh all` na raiz de `RPGzin-E3-Relay`. O roteiro compila o player macOS, executa os contratos isolados e inicia processos descartáveis por loopback, inclusive para interromper o host e observar o timeout do cliente. O perfil de teste fica na pasta de evidência. A regressão de E2 permanece disponível em `Tests/Preparation/smoke-mac.sh`.
+
+A [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) continua tecnicamente aberta. A máquina de teste tem uma única interface física ativa. A rodada exige a mesma revisão em pelo menos dois dispositivos com saídas de Internet distintas e acesso ao projeto Unity Cloud vinculado, com Authentication anônima e Relay habilitados. Para encher a mesa e provocar excesso, usar processos adicionais com identidades distintas de Unity Authentication. Na abertura, selecionar **Sessão em rede → Usar Unity Relay**, usar o código Relay nos convidados e fornecer o convite de Mestre apenas ao participante designado. Executar o checklist da issue incluindo perda do host e retentativa pelo botão **Tentar retornar à mesa**. Capturar os logs locais com `--e3-metrics`, a configuração, região e tempos do serviço. Manter convites e credenciais fora da evidência. Os resultados atuais cobrem somente as provas isoladas e em loopback.
+
+Na preparação da rodada, foi confirmada uma única rota padrão disponível no Mac (Wi-Fi), com o editor Unity 6000.3.28f1 e módulos de build macOS e Windows instalados. O projeto local está vinculado a `RPGzin-Prototipo` no Unity Cloud. A habilitação dos serviços precisa ser verificada no projeto ou por uma alocação real. Os limites de 2–4 conexões da bancada isolada e 2–3 da bancada em loopback continuam sendo referências locais para montar a rodada.
+
+Na revisão manual de polimento, conferir teclado e contraste ao saber que a mesa pausou, reabrir a mesma sessão pelo controle de retorno, conferir a indicação e o prazo nas duas visões e verificar a projeção dos diagnósticos. LOC-01 dos textos legados é uma pendência separada. A passagem para VS exige conclusão da rodada técnica, resolução das decisões de produto aplicáveis e aceite explícito de João.
 
 Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica pendente. Foco, ampliação, contraste e sinais sem cor continuam na rodada manual de polimento de E2. A evidência de E3-A vale para o macOS e para os limites locais testados. A fatia vertical aguarda a conclusão e o aceite explícito de E3.
