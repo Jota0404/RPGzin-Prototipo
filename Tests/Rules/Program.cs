@@ -57,6 +57,7 @@ class Program
   MovementCommandTests.Run(Check);
   E1LabTests.Run(Check);
   VisibilityCombatTests.Run(Check);
+  PerceptionTests.Run(Check);
   ProfileTests.Run(Check);
   PreparationTests.Run(Check);
   E2RewardTests.Run(Check);

@@ -10,6 +10,7 @@
 | E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
 | E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. O bloco Relay amplia o transporte do adaptador. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou E3-A e o bloco Relay em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
+| E4-A | em validação | Recorte de IA-05 comprovado em laboratório. Integração à partida pendente. | João autorizou antecipar somente E4-A em 05/12/2026. Aceite do recorte pendente. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -320,3 +321,27 @@ Na preparação da rodada, foi confirmada uma única rota padrão disponível no
 Na revisão manual de polimento, conferir teclado e contraste ao saber que a mesa pausou, reabrir a mesma sessão pelo controle de retorno, conferir a indicação e o prazo nas duas visões e verificar a projeção dos diagnósticos. LOC-01 dos textos legados é uma pendência separada. A passagem para VS exige conclusão da rodada técnica, resolução das decisões de produto aplicáveis e aceite explícito de João.
 
 Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica pendente. Foco, ampliação, contraste e sinais sem cor continuam na rodada manual de polimento de E2. A evidência de E3-A vale para o macOS e para os limites locais testados. A fatia vertical aguarda a conclusão e o aceite explícito de E3.
+
+## E4 · Fundação de IA
+
+### E4-A · Percepção em laboratório
+
+João autorizou começar somente este bloco em 05/12/2026 enquanto a [rodada Relay em duas redes](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) aguarda um segundo dispositivo. A execução é do Codex na branch local `feature/e4-a-percepcao`, a partir da `main` em `56fe1fe`. A estimativa registrada no roadmap é GG para E4. O aceite de E4-A e a estimativa do bloco seguem pendentes.
+
+#### IA-05 · Fronteira e memória da bancada
+
+A autoridade produz um instantâneo somente leitura para um monstro vivo. A revisão identifica a captura. A geometria, as portas e a distância seguem a linha de visão do núcleo. Cada oponente vivo visível entra com a ameaça e a provocação que o núcleo calcula para o par observador–alvo. O recorte entrega aos aliados visíveis só identidade, posição e relação de lado, com os campos de ameaça neutros. PV, reações privadas e indicações ainda sem aceite ficam fora da observação.
+
+A bancada chama o planejador corpo a corpo com o instantâneo e um orçamento de passos informado pelo cenário. Ela reconstrói a grade a cada chamada e trata células desconhecidas como opacas e intransitáveis. A próxima escolha usa apenas a visão atual, sem guardar células, alvos ou últimas posições vistos em chamadas anteriores. A ameaça é verificada na projeção. A decisão de bancada exercita a geometria, com PV neutro e risco de reação desativado. O caminho sai em coordenadas da grade. [Observação](../Assets/RPGzin/Core/DungeonPerception.cs) · [Bancada](../Assets/RPGzin/Lab/E4PerceptionLab.cs).
+
+#### Evidência e reprodução
+
+A revisão de E4-A nesta branch, sobre `56fe1fe`, passou com **680 verificações**, incluindo **13 de IA-05**, no macOS arm64 com .NET SDK 11.0.100. Abrir a porta revela o alvo e permite atravessá-la. Fechá-la remove da próxima decisão o alvo e a rota, com o instantâneo antigo ainda reproduzível. Com a porta aberta, mudar posição e PV do outro oponente e terreno oculto preserva conteúdo percebido, alvo e caminho. A prova também exercita uma indicação de turno ainda sem aceite e a expiração real de uma provocação de um oponente atrás da parede. Ambas preservam conteúdo percebido, alvo e caminho. ARQ-06 e ARQ-08 coincidiram byte a byte pelos SHA-256 do manifesto integrado. [Cenários CLI](../Tests/Rules/PerceptionTests.cs) · [Manifesto](evidence/e1-fixtures.sha256).
+
+Da raiz do repositório, execute `dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers`. Confira as 13 linhas `PASS IA-05` e o total de 680. Para repetir a comparação de arquitetura, gere `arq-06.json` e `arq-08.bin` com as opções `--arq-06` e `--arq-08`, respectivamente, e compare com `docs/evidence/e1-fixtures.sha256`.
+
+#### Pendências antes da partida
+
+- **Teste de polimento pendente.** O gestor pode reproduzir a prova pelo comando acima e encaminhar o recorte para aceite explícito de João.
+- **Decisão de produto.** No executor atual, `ThreatFocus` pode preservar o foco em um provocador vivo fora de visão. Na bancada, esse ator sai da observação e os demais alvos visíveis continuam elegíveis pela geometria. Antes de integrar, definir o comportamento de uma provocação que sai da visão e declarar qualquer exceção de conhecimento. Os pontos de ameaça projetados são os da regra vigente. Se um evento mudar a ameaça de um alvo visível, ele muda a entrada percebida. A invariância aqui é medida com o conteúdo percebido idêntico.
+- **Integração.** Aguardar autorização para ligar a decisão ao `runauto`. A integração precisa aplicar as restrições de ameaça aprovadas ao conjunto percebido, revalidar alvo e caminho no executor autoritativo com a revisão atual e testar a alternativa segura em caso de rejeição ou ausência de plano. Memória persistente, se necessária, depende de decisão de produto e de contrato de recuperação e replay. A sessão e a VS seguem o roteiro já registrado, com E3 pendente na issue #22 e a VS ainda por iniciar.
