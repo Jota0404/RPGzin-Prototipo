@@ -357,6 +357,47 @@ public sealed class E3Probe : MonoBehaviour
         time += deadline;
         Check(authority.Poll(), "núcleo resolve a borda do prazo após suspensão");
 
+        Check(authority.Reserve(9, null, ticket) == null && authority.Connected(9).Returned,
+            "retorno após gastar o saldo ainda recupera propriedade na alocação viva");
+        E3Snapshot choosing = authority.Project(0, null);
+        for (int step = 0; step < 10 && !choosing.eligible.Any(id => id == 1 || id == 2); step++)
+        {
+            time += authority.Game.RemainingDecisionMilliseconds;
+            authority.Poll();
+            choosing = authority.Project(0, null);
+        }
+        int selected = choosing.eligible.First(id => id == 1 || id == 2);
+        ulong owner = selected == 1 ? 5UL : 9UL;
+        ulong other = selected == 1 ? 9UL : 5UL;
+        Check(choosing.decisionMilliseconds == 10000 && Apply(other, Wire("nominate", 2, selected)) == null &&
+            authority.Project(owner, null).nominated == selected, "indicação de aliado chega ao controlador durante escolha");
+        Check(Apply(other, Wire("accept", 3, selected)) == E3Authority.NotOwned &&
+            Apply(owner, Wire("accept", 3, selected)) == null && authority.Project(owner, null).turn == selected &&
+            authority.Game.RemainingDecisionMilliseconds == 60000,
+            "aceite exclusivo do controlador abre decisão de 60 s");
+        string pass = Wire("turn", 4, selected);
+        Check(Apply(owner, pass) == null, "passagem de turno autorizada pelo adaptador");
+        hash = authority.Game.ResolvedStateHash();
+        revision = authority.Game.Revision;
+        Check(Apply(owner, pass) != null && authority.Game.Revision == revision && authority.Game.ResolvedStateHash() == hash,
+            "duplicata de turno não exerce segunda ação");
+
+        int trustedSequence = 0;
+        bool SetDefeated(int actor) => authority.Game.Apply(900, true,
+            new DungeonCommand { action = "hp", actor = actor, value = -100,
+                revision = authority.Game.Revision, sequence = ++trustedSequence }, out _);
+        Check(new[] { 1, 2, 3 }.All(SetDefeated) && authority.Project(0, null).phase == "derrota",
+            "bancada de E1 acumula derrota sem alterar o save pessoal");
+        Check(Apply(owner, Wire("recover", 5)) == E3Authority.Denied && Apply(0, Wire("recover", 3)) == null &&
+            authority.Project(0, null).phase == "exploração" && authority.Project(owner, null).ownedActors.Contains(selected),
+            "Mestre recupera o checkpoint vivo após derrota e mantém controle de personagem");
+        Check(Apply(0, Wire("combat", 4)) == null && SetDefeated(4) && authority.Game.RewardedEncounters.Count == 1,
+            "vitória gera um registro de recompensa na mesa");
+        authority.Disconnected(9);
+        Check(authority.Reserve(10, null, ticket) == null && authority.Connected(10).Returned &&
+            authority.Game.RewardedEncounters.Count == 1 && authority.Project(10, null).ownedActors.Contains(2),
+            "saída e retorno após recompensa preservam o registro sem duplicá-lo");
+
         long elapsed = 0;
         var clock = new E3PauseClock(() => elapsed);
         clock.SetCombat(true);
