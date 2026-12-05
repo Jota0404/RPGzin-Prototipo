@@ -104,12 +104,15 @@ public sealed class E3Probe : MonoBehaviour
         while (View == null) yield return null;
         if (mode is "loss-host" or "loss-player")
         {
-            Mark(mode + ".ready");
             if (mode == "loss-host")
             {
+                Mark(mode + ".ready");
                 while (true) yield return null;
             }
             Check(E3Authority.IsTicket(ui.Network.ReturnTicket), "cliente obteve credencial individual");
+            while (ui.Network.ReceivedSamples < 2) yield return null;
+            Check(ui.Network.ReceivedBytes > 2 * sizeof(int), "telemetria recebe ecos e contabiliza a projeção do cliente");
+            Mark(mode + ".ready");
             while (!ui.Network.Interrupted) yield return null;
             Check(View == null && ui.NetworkControls.Q<Button>("e3-return") != null &&
                 ui.NetworkControls.Q<Button>("e3-begin") == null, "perda do host termina mesa local com opção de retorno");

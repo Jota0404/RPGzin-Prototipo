@@ -44,6 +44,8 @@ namespace RPGzin.Online
         internal string ReturnTicket { get; private set; }
         internal bool Interrupted { get; private set; }
         internal long? ConfirmationMilliseconds { get; private set; }
+        internal int ReceivedSamples => samplesReceived;
+        internal long ReceivedBytes => diagnostics.receivedBytes;
         internal long DecisionMilliseconds => View == null ? 0 :
             Math.Max(0, View.decisionMilliseconds - (string.IsNullOrEmpty(View.pause) ? stopwatch.ElapsedMilliseconds - lastViewAt : 0));
         internal ulong CurrentRtt => !disposed && network.IsListening && authority == null
@@ -297,19 +299,21 @@ namespace RPGzin.Online
 
         void ReceiveTicket(ulong sender, FastBufferReader reader)
         {
+            int bytes = reader.Length - reader.Position;
             if (authority == null && sender == NetworkManager.ServerClientId &&
                 Read(reader, 64, out var ticket) && E3Authority.IsTicket(ticket))
             {
-                diagnostics.receivedBytes += reader.Length - reader.Position;
+                diagnostics.receivedBytes += bytes;
                 ReturnTicket = ticket;
             }
         }
 
         void ReceiveView(ulong sender, FastBufferReader reader)
         {
+            int bytes = reader.Length - reader.Position;
             if (authority == null && sender == NetworkManager.ServerClientId && Read(reader, ViewLimit, out var json))
             {
-                diagnostics.receivedBytes += reader.Length - reader.Position;
+                diagnostics.receivedBytes += bytes;
                 Deliver(json);
             }
         }
