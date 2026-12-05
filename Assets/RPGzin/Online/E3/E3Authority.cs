@@ -287,6 +287,10 @@ namespace RPGzin.Online
             ulong actorOwner = sender.Slots.FirstOrDefault(slot => ActorFor(slot) == request.actor);
             ulong identity = master ? 0 : actorOwner != 0 ? actorOwner : sender.Active;
             if (!master && identity == 0) return NotOwned;
+            if (request.target > 0 && !Game.View(identity, master).actors.Any(a => a.id == request.target))
+                return "Ação indisponível.";
+            if (request.action == "ability" && !Game.TryGetInstalledAbility(request.actor, request.ability, out _))
+                return "Ação indisponível.";
             var command = new DungeonCommand
             {
                 action = request.action, actor = request.actor, target = request.target,

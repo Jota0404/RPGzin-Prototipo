@@ -83,7 +83,7 @@ namespace RPGzin.Online
 
         static bool ValidSyntax(string text)
         {
-            bool quoted = false, escaped = false;
+            bool quoted = false, escaped = false, number = false, leadingZero = false;
             char last = '\0';
             foreach (char character in text)
             {
@@ -94,7 +94,17 @@ namespace RPGzin.Online
                     continue;
                 }
                 if (character == '"') quoted = true;
-                if (character == '\'' || character == '/') return false;
+                else if (character is >= '0' and <= '9')
+                {
+                    if (number && leadingZero) return false;
+                    if (!number) leadingZero = character == '0';
+                    number = true;
+                    last = character;
+                    continue;
+                }
+                else if (character is not ('{' or '}' or '[' or ']' or ':' or ',' or '-' or ' ' or '\t' or '\n' or '\r'))
+                    return false;
+                number = false;
                 if ((character is '}' or ']') && last == ',') return false;
                 if (!char.IsWhiteSpace(character)) last = character;
             }

@@ -146,6 +146,9 @@ namespace RPGzin.Preparation
         IEnumerator ReturnAfterShutdown(int attempt)
         {
             yield return null;
+            float giveUp = UnityEngine.Time.realtimeSinceStartup + 3;
+            while (Unity.Netcode.NetworkManager.Singleton != null && UnityEngine.Time.realtimeSinceStartup < giveUp &&
+                attempt == returnAttempt) yield return null;
             if (!IsOpen || attempt != returnAttempt) yield break;
             waitingForTransport = false;
             if (returnCode != null)

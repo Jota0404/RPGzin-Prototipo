@@ -17,12 +17,14 @@ namespace RPGzin.Online
         internal RelayServerData Data { get; }
         internal string JoinCode { get; }
         internal E3Capacity HostCapacity { get; }
+        internal string Region { get; }
 
-        E3Relay(RelayServerData data, string joinCode, E3Capacity hostCapacity)
+        E3Relay(RelayServerData data, string joinCode, E3Capacity hostCapacity, string region)
         {
             Data = data;
             JoinCode = joinCode;
             HostCapacity = hostCapacity;
+            Region = region;
         }
 
         internal static async Task<IRelayService> AuthenticateAsync(CancellationToken cancellation)
@@ -55,14 +57,14 @@ namespace RPGzin.Online
                 string code = await service.GetJoinCodeAsync(allocation.AllocationId);
                 cancellation.ThrowIfCancellationRequested();
                 if (string.IsNullOrWhiteSpace(code)) throw new InvalidOperationException("Resposta Relay sem código.");
-                return new E3Relay(AllocationUtils.ToRelayServerData(allocation, ConnectionType), code, hostCapacity);
+                return new E3Relay(AllocationUtils.ToRelayServerData(allocation, ConnectionType), code, hostCapacity, allocation.Region);
             }
 
             if (string.IsNullOrWhiteSpace(joinCode)) throw new ArgumentException(nameof(joinCode));
             string codeToJoin = joinCode.Trim().ToUpperInvariant();
             var joined = await service.JoinAllocationAsync(codeToJoin);
             cancellation.ThrowIfCancellationRequested();
-            return new E3Relay(AllocationUtils.ToRelayServerData(joined, ConnectionType), null, null);
+            return new E3Relay(AllocationUtils.ToRelayServerData(joined, ConnectionType), null, null, joined.Region);
         }
     }
 }

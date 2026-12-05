@@ -41,7 +41,7 @@ run_case() (
     launch() {
         local role=$1
         "$player" -batchmode -nographics -logFile "$evidence/$role.log" \
-            -rpgE3Probe "$role" "$evidence" "$port" "$limit" > "$evidence/$role.console" 2>&1 &
+            -rpgE3Probe "$role" "$evidence" "$port" "$limit" --e3-metrics > "$evidence/$role.console" 2>&1 &
         pids+=("$!")
     }
     await_file() {
@@ -80,6 +80,35 @@ run_case() (
     fi
 )
 
+run_host_loss() (
+    local bin=$1 evidence=$2 port=$3 host_pid peer_pid
+    mkdir -p "$evidence"
+    "$bin" -batchmode -nographics -logFile "$evidence/host.log" \
+        -rpgE3Probe loss-host "$evidence" "$port" 2 &
+    host_pid=$!
+    trap 'kill "$host_pid" ${peer_pid:-} 2>/dev/null || true' EXIT
+    for ((attempt=0; attempt<160; attempt++)); do
+        if [ -f "$evidence/loss-host.ready" ]; then break; fi
+        sleep 0.25
+    done
+    test -f "$evidence/loss-host.ready"
+    "$bin" -batchmode -nographics -logFile "$evidence/player.log" \
+        -rpgE3Probe loss-player "$evidence" "$port" 2 --e3-metrics &
+    peer_pid=$!
+    for ((attempt=0; attempt<160; attempt++)); do
+        if [ -f "$evidence/loss-player.ready" ]; then break; fi
+        sleep 0.25
+    done
+    test -f "$evidence/loss-player.ready"
+    kill -KILL "$host_pid"
+    local code=0
+    wait "$host_pid" || code=$?
+    test "$code" -eq 137
+    wait "$peer_pid"
+    test -f "$evidence/loss-player.pass"
+    rg '^PASS E3-A|^E3 métricas' "$evidence/player.log"
+)
+
 case "$operation" in
     all|build)
         project=${2:-$(mktemp -d "${TMPDIR:-/tmp}/rpgzin-e3.XXXXXX")}
@@ -106,4 +135,5 @@ if [ "$operation" != build ]; then
     first_port=${RPGZIN_E3_PORT:-17783}
     run_case "$bin" "$results/limit-3" "$first_port" 3
     run_case "$bin" "$results/limit-2" "$((first_port + 1))" 2
+    run_host_loss "$bin" "$results/host-loss" "$((first_port + 2))"
 fi

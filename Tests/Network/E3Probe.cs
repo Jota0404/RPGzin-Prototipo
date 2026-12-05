@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using RPGzin.Core;
 using RPGzin.Online;
 using RPGzin.Preparation;
+using Unity.Netcode;
 using Unity.Networking.Transport.Relay;
 using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
@@ -81,7 +82,8 @@ public sealed class E3Probe : MonoBehaviour
             CheckContracts();
             yield break;
         }
-        E3Role? hostRole = mode == "host" ? E3Role.Player : mode == "capacity-host" ? E3Role.Master : (E3Role?)null;
+        E3Role? hostRole = mode == "host" ? E3Role.Player :
+            mode is "capacity-host" or "loss-host" ? E3Role.Master : (E3Role?)null;
         ui.ConnectNetwork(hostRole, port, mode is "host" or "master" ? invite : null, capacity, audit: true);
         ui.Network.Received += json => message = json;
 
@@ -93,6 +95,19 @@ public sealed class E3Probe : MonoBehaviour
         }
 
         while (View == null) yield return null;
+        if (mode is "loss-host" or "loss-player")
+        {
+            Mark(mode + ".ready");
+            if (mode == "loss-host")
+            {
+                while (true) yield return null;
+            }
+            Check(E3Authority.IsTicket(ui.Network.ReturnTicket), "cliente obteve credencial individual");
+            while (!ui.Network.Interrupted) yield return null;
+            Check(View == null && ui.NetworkControls.Q<Button>("e3-return") != null &&
+                ui.NetworkControls.Q<Button>("e3-begin") == null, "perda do host termina mesa local com opção de retorno");
+            yield break;
+        }
         if (mode.StartsWith("capacity-", StringComparison.Ordinal))
         {
             Mark(mode + ".ready");
@@ -151,12 +166,16 @@ public sealed class E3Probe : MonoBehaviour
             Check(!View.actors.Any(a => a.name.StartsWith("lobo")), "combate mantém o inimigo oculto no host-jogador");
             Capture("combat");
             Mark("host.combat");
+            while (!Exists("player.id")) yield return null;
+            NetworkManager.Singleton.DisconnectClient(ulong.Parse(File.ReadAllText(Path.Combine(directory, "player.id"))));
             while (View.pause != "player") yield return null;
             Check(ui.NetworkControls.Q<Label>("e3-paused") != null && View.diagnostics.Length == 0,
                 "host-Jogador recebe pausa e omite diagnósticos do Mestre");
             Mark("host.player-paused");
             while (!Exists("player.returned") || View.pause.Length != 0) yield return null;
             Mark("host.player-resumed");
+            while (!Exists("master.id")) yield return null;
+            NetworkManager.Singleton.DisconnectClient(ulong.Parse(File.ReadAllText(Path.Combine(directory, "master.id"))));
             while (View.pause != "master") yield return null;
             Check(!View.masterPresent, "saída do Mestre pausa combate com host-Jogador vivo");
             Mark("host.master-paused");
@@ -205,14 +224,14 @@ public sealed class E3Probe : MonoBehaviour
             Capture("combat");
             while (!Exists("host.combat")) yield return null;
             var returnConnection = ui.Network;
-            while (returnConnection.ReturnTicket == null) yield return null;
             var ticket = returnConnection.ReturnTicket;
+            Check(E3Authority.IsTicket(ticket), "Jogador recebe credencial individual fora do snapshot");
             int before = View.revision;
-            returnConnection.Dispose();
-            while (!Exists("host.player-paused")) yield return null;
-            ui.ConnectNetwork(null, port, null, capacity, ticket: ticket);
-            ui.Network.Received += json => message = json;
-            while (View == null) yield return null;
+            File.WriteAllText(Path.Combine(directory, "player.id"), NetworkManager.Singleton.LocalClientId.ToString());
+            while (!returnConnection.Interrupted || !Exists("host.player-paused")) yield return null;
+            Button("e3-return");
+            while (ui.Network == null || View == null) yield return null;
+            message = JsonUtility.ToJson(View);
             Check(View.phase == "combate" && View.ownedActors.SequenceEqual(new[] { 2 }) &&
                 View.revision == before && !message.Contains(ticket) && View.diagnostics.Length == 0,
                 "retorno do Jogador recupera mesmo ator, revisão e projeção sem segredo");
@@ -245,10 +264,10 @@ public sealed class E3Probe : MonoBehaviour
         int combatRevision = View.revision;
         var masterTicket = ui.Network.ReturnTicket;
         Check(E3Authority.IsTicket(masterTicket), "Mestre recebe credencial individual fora do snapshot");
-        ui.Network.Dispose();
-        while (!Exists("host.master-paused")) yield return null;
-        ui.ConnectNetwork(null, port, null, capacity, ticket: masterTicket);
-        while (View == null) yield return null;
+        File.WriteAllText(Path.Combine(directory, "master.id"), NetworkManager.Singleton.LocalClientId.ToString());
+        while (!ui.Network.Interrupted || !Exists("host.master-paused")) yield return null;
+        Button("e3-return");
+        while (ui.Network == null || View == null) yield return null;
         Check(View.role == E3Role.Master && View.phase == "combate" && View.revision == combatRevision &&
             View.diagnostics is { Length: 1 } && View.diagnostics[0].returns == 2 &&
             ui.NetworkControls.Q<Label>("e3-diagnostics") != null, "Mestre retoma com estado preservado e recebe métricas agregadas");
@@ -284,6 +303,8 @@ public sealed class E3Probe : MonoBehaviour
         {
             "", "[]", valid + "{}",
             valid.Replace("\"version\":2", "\"version\":1"),
+            valid.Replace("\"version\":2", "\"version\":02"),
+            valid.Replace("\"version\":2", "version:2"),
             valid.Replace("\"sequence\":1,", ""),
             valid.Replace("\"sequence\":1", "\"sequence\":\"1\""),
             valid.Replace("\"sequence\":1", "\"sequence\":1,\"sequence\":2"),

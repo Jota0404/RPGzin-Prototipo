@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using RPGzin.Core;
@@ -17,16 +18,24 @@ namespace RPGzin.Online
         const string RequestMessage = "rpgzin-e3-a/request";
         const string ViewMessage = "rpgzin-e3-a/view";
         const string TicketMessage = "rpgzin-e3-a/return";
+        const string SampleMessage = "rpgzin-e3-a/sample";
         const int ViewLimit = 65536;
+        const long SampleInterval = 1000;
         readonly NetworkManager network;
         readonly UnityTransport transport;
         readonly E3Authority authority;
         readonly bool audit;
+        readonly bool measure = Array.IndexOf(Environment.GetCommandLineArgs(), "--e3-metrics") >= 0;
+        readonly string transportRegion;
+        readonly Dictionary<ulong, long> lastSampleByClient = new Dictionary<ulong, long>();
         readonly GameObject host;
         readonly Stopwatch stopwatch = Stopwatch.StartNew();
         readonly E3Diagnostics diagnostics = new E3Diagnostics();
         int sequence;
         long submittedAt;
+        long lastSampleAt, lastProbeRtt;
+        double jitter;
+        int samplesSent, samplesReceived, lastEcho;
         bool disposed;
 
         internal E3Snapshot View { get; private set; }
@@ -55,6 +64,7 @@ namespace RPGzin.Online
                 throw new ArgumentException("Porta ou convite inválido.");
             if (NetworkManager.Singleton != null) throw new InvalidOperationException("Feche a outra mesa antes de conectar.");
             RelayJoinCode = hostRole.HasValue ? relay?.JoinCode : null;
+            transportRegion = relay == null ? "loopback" : relay.Region ?? "indisponível";
             ReturnTicket = returnTicket;
             audit = auditContentHash != null;
             if (hostRole.HasValue)
@@ -83,6 +93,7 @@ namespace RPGzin.Online
                 network.CustomMessagingManager.RegisterNamedMessageHandler(RequestMessage, ReceiveRequest);
                 network.CustomMessagingManager.RegisterNamedMessageHandler(ViewMessage, ReceiveView);
                 network.CustomMessagingManager.RegisterNamedMessageHandler(TicketMessage, ReceiveTicket);
+                network.CustomMessagingManager.RegisterNamedMessageHandler(SampleMessage, ReceiveSample);
                 if (authority != null) Publish();
             }
             catch
@@ -138,6 +149,7 @@ namespace RPGzin.Online
             {
                 if (network.ShutdownInProgress) return;
                 diagnostics.departures++;
+                lastSampleByClient.Remove(id);
                 authority.Disconnected(id);
                 if (id != NetworkManager.ServerClientId && !network.ShutdownInProgress && network.CustomMessagingManager != null)
                     Publish();
@@ -161,7 +173,54 @@ namespace RPGzin.Online
 
         internal void Tick()
         {
-            if (!disposed && !Interrupted && authority != null && network.IsListening && authority.Poll()) Publish();
+            if (disposed || Interrupted || !network.IsListening) return;
+            if (authority != null)
+            {
+                if (authority.Poll()) Publish();
+                return;
+            }
+            if (measure && View != null && stopwatch.ElapsedMilliseconds - lastSampleAt >= SampleInterval)
+            {
+                if (samplesSent != 0)
+                    UnityEngine.Debug.Log($"E3 métricas região={transportRegion} rttSdkMs={CurrentRtt} " +
+                        $"rttAmostraMs={lastProbeRtt} jitterMs={jitter:0.0} semEco={samplesSent - samplesReceived}/{samplesSent} " +
+                        $"bytesRecebidos={diagnostics.receivedBytes} bytesEnviados={diagnostics.sentBytes} " +
+                        $"comandoAteUiMs={ConfirmationMilliseconds?.ToString() ?? "-"}");
+                lastSampleAt = stopwatch.ElapsedMilliseconds;
+                SendSample(NetworkManager.ServerClientId, ++samplesSent);
+            }
+        }
+
+        void ReceiveSample(ulong sender, FastBufferReader reader)
+        {
+            if (reader.Length != sizeof(int)) return;
+            reader.ReadValueSafe(out int sample);
+            long receivedAt = stopwatch.ElapsedMilliseconds;
+            if (authority != null)
+            {
+                if (sender == NetworkManager.ServerClientId || !network.ConnectedClients.ContainsKey(sender) ||
+                    (lastSampleByClient.TryGetValue(sender, out long previous) && receivedAt - previous < SampleInterval / 2)) return;
+                lastSampleByClient[sender] = receivedAt;
+                diagnostics.receivedBytes += sizeof(int);
+                SendSample(sender, sample);
+            }
+            else if (measure && sender == NetworkManager.ServerClientId && sample == samplesSent && sample > lastEcho)
+            {
+                diagnostics.receivedBytes += sizeof(int);
+                long rtt = receivedAt - lastSampleAt;
+                if (samplesReceived != 0) jitter += (Math.Abs(rtt - lastProbeRtt) - jitter) / 16;
+                lastEcho = sample;
+                lastProbeRtt = rtt;
+                samplesReceived++;
+            }
+        }
+
+        void SendSample(ulong recipient, int sample)
+        {
+            using var writer = new FastBufferWriter(sizeof(int), Allocator.Temp);
+            writer.WriteValueSafe(sample);
+            diagnostics.sentBytes += writer.Length;
+            network.CustomMessagingManager.SendNamedMessage(SampleMessage, recipient, writer, NetworkDelivery.Unreliable);
         }
 
         internal void Send(E3Request command)
@@ -237,13 +296,20 @@ namespace RPGzin.Online
         void ReceiveTicket(ulong sender, FastBufferReader reader)
         {
             if (authority == null && sender == NetworkManager.ServerClientId &&
-                Read(reader, 64, out var ticket) && E3Authority.IsTicket(ticket)) ReturnTicket = ticket;
+                Read(reader, 64, out var ticket) && E3Authority.IsTicket(ticket))
+            {
+                diagnostics.receivedBytes += reader.Length;
+                ReturnTicket = ticket;
+            }
         }
 
         void ReceiveView(ulong sender, FastBufferReader reader)
         {
             if (authority == null && sender == NetworkManager.ServerClientId && Read(reader, ViewLimit, out var json))
+            {
+                diagnostics.receivedBytes += reader.Length;
                 Deliver(json);
+            }
         }
 
         void Deliver(string json)
@@ -252,12 +318,12 @@ namespace RPGzin.Online
             if (snapshot == null || string.IsNullOrEmpty(snapshot.phase) ||
                 (View != null && snapshot.revision < View.revision)) return;
             View = snapshot;
-            if (snapshot.acknowledged != 0 && snapshot.acknowledged == sequence)
-                ConfirmationMilliseconds = stopwatch.ElapsedMilliseconds - submittedAt;
             Status = !string.IsNullOrEmpty(snapshot.error) ? snapshot.error :
                 snapshot.masterPresent ? "" : "Aguardando o Mestre.";
             Received?.Invoke(json);
             Changed?.Invoke();
+            if (snapshot.acknowledged != 0 && snapshot.acknowledged == sequence)
+                ConfirmationMilliseconds = stopwatch.ElapsedMilliseconds - submittedAt;
         }
 
         static bool Read(FastBufferReader reader, int limit, out string json)
@@ -284,8 +350,12 @@ namespace RPGzin.Online
         {
             if (disposed) return;
             disposed = true;
-            if (network != null) network.Shutdown();
-            UnityEngine.Object.Destroy(host);
+            if (network != null && network.IsListening)
+            {
+                network.OnClientStopped += _ => UnityEngine.Object.Destroy(host);
+                network.Shutdown();
+            }
+            else UnityEngine.Object.Destroy(host);
         }
     }
 }
