@@ -98,6 +98,11 @@ if [ "$operation" != build ]; then
         -rpgE3Probe relay-offline "$results/relay-offline" 0 0 --e2-pseudo
     test -f "$results/relay-offline/relay-offline.pass"
     rg '^PASS E3-A' "$results/relay-offline/relay.log"
+    mkdir -p "$results/contracts-offline"
+    "$bin" -batchmode -nographics -logFile "$results/contracts-offline/contracts.log" \
+        -rpgE3Probe contracts-offline "$results/contracts-offline" 0 0
+    test -f "$results/contracts-offline/contracts-offline.pass"
+    rg '^PASS E3-A' "$results/contracts-offline/contracts.log"
     first_port=${RPGZIN_E3_PORT:-17783}
     run_case "$bin" "$results/limit-3" "$first_port" 3
     run_case "$bin" "$results/limit-2" "$((first_port + 1))" 2

@@ -25,6 +25,15 @@
   <text id="network.error.code">Informe o código Relay da sessão.</text>
   <text id="network.error.local">Não foi possível abrir a conexão local. Confira a porta e feche qualquer outra sessão.</text>
   <text id="network.error.relay">Não foi possível conectar pelo Unity Relay. Confira o código ou tente novamente.</text>
+  <text id="network.interrupted">Conexão com a autoridade interrompida. Tente retornar à mesa ou volte à preparação.</text>
+  <text id="network.reconnect">Tentar retornar à mesa</text>
+  <text id="network.returning">Reabrindo a conexão com a mesa…</text>
+  <text id="network.pause.master">Mesa pausada. Aguardando o Mestre.</text>
+  <text id="network.pause.player">Combate pausado para retorno de Jogador.</text>
+  <text id="network.decision">Prazo na última atualização: {0} s</text>
+  <text id="network.nominated">Ator indicado: #{0}</text>
+  <text id="network.diagnostics">Comandos aceitos/recusados: {0}/{1} · Saídas/retornos: {2}/{3} · Bytes de aplicação recebidos/enviados: {4}/{5}</text>
+  <text id="network.recover">Retomar do checkpoint da mesa</text>
   <text id="profile.title">Preparação</text>
   <text id="profile.experimental">Brasas da Vigia · recorte experimental de E1</text>
   <text id="profile.name">Nome do guerreiro humano</text>

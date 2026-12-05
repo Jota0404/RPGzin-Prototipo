@@ -103,6 +103,10 @@ namespace RPGzin.Core
             new List<(Input, long, long, long, bool, int, int, int)>();
 
         public long DeadlineToken { get { lock (commandLock) return token; } }
+        public long RemainingDecisionMilliseconds
+        {
+            get { lock (commandLock) return due.HasValue ? Math.Max(0, due.Value - timing.Now()) : 0; }
+        }
 
         void SetDeadline(bool choice, bool machine = false)
         {

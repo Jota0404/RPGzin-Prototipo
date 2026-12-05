@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using RPGzin.Core;
 using RPGzin.Online;
 using RPGzin.Preparation;
 using Unity.Networking.Transport.Relay;
@@ -73,6 +74,11 @@ public sealed class E3Probe : MonoBehaviour
         {
             var proof = CheckRelay();
             while (proof.MoveNext()) yield return proof.Current;
+            yield break;
+        }
+        if (mode == "contracts-offline")
+        {
+            CheckContracts();
             yield break;
         }
         E3Role? hostRole = mode == "host" ? E3Role.Player : mode == "capacity-host" ? E3Role.Master : (E3Role?)null;
@@ -144,6 +150,17 @@ public sealed class E3Probe : MonoBehaviour
             while (View.phase != "combate") yield return null;
             Check(!View.actors.Any(a => a.name.StartsWith("lobo")), "combate mantém o inimigo oculto no host-jogador");
             Capture("combat");
+            Mark("host.combat");
+            while (View.pause != "player") yield return null;
+            Check(ui.NetworkControls.Q<Label>("e3-paused") != null && View.diagnostics.Length == 0,
+                "host-Jogador recebe pausa e omite diagnósticos do Mestre");
+            Mark("host.player-paused");
+            while (!Exists("player.returned") || View.pause.Length != 0) yield return null;
+            Mark("host.player-resumed");
+            while (View.pause != "master") yield return null;
+            Check(!View.masterPresent, "saída do Mestre pausa combate com host-Jogador vivo");
+            Mark("host.master-paused");
+            while (!Exists("master.returned") || View.pause.Length != 0) yield return null;
             Mark("host.release");
             while (!Exists("master.pass") || !Exists("player.pass")) yield return null;
             yield break;
@@ -186,6 +203,20 @@ public sealed class E3Probe : MonoBehaviour
             while (View.phase != "combate") yield return null;
             Check(!View.actors.Any(a => a.name.StartsWith("lobo")), "cliente recebe combate sem o inimigo oculto");
             Capture("combat");
+            while (!Exists("host.combat")) yield return null;
+            var returnConnection = ui.Network;
+            while (returnConnection.ReturnTicket == null) yield return null;
+            var ticket = returnConnection.ReturnTicket;
+            int before = View.revision;
+            returnConnection.Dispose();
+            while (!Exists("host.player-paused")) yield return null;
+            ui.ConnectNetwork(null, port, null, capacity, ticket: ticket);
+            ui.Network.Received += json => message = json;
+            while (View == null) yield return null;
+            Check(View.phase == "combate" && View.ownedActors.SequenceEqual(new[] { 2 }) &&
+                View.revision == before && !message.Contains(ticket) && View.diagnostics.Length == 0,
+                "retorno do Jogador recupera mesmo ator, revisão e projeção sem segredo");
+            Mark("player.returned");
             while (!Exists("host.release")) yield return null;
             yield break;
         }
@@ -210,9 +241,117 @@ public sealed class E3Probe : MonoBehaviour
         Check(View.actors.Any(a => a.name.StartsWith("lobo")), "Mestre inicia combate autoritativo");
         Capture("combat");
         Mark("master.checked");
+        while (!Exists("host.player-resumed")) yield return null;
+        int combatRevision = View.revision;
+        var masterTicket = ui.Network.ReturnTicket;
+        Check(E3Authority.IsTicket(masterTicket), "Mestre recebe credencial individual fora do snapshot");
+        ui.Network.Dispose();
+        while (!Exists("host.master-paused")) yield return null;
+        ui.ConnectNetwork(null, port, null, capacity, ticket: masterTicket);
+        while (View == null) yield return null;
+        Check(View.role == E3Role.Master && View.phase == "combate" && View.revision == combatRevision &&
+            View.diagnostics is { Length: 1 } && View.diagnostics[0].returns == 2 &&
+            ui.NetworkControls.Q<Label>("e3-diagnostics") != null, "Mestre retoma com estado preservado e recebe métricas agregadas");
+        Mark("master.returned");
         while (!Exists("host.release")) yield return null;
     }
 
+    static void CheckContracts()
+    {
+        using var source = new MemoryStream(Resources.Load<TextAsset>("E1/" + PreparationCatalog.PackageId).bytes);
+        var package = E1AbilityPackage.Read(source);
+        long time = 0;
+        var authority = new E3Authority(new E3Capacity(3), package, () => time, E3Role.Master, null, new string('a', 64));
+        authority.Connected(0);
+        Check(authority.Reserve(4, null) == null, "conexão inicial reservada");
+        string ticket = authority.Connected(4).Ticket;
+        var sheet = new E3Sheet
+        {
+            profileId = Guid.NewGuid().ToString("D"), characterId = Guid.NewGuid().ToString("D"),
+            loadoutId = Guid.NewGuid().ToString("D"), name = "Ficha de teste",
+            race = (int)E1Race.Human, actorClass = (int)E1Class.Warrior,
+            role = (int)E1Role.Damage, gear = (int)E1Gear.TwoHandedWeapon,
+            bar = new[] { "corte-do-braseiro" }
+        };
+        string Wire(string action, int sequence = 1, int actor = 0, int x = 0, int y = 0) =>
+            E3Wire.Write(new E3Request { action = action, revision = authority.Game.Revision,
+                sequence = sequence, actor = actor, x = x, y = y, sheet = sheet });
+        string Apply(ulong sender, string encoded) => E3Wire.TryRead(encoded, out var request)
+            ? authority.Execute(sender, request) : E3Wire.Invalid;
+
+        string valid = Wire("sheet");
+        string[] invalid =
+        {
+            "", "[]", valid + "{}",
+            valid.Replace("\"version\":2", "\"version\":1"),
+            valid.Replace("\"sequence\":1,", ""),
+            valid.Replace("\"sequence\":1", "\"sequence\":\"1\""),
+            valid.Replace("\"sequence\":1", "\"sequence\":1,\"sequence\":2"),
+            valid.Replace("\"sequence\":1", "\"sequence\":9223372036854775807"),
+            valid.Insert(valid.Length - 1, ",\"other\":0"),
+            valid.Insert(valid.Length - 1, ","),
+            valid.Replace("\"name\":", "\"name\":/* comentário */"),
+            valid.Replace(sheet.characterId, "inválido"),
+            valid.Replace("corte-do-braseiro", new string('x', 129)),
+            valid.Replace("corte-do-braseiro", new string('x', E3Wire.RequestBytes)),
+            valid.Replace("\"corte-do-braseiro\"", string.Join(",", Enumerable.Repeat("\"id\"", 33))),
+            valid.Replace("\"corte-do-braseiro\"", "\"corte-do-braseiro\",\"corte-do-braseiro\""),
+            Wire("move", actor: 2, x: -1),
+            Wire("move", actor: 2, x: DungeonGame.Width),
+            Wire("move", actor: 0, x: 1),
+            Wire("não-existe")
+        };
+        string hash = authority.Game.ResolvedStateHash();
+        int revision = authority.Game.Revision;
+        Check(invalid.All(input => Apply(4, input) == E3Wire.Invalid) && authority.Game.Revision == revision &&
+            authority.Game.ResolvedStateHash() == hash, $"ARQ-10: {invalid.Length} envelopes recusados e hash autoritativo preservado");
+        Check(Apply(4, valid.Replace("corte-do-braseiro", "desconhecida")) != null &&
+            authority.Game.ResolvedStateHash() == hash, "habilidade inelegível recusada sem alterar estado");
+        Check(Apply(4, valid) == null && authority.Project(4, null).ownedActors.SequenceEqual(new[] { 2 }),
+            "ficha válida admite o ator confirmado");
+        Check(Apply(4, valid) != null, "repetição da ficha não altera propriedade");
+        authority.Disconnected(4);
+        Check(authority.Reserve(5, null, sheet.characterId) == E3Authority.InvalidReturn &&
+            authority.Reserve(5, null, new string('A', 64)) == E3Authority.InvalidReturn &&
+            authority.Reserve(5, null) == null && authority.Connected(5).Ticket != ticket &&
+            !authority.Project(5, null).ownedActors.Contains(2), "retorno sem credencial não reassocia o guerreiro");
+        Check(authority.Reserve(6, null, ticket) == null && authority.Connected(6).Returned &&
+            authority.Project(6, null).ownedActors.SequenceEqual(new[] { 2 }) &&
+            authority.Reserve(7, null, ticket) == E3Authority.InvalidReturn, "retorno legítimo reassocia e descarta uso concorrente");
+
+        Check(Apply(0, Wire("begin")) == null && Apply(0, Wire("combat", 2)) == null, "Mestre inicia combate");
+        long deadline = authority.Game.RemainingDecisionMilliseconds;
+        Check(deadline is 10000 or 60000, "núcleo abre decisão de 10 ou 60 segundos");
+        authority.Disconnected(6);
+        time += 20000;
+        authority.Poll();
+        Check(authority.Project(0, null).pause == "player" && authority.Game.RemainingDecisionMilliseconds == deadline,
+            "perda no combate suspende decisão no adaptador");
+        Check(authority.Reserve(8, null, ticket) == null && authority.Connected(8).Returned, "retorno restaura participante");
+        authority.Disconnected(8);
+        time += 40000;
+        authority.Poll();
+        Check(authority.Project(0, null).pause == "" && authority.Game.RemainingDecisionMilliseconds == deadline,
+            "segunda queda esgota saldo sem renovação");
+        time += deadline;
+        Check(authority.Poll(), "núcleo resolve a borda do prazo após suspensão");
+
+        long elapsed = 0;
+        var clock = new E3PauseClock(() => elapsed);
+        clock.SetCombat(true);
+        clock.SetPlayerMissing(1, true);
+        elapsed = 10000;
+        clock.SetPlayerMissing(2, true);
+        clock.SetMasterMissing(true);
+        elapsed = 90000;
+        clock.SetMasterMissing(false);
+        Check(clock.Remaining(1) == 50000 && clock.Remaining(2) == 60000, "pausa do Mestre preserva saldos dos Jogadores");
+        elapsed = 145000;
+        Check(clock.Advance() == 0 && clock.Remaining(1) == 0 && clock.Remaining(2) == 5000,
+            "saldos sobrepostos correm em paralelo");
+        elapsed = 152000;
+        Check(clock.Advance() == 2000 && !clock.PlayerPause, "retoma após o último saldo, com excedente de tempo exato");
+    }
     IEnumerator CheckRelay()
     {
         int[] totals = { 2, 3, 4 };

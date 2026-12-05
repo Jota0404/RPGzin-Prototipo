@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using System.Threading;
 using RPGzin.Online;
@@ -13,17 +14,24 @@ namespace RPGzin.Preparation
         int networkCapacity = E3Capacity.DefaultConnections;
         string networkInvite = "";
         string relayCode = "", networkStatusKey;
+        string returnCode, returnTicket;
+        ushort returnPort;
+        int returnAttempt;
+        bool waitingForTransport;
         CancellationTokenSource openingRelay;
         E3NetworkSession network;
 
         internal E3NetworkSession Network => network;
         internal VisualElement NetworkControls => content;
 
-        internal void ConnectNetwork(E3Role? hostRole, ushort port, string invite, int capacity, bool audit = false)
+        internal void ConnectNetwork(E3Role? hostRole, ushort port, string invite, int capacity, bool audit = false,
+            string ticket = null)
         {
             var limit = hostRole.HasValue ? new E3Capacity(capacity) : null;
+            returnPort = port;
+            returnCode = null;
             AttachNetwork(new E3NetworkSession(port, invite, hostRole, limit, catalog.Package,
-                audit && hostRole.HasValue ? contentHash : null));
+                audit && hostRole.HasValue ? contentHash : null, ticket));
         }
 
         void AttachNetwork(E3NetworkSession session)
@@ -36,6 +44,7 @@ namespace RPGzin.Preparation
 
         void ConnectNetwork(E3Role? hostRole)
         {
+            returnTicket = null;
             string invite = networkInvite.Trim();
             if (hostRole == E3Role.Player && !Guid.TryParseExact(invite, "N", out _))
             {
@@ -72,10 +81,10 @@ namespace RPGzin.Preparation
             }
         }
 
-        async void OpenRelay(E3Role? hostRole, string invite)
+        async void OpenRelay(E3Role? hostRole, string invite, string codeToReturn = null, string ticket = null)
         {
             var limit = hostRole.HasValue ? new E3Capacity(networkCapacity) : null;
-            string code = relayCode;
+            string code = codeToReturn ?? relayCode;
             using var attempt = new CancellationTokenSource();
             openingRelay = attempt;
             ShowNetworkStatus("network.relayOpening");
@@ -85,7 +94,8 @@ namespace RPGzin.Preparation
                 var relay = await E3Relay.PrepareAsync(service, limit, code, attempt.Token);
                 attempt.Token.ThrowIfCancellationRequested();
                 networkStatusKey = null;
-                AttachNetwork(new E3NetworkSession(relay, invite, hostRole, catalog.Package));
+                returnCode = hostRole.HasValue ? null : code;
+                AttachNetwork(new E3NetworkSession(relay, invite, hostRole, catalog.Package, ticket));
             }
             catch (OperationCanceledException) when (attempt.IsCancellationRequested) { }
             catch (Exception failure)
@@ -112,11 +122,46 @@ namespace RPGzin.Preparation
 
         void LeaveNetwork()
         {
+            returnAttempt++;
+            waitingForTransport = false;
+            returnTicket = null;
             openingRelay?.Cancel();
             openingRelay = null;
             networkStatusKey = null;
             network?.Dispose();
             network = null;
+        }
+
+        void ReturnToNetwork()
+        {
+            returnTicket = network?.ReturnTicket ?? returnTicket;
+            if (returnTicket == null) return;
+            network?.Dispose();
+            network = null;
+            waitingForTransport = true;
+            ShowNetworkStatus("network.returning");
+            StartCoroutine(ReturnAfterShutdown(++returnAttempt));
+        }
+
+        IEnumerator ReturnAfterShutdown(int attempt)
+        {
+            yield return null;
+            if (!IsOpen || attempt != returnAttempt) yield break;
+            waitingForTransport = false;
+            if (returnCode != null)
+            {
+                OpenRelay(null, null, returnCode, returnTicket);
+                yield break;
+            }
+            try
+            {
+                networkStatusKey = null;
+                ConnectNetwork(null, returnPort, null, networkCapacity, ticket: returnTicket);
+            }
+            catch (Exception failure) when (failure is ArgumentException || failure is InvalidOperationException)
+            {
+                ShowNetworkStatus("network.error.local");
+            }
         }
 
         void SubmitNetworkSheet() => Run(() => network.Send(new E3Request
@@ -128,13 +173,15 @@ namespace RPGzin.Preparation
         {
             if (networkStatusKey != null)
                 Line(Text(networkStatusKey, E3Capacity.MinConnections, E3Capacity.MaxConnections));
-            if (openingRelay != null)
+            if (openingRelay != null || waitingForTransport)
             {
                 ActionButton(content, "e3-cancel", Text("network.cancel"), () => { LeaveNetwork(); Render(); });
                 return;
             }
             if (network == null)
             {
+                if (returnTicket != null)
+                    ActionButton(content, "e3-return", Text("network.reconnect"), ReturnToNetwork);
                 ActionButton(content, "e3-options", Text("network.options"), () => { networkOptions = !networkOptions; Render(); });
                 if (!networkOptions) return;
 
@@ -180,12 +227,32 @@ namespace RPGzin.Preparation
             }
             if (!string.IsNullOrEmpty(network.Status)) Line(network.Status);
             var view = network.View;
-            if (view == null) return;
+            if (view == null)
+            {
+                if (network.Interrupted)
+                {
+                    Line(Text("network.interrupted"));
+                    if (network.ReturnTicket != null)
+                        ActionButton(content, "e3-return", Text("network.reconnect"), ReturnToNetwork);
+                }
+                return;
+            }
 
             bool master = view.role == E3Role.Master;
             Heading(master ? "Sessão · Mestre" : "Sessão · Jogador");
             Line($"{view.phase} · Revisão {view.revision} · Conexões {view.connections}/{view.maxConnections} · " +
                 $"{view.characterSlots} vagas de personagem").name = "e3-revision";
+            if (!string.IsNullOrEmpty(view.pause))
+                Line(Text("network.pause." + view.pause)).name = "e3-paused";
+            if (view.decisionMilliseconds > 0)
+                Line(Text("network.decision", (view.decisionMilliseconds + 999) / 1000)).name = "e3-deadline";
+            if (view.nominated != 0) Line(Text("network.nominated", view.nominated));
+            if (master && view.diagnostics is { Length: 1 })
+            {
+                var stats = view.diagnostics[0];
+                Line(Text("network.diagnostics", stats.accepted, stats.rejected, stats.departures, stats.returns,
+                    stats.receivedBytes, stats.sentBytes)).name = "e3-diagnostics";
+            }
             if (view.OwnSheet != null)
             {
                 Line(view.OwnSheet.name).enableRichText = false;
@@ -202,6 +269,8 @@ namespace RPGzin.Preparation
             }
             else if (master && view.phase == "exploração")
                 ActionButton(content, "e3-combat", "Iniciar combate", () => SendNetwork("combat"));
+            else if (master && view.phase == "derrota")
+                ActionButton(content, "e3-recover", Text("network.recover"), () => SendNetwork("recover"));
 
             foreach (int actor in view.ownedActors)
             {
