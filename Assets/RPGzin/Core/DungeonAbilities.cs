@@ -156,6 +156,14 @@ namespace RPGzin.Core
             }
         }
 
+        public string[] InstalledAbilityIds(int actor)
+        {
+            lock (commandLock)
+                return loadouts.TryGetValue(actor, out var loadout)
+                    ? loadout.Abilities.Keys.OrderBy(id => id, StringComparer.Ordinal).ToArray()
+                    : Array.Empty<string>();
+        }
+
         public bool TargetWithinAbilityReach(int actor, int target, AbilityDefinition ability)
         {
             lock (commandLock)

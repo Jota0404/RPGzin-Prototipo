@@ -30,8 +30,15 @@
   <text id="network.returning">Reabrindo a conexão com a mesa…</text>
   <text id="network.pause.master">Mesa pausada. Aguardando o Mestre.</text>
   <text id="network.pause.player">Combate pausado para retorno de Jogador.</text>
-  <text id="network.decision">Prazo na última atualização: {0} s</text>
+  <text id="network.decision">Prazo restante: {0} s</text>
   <text id="network.nominated">Ator indicado: #{0}</text>
+  <text id="network.choose">Escolher #{0}</text>
+  <text id="network.nominate">Indicar #{0}</text>
+  <text id="network.accept">Aceitar #{0}</text>
+  <text id="network.pass">Passar turno</text>
+  <text id="network.move">Mover para {0}, {1}</text>
+  <text id="network.attack">Atacar #{0}</text>
+  <text id="network.ability">{0} em #{1}</text>
   <text id="network.diagnostics">Comandos aceitos/recusados: {0}/{1} · Saídas/retornos: {2}/{3} · Bytes de aplicação recebidos/enviados: {4}/{5}</text>
   <text id="network.recover">Retomar do checkpoint da mesa</text>
   <text id="profile.title">Preparação</text>

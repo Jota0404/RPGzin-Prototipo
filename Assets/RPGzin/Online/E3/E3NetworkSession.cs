@@ -32,7 +32,7 @@ namespace RPGzin.Online
         readonly Stopwatch stopwatch = Stopwatch.StartNew();
         readonly E3Diagnostics diagnostics = new E3Diagnostics();
         int sequence;
-        long submittedAt;
+        long submittedAt, lastViewAt;
         long lastSampleAt, lastProbeRtt;
         double jitter;
         int samplesSent, samplesReceived, lastEcho;
@@ -44,6 +44,8 @@ namespace RPGzin.Online
         internal string ReturnTicket { get; private set; }
         internal bool Interrupted { get; private set; }
         internal long? ConfirmationMilliseconds { get; private set; }
+        internal long DecisionMilliseconds => View == null ? 0 :
+            Math.Max(0, View.decisionMilliseconds - (string.IsNullOrEmpty(View.pause) ? stopwatch.ElapsedMilliseconds - lastViewAt : 0));
         internal ulong CurrentRtt => !disposed && network.IsListening && authority == null
             ? transport.GetCurrentRtt(NetworkManager.ServerClientId) : 0;
         internal event Action Changed;
@@ -193,7 +195,7 @@ namespace RPGzin.Online
 
         void ReceiveSample(ulong sender, FastBufferReader reader)
         {
-            if (reader.Length != sizeof(int)) return;
+            if (reader.Length - reader.Position != sizeof(int)) return;
             reader.ReadValueSafe(out int sample);
             long receivedAt = stopwatch.ElapsedMilliseconds;
             if (authority != null)
@@ -237,7 +239,7 @@ namespace RPGzin.Online
         void ReceiveRequest(ulong sender, FastBufferReader reader)
         {
             if (authority == null || sender == NetworkManager.ServerClientId || !network.ConnectedClients.ContainsKey(sender)) return;
-            diagnostics.receivedBytes += reader.Length;
+            diagnostics.receivedBytes += reader.Length - reader.Position;
             if (Read(reader, E3Wire.RequestBytes, out var json)) HandleRequest(sender, json);
             else RejectMalformed(sender);
         }
@@ -298,7 +300,7 @@ namespace RPGzin.Online
             if (authority == null && sender == NetworkManager.ServerClientId &&
                 Read(reader, 64, out var ticket) && E3Authority.IsTicket(ticket))
             {
-                diagnostics.receivedBytes += reader.Length;
+                diagnostics.receivedBytes += reader.Length - reader.Position;
                 ReturnTicket = ticket;
             }
         }
@@ -307,7 +309,7 @@ namespace RPGzin.Online
         {
             if (authority == null && sender == NetworkManager.ServerClientId && Read(reader, ViewLimit, out var json))
             {
-                diagnostics.receivedBytes += reader.Length;
+                diagnostics.receivedBytes += reader.Length - reader.Position;
                 Deliver(json);
             }
         }
@@ -318,6 +320,7 @@ namespace RPGzin.Online
             if (snapshot == null || string.IsNullOrEmpty(snapshot.phase) ||
                 (View != null && snapshot.revision < View.revision)) return;
             View = snapshot;
+            lastViewAt = stopwatch.ElapsedMilliseconds;
             Status = !string.IsNullOrEmpty(snapshot.error) ? snapshot.error :
                 snapshot.masterPresent ? "" : "Aguardando o Mestre.";
             Received?.Invoke(json);
@@ -329,7 +332,8 @@ namespace RPGzin.Online
         static bool Read(FastBufferReader reader, int limit, out string json)
         {
             json = null;
-            if (reader.Length > limit * sizeof(char) + sizeof(int)) return false;
+            // NGO advances past the message name hash before invoking the handler.
+            if (reader.Length - reader.Position > limit * sizeof(char) + sizeof(int)) return false;
             try
             {
                 reader.ReadValueSafe(out json, oneByteChars: false);

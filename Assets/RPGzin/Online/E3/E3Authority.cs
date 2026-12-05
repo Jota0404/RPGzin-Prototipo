@@ -73,7 +73,7 @@ namespace RPGzin.Online
     {
         public E3Role role;
         public string phase, error, pause;
-        public int revision, connections, maxConnections, characterSlots, activeActor, turn, nominated;
+        public int revision, connections, maxConnections, characterSlots, activeActor, turn, nominated, actionActor;
         public long decisionMilliseconds;
         public bool masterPresent, sheetAdmitted;
         public int acknowledged;
@@ -82,7 +82,7 @@ namespace RPGzin.Online
         public E3Actor[] actors;
         public DungeonTile[] tiles, spawns;
         public DungeonCastNotice[] casting;
-        public string[] history;
+        public string[] history, actionBar;
         public E3Sheet[] ownedSheets;
         internal E3Sheet OwnSheet => ownedSheets.FirstOrDefault();
     }
@@ -340,6 +340,8 @@ namespace RPGzin.Online
             int[] owned = recipient.Slots.Select(ActorFor).OrderBy(id => id).ToArray();
             int warriorId = ActorFor(Warrior);
             var ownSheet = recipient.Slots.Contains(Warrior) ? admitted : null;
+            int active = recipient.Active == 0 ? 0 : ActorFor(recipient.Active);
+            int actionActor = master ? (view.actors.Any(a => a.id == view.turnId && a.monster) ? view.turnId : 0) : active;
             var visible = view.actors.Where(a => master || (preparation ? owned.Contains(a.id) : true));
             return new E3Snapshot
             {
@@ -347,7 +349,10 @@ namespace RPGzin.Online
                 decisionMilliseconds = Game.RemainingDecisionMilliseconds,
                 connections = participants.Values.Count(p => p.Connected), maxConnections = capacity.Connections,
                 characterSlots = E3Capacity.CharacterSlots, masterPresent = MasterPresent, sheetAdmitted = admitted != null,
-                ownedActors = owned, activeActor = recipient.Active == 0 ? 0 : ActorFor(recipient.Active),
+                ownedActors = owned, activeActor = active, actionActor = actionActor,
+                actionBar = view.phase == "combate" && actionActor != 0 && actionActor == view.turnId
+                    ? (actionActor == warriorId && ownSheet != null ? ownSheet.bar : Game.InstalledAbilityIds(actionActor))
+                    : Array.Empty<string>(),
                 ownedSheets = ownSheet == null ? Array.Empty<E3Sheet>() : new[] { ownSheet },
                 turn = view.turnId, eligible = view.eligible.ToArray(), nominated = view.nominated,
                 tiles = preparation && !master ? Array.Empty<DungeonTile>() : view.tiles.ToArray(),

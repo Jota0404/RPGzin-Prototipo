@@ -18,6 +18,8 @@ namespace RPGzin.Preparation
         ushort returnPort;
         int returnAttempt;
         bool waitingForTransport;
+        Label networkDeadline;
+        long lastDecisionSecond;
         CancellationTokenSource openingRelay;
         E3NetworkSession network;
 
@@ -174,6 +176,7 @@ namespace RPGzin.Preparation
 
         void DrawNetwork()
         {
+            networkDeadline = null;
             if (networkStatusKey != null)
                 Line(Text(networkStatusKey, E3Capacity.MinConnections, E3Capacity.MaxConnections));
             if (openingRelay != null || waitingForTransport)
@@ -248,7 +251,12 @@ namespace RPGzin.Preparation
             if (!string.IsNullOrEmpty(view.pause))
                 Line(Text("network.pause." + view.pause)).name = "e3-paused";
             if (view.decisionMilliseconds > 0)
-                Line(Text("network.decision", (view.decisionMilliseconds + 999) / 1000)).name = "e3-deadline";
+            {
+                networkDeadline = Line("");
+                networkDeadline.name = "e3-deadline";
+                lastDecisionSecond = -1;
+                UpdateNetworkDeadline();
+            }
             if (view.nominated != 0) Line(Text("network.nominated", view.nominated));
             if (master && view.diagnostics is { Length: 1 })
             {
@@ -291,17 +299,29 @@ namespace RPGzin.Preparation
 
             foreach (int actor in view.eligible)
             {
+                bool enemy = view.actors.Any(entry => entry.id == actor && entry.monster);
+                if (enemy != master) continue;
                 bool mine = view.ownedActors.Contains(actor);
                 ActionButton(content, "e3-select-" + actor,
-                    master ? $"Escolher #{actor}" : $"Indicar #{actor}",
+                    Text(master ? "network.choose" : "network.nominate", actor),
                     () => SendNetwork(master ? "choose" : "nominate", actor));
                 if (!master && mine)
-                    ActionButton(content, "e3-accept-" + actor, $"Aceitar #{actor}", () => SendNetwork("accept", actor));
+                    ActionButton(content, "e3-accept-" + actor, Text("network.accept", actor),
+                        () => SendNetwork("accept", actor), view.nominated == actor);
             }
-            if (view.turn != 0 && (view.turn == view.activeActor || (master && view.actors.Any(a => a.id == view.turn && a.monster))))
-                ActionButton(content, "e3-pass", "Passar turno", () => SendNetwork("turn", view.turn));
+            if (view.turn != 0 && view.turn == view.actionActor)
+                ActionButton(content, "e3-pass", Text("network.pass"), () => SendNetwork("turn", view.turn));
             DrawNetworkGrid(view);
             foreach (string entry in view.history.TakeLast(6)) Line(entry).enableRichText = false;
+        }
+
+        void UpdateNetworkDeadline()
+        {
+            if (networkDeadline?.panel == null || network == null) return;
+            long second = (network.DecisionMilliseconds + 999) / 1000;
+            if (lastDecisionSecond == second) return;
+            lastDecisionSecond = second;
+            networkDeadline.text = Text("network.decision", second);
         }
 
         void DrawNetworkGrid(E3Snapshot view)
@@ -316,11 +336,11 @@ namespace RPGzin.Preparation
                     var tile = view.tiles.FirstOrDefault(t => t.x == x && t.y == y);
                     var actor = view.actors.FirstOrDefault(a => a.x == x && a.y == y);
                     int tx = x, ty = y;
-                    if (tile != null && actor == null && tile.kind == "Floor" && view.activeActor != 0)
+                    if (tile != null && actor == null && tile.kind == "Floor" && view.actionActor != 0)
                     {
                         var move = ActionButton(row, $"e3-cell-{x}-{y}", "·",
-                            () => SendNetwork("move", view.activeActor, tx, ty));
-                        move.tooltip = $"Mover para {x}, {y}";
+                            () => SendNetwork("move", view.actionActor, tx, ty));
+                        move.tooltip = Text("network.move", x, y);
                         move.AddToClassList("e2-tile");
                     }
                     else
@@ -336,15 +356,17 @@ namespace RPGzin.Preparation
                     }
                 }
             }
-            if (view.turn != view.activeActor || view.activeActor == 0) return;
-            foreach (var target in view.actors.Where(actor => actor.monster))
+            if (view.turn != view.actionActor || view.actionActor == 0) return;
+            bool sourceIsMonster = view.role == E3Role.Master;
+            foreach (var target in view.actors)
             {
                 int id = target.id;
-                ActionButton(content, "e3-attack-" + id, $"Atacar #{id}",
-                    () => SendNetwork("attack", view.activeActor, target: id));
-                foreach (string ability in view.OwnSheet?.bar ?? Array.Empty<string>())
-                    ActionButton(content, $"e3-ability-{id}-{ability}", $"{AbilityLabel(ability)} em #{id}",
-                        () => SendNetwork("ability", view.activeActor, target: id, ability: ability));
+                if (target.monster != sourceIsMonster)
+                    ActionButton(content, "e3-attack-" + id, Text("network.attack", id),
+                        () => SendNetwork("attack", view.actionActor, target: id));
+                foreach (string ability in view.actionBar)
+                    ActionButton(content, $"e3-ability-{id}-{ability}", Text("network.ability", AbilityLabel(ability), id),
+                        () => SendNetwork("ability", view.actionActor, target: id, ability: ability));
             }
         }
 
