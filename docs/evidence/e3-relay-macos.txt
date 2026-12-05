@@ -1,0 +1,104 @@
+RPGzin · Integração Relay de E3 · SES-02/ARQ-02
+e5d79667b2aea0c4c35b1a31fee89492148715f9 | Unity 6000.3.28f1 | 27.2.1 | arm64
+Unity Mono. NGO 2.14.0, UTP 2.7.4, MPS 2.4.1, Unity Authentication 3.8.1.
+Comando: bash Tests/Network/smoke-mac.sh all
+A prova isolada usa IRelayService simulado e os modelos do SDK. A rodada em duas redes segue na issue #22.
+O transporte da regressão entre processos é UDP loopback nas portas 17783 e 17784.
+
+[relay-offline/relay.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Relay isolado: 2 conexões totais, alocação de 1 convidados por DTLS
+PASS E3-A Relay isolado: 3 conexões totais, alocação de 2 convidados por DTLS
+PASS E3-A Relay isolado: 4 conexões totais, alocação de 3 convidados por DTLS
+PASS E3-A Relay isolado: cliente normaliza código e usa JoinAllocation sem alocar vagas
+PASS E3-A Relay isolado: cancelar alocação em curso impede pedir código ou iniciar o transporte
+PASS E3-A controle local segue as chaves de localização
+PASS E3-A seletor de Relay e ação localizada na interface
+PASS E3-A interface rejeita código vazio antes de autenticar
+PASS E3-A relay-offline completed
+
+[limit-3/host.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A autoridade local inicia como Jogador
+E3-A AUTH Player sheet actor=0 revision=17->17 stateEqual=False result=accepted
+PASS E3-A preparação do Jogador omite mapa, posições e ferramentas do Mestre
+PASS E3-A ficha publicada apenas para seu controlador
+E3-A AUTH Player begin actor=0 revision=17->17 stateEqual=True result=Comando reservado ao Mestre.
+PASS E3-A handler local recusa início de Mestre
+E3-A AUTH Player move actor=2 revision=17->17 stateEqual=True result=Ator fora do controle desta conexão.
+PASS E3-A handler local recusa ator alheio
+E3-A AUTH Player share actor=1 revision=17->17 stateEqual=True result=accepted
+PASS E3-A voto isolado preserva propriedade
+E3-A AUTH Player begin actor=0 revision=17->17 stateEqual=True result=Comando reservado ao Mestre.
+E3-A AUTH Player move actor=1 revision=17->17 stateEqual=True result=Ator fora do controle desta conexão.
+E3-A AUTH Player share actor=1 revision=17->17 stateEqual=True result=accepted
+E3-A CAPACITY refused: Sala no limite de conexões.
+E3-A AUTH Master begin actor=0 revision=17->18 stateEqual=False result=accepted
+PASS E3-A aventura do Jogador omite entrada, inimigo oculto e ferramenta do Mestre
+PASS E3-A campos privados ausentes da publicação
+E3-A AUTH Player move actor=2 revision=18->19 stateEqual=False result=accepted
+PASS E3-A controle múltiplo após autorização do grupo
+E3-A AUTH Player move actor=1 revision=19->20 stateEqual=False result=accepted
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+E3-A AUTH Master combat actor=0 revision=20->21 stateEqual=False result=accepted
+PASS E3-A combate mantém o inimigo oculto no host-jogador
+PASS E3-A host completed
+
+[limit-3/player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Jogador remoto recebe conexão sem controle
+PASS E3-A recebe ficha E2 confirmada, personagem e barra
+PASS E3-A GUIDs persistidos iguais à admissão
+PASS E3-A preparação do Jogador omite mapa, posições e ferramentas do Mestre
+PASS E3-A ficha publicada apenas para seu controlador
+PASS E3-A handler remoto recusa início de Mestre
+PASS E3-A handler remoto recusa ator alheio
+PASS E3-A aventura do Jogador omite entrada, inimigo oculto e ferramenta do Mestre
+PASS E3-A campos privados ausentes da publicação
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+PASS E3-A cliente recebe combate sem o inimigo oculto
+PASS E3-A player completed
+
+[limit-3/master.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A Mestre remoto aprovado no limite configurado
+PASS E3-A Mestre recebe visão de preparação e ferramenta reservada
+PASS E3-A Mestre recebe visão de aventura e inicia a aventura
+PASS E3-A revisão 20 e posição confirmada de #1 em 1,3 chegam à interface
+PASS E3-A revisão 20 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A Mestre inicia combate autoritativo
+PASS E3-A master completed
+
+[limit-3/excess.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A excedente recusado sem snapshot
+PASS E3-A excess completed
+
+[limit-2/capacity-host.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A limite propagado com trio separado
+E3-A AUTH Player sheet actor=0 revision=17->17 stateEqual=False result=accepted
+E3-A AUTH Master begin actor=0 revision=17->18 stateEqual=False result=accepted
+E3-A AUTH Player move actor=2 revision=18->19 stateEqual=False result=accepted
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+E3-A CAPACITY refused: Sala no limite de conexões.
+PASS E3-A capacity-host completed
+
+[limit-2/capacity-player.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A limite propagado com trio separado
+PASS E3-A revisão 19 e posição confirmada de #2 em 3,2 chegam à interface
+PASS E3-A capacity-player completed
+
+[limit-2/excess.log]
+PASS E3-A menu da cena abre a preparação
+PASS E3-A excedente recusado sem snapshot
+PASS E3-A excess completed
+
+[Regressão .NET 11.0.100]
+667 verificações aprovadas.
+
+[Regressão da preparação no Unity Play Mode]
+E2 SMOKE TOTAL 23
+O smoke encerrou com status 0. A inicialização do índice QuickSearch registrou a mesma exceção observada na evidência anterior de E3-A.
