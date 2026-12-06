@@ -1,0 +1,4 @@
+{
+    "name": "RPGzin.Legacy",
+    "references": ["RPGzin.Core", "Unity.InputSystem"]
+}

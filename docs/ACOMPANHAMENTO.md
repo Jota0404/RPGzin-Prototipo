@@ -30,6 +30,47 @@ Em 03/12/2026, João autorizou avançar em desenvolvimento independente do rotei
 
 **E0-03 · Reprodução pelo idealizador em 03/12/2026.** João executou o piloto do commit `c5f0d9f` no terminal do VS Code em macOS, apontando explicitamente para o projeto em `RPGzin-E1-A`. A saída relatada coincide com as [tabelas de dano, cura e proteção](PARAM-E0.md#piloto-pareado-no-perfil-numérico).
 
+## WP-02 · Isolamento do legado
+
+João autorizou o bloco antes do aprofundamento de E4. Branch `wp-02` sobre a `main` em `f93a74d35fba4a9438998a2c53cb07667acf0070`. Revisão de implementação `51a4d1e7aed5c5169760b2b2e2c0137ac6657bb3`. O aceite e o merge ficam com João.
+
+| Uso | Inventário e fronteira |
+| --- | --- |
+| Demos em execução | `MoverHeroi` e `EncounterView` estão em `Assets/RPGzin/Legacy`, no assembly `RPGzin.Legacy`. A entrada fica em **Informações do jogo → Área de diagnóstico**. `SessionMenu` é a fronteira em código. Ele abre a demo original e passa os comandos, o estado confirmado e o bloqueio de entrada da demo do mago pela interface `IEncounterDemoSession`. Os `.meta` dos dois scripts ficaram intactos. As duas instâncias serializadas de `MoverHeroi` em `SampleScene` mantêm o GUID e apontam para o novo assembly. |
+| Produto em uso | `GrimoireMenu` ainda abre partidas, preparação de E2 e opções. Ficam os recursos carregados por ele, as fontes com seus textos OFL, o atlas de retratos e os sprites da masmorra. A busca cobriu código, GUIDs em cenas e demais assets serializados, referências de assemblies e projetos CLI, além de caminhos montados em `Resources.Load`. |
+| Referência histórica | `AmostraVisual` não tinha cena nem chamada de inicialização na base. Ela e sua folha dinâmica, as imagens de cenário, os recursos de interface sem uso e a captura do grimório estão fora de `Assets`, com os arquivos, `.meta` e registros de origem preservados. [Inventário e restauração](../archive/wp-02/README.md). |
+
+`Encounter.cs` fica no núcleo. O modo 8×8 ainda usa seus comandos e instantâneos em `TableSession`, a suíte CLI exercita o mesmo motor, e `IDice` e `SecureDice` do mesmo arquivo servem à masmorra. Isolar o motor em outro assembly exigiria separar o transporte antigo da sessão compartilhada e realocar os tipos de sorteio. Depois da VS e com aprovação, as duas demos e as respectivas entradas de diagnóstico podem sair da distribuição. O motor 8×8 é candidato depois dessa separação e de uma decisão sobre sua cobertura CLI. A substituição do grimório depende de outro ponto de entrada para os fluxos atuais.
+
+### Bancada de integração
+
+A bancada aplicou uma cópia binária de `git diff --binary --full-index HEAD` da VS sobre a revisão de implementação, em worktree temporária. O patch aplicou sem conflitos e a cópia original da VS continuou com o mesmo diff. SHA-256 do patch completo `8a35565ba309b7f88858354aef30ac40fecb32afc18475e35234f0e4cc2c236b`. A pasta local `.wp-02-provas`, ao lado das worktrees, contém o patch, a revisão de origem, os logs e o roteiro de abertura da cena. A pasta histórica local de E1-A foi preservada.
+
+Na raiz do WP-02, reproduza a combinação com a revisão de implementação acima e o patch verificado. Execute o roteiro da cópia combinada, pois `smoke-mac.sh` resolve a raiz do projeto a partir do próprio caminho e carrega o `E3Probe.cs` dessa raiz.
+
+```sh
+PROVAS="$(cd ../.wp-02-provas && pwd)"
+(cd "$PROVAS" && shasum -a 256 -c vs-local.patch.sha256)
+COMBINACAO="$(mktemp -d "${TMPDIR:-/tmp}/rpgzin-wp02-vs.XXXXXX")"
+git worktree add --detach "$COMBINACAO" 51a4d1e7aed5c5169760b2b2e2c0137ac6657bb3
+git -C "$COMBINACAO" apply --check "$PROVAS/vs-local.patch"
+git -C "$COMBINACAO" apply "$PROVAS/vs-local.patch"
+cd "$COMBINACAO"
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+RPGZIN_E3_PORT=17843 bash Tests/Network/smoke-mac.sh vs
+```
+
+### Resultados por plataforma
+
+- **macOS 27.2.1 arm64, .NET SDK 11.0.100.** `dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers` aprovou 693 verificações com o WP-02 isolado e outras 693 com o patch da VS. As assinaturas ARQ-06 e ARQ-08 coincidiram com o [manifesto integrado](evidence/e1-fixtures.sha256). O executável do Marco 2 também completou a simulação das nove composições com `dotnet run --project Tests/Playtest/Playtest.csproj --configuration Release --disable-build-servers`.
+- **Unity 6000.3.28f1, macOS arm64.** Na cópia compilada da combinação, a abertura de `SampleScene` em Play Mode aprovou 31 verificações. Incluiu os dois scripts serializados, a montagem e a saída da demo do mago, o acionamento da demo original pelo callback, as dependências de arte e o fluxo de preparação E2. Para reproduzir, copie `Wp02SceneSmoke.cs` da pasta local de provas para `Assets/Editor/` no projeto de bancada e abra com `Unity -batchmode -nographics -projectPath "$PROJETO" -executeMethod Wp02SceneSmoke.Run -logFile "$PROVAS/scene.log"`. O editor registrou uma exceção na indexação interna do Quick Search e encerrou com código zero após as verificações. O acionamento das demos foi programático.
+- **VS-01 e VS-02, jogador macOS Mono.** `RPGZIN_E3_PORT=17843 bash Tests/Network/smoke-mac.sh vs` passou em UDP loopback nas portas 17843–17844. VS-02 gravou e reabriu a ficha de Proteção em processos distintos e confirmou sua admissão em exploração. VS-01 venceu o mesmo encontro com três personagens nos dois modos, com turno manual do goblin em Mestre × Jogadores e execução automática em Máquina × Jogadores. Os dez processos das três rodadas saíram com código zero. O SHA-256 do roteiro C# foi `011992a3bff60e6c6c89d7165f9929fd12ff763a7057317523f0b2c501428404`.
+
+- **Build Windows x64 no Mac.** O Unity 6000.3.28f1 compilou a mesma combinação pelo comando `Unity -batchmode -nographics -quit -projectPath "$PROJETO" -executeMethod RPGzin.Editor.BuildGame.Windows -logFile "$PROVAS/unity-windows.log"`. `bash Tests/CI/unity-build.sh verify "$PROJETO" "$PROJETO/build.log" "$PROVAS/unity-windows.log"` confirmou os dois pacotes, macOS e Windows x64, e gravou os hashes dos executáveis no comprovante local.
+- **Linux arm64.** O workflow **Regras do núcleo** do PR executa a suíte CLI e gera as duas fixtures. As provas Unity são da bancada local.
+
+A navegação manual do diagnóstico e a execução em um Windows real seguem pendentes. A rodada em duas redes continua na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22).
+
 ## E1 · Blocos funcionais
 
 Responsáveis nominais, estimativas e aceite por critério aguardam registro. As linhas abaixo ligam a implementação observada aos critérios do roadmap.
