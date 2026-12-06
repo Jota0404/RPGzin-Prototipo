@@ -1,3 +1,5 @@
+using RPGzin.Core;
+using RPGzin.Legacy;
 using UnityEngine;
 
 namespace RPGzin.Online
@@ -7,6 +9,7 @@ namespace RPGzin.Online
         public static bool BlocksBoard { get; private set; }
         TableSession session;
         EncounterView view;
+        EncounterDemoSession encounterDemo;
         DungeonView dungeonView;
         MoverHeroi legacy;
         bool legacyMode;
@@ -22,6 +25,7 @@ namespace RPGzin.Online
         {
             session=GetComponent<TableSession>();
             grimoire=new GrimoireMenu();
+            encounterDemo = new EncounterDemoSession(session);
             preparation=gameObject.AddComponent<Preparation.E2PreparationView>();
             display=gameObject.AddComponent<DisplayOptions>();
             var demos=FindObjectsByType<MoverHeroi>(FindObjectsSortMode.None);
@@ -30,9 +34,9 @@ namespace RPGzin.Online
         void Update()
         {
             BlocksBoard = history || options || (preparation != null && preparation.IsOpen);
-            if(session.Active && session.DungeonMode && !AmostraVisual.Ativa && dungeonView==null) dungeonView=gameObject.AddComponent<DungeonView>();
-            if((!session.Active || !session.DungeonMode || AmostraVisual.Ativa) && dungeonView!=null) { Destroy(dungeonView); dungeonView=null; }
-            if(session.Active && !session.DungeonMode && view==null) view=gameObject.AddComponent<EncounterView>();
+            if(session.Active && session.DungeonMode && dungeonView==null) dungeonView=gameObject.AddComponent<DungeonView>();
+            if((!session.Active || !session.DungeonMode) && dungeonView!=null) { Destroy(dungeonView); dungeonView=null; }
+            if(session.Active && !session.DungeonMode && view==null) view = EncounterView.Attach(gameObject, encounterDemo);
             if((!session.Active || session.DungeonMode) && view!=null) { Destroy(view); view=null; }
         }
         void OnDestroy() => theme?.Dispose();
@@ -56,7 +60,6 @@ namespace RPGzin.Online
                 if(GUI.Button(new Rect(5,5,140,25),"Voltar ao menu")) { legacy.enabled=false; legacyMode=false; }
                 return;
             }
-            if(AmostraVisual.Ativa) return;
             if(session.Active)
             {
                 GUILayout.BeginArea(new Rect(10,3,ScreenLayout.Width-20,65));
@@ -90,7 +93,7 @@ namespace RPGzin.Online
                 }
                 return;
             }
-            grimoire.Draw(theme, session, display, ref options, ref legacyMode, legacy,
+            grimoire.Draw(theme, session, display, ref options, legacy != null ? (System.Action)OpenOriginalDemo : null,
                 preparation.OpenLabel, () =>
                 {
                     BlocksBoard = true;
@@ -136,5 +139,32 @@ namespace RPGzin.Online
             GUILayout.EndArea();
         }
 
+        void OpenOriginalDemo()
+        {
+            legacyMode = true;
+            legacy.enabled = true;
+        }
+
+        sealed class EncounterDemoSession : IEncounterDemoSession
+        {
+            readonly TableSession session;
+
+            public EncounterDemoSession(TableSession session) => this.session = session;
+
+            public EncounterState State => session.State;
+            public bool ControlsHero => session.ControlsHero;
+            public bool Master => session.Master;
+            public bool BlocksBoard => SessionMenu.BlocksBoard;
+            public float LayoutScale => ScreenLayout.Scale;
+
+            public event System.Action<EncounterState> Changed
+            {
+                add => session.Changed += value;
+                remove => session.Changed -= value;
+            }
+
+            public void Send(string action, int x, int y, int index, int delta)
+                => session.Send(action, x, y, index, delta);
+        }
     }
 }

@@ -383,7 +383,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 887004af7e2bc478dbbcba90e81e9e15, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoverHeroi
+  m_EditorClassIdentifier: RPGzin.Legacy::MoverHeroi
 --- !u!1 &1942216226
 GameObject:
   m_ObjectHideFlags: 0
@@ -488,7 +488,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 887004af7e2bc478dbbcba90e81e9e15, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoverHeroi
+  m_EditorClassIdentifier: RPGzin.Legacy::MoverHeroi
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

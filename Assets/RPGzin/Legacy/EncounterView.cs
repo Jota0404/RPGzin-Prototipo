@@ -1,5 +1,5 @@
 using RPGzin.Core;
-using RPGzin.Online;
+using RPGzin.Legacy;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -48,7 +48,15 @@ public class EncounterView : MonoBehaviour
     private static readonly Color Azul = Tom(82, 162, 228);
     private static readonly Color Fogo = Tom(250, 135, 58);
 
-    private TableSession Session => TableSession.Current;
+    private IEncounterDemoSession Session { get; set; }
+
+    public static EncounterView Attach(GameObject owner, IEncounterDemoSession session)
+    {
+        var view = owner.AddComponent<EncounterView>();
+        view.Session = session;
+        view.SubscribeToSession();
+        return view;
+    }
     private int observedSpell;
     private void Confirmed(EncounterState state)
     {
@@ -91,6 +99,12 @@ public class EncounterView : MonoBehaviour
             "..oyyyo....", "...oyo.....", "....w......", "....w......",
             "....w......", "...www.....", "..........."
         });
+        SubscribeToSession();
+    }
+
+    private void SubscribeToSession()
+    {
+        if (Session == null) return;
         if (Session.State != null) observedSpell = Session.State.spell;
         Session.Changed += Confirmed;
         Confirmed(Session.State);
@@ -160,8 +174,8 @@ public class EncounterView : MonoBehaviour
         return Mathf.Abs(casa.x - centro.x) <= Raio && Mathf.Abs(casa.y - centro.y) <= Raio;
     }
 
-    private static float Escala => Mathf.Min(Screen.width / 1080f, (Screen.height - 70 * ScreenLayout.Scale) / 650f);
-    private static Vector2 Margem => new Vector2((Screen.width - 1080 * Escala) / 2, 70 * ScreenLayout.Scale + (Screen.height - 70 * ScreenLayout.Scale - 650 * Escala) / 2);
+    private float Escala => Mathf.Min(Screen.width / 1080f, (Screen.height - 70 * Session.LayoutScale) / 650f);
+    private Vector2 Margem => new Vector2((Screen.width - 1080 * Escala) / 2, 70 * Session.LayoutScale + (Screen.height - 70 * Session.LayoutScale - 650 * Escala) / 2);
 
     private void Update()
     {
@@ -172,7 +186,7 @@ public class EncounterView : MonoBehaviour
             return;
         }
 
-        if (!Session.ControlsHero || SessionMenu.BlocksBoard) return;
+        if (!Session.ControlsHero || Session.BlocksBoard) return;
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) mirando = false;
         Mouse mouse = Mouse.current;
         if (mouse == null) return;
@@ -353,12 +367,12 @@ public class EncounterView : MonoBehaviour
         GUI.Label(area, texto, estilo);
     }
 
-    private static bool Botao(Rect area, string texto, bool habilitado)
+    private bool Botao(Rect area, string texto, bool habilitado)
     {
         GUIStyle estilo = new GUIStyle(GUI.skin.button);
         estilo.fontSize = 15;
         estilo.fontStyle = FontStyle.Bold;
-        GUI.enabled = habilitado && !SessionMenu.BlocksBoard;
+        GUI.enabled = habilitado && !Session.BlocksBoard;
         bool clicou = GUI.Button(area, texto, estilo);
         GUI.enabled = true;
         return clicou;

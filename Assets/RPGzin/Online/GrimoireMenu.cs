@@ -49,7 +49,7 @@ namespace RPGzin.Online
         void Go(Page next) { page = next; scroll = Vector2.zero; GUI.FocusControl(null); }
         void Button(string label, Page next) { if (GUILayout.Button(label, GUILayout.Height(43))) Go(next); }
 
-        public void Draw(AdventureSkin theme, TableSession session, DisplayOptions display, ref bool options, ref bool legacyMode, MoverHeroi legacy,
+        public void Draw(AdventureSkin theme, TableSession session, DisplayOptions display, ref bool options, System.Action openOriginalDemo,
             string preparationLabel, System.Action openPreparation, ref bool restorePreparationFocus)
         {
             var screen = new Rect(0, 0, ScreenLayout.Width, ScreenLayout.Height);
@@ -130,7 +130,7 @@ namespace RPGzin.Online
                 case Page.Diagnostics:
                     dungeonMode = GUILayout.Toolbar(dungeonMode ? 0 : 1, new[] { "Masmorra", "Demo do mago" }) == 0;
                     if (GUILayout.Button("Jogar demo do mago localmente")) session.StartLocal();
-                    if (legacy != null && GUILayout.Button("Abrir demo original")) { legacyMode = true; legacy.enabled = true; }
+                    if (openOriginalDemo != null && GUILayout.Button("Abrir demo original")) openOriginalDemo();
                     GUI.enabled = !session.Busy && session.Network == null;
                     if (GUILayout.Button("Hospedar sala (modo selecionado)")) session.Connect(true, "", false, dungeonMode);
                     GUILayout.Label("Código da sala"); code = GUILayout.TextField(code, 12);
