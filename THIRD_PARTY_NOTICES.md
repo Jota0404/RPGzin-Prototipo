@@ -9,7 +9,7 @@ Inventário técnico da referência local `295a870`. As entradas pendentes indic
 | Press Start 2P | Metadados de `Assets/RPGzin/Resources/Visual/interface/Titulo.ttf` e [texto OFL incluído](Assets/RPGzin/Resources/Visual/interface/OFL-Titulo.txt) | © 2012 The Press Start 2P Project Authors. SIL Open Font License 1.1 e nome reservado “Press Start 2P”, conforme os arquivos. |
 | Bitter | Mencionada na blueprint como item a verificar. A inspeção dos quatro TTFs rastreados identificou apenas Alegreya e Press Start 2P. | Sem arquivo correspondente nesta revisão. |
 | Pacotes Unity | [Dependências diretas](Packages/manifest.json), [versões resolvidas](Packages/packages-lock.json), assemblies dos dois builds e relatório Windows | Foram identificados 25 pacotes associados aos artefatos. As declarações encontradas estão abaixo. |
-| Imagens legadas de elenco, cenário e amostra | Registros de [elenco](Assets/RPGzin/Resources/Visual/ORIGEM-ELENCO.md), [cenário](Assets/RPGzin/Resources/Visual/ORIGEM-CENARIO.md) e [amostra](Assets/RPGzin/Resources/VisualAmostra/ORIGEM-ARTE.md) | Os registros locais atribuem a geração às ferramentas de imagens da OpenAI. |
+| Imagens legadas de elenco, cenário e amostra | Registros de [elenco](Assets/RPGzin/Resources/Visual/ORIGEM-ELENCO.md), [cenário](archive/wp-02/cenario/ORIGEM-CENARIO.md) e [amostra](archive/wp-02/amostra-visual/VisualAmostra/ORIGEM-ARTE.md) | Os registros locais atribuem a geração às ferramentas de imagens da OpenAI. |
 | Artes legadas do grimório e dos retratos | [Auditoria do grimório](docs/GRIMORIO-AUDITORIA.md), originais locais da pasta `rpgzin-retratos` e o ZIP homônimo | Verificação por C2PA, recorte de pixels e SHA-256 descrita abaixo. |
 
 ## Pacotes identificados nos artefatos

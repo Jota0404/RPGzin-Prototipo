@@ -34,7 +34,7 @@ Unity 6.3 LTS `6000.3.28f1`, Universal 2D, C#, Input System, Multiplayer Service
 
 - `Assets/RPGzin/Core`: regras independentes de Unity, mapa, combate e planejamento de monstros.
 - `Assets/RPGzin/Online`: sessão, interface, Relay e verificações optativas entre processos.
-- `Assets/MoverHeroi.cs`: demo original preservada.
+- `Assets/RPGzin/Legacy/`: demos acessíveis pela área de diagnóstico do grimório.
 - `dotnet run --project Tests/Rules/Rules.csproj`: verificações das regras, permissões e filtragem.
 - `dotnet run --project Tests/Playtest/Playtest.csproj`: simulações reprodutíveis de uma ou duas fichas.
 - `RPGzin.Editor.VisualBuild.Both`: gera as builds internas em `Builds/Visual-Interna`.
