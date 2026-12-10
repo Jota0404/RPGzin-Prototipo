@@ -33,7 +33,7 @@ namespace RPGzin.Lab
         internal DungeonState Board => Game.View(0, true);
 
         internal E1LabSession(Func<long> now, ConfirmedCharacter prepared = null, E1AbilityPackage package = null,
-            SchedulerTiming networkTiming = null)
+            SchedulerTiming networkTiming = null, bool automaticFirstEncounter = false)
         {
             bool networkPreparation = networkTiming != null;
             var timing = networkTiming ?? new SchedulerTiming(now, ChoiceMilliseconds, DecisionMilliseconds);
@@ -46,7 +46,7 @@ namespace RPGzin.Lab
             AddHero(1, 1, 2, "mago", E1Class.Mage, 3);
             AddHero(2, 2, 2, "guerreiro", E1Class.Warrior, 1, prepared == null && !networkPreparation ? "elfo" : "humano");
             AddHero(3, 2, 4, "ranger", E1Class.Shaman, 3);
-            AddEnemy(4, 2, "goblin");
+            AddEnemy(4, 2, "goblin", automatic: automaticFirstEncounter);
             AddEnemy(6, 4, "lobo", prepared == null && !networkPreparation ? 1 : 2);
 
             var mage = UnitFor(1);
@@ -115,13 +115,13 @@ namespace RPGzin.Lab
             Basic(actor, basicRange);
         }
 
-        void AddEnemy(int x, int y, string template, int encounter = 1)
+        void AddEnemy(int x, int y, string template, int encounter = 1, bool automatic = false)
         {
             Setup(new DungeonCommand { action = "monster", x = x, y = y, choice = template, value = encounter });
             int actor = Board.actors.Single(a => a.x == x && a.y == y).id;
             Game.SetE1Attributes(actor, E1Class.Npc, new E1AttributeInput(0, 0, 0, 1, 0), npcUsesMana: true);
             Basic(actor, 1);
-            Setup(new DungeonCommand { action = "auto", actor = actor });
+            if (!automatic) Setup(new DungeonCommand { action = "auto", actor = actor });
         }
 
         void Basic(int actor, int range)

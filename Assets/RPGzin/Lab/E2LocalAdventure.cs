@@ -83,13 +83,16 @@ namespace RPGzin.Lab
             progress = store.SaveAdventure(next, progress.Revision);
         }
 
+        internal static EncounterReward VictoryReward(Guid adventure, int encounter, Guid profile, Guid character) =>
+            new EncounterReward(adventure, encounter, profile, character, RewardDefinition, experience: 1);
+
         internal bool SettleVictories()
         {
             bool any = false;
             foreach (int encounter in Game.RewardedEncounters)
             {
-                any |= store.GrantReward(new EncounterReward(progress.AdventureId, encounter,
-                    progress.ProfileId, progress.CharacterId, RewardDefinition, experience: 1));
+                any |= store.GrantReward(VictoryReward(progress.AdventureId, encounter,
+                    progress.ProfileId, progress.CharacterId));
             }
             return any;
         }

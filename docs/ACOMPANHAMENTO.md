@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 04/12/2026 para as provas locais de E3.** Base integrada `03429e6a7bfe732d5cb6d2663582622a1bf9d3ad` (merge do [PR #21](https://github.com/Jota0404/RPGzin-Prototipo/pull/21)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 10/12/2026 para a verificação da saída segura e da recompensa durável em loopback.** Base integrada `5ad0fc454dae4595b76edf03412eedee8edc480d` ([PR #27](https://github.com/Jota0404/RPGzin-Prototipo/pull/27)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -9,7 +9,8 @@
 | E0 | concluído com teste de polimento pendente | Sete critérios de saída conferidos. Revisão por pares da consolidação na rodada de polimento, com o [roteiro documental de E0](FECHAMENTO-E0.md#condição-para-encerrar-e0). | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. |
 | E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
-| E3 | em desenvolvimento | E3-A cobre o adaptador mínimo. O bloco Relay amplia o transporte do adaptador. A saída de E3 inclui os demais critérios de sessão e rede. | João confirmou E0, E1 e E2 e autorizou E3-A e o bloco Relay em 04/12/2026 no chat Gestor Geral. A passagem para VS aguarda conclusão e aceite explícito de E3. |
+| E3 | aceito para a passagem à VS em loopback | Rodada Relay em duas redes ainda aberta na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22). | João autorizou começar no Mac em 05/12/2026 com essa ressalva. |
+| VS | aceito em loopback no Mac | Integração na `main` precede E4-B. Rede real, Windows, teste de polimento e decisões de conteúdo propostas seguem pendentes. | João aceitou o recorte local no chat Gestor Geral em 10/12/2026. |
 | E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida pendente. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
@@ -359,9 +360,105 @@ A [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) continua t
 
 Na preparação da rodada, foi confirmada uma única rota padrão disponível no Mac (Wi-Fi), com o editor Unity 6000.3.28f1 e módulos de build macOS e Windows instalados. O projeto local está vinculado a `RPGzin-Prototipo` no Unity Cloud. A habilitação dos serviços precisa ser verificada no projeto ou por uma alocação real. Os limites de 2–4 conexões da bancada isolada e 2–3 da bancada em loopback continuam sendo referências locais para montar a rodada.
 
-Na revisão manual de polimento, conferir teclado e contraste ao saber que a mesa pausou, reabrir a mesma sessão pelo controle de retorno, conferir a indicação e o prazo nas duas visões e verificar a projeção dos diagnósticos. LOC-01 dos textos legados é uma pendência separada. A passagem para VS exige conclusão da rodada técnica, resolução das decisões de produto aplicáveis e aceite explícito de João.
+Na revisão manual de polimento, conferir teclado e contraste ao saber que a mesa pausou, reabrir a mesma sessão pelo controle de retorno, conferir a indicação e o prazo nas duas visões e verificar a projeção dos diagnósticos. LOC-01 dos textos legados é uma pendência separada. João aceitou E3 para iniciar a VS no Mac em loopback em 05/12/2026. A rodada em duas redes permanece na issue #22 como verificação técnica distinta. Reservar a vaga enquanto a mesa estiver viva e suspender os saldos dos jogadores enquanto faltar Mestre seguem propostas do [ADR-0023](blueprint/adr/ADR-0023-retorno-na-alocacao-relay.md). O saldo aprovado de reconexão continua de 60 s por Jogador por combate, sem renovação.
 
-Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica pendente. Foco, ampliação, contraste e sinais sem cor continuam na rodada manual de polimento de E2. A evidência de E3-A vale para o macOS e para os limites locais testados. A fatia vertical aguarda a conclusão e o aceite explícito de E3.
+Windows real de E2 (inclusive ARQ-11) continua sendo uma verificação técnica pendente. Foco, ampliação, contraste e sinais sem cor continuam na rodada manual de polimento de E2. A evidência de E3-A vale para o macOS e para os limites locais testados. A evidência desta seção será reaproveitada no bloco da fatia vertical.
+
+## VS · Fatia vertical no Mac
+
+Em 05/12/2026, João autorizou começar por [VS-02](blueprint/03-ROADMAP.md#vs-02-proposta) e avançar no recorte técnico independente de [VS-01](blueprint/03-ROADMAP.md#vs-01-proposta). Execução de bancada pelo Codex na worktree `RPGzin-VS`, branch `feature/vs-fatia-vertical`. Revisão pelo Gestor Geral e aceite de etapa por João. A base integrada inclui E3 e o E4-A aceito em laboratório. A estimativa deste bloco ainda está sem registro.
+
+Em 06/12/2026, após o merge do [PR #27](https://github.com/Jota0404/RPGzin-Prototipo/pull/27), a continuação foi isolada em `RPGzin-VS-Integrada`, branch `feature/vs-pos-wp02`, sobre `main` em `5ad0fc4`. O patch da primeira prova foi reaplicado sem conflitos. A cópia original `RPGzin-VS` conserva o diff verificado no WP-02.
+
+### Revisão e reprodução
+
+Base `f93a74d35fba4a9438998a2c53cb07667acf0070` e alterações locais na branch `feature/vs-fatia-vertical`. Ambiente macOS 27.2.1 arm64, Unity 6000.3.28f1 Mono, Netcode for GameObjects 2.14.0 e Unity Transport 2.7.4. O roteiro compila uma cópia isolada e exercita controles UI Toolkit em processos sem gráficos por UDP em 127.0.0.1. As portas padrão são 17783 e 17784. `RPGZIN_E3_PORT` permite escolher a primeira porta.
+
+```sh
+bash Tests/Network/smoke-mac.sh vs
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+```
+
+A suíte de regras passou com **693 verificações** no .NET SDK 11.0.100. O roteiro de sessão executa VS-02 primeiro e depois os dois modos de VS-01. Os logs brutos e o XML da prova ficam no diretório temporário criado pelo roteiro. O XML descartável usa a mesma implementação da ficha do jogo e dispensa conta RPGzin.
+
+Na revisão local, o SHA-256 do diff de projeto e roteiro sobre a base integrada foi `de50c454d8f579295be226d54b4d912878f34d70649c80c15dfb7d3e512f23f7`. O SHA-256 do roteiro C# incluído no player foi `011992a3bff60e6c6c89d7165f9929fd12ff763a7057317523f0b2c501428404`. As execuções focadas nesta compilação usaram a mesma pasta temporária, indicada abaixo por `$BANCADA_VS`.
+
+```sh
+RPGZIN_E3_PORT=17823 bash Tests/Network/smoke-mac.sh vs-01 "$BANCADA_VS"
+RPGZIN_E3_PORT=17820 bash Tests/Network/smoke-mac.sh vs-02-run "$BANCADA_VS"
+```
+
+### VS-02 · Reabertura da ficha e entrada na sessão
+
+A prova usa o menu de preparação de E2 e o adaptador de E3. A pasta descartável contém o XML local. Um processo cria, equipa e salva um guerreiro de Proteção com arma e escudo e reordena a barra para **Defesa da Vigia**, **Desafiar da Vigia**. O roteiro aguarda esse processo encerrar antes de abrir o host e um novo Jogador. O Jogador recupera a configuração na interface, confirma novamente, envia à mesa e entra em exploração. A verificação compara internamente nome, raça, classe, função, equipamento, os três IDs e a barra em ordem. A evidência de revisão registra resultados de igualdade e omite os identificadores de perfil, os códigos e os convites.
+
+**Resultado.** O processo que gravou o XML encerrou. O novo processo recuperou a ficha e precisou confirmá-la antes de enviá-la. A autoridade atribuiu o guerreiro ao Jogador, devolveu os mesmos IDs de perfil, personagem e configuração e a mesma barra e iniciou a exploração. A visão do Mestre exibiu o personagem admitido e preservou os campos privados da ficha.
+
+Na primeira tentativa sobre a base integrada, o player sem gráficos encerrou com SIGSEGV depois de salvar, antes da abertura da mesa. A repetição no mesmo build completou o roteiro com saída zero nos três processos. O SHA-256 do roteiro C# daquele build foi `11d954a22f10756b9abc08526d6501ea27fd68f74687f5704c5e0fc8be617415`.
+
+### VS-01 · Encontro sintético nos dois modos
+
+A bancada reaproveita a grade, as fichas e o primeiro encontro de E1/E3. Mago, guerreiro e xamã ocupam as três vagas e enfrentam o goblin. Em Mestre × Jogadores, um quarto processo conduz o inimigo pela interface. Em Máquina × Jogadores, o anfitrião é Jogador e abre o encontro quando as três vagas estiverem controladas. A autoridade executa os turnos do goblin pelo `runauto` de E1. Cada Jogador tem sua própria visão e a interface mostra o resultado registrado pelo núcleo.
+
+**Resultado.** As duas mesas venceram o mesmo encontro. Os três Jogadores em cada modo controlaram seus atores e viram a vitória registrada na interface. Em Mestre × Jogadores, o Mestre passou dois turnos do goblin e também recebeu o resultado. Em Máquina × Jogadores, o roteiro verificou ação automática do goblin e ausência de participante, pausa, diagnósticos e controles reservados ao Mestre nas três visões. Os quatro processos do primeiro modo e os três do segundo encerraram com saída zero.
+
+### VS-01 · Derrota e retomada em bancada
+
+No modo Máquina × Jogadores, o anfitrião Jogador pode acionar **Tentar novamente** após uma derrota com as três vagas controladas e conectadas. A autoridade reaproveita o checkpoint existente. A bancada induziu a derrota na autoridade, comprovou que a mesa aguarda a decisão do anfitrião e verificou que o comando de um convidado é recusado sem alterar revisão ou hash. A retomada restaurou o trio, preservou a ficha e o controle dos personagens, manteve a recompensa em zero e reabriu o encontro uma vez.
+
+O protocolo da sessão passou de 2 para 3. Em UDP loopback no Mac, o host v3 recusou a entrada do cliente v2 na aprovação com aviso de versão incompatível. O player antigo não chegou ao marcador de sessão pronta. Na compilação v3, passaram VS-02, os dois modos do encontro de VS-01 e a regressão de E3, incluindo os 22 envelopes inválidos. A suíte CLI passou com 693 verificações.
+
+Reprodução no Mac com `bash Tests/Network/smoke-mac.sh vs` para VS-01/02 e `bash Tests/Network/smoke-mac.sh run "$BANCADA_VS"` para a regressão de E3 na mesma compilação. O SHA-256 do diff de projeto e roteiro sobre `5ad0fc4` é `6d771680bfe0da615a6567743efcf103fbbbda915ce4dcec8aedb5ca3c8b9ef3`. O SHA-256 do roteiro C# incluído no player é `4c29311c6b85f58db2662964ac28e911ff1d1c4842888c94f8fec7c7953a200e`.
+
+### VS-01 · Derrota, retomada e recompensa em processos separados
+
+Continuação em 06/12/2026 na worktree `RPGzin-VS-Integrada`, branch `feature/vs-pos-wp02`. Base integrada `5ad0fc454dae4595b76edf03412eedee8edc480d` do [PR #27](https://github.com/Jota0404/RPGzin-Prototipo/pull/27). A prova controlada da autoridade e a rejeição do cliente v2 continuam registradas na seção anterior. O roteiro novo usa os controles do jogo com a mesma grade, três vagas e primeiro encontro.
+
+- **Sequência.** Na primeira tentativa os Jogadores passam seus turnos. Em Mestre × Jogadores o Mestre usa a ação da bancada `lab-letal` do goblin. Em Máquina × Jogadores o goblin age pelo `runauto`. Após a derrota, o roteiro confere zero XP e zero recibos, espera todas as projeções de derrota e usa **Retomar do checkpoint da mesa** pelo Mestre ou **Tentar o encontro novamente** pelo anfitrião Jogador. O checkpoint recupera os PV do grupo e reabre o encontro. Na segunda tentativa os Jogadores se aproximam quando preciso e usam ataques básicos até a vitória.
+- **Concessão.** A autoridade confirma o primeiro encontro vencido e envia o identificador da instância somente ao controlador do guerreiro admitido. O cliente confere a identidade com a que enviou na preparação e reaproveita a recompensa experimental de E2, de 1 XP. Mago e xamã são fichas sintéticas nesta bancada. O Mestre e os demais Jogadores recebem o resultado do encontro. O XML local do guerreiro guarda o XP e o recibo deduplicado pelo mecanismo ARQ-09. A interface só exibe a gravação após a transação do perfil. Nenhuma conta RPGzin é necessária.
+- **Retentativa da gravação.** No modo Máquina o roteiro bloqueia a pasta do journal do perfil descartável antes da vitória, confere que a confirmação fica pendente, libera a pasta e usa **Reprocessar recompensas da bancada**. Uma repetição adicional preserva a revisão do perfil. O roteiro encerra os processos e abre a ficha em outro player para verificar XP, recibo e barra.
+- **Limite de recuperação.** A confirmação de rede permanece com a autoridade viva. Se houver saída antes da intenção local e a autoridade também encerrar, esta bancada não reconstrói a entrega em uma nova mesa. Depois de gravar a intenção, vale a recuperação do journal local de E2. O recorte usa somente a primeira vitória em loopback.
+
+**Resultado entre processos.** Passaram os dois modos e o reteste de VS-02. No modo com Mestre, o XML registrou 1 XP na primeira confirmação de vitória. No modo Máquina, houve confirmação autoritativa enquanto a gravação estava bloqueada, com 0 XP e 0 recibos até o reprocessamento. Após liberar a pasta, o perfil registrou 1 XP e 1 recibo. Uma repetição em cada modo preservou a revisão do XML. Cada modo terminou com a reabertura da ficha em outro processo e 1 XP visível na preparação. Os três processos de VS-02, os cinco do modo com Mestre e os quatro do modo Máquina saíram com código zero.
+
+**Revisão e comandos.** macOS 27.2.1 arm64, Unity 6000.3.28f1 Mono, NGO 2.14.0 e UTP 2.7.4. SHA-256 do diff de `Assets Packages ProjectSettings Tests/Network` sobre `5ad0fc4`: `b0cf4f1ab8f5c9ba459b29ba49d7f91c24bd2d8d3d2554ac87cc22924335dc9f`. SHA-256 do C# do roteiro compilado: `ef21b8f40b9d63ea5d8c460c6208e958c863889d5d5ae778c0f755b8a9acc59b`.
+
+```sh
+RPGZIN_E3_PORT=17913 bash Tests/Network/smoke-mac.sh vs "$BANCADA_VS"
+RPGZIN_E3_PORT=17923 bash Tests/Network/smoke-mac.sh run "$BANCADA_VS"
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+```
+
+`$BANCADA_VS` aponta para uma pasta temporária de compilação. A suíte CLI passou com 693 verificações em .NET 11.0.100, incluindo 26 de ARQ-09. Os testes do save cobrem interrupções entre pontos de gravação, encerramento após o flush da intenção, restauração do backup e repetição com destinatário ou quantidade divergente. A regressão E3 passou no mesmo player, incluindo os contratos isolados e Relay simulado, os limites de 2 e 3 conexões por UDP, as recusas de comandos e de retorno indevidos, o retorno válido e a perda do host. A prova no Unity usa controles da interface sem renderização. Os resultados registram igualdade e contagens, sem divulgar IDs privados ou dados de acesso à mesa.
+
+### VS-01 · Saída segura e recompensa durável em loopback
+
+Em 06/12/2026, João autorizou o diário de concessões do anfitrião e a saída segura no recorte Mac. Implementação na `RPGzin-VS-Integrada`, branch `feature/vs-pos-wp02`, base `5ad0fc454dae4595b76edf03412eedee8edc480d`. O diário segue o mecanismo recuperável de ARQ-09 e substitui, neste recorte, a limitação anterior em que a confirmação só existia na mesa viva. O recorte usa o 1 XP experimental de E2 pelo primeiro encontro. Não inclui estado de mesa ou combate no disco nem autosave periódico.
+
+- **Registro e confirmação.** O anfitrião grava a intenção pendente no próprio armazenamento antes de publicar a recompensa. O jogador grava no XML local e confirma a concessão depois de o mecanismo de E2 retornar com a transação gravada ou com o mesmo recibo já aplicado. O anfitrião registra o ACK por troca atômica e conserva a conclusão, inclusive quando a resposta ao ACK se perde. Um reinício em preparação pode reenviar a concessão pendente. Ganhos de jogo que ainda não chegaram a um registro durável no anfitrião não são anunciados como prêmio confirmado.
+- **Propriedade.** A ficha precisa ser admitida por uma conexão Jogador. Antes de enviá-la, o cliente guarda uma chave derivada da credencial secreta de retorno que E3 atribuiu à conexão. A chave fica vinculada ao anfitrião local, ao perfil e ao personagem. Outra sessão que use o mesmo diretório de dados do anfitrião pode exigir HMAC de um desafio novo por conexão. Apenas o destinatário que prova posse recebe a mesma concessão e pode confirmá-la. Os GUIDs identificam o destinatário e não abrem a concessão. O retorno à mesa viva continua separado da recuperação de prêmios. A proteção vale para o laboratório em loopback e pressupõe os arquivos locais sob controle de seus titulares. Cópia ou perda do arquivo da chave equivale a cópia ou perda da credencial. Não há conta, sincronização entre dispositivos ou recuperação de segredo em nuvem.
+- **Saída.** Voltar ao menu e um pedido de encerramento do player passam pela mesma tentativa de concluir o que estiver pendente. A interface bloqueia reentrada e mantém a rede durante a tentativa, com espera de até 2 s pelo ACK. Uma falha local deixa uma mensagem e permite tentar de novo ou voltar à mesa. O jogador pode escolher sair e recuperar depois quando a oferta já foi registrada pelo anfitrião. Um anfitrião com erro no próprio diário pode tentar novamente ou cancelar a saída. O papel Mestre remoto não tem o diário da autoridade. O ponto de entrada do player é [Application.wantsToQuit](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/application/wantstoquit).
+- **Protocolo.** Versão 4 para exigir o cliente que guarda a credencial e entende o ACK persistente. O protocolo real de Relay e qualquer transporte fora do laboratório continuam fora da validação deste bloco.
+
+**Reprodução no Mac.** Unity 6000.3.28f1 Mono, macOS 27.2.1 arm64, NGO 2.14.0 e UTP 2.7.4. Use uma pasta de compilação temporária em `$BANCADA_VS`. Os perfis dos processos são descartáveis. SHA-256 do diff de `Assets Packages ProjectSettings Tests/Network` sobre `5ad0fc4` na compilação de 10/12: `7605bc4400f450e90f5f5c3c692d0d17377b356ded7df42accc552f4937f8505`. SHA-256 do roteiro C# compilado: `73ed366cea3a90130100a19272c56808a80ce2eaf383f06a1b8965ac05d864b8`.
+
+```sh
+RPGZIN_E3_PORT=18003 bash Tests/Network/smoke-mac.sh vs "$BANCADA_VS"
+RPGZIN_E3_PORT=18013 bash Tests/Network/smoke-mac.sh durable-run "$BANCADA_VS"
+RPGZIN_E3_PORT=18023 bash Tests/Network/smoke-mac.sh run "$BANCADA_VS"
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+```
+
+O roteiro `durable-run` interrompe dois processos descartáveis nos pontos marcados pelo teste, abre um novo host com o mesmo diretório de dados e tenta recuperar primeiro com GUIDs copiados e prova inválida. Depois usa a recuperação da ficha legítima. Os conjuntos de logs `durable.*/before` e `durable.*/after` registram a interrupção antes da escrita no cliente e após a escrita, antes do ACK. Os extratos de revisão omitem chaves, IDs, códigos e convites. A saída do executável é solicitada por `Application.Quit()` no player Mac e exercita o mesmo callback do Unity quando o SO encaminha um pedido normal. O atalho físico, Windows real e Relay em duas redes ficam para suas rodadas próprias.
+
+**Resultado em 10/12.** Passaram VS-02 e os dois modos de VS-01. Nos dois cenários de interrupção, a nova mesa abriu em preparação e o host reenviou a concessão pendente à ficha legítima. A confirmação posterior fechou o diário do host e o perfil terminou com 1 XP e um recibo nos dois casos. GUIDs copiados com prova inválida e ACK enviado por conexão sem oferta foram recusados. O roteiro acionou Voltar ao menu com gravação bloqueada, observou a mensagem de falha e voltou à mesa para retentar. Também solicitou o encerramento do player com uma pendência, verificou a rede durante a espera, escolheu sair com o prêmio pendente e recuperou a mesma concessão em outro processo. A suíte CLI passou com **699 verificações**, incluindo falha antes da troca do diário e replay após a troca. A regressão E3 passou na mesma compilação, incluindo controle de vagas, retorno, perda do host e os contratos isolados. Uma prova adicional entre players confirmou que o host v4 recusa v3 na aprovação, antes da admissão. Os três comandos do player terminaram com código zero. Os logs agregados da execução ficaram na pasta temporária da bancada em `verified-vs.log`, `verified-durable.log` e `verified-e3.log`. O recorte fica em validação para VS-03.
+
+### VS-03 · Revisão da fatia
+
+- **Revisão e aceite em 10/12/2026.** Os hashes do diff de projeto e do roteiro C# conferem com a compilação registrada. Os logs confirmam VS-01/02 e a recuperação da concessão após reiniciar o anfitrião, com um único recibo. João aceitou a VS em loopback no Mac e autorizou o push e a abertura do PR. O merge fica com João.
+- A rodada Relay em duas redes continua na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22). A rodada de aceitação da VS em rede real, com os requisitos e métricas de WP-09 e execução em Windows, segue pendente. A prova em processos separados cobre a integração até a primeira vitória após derrota e retomada, com prêmio gravado e reaberto. A execução humana dos dois modos e a inspeção visual do estado pendente, da retomada e da confirmação de gravação ficam como **teste de polimento pendente**. A sequência manual segue os controles descritos acima, com perfil descartável.
+- D-07/D-08 e WP-09 foram consultados na worktree `RPGzin-Diretrizes`. O trecho inicial de Cavernas Ígneas, a seleção de raças e kits e as dependências do plano ainda exigem decisão onde marcados como proposta. A prova técnica usa o conteúdo existente e controles mínimos. Integração ao planejador de E4-A, produção de mapa, arte e modelagem ficam para os blocos correspondentes.
+- **Passagem para E4-B.** A decisão de [VS-03](blueprint/03-ROADMAP.md#vs-03-proposta) aceita o recorte demonstrado e registra as pendências acima para as rodadas correspondentes. A verificação física de fechamento pelo X, Alt+F4 no Windows e ⌘Q no Mac fica na rodada manual, junto com as mensagens de gravação e recuperação. E4-B (ameaça e comportamento de inimigos) parte da `main` após o merge da VS.
 
 ## E4 · Fundação de IA
 
@@ -392,4 +489,4 @@ João definiu que o monstro conserva o aggro enquanto o foco for válido e segue
 #### Pendências antes da partida
 
 - **Aceite de laboratório.** João aceitou a percepção, a perseguição até a última casa vista e a espera enquanto o foco estiver válido. O roteiro acima conserva a execução reproduzível da revisão aceita.
-- **Integração.** Aguardar autorização para ligar a decisão ao `runauto`. A partida precisa fornecer o foco vigente sem revelar a posição oculta, reavaliar observação e requisitos quando o deslocamento mudar a visibilidade, revalidar alvo e caminho no executor autoritativo e exercitar a resposta a rejeição ou ausência de plano. A memória existe no cenário de laboratório. O ciclo de vida da memória na partida e seu tratamento em recuperação e replay ficam para a integração. E3 continua pendente na issue #22, e a VS ainda vai começar.
+- **Integração.** Aguardar autorização para ligar a decisão ao `runauto`. A partida precisa fornecer o foco vigente sem revelar a posição oculta, reavaliar observação e requisitos quando o deslocamento mudar a visibilidade, revalidar alvo e caminho no executor autoritativo e exercitar a resposta a rejeição ou ausência de plano. A memória existe no cenário de laboratório. O ciclo de vida da memória na partida e seu tratamento em recuperação e replay ficam para a integração. A exceção cobriu somente E4-A, integrado pelo PR #26. E4-B aguarda o aceite da VS. A questão de rede real de E3 segue na issue #22.

@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using RPGzin.Core;
 using RPGzin.Lab;
+using RPGzin.Online;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -82,6 +84,97 @@ namespace RPGzin.Preparation
                 catalog = new PreparationCatalog(E1AbilityPackage.Read(source));
                 preparation = new CharacterPreparation(store, catalog);
                 Reload();
+            });
+        }
+
+        enum ExitDestination { Menu, Player }
+        ExitDestination exitDestination;
+        bool exitRunning, exitFailed, allowQuit;
+
+        void OnEnable() => Application.wantsToQuit += WantsToQuit;
+        void OnDisable() => Application.wantsToQuit -= WantsToQuit;
+
+        bool WantsToQuit()
+        {
+            if (allowQuit || !IsOpen) return true;
+            // A window/OS quit follows the same settlement as the menu button.
+            if (!exitRunning && !exitFailed && !ExitHasWork) return true;
+            BeginExit(ExitDestination.Player);
+            return false;
+        }
+
+        bool ExitHasWork => network?.RewardWriteFailed == true || network?.WaitingForReward == true ||
+            pendingReward is { settled: false };
+
+        void BeginExit(ExitDestination destination)
+        {
+            if (exitRunning || exitFailed) return;
+            exitDestination = destination;
+            if (!ExitHasWork)
+            {
+                EndExit();
+                return;
+            }
+            exitRunning = true;
+            Render();
+            StartCoroutine(SettleBeforeExit());
+        }
+
+        IEnumerator SettleBeforeExit()
+        {
+            yield return null;
+            if (network?.RewardWriteFailed == true) network.RetryHostReward();
+            if (pendingReward is { settled: false }) SaveNetworkVictory(pendingReward);
+
+            float deadline = Time.realtimeSinceStartup + 2f;
+            while (ExitHasWork && network?.Interrupted == false && Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            exitRunning = false;
+            if (network?.RewardWriteFailed == true || pendingReward is { settled: false } && !victorySaved)
+            {
+                exitFailed = true;
+                Render();
+                yield break;
+            }
+            EndExit();
+        }
+
+        void EndExit()
+        {
+            exitRunning = exitFailed = false;
+            switch (exitDestination)
+            {
+                case ExitDestination.Player:
+                    allowQuit = true;
+                    LeaveNetwork();
+                    Application.Quit();
+                    break;
+                default:
+                    Close();
+                    break;
+            }
+        }
+
+        void DrawExit()
+        {
+            Line(Text(exitRunning ? "exit.saving" : "exit.failed")).name =
+                exitRunning ? "exit-saving" : "exit-failed";
+            if (!exitFailed) return;
+            ActionButton(content, "exit-retry", Text("exit.retry"), () =>
+            {
+                exitFailed = false;
+                BeginExit(exitDestination);
+            });
+            if (network?.RewardWriteFailed != true && pendingReward is { settled: false })
+            {
+                Line(Text("exit.deferred"));
+                ActionButton(content, "exit-defer", Text("exit.defer"), EndExit);
+            }
+            ActionButton(content, "exit-cancel", Text("exit.cancel"), () =>
+            {
+                exitFailed = false;
+                Render();
             });
         }
 
@@ -177,7 +270,8 @@ namespace RPGzin.Preparation
 
             content.Clear();
             content.style.fontSize = Math.Max(1, 16f * textScale / 100f);
-            if (networkBoard) DrawNetwork();
+            if (exitRunning || exitFailed) DrawExit();
+            else if (networkBoard) DrawNetwork();
             else if (board) DrawBoard();
             else DrawPreparation();
             if (messageKey != null) Line(Text(messageKey));
@@ -193,7 +287,7 @@ namespace RPGzin.Preparation
 
         void DrawPreparation()
         {
-            ActionButton(content, "back", Text("menu.back"), Close);
+            ActionButton(content, "back", Text("menu.back"), () => BeginExit(ExitDestination.Menu));
             Heading(Text("profile.title"));
             Line(Text("profile.experimental"));
             DrawNetwork();
@@ -343,7 +437,8 @@ namespace RPGzin.Preparation
             if (network == null)
                 ActionButton(actions, "start", Text(resumable == null ? "prep.start" : "prep.newAdventure"), Launch, preparation.IsReady && !unreadableAdventure);
             else if (network.View is { role: Online.E3Role.Player, sheetAdmitted: false } view && view.ownedActors.Length == 0)
-                ActionButton(actions, "e3-sheet", "Enviar ficha confirmada à mesa", SubmitNetworkSheet, preparation.IsReady);
+                ActionButton(actions, "e3-sheet", "Enviar ficha confirmada à mesa", SubmitNetworkSheet, preparation.IsReady &&
+                    (string.IsNullOrEmpty(view.rewardHost) || E3Authority.IsTicket(network.ReturnTicket)));
         }
 
         void CreateCharacter()
