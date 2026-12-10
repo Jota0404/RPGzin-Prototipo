@@ -93,16 +93,5 @@ namespace RPGzin.Core
             return true;
         }
 
-        void WalkMachine(DungeonActor actor, List<int> path)
-        {
-            if (Rooted(actor.id)) return;
-            int count = Math.Min(path.Count, actor.movement / MovementCost(actor));
-            while (count > 0 && !FreeDestination(actor, path[count - 1] % map.Width, path[count - 1] / map.Width))
-                count--;
-            if (count == 0) return;
-            var route = new List<(int x, int y)>(count);
-            for (int i = 0; i < count; i++) route.Add((path[i] % map.Width, path[i] / map.Width));
-            Walk(actor, route, combat: true);
-        }
     }
 }

@@ -63,6 +63,38 @@ static class ResolvedJournalTests
         return copy;
     }
 
+    internal static void VerifyVersion2(string path, Action<bool, string> check)
+    {
+        using var reader = new BinaryReader(File.OpenRead(path));
+        if (reader.ReadString() != "rpgzin-arq08-fixture-v1" || reader.ReadString() != Content)
+            throw new InvalidDataException("Fixture ARQ-08 desconhecida.");
+
+        string hash = reader.ReadString();
+        byte[] Segment() => reader.ReadBytes(reader.ReadInt32());
+        byte[] initial = Segment(), midpoint = Segment();
+        int prefix = reader.ReadInt32(), count = reader.ReadInt32();
+        var events = Enumerable.Range(0, count).Select(_ => Segment()).ToArray();
+        if (BitConverter.ToInt32(initial, 4) != 2)
+            throw new InvalidDataException("A prova requer uma fixture da revisão v2.");
+
+        DungeonGame Restore(byte[] checkpoint, byte[][] suffix) => DungeonGame.RestoreResolved(checkpoint,
+            suffix, Content, now: () => 0, dice: new ForbiddenDice(), expectedStateHash: hash);
+        var full = Restore(initial, events);
+        var fromMiddle = Restore(midpoint, events.Skip(prefix).ToArray());
+        byte[] migrated = full.CaptureResolvedCheckpoint();
+        check(BitConverter.ToInt32(migrated, 4) == 3 && full.ResolvedStateHash() == fromMiddle.ResolvedStateHash() &&
+            full.View(0, true).turnId == 1 && Actor(full, 2).hp == 14 && Mana(full, 1) == 8 &&
+            Invalid(() => DungeonGame.RestoreResolved(initial, events, Content, expectedStateHash: new string('0', 64))) &&
+            Invalid(() => DungeonGame.RestoreResolved(migrated, events, Content)),
+            "ARQ-08 v2 restaura diário completo e sufixo, valida o hash antigo e emite checkpoint v3");
+
+        check(full.Apply(7, false, new DungeonCommand { action = "turn", actor = 1, sequence = 1000,
+            revision = full.Revision }, out _) &&
+            DungeonGame.RestoreResolved(migrated, full.ResolvedEvents(), Content, now: () => 0,
+                dice: new ForbiddenDice(), expectedStateHash: full.ResolvedStateHash()).View(0, true).turnId == 2,
+            "ARQ-08 continuação de v2 gravada e reduzida em uma nova cadeia v3");
+    }
+
     public static void Run(Action<bool, string> check, string evidencePath = null)
     {
         DungeonGame.ValidateAuthoritySchema();

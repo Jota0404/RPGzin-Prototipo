@@ -133,6 +133,19 @@ static class AutomaticAbilityTests
             t.State.damageEvents.Count == state.damageEvents.Count, $"E1-A.06 {scenario}: rejeita sem efeitos nem gasto");
     }
 
+    static void CheckMachineFallback(Table table, string scenario, Action<bool, string> check)
+    {
+        var state = table.State;
+        int mana = table.Mana, rolls = table.Dice.Used, effects = table.Game.AbilityEvents.Count;
+        int impacts = table.Game.NumericResults.Count, transitions = table.Game.TurnTransitions.Count;
+        check(table.Apply(table.Sender, table.Use(), elapsed: 0) && table.Game.Revision == state.revision + 1 &&
+            table.State.turnId != table.Caster && table.Mana == mana && table.Dice.Used == rolls &&
+            table.Game.AbilityEvents.Count == effects && table.Game.NumericResults.Count == impacts &&
+            table.State.actors.Select(a => (a.x, a.y, a.hp)).SequenceEqual(state.actors.Select(a => (a.x, a.y, a.hp))) &&
+            table.Game.TurnTransitions.Skip(transitions).Count(e => e.Actor == table.Caster && e.Kind == "alternativa") == 1,
+            $"IA-04 executor recusa a habilidade {scenario}, sem gasto ou efeito, e máquina passa uma vez");
+    }
+
     static string PlatformTrace(DungeonGame game)
     {
         var state = game.View(0, true);
@@ -217,21 +230,24 @@ static class AutomaticAbilityTests
                 $"E1-A.06 {side}: prazo vence na igualdade e encerra sem executar habilidade");
             CheckReplay(timeout, check, $"{side} no limite do prazo");
 
+            void Refusal(Table table, string error, string scenario)
+            {
+                if (auto) CheckMachineFallback(table, scenario, check);
+                else RejectUnchanged(table, table.Use(), error, $"jogador {scenario}", check);
+            }
+
             var invalid = new Table(auto, wall: true);
-            RejectUnchanged(invalid, invalid.Use(), "Alvo inválido.", $"{side} com visão obstruída", check);
+            Refusal(invalid, "Alvo inválido.", "com visão obstruída");
             CheckReplay(invalid, check, $"{side} com alvo inválido");
 
-            var far = new Table(auto, distance: 5);
-            RejectUnchanged(far, far.Use(), "Alvo inválido.", $"{side} fora do alcance", check);
-            var ally = new Table(auto, ownSide: true);
-            RejectUnchanged(ally, ally.Use(), "Alvo inválido.", $"{side} com alvo do próprio lado", check);
-            var poor = new Table(auto, mana: 0);
-            RejectUnchanged(poor, poor.Use(), "Saldo insuficiente.", $"{side} sem mana", check);
+            Refusal(new Table(auto, distance: 5), "Alvo inválido.", "fora do alcance");
+            Refusal(new Table(auto, ownSide: true), "Alvo inválido.", "com alvo do próprio lado");
+            Refusal(new Table(auto, mana: 0), "Saldo insuficiente.", "sem mana");
         }
 
         var busy = new Table(machine: true);
         busy.Send(0, busy.Command("ability", busy.Caster, Direct.Id, busy.Target));
         check(!busy.HasMain && busy.Mana >= Direct.Cost, "E1-A.06 máquina: ação já gasta, com mana suficiente");
-        RejectUnchanged(busy, busy.Use(), "Ação indisponível.", "máquina sem principal", check);
+        CheckMachineFallback(busy, "sem principal", check);
     }
 }

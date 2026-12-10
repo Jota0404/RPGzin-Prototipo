@@ -10,7 +10,7 @@ static class PerceptionTests
         internal readonly DungeonGame Game;
         int sequence;
 
-        internal Table(IDice dice) => Game = new DungeonGame(dice, timing: new SchedulerTiming(() => 0));
+        internal Table(IDice dice) => Game = new DungeonGame(dice, timing: new SchedulerTiming(() => 0, recordReplay: true));
 
         internal void Send(string action, string choice = null, int x = 0, int y = 0, int actor = 0,
             int value = 0, ulong owner = 0, int target = 0, bool master = true, bool expected = true)
@@ -31,13 +31,17 @@ static class PerceptionTests
         DetourWithOneStep(check);
         VisibleOutsideMeleeRange(check);
         WaitAtLastSeen(check);
+        AutomaticPursuit(check);
+        AutomaticWait(check);
+        NaturalThreatAndRecovery(check);
+        ClosedDoorAndControl(check);
     }
 
     static bool SamePerception(ActorObservation before, ActorObservation after) =>
         before.ObserverId == after.ObserverId && before.Origin == after.Origin &&
         before.Cells.SequenceEqual(after.Cells) && before.Actors.SequenceEqual(after.Actors);
 
-    static bool SamePlan(LabMeleePlan before, LabMeleePlan after) =>
+    static bool SamePlan(ObservedAttackPlan before, ObservedAttackPlan after) =>
         before != null && after != null && before.TargetId == after.TargetId && before.Path.SequenceEqual(after.Path);
 
     static void GeometryAndMemory(Action<bool, string> check)
@@ -308,5 +312,191 @@ static class PerceptionTests
             game.TurnTransitions.Count(e => e.Actor == observer && e.Kind == "provocação" && e.Reason == "expiração") == 1 &&
             noFocus.LastSeen == null && noFocus.AttackTarget == null && noFocus.Path.Count == 0,
             "IA-05 a espera não suspende a expiração normal e a lembrança não substitui um foco encerrado");
+    }
+
+    static void AutomaticPursuit(Action<bool, string> check)
+    {
+        var (table, tank, enemy) = CreatePursuit();
+        var game = table.Game;
+        table.Send("move", actor: tank, x: 5, y: 2, owner: 8, master: false);
+        table.Send("move", actor: tank, x: 5, y: 3, owner: 8, master: false);
+        table.Send("turn", actor: tank, owner: 8, master: false);
+
+        var checkpoint = game.CaptureResolvedCheckpoint();
+        var prefixCount = game.ResolvedEvents().Count;
+        var restored = DungeonGame.RestoreResolved(checkpoint, Array.Empty<byte[]>(), new string('0', 64),
+            now: () => 0, dice: new SequenceDice(501, 9000, 3));
+        CheckOutsideTurn(table, tank, enemy, check);
+        int sequence = 1000;
+        var command = new DungeonCommand { action = "runauto", actor = enemy, revision = game.Revision, sequence = sequence };
+        bool liveAccepted = game.Apply(0, true, command, out _);
+        bool restoredAccepted = restored.Apply(0, true, command, out _);
+        check(liveAccepted && restoredAccepted && game.ResolvedStateHash() == restored.ResolvedStateHash() &&
+            game.NumericResults.Single().TargetId == tank && restored.NumericResults.Single().TargetId == tank &&
+            game.NumericResults.Single().HealthLost > 0 && game.ObserveMonster(enemy).Origin == (4, 2) &&
+            game.View(0, true).turnId == tank && !game.ThreatFor(enemy, tank).Forced,
+            "IA-02/05 máquina retoma visão e alcance durante a perseguição, ataca o provocador e fecha o turno");
+        var reduced = DungeonGame.RestoreResolved(checkpoint, game.ResolvedEvents().Skip(prefixCount),
+            new string('0', 64), now: () => 0, expectedStateHash: game.ResolvedStateHash());
+        var replay = game.Replay();
+        check(replay.ObserveMonster(enemy).Origin == (4, 2) && replay.NumericResults.Single().TargetId == tank &&
+            reduced.ObserveMonster(enemy).Origin == (4, 2) && reduced.ResolvedStateHash() == game.ResolvedStateHash() &&
+            reduced.NumericResults.Count == 0,
+            "IA-05 memória em checkpoint, redução ARQ-08 e replay ARQ-06 preservam perseguição e resultado");
+    }
+
+    static void CheckOutsideTurn(Table table, int tank, int enemy, Action<bool, string> check)
+    {
+        var game = table.Game;
+        string hash = game.ResolvedStateHash();
+        table.Send("runauto", actor: tank, expected: false);
+        table.Send("runauto", actor: enemy, owner: 8, master: false, expected: false);
+        check(game.ResolvedStateHash() == hash && game.View(0, true).turnId == enemy,
+            "IA-04 despacho fora do turno ou sem autoridade é rejeitado sem mutação");
+    }
+
+    static void AutomaticWait(Action<bool, string> check)
+    {
+        static (Table Table, int Tank, int Enemy) HiddenAt(int x)
+        {
+            var (table, tank, enemy) = CreatePursuit(blockReacquisition: true);
+            table.Send("move", actor: tank, x: 5, y: 2, owner: 8, master: false);
+            table.Send("move", actor: tank, x: 6, y: 2, owner: 8, master: false);
+            table.Send("move", actor: tank, x: 6, y: 3, owner: 8, master: false);
+            table.Send("move", actor: tank, x: x, y: 4, owner: 8, master: false);
+            table.Send("turn", actor: tank, owner: 8, master: false);
+            return (table, tank, enemy);
+        }
+
+        var (first, tank, enemy) = HiddenAt(6);
+        var (second, _, _) = HiddenAt(7);
+        var game = first.Game;
+        check(SamePerception(game.ObserveMonster(enemy), second.Game.ObserveMonster(enemy)),
+            "IA-05 variantes de posição oculta produzem a mesma percepção de entrada");
+        first.Send("runauto", actor: enemy);
+        second.Send("runauto", actor: enemy);
+        check(game.ObserveMonster(enemy).Origin == (4, 2) && second.Game.ObserveMonster(enemy).Origin == (4, 2) &&
+            game.ThreatFor(enemy, tank).Forced && game.NumericResults.Count == 0 && second.Game.NumericResults.Count == 0,
+            "IA-05 posição oculta não muda a perseguição, que termina na última casa vista sem ataque");
+
+        int movements = game.TurnTransitions.Count(e => e.Actor == enemy && e.Kind == "movimento");
+        for (int turn = 0; turn < 2; turn++)
+        {
+            first.Send("turn", actor: tank, owner: 8, master: false);
+            first.Send("runauto", actor: enemy);
+        }
+        check(!game.ThreatFor(enemy, tank).Forced && game.View(0, true).turnId == tank &&
+            game.NumericResults.Count == 0 && game.ObserveMonster(enemy).Origin == (4, 2) &&
+            game.TurnTransitions.Count(e => e.Actor == enemy && e.Kind == "movimento") == movements,
+            "IA-02/05 máquina passa na última casa, a provocação expira e sem foco nem alvo visível passa novamente");
+    }
+
+    static void NaturalThreatAndRecovery(Action<bool, string> check)
+    {
+        const int tank = 1, enemy = 2;
+        var table = new Table(new SequenceDice(20, 1, 501, 3, 20, 1));
+        var game = table.Game;
+        table.Send("hero", "guerreiro", 4, 2, owner: 8);
+        table.Send("monster", "lobo", 3, 3);
+        table.Send("tile", nameof(Terrain.Wall), 4, 3);
+        table.Send("tile", nameof(Terrain.Wall), 5, 3);
+        game.ConfigureExperimentalThreat();
+        game.ConfigureExperimentalRecovery();
+        var attributes = new E1AttributeInput(0, 0, 0, 0, 0);
+        game.SetE1Attributes(tank, E1Class.Warrior, attributes);
+        game.SetE1Attributes(enemy, E1Class.Npc, attributes);
+        game.ConfigureNumericCombat(tank, E1CombatComponent.WeaponBasic(E1ImpactKind.RangedWeapon, false,
+            new E1Amount(4), new E1Amount(1)), range: 3);
+        game.ConfigureNumericCombat(enemy, E1CombatComponent.WeaponBasic(E1ImpactKind.MeleeWeapon, false,
+            new E1Amount(4), new E1Amount(1)));
+        string content = new string('0', 64);
+        game.StartResolvedJournal(content);
+        byte[] initial = game.CaptureResolvedCheckpoint();
+        table.Send("begin");
+        table.Send("combat");
+
+        void Hide()
+        {
+            table.Send("move", actor: tank, x: 5, y: 2, owner: 8, master: false);
+            table.Send("move", actor: tank, x: 6, y: 2, owner: 8, master: false);
+            table.Send("move", actor: tank, x: 6, y: 3, owner: 8, master: false);
+            table.Send("turn", actor: tank, owner: 8, master: false);
+        }
+
+        table.Send("attack", actor: tank, target: enemy, owner: 8, master: false);
+        Hide();
+        var reduced = DungeonGame.RestoreResolved(initial, game.ResolvedEvents(), content, now: () => 0,
+            dice: new SequenceDice(), expectedStateHash: game.ResolvedStateHash());
+        bool continued = reduced.Apply(0, true, new DungeonCommand
+        {
+            action = "runauto", actor = enemy, sequence = 1000, revision = reduced.Revision
+        }, out _);
+        table.Send("runauto", actor: enemy);
+        var threat = game.ThreatFor(enemy, tank);
+        check(threat.Score > 0 && !threat.Forced && game.ObserveMonster(enemy).Origin == (4, 2) &&
+            continued && reduced.ObserveMonster(enemy).Origin == (4, 2) && reduced.NumericResults.Count == 0 &&
+            game.NumericResults.All(result => result.SourceId != enemy),
+            "IA-02/05 ameaça de dano mantém foco oculto e espera na última casa ao vivo e após redução dos eventos");
+
+        table.Send("hp", actor: tank, value: -100);
+        check(game.View(0, true).phase == "derrota" && game.ThreatFor(enemy, tank) == (0L, false),
+            "IA-05 derrota encerra o foco e a tabela de ameaça");
+        table.Send("recover");
+        table.Send("combat");
+        Hide();
+        table.Send("runauto", actor: enemy);
+        var replay = game.Replay();
+        check(game.ObserveMonster(enemy).Origin == (3, 3) && replay.ObserveMonster(enemy).Origin == (3, 3) &&
+            game.ThreatFor(enemy, tank) == (0L, false) && game.NumericResults.All(result => result.SourceId != enemy),
+            "IA-05 recuperação e replay do encontro reiniciado partem sem a lembrança do combate anterior");
+    }
+
+    static void ClosedDoorAndControl(Action<bool, string> check)
+    {
+        const int hero = 1, enemy = 2;
+        var table = new Table(new SequenceDice(20, 1, 501, 9000, 3));
+        var game = table.Game;
+        table.Send("hero", "guerreiro", 4, 2, owner: 8);
+        table.Send("monster", "lobo", 2, 2);
+        for (int y = 1; y < DungeonGame.Height - 1; y++)
+            table.Send("tile", nameof(Terrain.Wall), 3, y);
+        table.Send("tile", nameof(Terrain.ClosedDoor), 3, 2);
+        game.ConfigureExperimentalThreat();
+        var attributes = new E1AttributeInput(0, 0, 0, 0, 0);
+        game.SetE1Attributes(hero, E1Class.Warrior, attributes);
+        game.SetE1Attributes(enemy, E1Class.Npc, attributes);
+        game.ConfigureNumericCombat(enemy, E1CombatComponent.WeaponBasic(E1ImpactKind.MeleeWeapon, false,
+            new E1Amount(4), new E1Amount(1)));
+        game.ConfigureAbilities(hero, new CombatResource(ResourceKind.Rage, 0, 100),
+            new AbilityDefinition("raiz", ResourceKind.Rage, 0, 3, AbilityAction.Main, false, false),
+            new AbilityDefinition("impedir", ResourceKind.Rage, 0, 3, AbilityAction.Main, false, false));
+        game.ConfigureAbilityEffects(hero, "raiz", new TurnControl(1, false, false, roots: true));
+        game.ConfigureAbilityEffects(hero, "impedir", new TurnControl(1, true, false));
+        table.Send("begin");
+        table.Send("combat");
+        table.Send("turn", actor: hero, owner: 8, master: false);
+        table.Send("runauto", actor: enemy);
+        check(game.ObserveMonster(enemy).Origin == (2, 2) && game.View(0, true).turnId == hero &&
+            game.NumericResults.Count == 0 && !game.TurnTransitions.Any(e => e.Kind == "movimento"),
+            "IA-03 porta fechada e parede isolam a rota, e a máquina passa sem cruzar nem atacar");
+
+        table.Send("door", actor: hero, x: 3, y: 2, owner: 8, master: false);
+        table.Send("ability", "raiz", actor: hero, target: enemy, owner: 8, master: false);
+        table.Send("turn", actor: hero, owner: 8, master: false);
+        table.Send("runauto", actor: enemy);
+        check(game.ObserveMonster(enemy).Origin == (2, 2) && game.View(0, true).turnId == hero &&
+            game.NumericResults.Count == 0, "IA-03/04 raiz impede a aproximação, mesmo com porta aberta e alvo visível");
+
+        table.Send("ability", "impedir", actor: hero, target: enemy, owner: 8, master: false);
+        table.Send("turn", actor: hero, owner: 8, master: false);
+        table.Send("runauto", actor: enemy, expected: false);
+        check(game.NumericResults.Count == 0 &&
+            game.TurnTransitions.Any(e => e.Actor == enemy && e.Kind == "encerramento" && e.Reason == "controle"),
+            "IA-04 agendador encerra a ativação impedida e recusa despacho fora do turno");
+
+        table.Send("turn", actor: hero, owner: 8, master: false);
+        table.Send("runauto", actor: enemy);
+        check(game.ObserveMonster(enemy).Origin == (3, 2) && game.NumericResults.Single().TargetId == hero,
+            "IA-03 máquina cruza a porta aberta legalmente após o controle e ataca em alcance");
     }
 }

@@ -345,10 +345,8 @@ namespace RPGzin.Core
                     if (!StartAbility(sender, master, a, c, out error)) return false;
                     break;
                 case "attack":
-                    var target=Find(c.target);
-                    if(!CanAct(sender,master,a,true) || !combat || target==null || target.hp<=0 || target.monster==a.monster || (target.monster && target.encounter!=encounters) || !CanUseBasic(a) || !ThreatAllows(a,target) || !CanSee(a,target) || Distance(a.x,a.y,target.x,target.y)>BasicRange(a) ||
-                        !TryPrepareBasic(a,target,out var basic)) return Reject(out error);
-                    ConsumeBasic(a); ExecuteBasic(a,target,basic); break;
+                    if (!TryAttack(sender, master, a, Find(c.target))) return Reject(out error);
+                    break;
                 case "attacktotem":
                     if (!combat || !CanAct(sender, master, a, true) || !AttackTotem(a, c.target)) return Reject(out error);
                     break;
@@ -385,44 +383,17 @@ namespace RPGzin.Core
                     var heal=CombatMath.Roll(dice,1,10,5); a.healing--; a.bonus=false; a.hp=(int)Math.Min(a.maxHp,(long)a.hp+heal.total); Animate("cura",a.x,a.y,a.x,a.y); LogVisible(a.name+" Segundo Fôlego: "+heal,a); break;
                 case "runauto":
                     if(!master || !combat || a==null || a.id!=turnId || !a.monster || !a.automatic || a.hp<=0) return Reject(out error);
-                    if (automaticAbilities.TryGetValue(a.id, out var selected))
-                    {
-                        var abilityCommand = c.Snapshot();
-                        abilityCommand.action = "ability";
-                        abilityCommand.choice = selected.ability;
-                        abilityCommand.target = selected.target;
-                        if (!StartAbility(sender, master, a, abilityCommand, out error)) return false;
-                        NextTurn("máquina");
-                        break;
-                    }
-                    var units=new List<TacticalUnit>(); TacticalUnit active=null;
-                    bool usesLegacyReactions = !a.disengaged && !HasNumericSheet(a);
-                    var focus = ThreatFocus(a);
-                    foreach (var unit in actors)
-                    {
-                        var u = new TacticalUnit { id = unit.id, x = unit.x, y = unit.y, hp = unit.hp,
-                            alive = unit.hp > 0, monster = unit.monster, active = !unit.monster || unit.encounter == encounters,
-                            targetable = threatRules == null || !unit.monster && CanSee(a, unit) && (focus == null || unit == focus),
-                            reaction = usesLegacyReactions && unit.reaction && !HasNumericSheet(unit) };
-                        units.Add(u);
-                        if (unit.id == a.id) active = u;
-                    }
-                    var plan=MonsterPlanning.FindMeleePlan(map,units,active,Math.Min(768,map.Width*map.Height));
-                    if(plan!=null)
-                    {
-                        WalkMachine(a, plan.path);
-                        var prey=Find(plan.targetId); if(a.hp>0 && prey!=null && prey.hp>0 && CanUseBasic(a) && ThreatAllows(a,prey) && Distance(a.x,a.y,prey.x,prey.y)<=BasicRange(a) && CanSee(a,prey) &&
-                            TryPrepareBasic(a,prey,out var automaticBasic))
-                        {
-                            ConsumeBasic(a);
-                            ExecuteBasic(a,prey,automaticBasic);
-                        }
-                    }
-                    NextTurn("máquina"); break;
+                    RunEnemyTurn(sender, a, c);
+                    break;
                 case "turn": if(!combat || !CanAct(sender,master,a,true)) return Reject(out error); NextTurn("passagem"); break;
                 default: return Reject(out error);
             }
-            if (phase == "combate") ReconcileCombat();
+            if (phase == "combate")
+            {
+                RefreshEnemyFocus();
+                ReconcileCombat();
+                RefreshEnemyFocus();
+            }
             sequences[sender] = c.sequence;
             if (!string.IsNullOrEmpty(c.commandId)) acceptedIds.Add((sender, c.commandId));
             revision++; return true;
@@ -434,6 +405,19 @@ namespace RPGzin.Core
             int radius=a.monster?12:a.species=="anão"?24:a.species=="elfo"?12:5;
             return Distance(a.x,a.y,x,y)<=radius && map.HasLineOfSight(a.x,a.y,x,y);
         }
+        bool TryAttack(ulong sender, bool master, DungeonActor actor, DungeonActor target)
+        {
+            if (!CanAct(sender, master, actor, true) || IsPrevented(actor.id) || target == null || target.hp <= 0 ||
+                target.monster == actor.monster || (target.monster && target.encounter != encounters) ||
+                !CanUseBasic(actor) || !ThreatAllows(actor, target) || !CanSee(actor, target) ||
+                Distance(actor.x, actor.y, target.x, target.y) > BasicRange(actor) ||
+                !TryPrepareBasic(actor, target, out var basic)) return false;
+
+            ConsumeBasic(actor);
+            ExecuteBasic(actor, target, basic);
+            return true;
+        }
+
         void ExecuteBasic(DungeonActor actor, DungeonActor target, E1PreparedImpact impact)
         {
             if (impact == null) LegacyStrike(actor, target);
@@ -489,8 +473,10 @@ namespace RPGzin.Core
         void MoveActor(DungeonActor actor, int x, int y)
         {
             ResolvePreparation(actor);
+            RefreshEnemyFocus();
             actor.x = x;
             actor.y = y;
+            RefreshEnemyFocus();
         }
         void Opportunity(DungeonActor mover, int x, int y, int nx, int ny)
         {

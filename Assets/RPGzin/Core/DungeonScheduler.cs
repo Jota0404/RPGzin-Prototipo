@@ -139,6 +139,7 @@ namespace RPGzin.Core
             {
                 CloseDurations(turnId);
                 CloseTaunt(turnId);
+                RefreshEnemyFocus();
                 if (revenge.TryGetValue(turnId, out long triggered) && triggered < Activation)
                     revenge.Remove(turnId);
             }
@@ -158,6 +159,7 @@ namespace RPGzin.Core
             foreach (var actor in actors) ResolvePreparation(actor);
             ClearEncounterEffects();
             ResetMartial();
+            enemyLastSeen.Clear();
             threat.Clear();
             taunts.Clear();
             initiative.Clear();

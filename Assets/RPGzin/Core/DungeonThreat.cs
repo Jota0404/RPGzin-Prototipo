@@ -123,6 +123,24 @@ namespace RPGzin.Core
             else taunts[enemy] = (taunt.source, taunt.activation, taunt.remaining - 1);
         }
 
+        readonly Dictionary<int, (int Id, int X, int Y)> enemyLastSeen =
+            new Dictionary<int, (int Id, int X, int Y)>();
+
+        void RefreshEnemyFocus()
+        {
+            if (phase != "combate" || threatRules == null) return;
+            foreach (var enemy in actors)
+            {
+                if (!enemy.monster || enemy.encounter != encounters) continue;
+
+                var focus = enemy.automatic && enemy.hp > 0 ? ThreatFocus(enemy) : null;
+                if (focus != null && CanSee(enemy, focus))
+                    enemyLastSeen[enemy.id] = (focus.id, focus.x, focus.y);
+                else if (focus == null || !enemyLastSeen.TryGetValue(enemy.id, out var seen) || seen.Id != focus.id)
+                    enemyLastSeen.Remove(enemy.id);
+            }
+        }
+
         DungeonActor ThreatFocus(DungeonActor enemy)
         {
             if (threatRules == null || !enemy.monster) return null;
@@ -132,11 +150,14 @@ namespace RPGzin.Core
                 if (source?.hp > 0) return source;
             }
 
+            // An automatic enemy can keep competing with its last observed focus.
+            // Other candidates still enter the normal threat comparison only when visible.
+            int remembered = enemy.automatic && enemyLastSeen.TryGetValue(enemy.id, out var seen) ? seen.Id : 0;
             DungeonActor best = null;
             long highest = 0;
             foreach (var candidate in actors)
             {
-                if (candidate.monster || candidate.hp <= 0 || !CanSee(enemy, candidate) ||
+                if (candidate.monster || candidate.hp <= 0 || (candidate.id != remembered && !CanSee(enemy, candidate)) ||
                     !threat.TryGetValue((enemy.id, candidate.id), out long score) || score == 0)
                     continue;
                 if (best != null && (score < highest || score == highest && best.id < candidate.id)) continue;
