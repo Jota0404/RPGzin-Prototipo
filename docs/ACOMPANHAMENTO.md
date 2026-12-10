@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 10/12/2026 para registrar o aceite do recorte de E4-C no Mac.** Base integrada `3976b902e008e9c3f84f0116eab248b751f6fae1` ([PR #29](https://github.com/Jota0404/RPGzin-Prototipo/pull/29)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 10/12/2026 para registrar o aceite do recorte de E4-D no Mac.** Base integrada `44824bbe5a4356a5e1cdf7240293014de02c3714` ([PR #30](https://github.com/Jota0404/RPGzin-Prototipo/pull/30)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -13,7 +13,8 @@
 | VS | aceito em loopback no Mac | Integrado na `main` pelo PR #28 antes de E4-B. Rede real, Windows, teste de polimento e decisões de conteúdo propostas seguem pendentes. | João aceitou o recorte local no chat Gestor Geral em 10/12/2026. |
 | E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida exercitada em E4-B. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
 | E4-B | aceito no recorte validado no Mac | IA-02 e recortes de IA-03/04/05 na partida automática. Integrado na `main` pelo PR #29. | João aceitou e fez o merge em 10/12/2026. |
-| E4-C | recorte técnico aceito no Mac | Coordenação de turnos e detecção na fatia. Alertas, patrulhas e reforços automáticos aguardam definição do encontro. | João aceitou em 10/12/2026. O merge fica com João. |
+| E4-C | recorte técnico aceito no Mac | Coordenação de turnos e detecção na fatia. Alertas, patrulhas e reforços automáticos aguardam definição do encontro. | João aceitou e fez o merge em 10/12/2026. |
+| E4-D | recorte sintético aceito no Mac | IA-06 e recorte de ARQ-16, com duas fases, sinais, respostas e encerramentos exercitados. | João aceitou em 10/12/2026. O merge fica com João. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -552,6 +553,45 @@ dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build
 RPGZIN_E3_PORT=17923 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4c-evidence/unity
 ```
 
-**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-D aguarda autorização específica.
+**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac, fez o merge do PR #30 e autorizou iniciar E4-D.
 
 **Escopo pendente.** O contrato DEC-45 precisa dos vínculos explícitos de cada encontro e das regras de propagação para alertas e reforços. Patrulhas precisam de trajetos e condições do conteúdo. A execução sequencial coordena os destinos pela ocupação confirmada. A calibração de PARAM-02/03, Windows, Relay da [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) e o polimento têm rodadas próprias. Para o polimento, repetir o primeiro encontro nos dois modos e observar a abertura automática por detecção. O cenário CLI de corredor permite conferir a ocupação exclusiva e a passagem do segundo inimigo.
+
+
+### E4-D · Chefe sintético
+
+**Iniciado em 10/12/2026.** João autorizou o recorte após o merge do [PR #30](https://github.com/Jota0404/RPGzin-Prototipo/pull/30). Branch `feature/e4-d-chefe-sintetico`, base limpa `44824bbe5a4356a5e1cdf7240293014de02c3714`. O escopo é IA-06 e o recorte da mecânica de chefe de ARQ-16. Fases, limiares e efeitos de conteúdo real seguem os contratos de E5. Alertas, patrulhas e reforços permanecem registrados em E4-C.
+
+
+A bancada usa duas habilidades preparadas do mesmo chefe. Com mais de 50% dos PV máximos, ele escolhe Impacto. Com 50% ou menos, escolhe Ruptura. Limiar, custo, alcance e dano são valores do cenário sintético. O seletor consulta os PV do próprio chefe, o foco de ameaça e a observação autorizada e devolve uma intenção. O executor aplica os custos, revalida o alvo e resolve os efeitos. O agendador oferece a ativação do jogador entre a declaração e a resolução. A preparação mantém a habilidade declarada se a fase mudar e o Vigor for bem-sucedido.
+
+| Sinal | Resposta verificada na bancada | Resultado |
+| --- | --- | --- |
+| Impacto | Usar a interrupção no turno oferecido após o sinal. | O controle cancela a preparação uma vez. O custo permanece e o impacto deixa de ocorrer. |
+| Ruptura | Deslocar-se para trás da parede durante o turno de resposta. | Ao concluir, o núcleo recusa o alvo que saiu da visão. A projeção do jogador oculta o sinal enquanto o chefe está oculto. |
+| Ruptura | Passar o turno diante do sinal letal. | A habilidade resolve na abertura regular e causa derrota. A recuperação usa o checkpoint de encontro existente e limpa o sinal. |
+
+O checkpoint v3 conserva a preparação pelo formato já integrado. Ao retomar, o núcleo conclui a habilidade original e o script calcula a próxima fase a partir dos PV atuais. Os eventos resolvidos reconstituem a autoridade sem executar o script. O replay de comandos reproduz a sequência de habilidades admitidas e seus resultados. [Política do chefe](../Assets/RPGzin/Core/BossEncounterPolicy.cs) · [Bancada](../Assets/RPGzin/Lab/E4BossLab.cs) · [Cenários CLI](../Tests/Rules/BossEncounterTests.cs).
+
+#### Evidência no Mac
+
+- **Núcleo (.NET SDK 11.0.100, macOS 27.2.1 arm64).** 17 verificações isoladas de E4-D e 746 na suíte completa. Os cenários exercitaram os dois sinais, ação fora de turno, controle, foco sem visão, mudança de fase com preparação ativa, derrota do chefe, derrota do grupo e recuperação.
+- **ARQ-06/08.** Fixtures iguais às do manifesto integrado. A bancada conferiu o replay de comandos, checkpoint com preparação em curso, continuação com uma recepção nova e redução do diário com o mesmo hash. [Manifesto](evidence/e1-fixtures.sha256).
+- **VS-01/02 (Unity 6000.3.28f1 Mono, UDP loopback nas portas 17933–17934).** O player compilou com os arquivos de E4-D. Passaram a gravação e a reabertura de ficha, a ação automática em Máquina × Jogadores, a condução manual em Mestre × Jogadores e o percurso de derrota, retomada e vitória. A compilação usou o diff de projeto `2a5a168b0224c63c15d74b4694f2aea0d90eccd75efe9abc6763358924a3f77a`. Os logs de todas as provas estão em `/tmp/rpgzin-e4d-evidence`.
+
+A revisão local usa o diff sobre a base registrada acima. SHA-256 do diff em `Assets` e `Tests` é `5f7e8680ccefbbb147bc9dc0122654ee6a8c6465684d01b01fa5914f3ca6ac21` (`git diff --binary HEAD -- Assets Tests`).
+
+#### Reprodução no Mac
+
+```sh
+mkdir -p /tmp/rpgzin-e4d-evidence
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --e4-boss
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-06 /tmp/rpgzin-e4d-evidence/arq-06.json
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 /tmp/rpgzin-e4d-evidence/arq-08.bin
+RPGZIN_E3_PORT=17933 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4d-evidence/unity
+```
+
+**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-E aguarda autorização específica.
+
+**Limites do recorte.** A interação do chefe foi exercitada pela bancada CLI. O primeiro encontro da VS conserva seu elenco. **Teste de polimento pendente.** No encontro de conteúdo, conferir se o jogador percebe o sinal e identifica a janela de resposta antes de agir. A apresentação visual e as respostas específicas dependem do chefe definitivo de E5. A coordenação de derrota, fuga e checkpoints pelo diretor pertence a E4-E. Alertas, patrulhas e reforços automáticos continuam com as pendências registradas em E4-C.
