@@ -68,8 +68,7 @@ namespace RPGzin.Core
             int next = NextEncounterNumber();
             if (next > 3)
             {
-                phase = "concluída";
-                Log("Aventura concluída.");
+                CompleteAdventure();
                 return;
             }
             encounters = next;
@@ -84,6 +83,13 @@ namespace RPGzin.Core
             BuildRound();
             if (opener != null) OpenActivation(opener, true);
             else Advance();
+        }
+
+        void CompleteAdventure()
+        {
+            block = 0;
+            phase = "concluída";
+            Log("Aventura concluída.");
         }
 
         // Insert a newcomer at a uniformly drawn position among exact ties.
@@ -184,6 +190,7 @@ namespace RPGzin.Core
             taunts.Clear();
             initiative.Clear();
             blocks.Clear();
+            block = 0;
             used.Clear();
             nominated = 0;
             phase = result;

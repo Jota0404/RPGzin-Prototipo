@@ -274,16 +274,15 @@ namespace RPGzin.Online
 
         bool RunMachine()
         {
-            var board = lab.Board;
-            // The technical slice plays the first encounter of the existing laboratory.
-            if (board.phase == "exploração" && board.encounters == 0)
-            {
-                var detection = lab.Game.FindAutomaticDetection();
-                return detection != null && lab.Send(0, detection, out _);
-            }
-            if (board.phase != "combate") return false;
-            var enemy = board.actors.FirstOrDefault(a => a.id == board.turnId && a.monster && a.automatic);
-            return enemy != null && lab.Send(0, new DungeonCommand { action = "runauto", actor = enemy.id }, out _);
+            var command = Game.PlanAdventure(AdventureDirective.Advance, stopAfterEncounter: 1);
+            return command != null && lab.SendPlanned(command, out _);
+        }
+
+        string ApplyDirector(AdventureDirective directive)
+        {
+            var command = Game.PlanAdventure(directive, stopAfterEncounter: 1);
+            if (command == null) return Denied;
+            return lab.SendPlanned(command, out var error) ? null : error;
         }
 
         internal string Execute(ulong connection, E3Request request)
@@ -363,11 +362,10 @@ namespace RPGzin.Online
                 case "sheet": return Admit(sender, request.sheet);
                 case "play":
                     if (!Preparing || !CanControlSlice(sender)) return "Aguarde os três personagens na mesa automática.";
-                    return lab.Send(0, new DungeonCommand { action = "begin" }, out var startError) ? null : startError;
+                    return ApplyDirector(AdventureDirective.Start);
                 case "retry":
-                    if (lab.Board.phase != "derrota" || !CanControlSlice(sender)) return Denied;
-                    string retryError = lab.Send(0, new DungeonCommand { action = "recover" }, out var recoveryError)
-                        ? null : recoveryError;
+                    if (!CanControlSlice(sender)) return Denied;
+                    string retryError = ApplyDirector(AdventureDirective.Recover);
                     clock.SetCombat(lab.Board.phase == "combate");
                     return retryError;
                 case "share": return Vote(sender, request.actor);
