@@ -6,7 +6,7 @@ namespace RPGzin.Lab
     internal sealed class E4BossLab
     {
         internal const ulong Player = 7;
-        internal const int Hero = 1, Boss = 2;
+        internal const int Hero = 1, Boss = 2, OpeningEnemy = 3;
         internal const string Opening = "lab-chefe-impacto", Wounded = "lab-chefe-ruptura",
             Interrupt = "lab-chefe-interromper", Pressure = "lab-chefe-pressionar", Finish = "lab-chefe-finalizar";
 
@@ -14,13 +14,21 @@ namespace RPGzin.Lab
         int sequence;
 
         internal DungeonGame Game { get; }
+        internal int CommandSequence => sequence;
         internal DungeonState Board => Game.View(Player, false);
 
-        internal E4BossLab(IDice dice, SchedulerTiming timing)
+        internal E4BossLab(DungeonGame restored, int sequence)
+        {
+            Game = restored;
+            this.sequence = sequence;
+        }
+
+        internal E4BossLab(IDice dice, SchedulerTiming timing, bool includeOpeningEncounter = false)
         {
             Game = new DungeonGame(dice, timing: timing);
             Setup(new DungeonCommand { action = "hero", choice = "guerreiro", species = "elfo", x = 2, y = 2 }, Player);
-            Setup(new DungeonCommand { action = "monster", choice = "goblin", x = 4, y = 2 });
+            Setup(new DungeonCommand { action = "monster", choice = "goblin", x = 4, y = 2,
+                value = includeOpeningEncounter ? 2 : 1 });
             Setup(new DungeonCommand { action = "tile", choice = nameof(Terrain.Wall), x = 3, y = 3 });
 
             var attributes = new E1AttributeInput(0, 0, 0, 0, 0);
@@ -40,7 +48,15 @@ namespace RPGzin.Lab
                 Telegraph(Opening), Telegraph(Wounded));
             Impact(Boss, Opening, 5);
             Impact(Boss, Wounded, 30);
-            Setup(new DungeonCommand { action = "begin" });
+            if (includeOpeningEncounter)
+            {
+                Setup(new DungeonCommand { action = "monster", choice = "goblin", x = 2, y = 1, value = 1 });
+                Setup(new DungeonCommand { action = "spawn", x = 1, y = 2 });
+                Game.SetE1Attributes(OpeningEnemy, E1Class.Npc, attributes);
+                Game.ConfigureNumericCombat(OpeningEnemy, E1CombatComponent.WeaponBasic(E1ImpactKind.MeleeWeapon,
+                    false, new E1Amount(1), new E1Amount(1)));
+            }
+            else Setup(new DungeonCommand { action = "begin" });
         }
 
         static AbilityDefinition PlayerAbility(string id) =>
@@ -68,6 +84,19 @@ namespace RPGzin.Lab
             command.sequence = ++sequence;
             command.commandId = $"lab-chefe-{sequence}";
             return Game.Apply(sender, master, command, out error);
+        }
+
+        internal bool RequestAdventure(ulong sender, AdventureDirective directive) =>
+            sender == Player && directive != AdventureDirective.Advance && ExecuteDirector(directive);
+
+        internal bool PollAdventure() => ExecuteDirector(AdventureDirective.Advance);
+
+        bool ExecuteDirector(AdventureDirective directive)
+        {
+            var command = Game.PlanAdventure(directive);
+            if (command == null) return false;
+            if (command.action == "runauto" && command.actor == Boss) return RunBossTurn();
+            return Apply(0, true, command, out _, expectedRevision: command.revision);
         }
 
         internal static DungeonCommand PlanBossTurn(DungeonGame game) => game.PlanBossAbility(Boss, Policy);

@@ -296,6 +296,10 @@ namespace RPGzin.Core
                     if (!master || phase != "exploração" || encounters >= 3) return Reject(out error);
                     BeginEncounter();
                     break;
+                case "complete":
+                    if (!master || !CanCompleteAdventure()) return Reject(out error);
+                    CompleteAdventure();
+                    break;
                 case "nominate":
                 case "accept":
                 case "choose":

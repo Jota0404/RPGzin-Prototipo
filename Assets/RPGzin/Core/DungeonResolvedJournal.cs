@@ -334,7 +334,12 @@ namespace RPGzin.Core
                     enemyLastSeen.Add(entry.Key, entry.Value);
                 }
             }
-            if (block < 0 || block > blocks.Count || revision < 0 || nextId < 1 || token < 0 || Activation < 0 || randomDraws < 0)
+            // Earlier checkpoints kept the last block index after clearing the
+            // scheduler. Preserve the original bytes and hash until the next transition.
+            bool closedScheduler = (phase == "derrota" || phase == "exploração" || phase == "concluída") &&
+                blocks.Count == 0 && initiative.Count == 0 && used.Count == 0 && turnId == 0;
+            int lastBlock = closedScheduler ? actors.Count : blocks.Count;
+            if (block < 0 || block > lastBlock || revision < 0 || nextId < 1 || token < 0 || Activation < 0 || randomDraws < 0)
                 throw new InvalidDataException("Contadores de combate inválidos.");
         }
 

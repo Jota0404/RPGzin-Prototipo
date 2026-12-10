@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 10/12/2026 para registrar o aceite do recorte de E4-D no Mac.** Base integrada `44824bbe5a4356a5e1cdf7240293014de02c3714` ([PR #30](https://github.com/Jota0404/RPGzin-Prototipo/pull/30)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 10/12/2026 para registrar o aceite do recorte de E4-E no Mac.** Base integrada `3d1f9fcb723308164637f1acf697301ff94b8850` ([PR #31](https://github.com/Jota0404/RPGzin-Prototipo/pull/31)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -14,7 +14,8 @@
 | E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida exercitada em E4-B. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
 | E4-B | aceito no recorte validado no Mac | IA-02 e recortes de IA-03/04/05 na partida automática. Integrado na `main` pelo PR #29. | João aceitou e fez o merge em 10/12/2026. |
 | E4-C | recorte técnico aceito no Mac | Coordenação de turnos e detecção na fatia. Alertas, patrulhas e reforços automáticos aguardam definição do encontro. | João aceitou e fez o merge em 10/12/2026. |
-| E4-D | recorte sintético aceito no Mac | IA-06 e recorte de ARQ-16, com duas fases, sinais, respostas e encerramentos exercitados. | João aceitou em 10/12/2026. O merge fica com João. |
+| E4-D | recorte sintético aceito no Mac | IA-06 e recorte de ARQ-16, com duas fases, sinais, respostas e encerramentos exercitados. | João aceitou e fez o merge em 10/12/2026. |
+| E4-E | recorte do diretor aceito no Mac | Ciclo sintético sem mestre, fuga, derrota e retomada por checkpoint. Fatia no Mac em loopback. | João aceitou em 10/12/2026. O merge fica com João. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -592,6 +593,41 @@ dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build
 RPGZIN_E3_PORT=17933 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4d-evidence/unity
 ```
 
-**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-E aguarda autorização específica.
+**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac, fez o merge do PR #31 e autorizou iniciar E4-E.
 
 **Limites do recorte.** A interação do chefe foi exercitada pela bancada CLI. O primeiro encontro da VS conserva seu elenco. **Teste de polimento pendente.** No encontro de conteúdo, conferir se o jogador percebe o sinal e identifica a janela de resposta antes de agir. A apresentação visual e as respostas específicas dependem do chefe definitivo de E5. A coordenação de derrota, fuga e checkpoints pelo diretor pertence a E4-E. Alertas, patrulhas e reforços automáticos continuam com as pendências registradas em E4-C.
+
+
+### E4-E · Diretor, derrota e checkpoints
+
+**Iniciado em 10/12/2026.** João autorizou E4-E após o merge do [PR #31](https://github.com/Jota0404/RPGzin-Prototipo/pull/31). Branch `feature/e4-e-diretor`, base limpa `3d1f9fcb723308164637f1acf697301ff94b8850`. Recorte de IA-01, IA-07 e ARQ-16 na bancada. A fatia de rede mantém seu limite de um encontro e as permissões atuais de sessão. Conteúdo real, parâmetros de performance e coordenação dependente de dados seguem seus blocos.
+
+
+O diretor lê o estado autoritativo e propõe comandos para iniciar a aventura, detectar o próximo encontro, despachar o turno inimigo e concluir quando os objetivos acabarem. A fuga e a retomada dependem de solicitação autorizada. O executor comum revalida a revisão e as regras aplicáveis, inclusive a presença de todos os sobreviventes na saída. O diretor aguarda a ação do jogador no turno dele e a solicitação do jogador após uma derrota. Na fatia em rede, o anfitrião automático continua autorizado a iniciar e retomar com o grupo admitido, e o avanço termina no primeiro encontro. Mestre × Jogadores conserva o fluxo manual.
+
+A bancada reúne o inimigo comum e o chefe sintético em dois encontros separados. Depois da primeira vitória, o jogador abandona o segundo encontro pela saída, perde duas vezes e retoma das duas derrotas. A última tentativa vence o chefe. Nas tentativas, o núcleo mantém os IDs dos participantes, a primeira vitória e seu recibo. O registro de recompensas de E2 concede um crédito por encontro vencido. O replay e as duas reconstruções ARQ-08 chegam à mesma conclusão e ao mesmo total sem conceder créditos adicionais. [Diretor](../Assets/RPGzin/Core/DungeonDirector.cs) · [Cenários CLI](../Tests/Rules/DirectorTests.cs).
+
+**Correção de checkpoint.** O encerramento agora zera o índice do bloco que acabou de ser limpo. Um checkpoint v3 antigo de um encontro já encerrado pode conter o índice residual. A leitura aceita esse caso dentro dos limites da população e conserva o hash e os bytes do checkpoint até uma nova transição. O defeito foi reproduzido com uma derrota no turno do chefe. O mesmo arquivo reabriu byte a byte após a correção. A retomada seguinte preservou a primeira vitória e gerou um checkpoint válido. Os logs e o arquivo anterior à correção estão em `/tmp/rpgzin-e4e-evidence`. SHA-256 do arquivo antigo `ae4401e24a0833001aa592e1381a1be4ef263553d60f9ff4fd9f6b413a11797e`.
+
+#### Evidência no Mac
+
+- **Núcleo (.NET SDK 11.0.100, macOS 27.2.1 arm64).** 15 verificações de E4-E e 761 na suíte completa. O jogador da bancada envia apenas ações de personagem e solicitações autorizadas de início, fuga e retomada. As ativações e transições de autoridade são despachadas pelo diretor.
+- **ARQ-06/08.** As fixtures conferiram com o manifesto integrado. A decisão do diretor deriva do estado já armazenado no checkpoint v3. [Manifesto](evidence/e1-fixtures.sha256).
+- **VS-01/02 (Unity 6000.3.28f1 Mono, UDP loopback nas portas 17943–17944).** Passaram a reabertura da ficha e os dois modos da VS, com derrota, solicitação de retomada, vitória e reabertura da ficha premiada. O diff de projeto compilado tem SHA-256 `bdb4ff7296dea9114fdaabda3891eef3257b884f9362cecc6168dc8b91c6c1a8`.
+- **Recompensa durável no mesmo player (porta 17953).** Os dois pontos de interrupção do roteiro passaram. Após reiniciar o anfitrião, a ficha legítima recuperou a oferta e terminou com 1 XP e um recibo nos dois cenários.
+
+A revisão local usa o diff de `Assets` e `Tests` sobre a base acima. SHA-256 `2d9cf00d80c047f00c304af1747d1a7d28566dcce22fa2ee34bd27b2376c5918` (`git diff --binary HEAD -- Assets Tests`).
+
+```sh
+mkdir -p /tmp/rpgzin-e4e-evidence
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --e4-director
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-06 /tmp/rpgzin-e4e-evidence/arq-06.json
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 /tmp/rpgzin-e4e-evidence/arq-08.bin
+RPGZIN_E3_PORT=17943 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4e-evidence/unity
+RPGZIN_E3_PORT=17953 bash Tests/Network/smoke-mac.sh durable-run /tmp/rpgzin-e4e-evidence/unity
+```
+
+**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-F aguarda autorização específica.
+
+**Limites do recorte.** A aventura de dois encontros roda na bancada com um personagem. A fatia de rede continua com três personagens e um encontro. A solicitação de fuga foi exercitada na bancada e a autoridade reutiliza as regras de zona de saída testadas também com mais participantes em REG-08. A matriz PARAM-01, o laboratório ampliado e a calibração de performance seguem em E4-F. Windows e Relay mantêm suas rodadas. **Teste de polimento pendente.** Conferir em uma sessão humana as mensagens de derrota, pedido de retomada e preservação do crédito após a vitória.

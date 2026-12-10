@@ -163,10 +163,13 @@ namespace RPGzin.Lab
         internal bool Send(ulong identity, bool master, DungeonCommand command, out string error) =>
             Apply(identity, master, command, out error);
 
-        bool Apply(ulong sender, bool master, DungeonCommand command, out string error)
+        internal bool SendPlanned(DungeonCommand command, out string error) =>
+            Apply(0, true, command, out error, expectedRevision: command.revision);
+
+        bool Apply(ulong sender, bool master, DungeonCommand command, out string error, int? expectedRevision = null)
         {
             command.sequence = ++sequence;
-            command.revision = Game.Revision;
+            command.revision = expectedRevision ?? Game.Revision;
             command.commandId = $"lab-{sequence}";
             return Game.Apply(sender, master, command, out error);
         }

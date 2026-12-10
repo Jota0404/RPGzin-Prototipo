@@ -104,6 +104,7 @@ namespace RPGzin.Core
         {
             encounters = recoveryCheckpoint.Encounter;
             round = 0;
+            block = 0;
             foreach (int abandoned in combatNumericProfiles.Keys.Where(id => id > encounters).ToArray())
                 combatNumericProfiles.Remove(abandoned);
             for (int y = 0; y < map.Height; y++)

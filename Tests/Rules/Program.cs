@@ -33,6 +33,12 @@ class Program
    E2RewardTests.InterruptReward(rewardDirectory);
    return;
   }
+  if (args is ["--e4-director"])
+  {
+   DirectorTests.Run(Check);
+   Console.WriteLine($"{checks} verificações do diretor aprovadas.");
+   return;
+  }
   if (args is ["--e4-boss"])
   {
    BossEncounterTests.Run(Check);
@@ -47,11 +53,12 @@ class Program
    Console.WriteLine($"{checks} verificações de E2 aprovadas.");
    return;
   }
-  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --e4-boss | --arq-06 arquivo.json | --arq-08 arquivo.bin | --verify-arq-08-v2 arquivo.bin]");
+  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --e4-director | --e4-boss | --arq-06 arquivo.json | --arq-08 arquivo.bin | --verify-arq-08-v2 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
   EnemyCoordinationTests.Run(Check);
   BossEncounterTests.Run(Check);
+  DirectorTests.Run(Check);
   OpeningTests.Run(Check);
   EffectsTests.Run(Check);
   TimingTests.Run(Check);
