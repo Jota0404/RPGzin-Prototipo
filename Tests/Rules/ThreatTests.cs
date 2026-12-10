@@ -25,12 +25,15 @@ static class ThreatTests
         public readonly DungeonGame Game = new DungeonGame(new Tape(), timing: new SchedulerTiming(() => 0, recordReplay: true));
         int sequence;
 
-        public Table(E1ThreatRules rules, bool immune = false)
+        public Table(E1ThreatRules rules, bool immune = false, bool corridor = false)
         {
             Send("hero", choice: "mago", sender: 7);
             Send("hero", choice: "guerreiro", sender: 8);
             Send("monster", choice: "lobo", x: 3, y: 1);
             Send("monster", choice: "lobo", x: 4, y: 1);
+            if (corridor)
+                for (int x = 1; x < DungeonGame.Width - 1; x++)
+                    Send("tile", choice: nameof(Terrain.Wall), x: x, y: 2);
             Game.ConfigureThreat(rules, immune ? new[] { Enemy } : Array.Empty<int>());
             var attributes = new E1AttributeInput(0, 0, 0, 0, 0);
             Game.SetE1Attributes(Healer, E1Class.Shaman, attributes);
@@ -114,6 +117,33 @@ static class ThreatTests
         check(replay.ThreatFor(enemy, tank) == game.ThreatFor(enemy, tank) &&
             replay.ThreatFor(enemy, healer) == game.ThreatFor(enemy, healer) && replay.NumericResults.Last().TargetId == tank,
             "REG-03 diário reproduz ameaça, alvo forçado e expiração");
+
+        table.Send("turn", other);
+        table.Send("nominate", healer, sender: 7);
+        table.Send("accept", healer, sender: 7);
+        table.Send("turn", healer, sender: 7);
+        table.Send("turn", tank, sender: 8);
+        table.Send("runauto", enemy);
+        check(game.NumericResults.Last().SourceId == enemy && game.NumericResults.Last().TargetId == healer &&
+            game.ThreatFor(enemy, tank).Score == game.ThreatFor(enemy, healer).Score,
+            "IA-02 provocação expirada desempata a ameaça pelo menor ID e troca o alvo no turno automático");
+
+        table.Send("hp", healer, value: -100);
+        table.Send("turn", other);
+        table.Send("turn", tank, sender: 8);
+        table.Send("runauto", enemy);
+        check(game.NumericResults.Last().SourceId == enemy && game.NumericResults.Last().TargetId == tank,
+            "IA-02 perda do foco por morte reavalia a ameaça entre os alvos vivos");
+
+        var blocked = new Table(rules, corridor: true);
+        blocked.Send("turn", tank, sender: 8);
+        blocked.Send("runauto", enemy);
+        check(blocked.Game.ObserveMonster(enemy).Origin == (3, 1) &&
+            blocked.Game.View(0, true).turnId == other &&
+            blocked.Game.ThreatFor(enemy, healer).Score > blocked.Game.ThreatFor(enemy, tank).Score &&
+            blocked.Game.NumericResults.All(r => r.SourceId != enemy) &&
+            !blocked.Game.TurnTransitions.Any(e => e.Actor == enemy && e.Kind == "movimento"),
+            "IA-02/03 foco visível inalcançável encerra o turno sem atravessar o tanque nem trocar de alvo");
 
         var immune = new Table(rules, immune: true);
         immune.Send("ability", tank, enemy, "provocar", sender: 8);

@@ -18,6 +18,11 @@ class Program
    ResolvedJournalTests.Run(Check, binary);
    return;
   }
+  if (args is ["--verify-arq-08-v2", string previous])
+  {
+   ResolvedJournalTests.VerifyVersion2(previous, Check);
+   return;
+  }
   if (args is ["--e2-profile-id", string profileDirectory])
   {
    ProfileTests.WriteIdentity(profileDirectory);
@@ -36,7 +41,7 @@ class Program
    Console.WriteLine($"{checks} verificações de E2 aprovadas.");
    return;
   }
-  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --arq-06 arquivo.json | --arq-08 arquivo.bin]");
+  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --arq-06 arquivo.json | --arq-08 arquivo.bin | --verify-arq-08-v2 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
   OpeningTests.Run(Check);

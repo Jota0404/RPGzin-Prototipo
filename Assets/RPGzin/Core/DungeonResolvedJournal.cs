@@ -11,7 +11,8 @@ namespace RPGzin.Core
 {
     public sealed partial class DungeonGame
     {
-        const int ResolvedVersion = 2;
+        const int ResolvedVersion = 3;
+        const int PreviousResolvedVersion = 2;
         const int CheckpointMagic = 0x43504752; // RGPC on disk.
         const int EventMagic = 0x45504752; // RGPE on disk.
         const int HashLength = 32;
@@ -46,12 +47,17 @@ namespace RPGzin.Core
         internal static void ValidateAuthoritySchema()
         {
             var covered = AuthorityFields.Select(field => field.Name).Concat(OtherFields).ToHashSet(StringComparer.Ordinal);
+            covered.Add(EnemyMemoryField.Name);
             var actual = typeof(DungeonGame).GetFields(BindingFlags.Instance | BindingFlags.NonPublic).Select(field => field.Name);
             if (!covered.SetEquals(actual)) throw new InvalidOperationException("Campos autoritativos novos exigem classificação no esquema.");
         }
 
+        static readonly FieldInfo EnemyMemoryField = typeof(DungeonGame)
+            .GetField(nameof(enemyLastSeen), BindingFlags.Instance | BindingFlags.NonPublic);
+
         static readonly Type[] ExtraSlots = { typeof(Terrain[,]), typeof(int), typeof(int[]), typeof(int[][]), typeof(int[]) };
-        static int SlotCount => AuthorityFields.Length + ExtraSlots.Length;
+        static int SlotCount(int version) =>
+            AuthorityFields.Length + ExtraSlots.Length + (version == ResolvedVersion ? 1 : 0);
 
         sealed class ResolvedConfiguration
         {
@@ -65,6 +71,7 @@ namespace RPGzin.Core
 
         sealed class ResolvedFrame
         {
+            public int Version;
             public byte[] Configuration, StateHash, Chain;
             public byte[][] Slots;
             public long Sequence, Tick;
@@ -96,7 +103,7 @@ namespace RPGzin.Core
                 };
                 var initial = new ResolvedFrame
                 {
-                    Slots = SnapshotSlots(), Configuration = Encode(configuration), Tick = timing.Now(),
+                    Version = ResolvedVersion, Slots = SnapshotSlots(ResolvedVersion), Configuration = Encode(configuration), Tick = timing.Now(),
                     Chain = new byte[HashLength]
                 };
                 initial.StateHash = FrameHash(initial);
@@ -116,7 +123,7 @@ namespace RPGzin.Core
                 var frame = RequireResolvedJournal();
                 byte[] checkpoint = Seal(w =>
                 {
-                    Preamble(w, CheckpointMagic);
+                    Preamble(w, CheckpointMagic, frame.Version);
                     Blob(w, frame.Configuration);
                     w.Write(frame.Sequence);
                     w.Write(frame.Tick);
@@ -144,7 +151,7 @@ namespace RPGzin.Core
             lock (commandLock)
             {
                 var frame = RequireResolvedJournal();
-                return Hex(StateHash(frame.Configuration, frame.Tick, SnapshotSlots()));
+                return Hex(StateHash(frame.Version, frame.Configuration, frame.Tick, SnapshotSlots(frame.Version)));
             }
         }
 
@@ -165,7 +172,7 @@ namespace RPGzin.Core
         {
             if (settledAt < resolvedFrame.Tick) throw new InvalidDataException("Relógio autoritativo retrocedeu.");
             var previous = resolvedFrame;
-            var slots = SnapshotSlots();
+            var slots = SnapshotSlots(previous.Version);
             var changes = new List<int>();
             for (int i = 0; i < slots.Length; i++)
                 if (!slots[i].SequenceEqual(previous.Slots[i])) changes.Add(i);
@@ -173,14 +180,14 @@ namespace RPGzin.Core
 
             var next = new ResolvedFrame
             {
-                Configuration = previous.Configuration, Sequence = checked(previous.Sequence + 1),
+                Version = previous.Version, Configuration = previous.Configuration, Sequence = checked(previous.Sequence + 1),
                 Tick = settledAt, Slots = slots
             };
             next.StateHash = FrameHash(next);
             byte[] configurationKey = Hash(next.Configuration);
             byte[] record = Seal(w =>
             {
-                Preamble(w, EventMagic);
+                Preamble(w, EventMagic, next.Version);
                 w.Write(configurationKey);
                 w.Write(next.Sequence);
                 w.Write(next.Tick);
@@ -218,7 +225,7 @@ namespace RPGzin.Core
             byte[] configurationKey = Hash(frame.Configuration);
             foreach (byte[] bytes in events)
             {
-                var record = ReadEvent(bytes);
+                var record = ReadEvent(bytes, frame.Version);
                 if (!record.Configuration.SequenceEqual(configurationKey))
                     throw new InvalidDataException("Evento pertence a outro conteúdo ou configuração.");
                 byte[] key = SealHash(bytes);
@@ -260,12 +267,23 @@ namespace RPGzin.Core
             }
             game.resolvedFrame = frame;
             if (game.ResolvedStateHash() != Hex(frame.StateHash)) throw new InvalidDataException("Estado restaurado divergente.");
+            if (frame.Version == PreviousResolvedVersion)
+            {
+                // The old chain has been verified in its original format. Start a new
+                // chain at the same logical time without fabricating any observations.
+                game.resolvedFrame = new ResolvedFrame
+                {
+                    Version = ResolvedVersion, Configuration = frame.Configuration, Tick = frame.Tick,
+                    Chain = new byte[HashLength], Slots = game.SnapshotSlots(ResolvedVersion)
+                };
+                game.resolvedFrame.StateHash = FrameHash(game.resolvedFrame);
+            }
             return game;
         }
 
-        byte[][] SnapshotSlots()
+        byte[][] SnapshotSlots(int version)
         {
-            var result = new byte[SlotCount][];
+            var result = new byte[SlotCount(version)][];
             for (int i = 0; i < AuthorityFields.Length; i++)
                 result[i] = Encode(AuthorityFields[i].FieldType, AuthorityFields[i].GetValue(this));
             int index = AuthorityFields.Length;
@@ -273,7 +291,8 @@ namespace RPGzin.Core
             result[index++] = Encode(map.Revision);
             result[index++] = Encode(initiative.Select(actor => actor.id).ToArray());
             result[index++] = Encode(blocks.Select(group => group.Select(actor => actor.id).ToArray()).ToArray());
-            result[index] = Encode(combatNumericProfiles.Keys.OrderBy(number => number).ToArray());
+            result[index++] = Encode(combatNumericProfiles.Keys.OrderBy(number => number).ToArray());
+            if (version == ResolvedVersion) result[index] = Encode(enemyLastSeen);
             return result;
         }
 
@@ -298,42 +317,60 @@ namespace RPGzin.Core
                 throw new InvalidDataException("Ator de iniciativa ausente.");
             initiative.AddRange(Decode<int[]>(slots[index++]).Select(ResolveActor));
             foreach (var group in Decode<int[][]>(slots[index++])) blocks.Add(group.Select(ResolveActor).ToList());
-            foreach (int number in Decode<int[]>(slots[index])) combatNumericProfiles.Add(number, numericProfile);
+            foreach (int number in Decode<int[]>(slots[index++])) combatNumericProfiles.Add(number, numericProfile);
+            if (index < slots.Length)
+            {
+                var memory = Decode<Dictionary<int, (int Id, int X, int Y)>>(slots[index]);
+                if (memory == null || (memory.Count != 0 && (phase != "combate" || threatRules == null)))
+                    throw new InvalidDataException("Memória de inimigos inválida.");
+                foreach (var entry in memory)
+                {
+                    var enemy = Find(entry.Key);
+                    var target = Find(entry.Value.Id);
+                    if (enemy == null || !enemy.monster || !enemy.automatic || enemy.hp <= 0 ||
+                        enemy.encounter != encounters || target == null || target.monster || target.hp <= 0 ||
+                        !map.Inside(entry.Value.X, entry.Value.Y))
+                        throw new InvalidDataException("Referência de memória inválida.");
+                    enemyLastSeen.Add(entry.Key, entry.Value);
+                }
+            }
             if (block < 0 || block > blocks.Count || revision < 0 || nextId < 1 || token < 0 || Activation < 0 || randomDraws < 0)
                 throw new InvalidDataException("Contadores de combate inválidos.");
         }
 
         static Type SlotType(int i) => i < AuthorityFields.Length ? AuthorityFields[i].FieldType :
-            ExtraSlots[i - AuthorityFields.Length];
+            i < AuthorityFields.Length + ExtraSlots.Length ? ExtraSlots[i - AuthorityFields.Length] :
+            EnemyMemoryField.FieldType;
 
         static ResolvedFrame ReadCheckpoint(byte[] bytes) => OpenSealed(bytes, r =>
         {
-            CheckPreamble(r, CheckpointMagic);
+            int version = ReadVersion(r, CheckpointMagic);
             var frame = new ResolvedFrame
             {
-                Configuration = Blob(r), Sequence = r.ReadInt64(), Tick = r.ReadInt64(),
-                Chain = ReadHash(r), StateHash = ReadHash(r), Slots = new byte[SlotCount][]
+                Version = version, Configuration = Blob(r), Sequence = r.ReadInt64(), Tick = r.ReadInt64(),
+                Chain = ReadHash(r), StateHash = ReadHash(r), Slots = new byte[SlotCount(version)][]
             };
             if (frame.Sequence < 0 || (frame.Sequence == 0) != frame.Chain.All(b => b == 0))
                 throw new InvalidDataException("Posição de checkpoint inválida.");
-            for (int i = 0; i < SlotCount; i++) frame.Slots[i] = Blob(r);
+            for (int i = 0; i < frame.Slots.Length; i++) frame.Slots[i] = Blob(r);
             CheckFrameHash(frame);
             return frame;
         });
 
-        static ResolvedRecord ReadEvent(byte[] bytes) => OpenSealed(bytes, r =>
+        static ResolvedRecord ReadEvent(byte[] bytes, int version) => OpenSealed(bytes, r =>
         {
-            CheckPreamble(r, EventMagic);
+            if (ReadVersion(r, EventMagic) != version)
+                throw new InvalidDataException("Versão de evento incompatível com o checkpoint.");
             var record = new ResolvedRecord
             {
                 Configuration = ReadHash(r), Sequence = r.ReadInt64(), Tick = r.ReadInt64(),
-                Previous = ReadHash(r), StateHash = ReadHash(r), Changes = new (int, byte[])[Count(r, SlotCount)]
+                Previous = ReadHash(r), StateHash = ReadHash(r), Changes = new (int, byte[])[Count(r, SlotCount(version))]
             };
             int previous = -1;
             if (record.Sequence <= 0) throw new InvalidDataException("Sequência de evento inválida.");
             for (int i = 0; i < record.Changes.Length; i++)
             {
-                int index = Count(r, SlotCount - 1);
+                int index = Count(r, SlotCount(version) - 1);
                 if (index <= previous) throw new InvalidDataException("Campos de evento fora de ordem.");
                 previous = index;
                 record.Changes[i] = (index, Blob(r));
@@ -384,17 +421,21 @@ namespace RPGzin.Core
             return Unpack(payload, read);
         }
 
-        static void Preamble(BinaryWriter w, int magic) { w.Write(magic); w.Write(ResolvedVersion); }
-        static void CheckPreamble(BinaryReader r, int magic)
+        static void Preamble(BinaryWriter w, int magic, int version) { w.Write(magic); w.Write(version); }
+
+        static int ReadVersion(BinaryReader r, int magic)
         {
-            if (r.ReadInt32() != magic || r.ReadInt32() != ResolvedVersion)
-                throw new InvalidDataException("Tipo ou versão de registro incompatível.");
+            if (r.ReadInt32() != magic) throw new InvalidDataException("Tipo de registro incompatível.");
+            int version = r.ReadInt32();
+            if (version != PreviousResolvedVersion && version != ResolvedVersion)
+                throw new InvalidDataException("Versão de registro incompatível.");
+            return version;
         }
 
-        static byte[] FrameHash(ResolvedFrame frame) => StateHash(frame.Configuration, frame.Tick, frame.Slots);
-        static byte[] StateHash(byte[] configuration, long tick, byte[][] slots) => Hash(Pack(w =>
+        static byte[] FrameHash(ResolvedFrame frame) => StateHash(frame.Version, frame.Configuration, frame.Tick, frame.Slots);
+        static byte[] StateHash(int version, byte[] configuration, long tick, byte[][] slots) => Hash(Pack(w =>
         {
-            w.Write(ResolvedVersion);
+            w.Write(version);
             Blob(w, configuration);
             w.Write(tick);
             foreach (var slot in slots) Blob(w, slot);

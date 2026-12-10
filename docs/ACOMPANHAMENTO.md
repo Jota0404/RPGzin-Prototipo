@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 10/12/2026 para a verificação da saída segura e da recompensa durável em loopback.** Base integrada `5ad0fc454dae4595b76edf03412eedee8edc480d` ([PR #27](https://github.com/Jota0404/RPGzin-Prototipo/pull/27)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 10/12/2026 para registrar o aceite de E4-B no Mac.** Base integrada `32fa4ad89f86ff1dcc01fbda90e23ebb9ed84a7d` ([PR #28](https://github.com/Jota0404/RPGzin-Prototipo/pull/28)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -10,8 +10,9 @@
 | E1 | concluído por confirmação do idealizador | A auditoria abaixo conserva as ressalvas técnicas, de evidência e de produto por critério na revisão em que foram observadas. | João confirmou o encerramento em 04/12/2026 no chat Gestor Geral. Os aceites anteriores de E1-A.01–05 e E1-A.06 seguem registrados. |
 | E2 | concluído com teste de polimento pendente | Entrega funcional aceita no recorte experimental. Polimento visual e execução em Windows real pendentes. | João aceitou E2 em 04/12/2026 após confirmar a gravação e a reabertura da ficha no Unity. |
 | E3 | aceito para a passagem à VS em loopback | Rodada Relay em duas redes ainda aberta na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22). | João autorizou começar no Mac em 05/12/2026 com essa ressalva. |
-| VS | aceito em loopback no Mac | Integração na `main` precede E4-B. Rede real, Windows, teste de polimento e decisões de conteúdo propostas seguem pendentes. | João aceitou o recorte local no chat Gestor Geral em 10/12/2026. |
-| E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida pendente. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
+| VS | aceito em loopback no Mac | Integrado na `main` pelo PR #28 antes de E4-B. Rede real, Windows, teste de polimento e decisões de conteúdo propostas seguem pendentes. | João aceitou o recorte local no chat Gestor Geral em 10/12/2026. |
+| E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida exercitada em E4-B. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
+| E4-B | aceito no recorte validado no Mac | IA-02 e recortes de IA-03/04/05 na partida automática. Integração na `main` fica com João. | João aceitou em 10/12/2026 e autorizou commit, push e abertura do PR. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -489,4 +490,38 @@ João definiu que o monstro conserva o aggro enquanto o foco for válido e segue
 #### Pendências antes da partida
 
 - **Aceite de laboratório.** João aceitou a percepção, a perseguição até a última casa vista e a espera enquanto o foco estiver válido. O roteiro acima conserva a execução reproduzível da revisão aceita.
-- **Integração.** Aguardar autorização para ligar a decisão ao `runauto`. A partida precisa fornecer o foco vigente sem revelar a posição oculta, reavaliar observação e requisitos quando o deslocamento mudar a visibilidade, revalidar alvo e caminho no executor autoritativo e exercitar a resposta a rejeição ou ausência de plano. A memória existe no cenário de laboratório. O ciclo de vida da memória na partida e seu tratamento em recuperação e replay ficam para a integração. A exceção cobriu somente E4-A, integrado pelo PR #26. E4-B aguarda o aceite da VS. A questão de rede real de E3 segue na issue #22.
+- **Integração.** O PR #26 integrou o laboratório. O vínculo ao `runauto`, a reavaliação durante o deslocamento, o fallback e a persistência da memória seguiram para o bloco E4-B após o aceite da VS.
+
+### E4-B · Ameaça e comportamento individual
+
+**Iniciado em 10/12/2026.** Worktree `RPGzin-E4-B`, branch `feature/e4-b-ameaca`, base limpa `32fa4ad89f86ff1dcc01fbda90e23ebb9ed84a7d` ([PR #28](https://github.com/Jota0404/RPGzin-Prototipo/pull/28)). E4-A aceito no laboratório e VS aceita no Mac em loopback. O bloco abrange IA-02 e os recortes de IA-03/04/05 necessários ao turno automático. A rodada Relay permanece na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22). PARAM-02/03 ainda aguardam orçamento e limites calibrados da IA completa.
+
+O núcleo mantém o alvo observado na comparação de ameaça enquanto ele continuar válido. Os demais candidatos entram na comparação quando visíveis. A provocação continua prioritária e expira pela ativação regular. Em empate de ameaça prevalece o menor ID. A seleção recebe o foco autorizado, sua última casa vista e a observação de E4-A. O caminho de Mestre × Jogadores mantém a condução manual. As entradas do modo Máquina continuam despachando `runauto` na autoridade.
+
+A máquina reobserva a partir de cada casa livre que alcança e usa os executores comuns de movimento, ataque e habilidade. Cada deslocamento aceito consome o orçamento já existente. Uma recusa encerra a decisão, e a falta de alvo ou de trajeto também entrega o turno ao agendador. O cenário de bloqueio comprova a passagem do turno com foco válido e sem caminho. Os tetos gerais de PARAM-02/03 seguem pendentes de calibração.
+
+A lembrança é privada da autoridade e acompanha o foco dentro do encontro. O replay de comandos recalcula a decisão usando as recepções e rolagens gravadas. O checkpoint e os eventos resolvidos v3 carregam a memória, e a migração da v2 preserva o estado disponível e começa com memória vazia. A recuperação após derrota descarta a memória do encontro abandonado. [Contrato de estado](blueprint/ARQ-08-ESTADO-AUTORITATIVO.md).
+
+#### Evidência no Mac
+
+A revisão local usa o diff sobre a base registrada acima. SHA-256 do diff em `Assets` e `Tests` é `5b1bdb495857a8796c0f597b8b26d22a5193dcf1c55889508a76f53a3727b27b` (`git diff --binary HEAD -- Assets Tests`).
+
+- **Núcleo (.NET SDK 11.0.100, macOS 27.2.1 arm64).** 715 verificações aprovadas, com ameaça de dano e cura, empate, imunidade, provocação e expiração, morte e troca de foco, perda e retorno de visão, invariância a deslocamento oculto, espera na última casa, porta, corredor, controle, rejeição de ação e de despacho fora do turno, derrota e recuperação. A mesma decisão em combate foi verificada no replay, na restauração de um checkpoint com memória ativa e na reconstrução da memória a partir dos eventos. [Ameaça](../Tests/Rules/ThreatTests.cs) · [Percepção](../Tests/Rules/PerceptionTests.cs) · [Recusas](../Tests/Rules/AutomaticAbilityTests.cs).
+- **ARQ-06/08.** ARQ-06 conserva a assinatura anterior. A mudança de assinatura de ARQ-08 corresponde à seção e à versão adicionadas. A prova v2 usa a fixture original produzida na base e verifica restauração pela cadeia completa e pelo checkpoint com sufixo, além de executar uma nova passagem após migrar para v3. [Manifesto](evidence/e1-fixtures.sha256).
+- **Playtest CLI do Marco 2.** O executável completou nove composições, com 30 simulações por composição, no perfil histórico. A evidência da IA de E4-B vem dos cenários do núcleo.
+- **VS-01/02 (Unity 6000.3.28f1, Mono, UDP loopback nas portas 17903–17904).** VS-02 gravou e reabriu a ficha, depois confirmou sua admissão. VS-01 confirmou o turno automático do goblin em Máquina × Jogadores e o turno comandado em Mestre × Jogadores. Os dois modos passaram por derrota, retomada, vitória e reabertura da ficha com 1 XP e um recibo. A compilação usou o diff de projeto `88e9f653b0dea0e27620417124062271d742c12a6042617f149218217603d87f` e o roteiro C# `73ed366cea3a90130100a19272c56808a80ce2eaf383f06a1b8965ac05d864b8`. O player rodou sem interface renderizada. Os logs da bancada ficaram em `/tmp/rpgzin-e4b-evidence`.
+- **Recompensa durável no mesmo player (porta 17913).** `durable-run` passou nos dois pontos de interrupção. Depois do reinício do anfitrião, somente a ficha legítima recuperou a oferta e terminou com 1 XP e um recibo.
+
+```sh
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-06 /tmp/rpgzin-e4b-evidence/arq-06.json
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 /tmp/rpgzin-e4b-evidence/arq-08.bin
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --verify-arq-08-v2 /tmp/rpgzin-e4b-evidence/arq-08-v2.bin
+dotnet run --project Tests/Playtest/Playtest.csproj --configuration Release --disable-build-servers
+RPGZIN_E3_PORT=17903 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4b-evidence/unity-verified
+RPGZIN_E3_PORT=17913 bash Tests/Network/smoke-mac.sh durable-run /tmp/rpgzin-e4b-evidence/unity-verified
+```
+
+**Aceite em 10/12/2026.** João aceitou E4-B no recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-C aguarda autorização específica.
+
+**Teste de polimento pendente.** Na rodada humana no Mac, jogar o primeiro encontro em Máquina × Jogadores e confirmar que o inimigo responde automaticamente. Na bancada de E4-B, repetir o cenário de perseguição para conferir a perda e retomada da visão e a espera na última casa. Abrir a fatia em Mestre × Jogadores e conferir o turno conduzido pelo mestre. Windows real, Relay em duas redes e a calibração de desempenho da IA completa mantêm suas rodadas próprias. [Roteiro da fatia](#vs-03--revisão-da-fatia) · [Issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22).
