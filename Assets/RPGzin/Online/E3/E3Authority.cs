@@ -277,7 +277,10 @@ namespace RPGzin.Online
             var board = lab.Board;
             // The technical slice plays the first encounter of the existing laboratory.
             if (board.phase == "exploração" && board.encounters == 0)
-                return lab.Send(0, new DungeonCommand { action = "combat" }, out _);
+            {
+                var detection = lab.Game.FindAutomaticDetection();
+                return detection != null && lab.Send(0, detection, out _);
+            }
             if (board.phase != "combate") return false;
             var enemy = board.actors.FirstOrDefault(a => a.id == board.turnId && a.monster && a.automatic);
             return enemy != null && lab.Send(0, new DungeonCommand { action = "runauto", actor = enemy.id }, out _);

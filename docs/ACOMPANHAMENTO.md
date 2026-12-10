@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 10/12/2026 para registrar o aceite de E4-B no Mac.** Base integrada `32fa4ad89f86ff1dcc01fbda90e23ebb9ed84a7d` ([PR #28](https://github.com/Jota0404/RPGzin-Prototipo/pull/28)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 10/12/2026 para registrar o aceite do recorte de E4-C no Mac.** Base integrada `3976b902e008e9c3f84f0116eab248b751f6fae1` ([PR #29](https://github.com/Jota0404/RPGzin-Prototipo/pull/29)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -12,7 +12,8 @@
 | E3 | aceito para a passagem à VS em loopback | Rodada Relay em duas redes ainda aberta na [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22). | João autorizou começar no Mac em 05/12/2026 com essa ressalva. |
 | VS | aceito em loopback no Mac | Integrado na `main` pelo PR #28 antes de E4-B. Rede real, Windows, teste de polimento e decisões de conteúdo propostas seguem pendentes. | João aceitou o recorte local no chat Gestor Geral em 10/12/2026. |
 | E4-A | concluído no recorte de laboratório | IA-05 exercitada em laboratório com percepção, perseguição e espera. Integração à partida exercitada em E4-B. | João aceitou o recorte de laboratório em 05/12/2026 no chat Gestor Geral. |
-| E4-B | aceito no recorte validado no Mac | IA-02 e recortes de IA-03/04/05 na partida automática. Integração na `main` fica com João. | João aceitou em 10/12/2026 e autorizou commit, push e abertura do PR. |
+| E4-B | aceito no recorte validado no Mac | IA-02 e recortes de IA-03/04/05 na partida automática. Integrado na `main` pelo PR #29. | João aceitou e fez o merge em 10/12/2026. |
+| E4-C | recorte técnico aceito no Mac | Coordenação de turnos e detecção na fatia. Alertas, patrulhas e reforços automáticos aguardam definição do encontro. | João aceitou em 10/12/2026. O merge fica com João. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -522,6 +523,35 @@ RPGZIN_E3_PORT=17903 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4b-evidence
 RPGZIN_E3_PORT=17913 bash Tests/Network/smoke-mac.sh durable-run /tmp/rpgzin-e4b-evidence/unity-verified
 ```
 
-**Aceite em 10/12/2026.** João aceitou E4-B no recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-C aguarda autorização específica.
+**Aceite em 10/12/2026.** João aceitou E4-B no recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. João autorizou iniciar E4-C após o merge do PR #29.
 
 **Teste de polimento pendente.** Na rodada humana no Mac, jogar o primeiro encontro em Máquina × Jogadores e confirmar que o inimigo responde automaticamente. Na bancada de E4-B, repetir o cenário de perseguição para conferir a perda e retomada da visão e a espera na última casa. Abrir a fatia em Mestre × Jogadores e conferir o turno conduzido pelo mestre. Windows real, Relay em duas redes e a calibração de desempenho da IA completa mantêm suas rodadas próprias. [Roteiro da fatia](#vs-03--revisão-da-fatia) · [Issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22).
+
+
+### E4-C · Coordenação do bloco inimigo
+
+**Iniciado em 10/12/2026.** João autorizou o bloco após o merge do [PR #29](https://github.com/Jota0404/RPGzin-Prototipo/pull/29). Worktree de E4-C na branch `feature/e4-c-coordenacao`, base limpa `3976b902e008e9c3f84f0116eab248b751f6fae1`. Recorte técnico de DEC-28 e ARQ-16, com regressões de IA-02/03/04/05. As regras de vínculos, alertas, patrulhas e reforços dependem de dados ou decisões de produto do encontro. O [contrato de exploração](blueprint/11-REGRAS-EXPLORACAO-E-KITS.md) delimita a ativação.
+
+
+No bloco composto só por inimigos automáticos, a autoridade dá preferência ao primeiro elegível que já vê um alvo permitido ao alcance do básico. O empate e a ausência de candidato preservam a fila de iniciativa. A abertura ainda aplica efeitos, controle e demais regras do agendador antes de autorizar qualquer ação. Nos blocos manuais ou mistos, o Mestre continua escolhendo entre elegíveis. Em movimento, somente o ator ativo calcula e executa sua rota. O seguinte observa o tabuleiro que a ação anterior deixou, inclusive a ocupação da casa final. Essa serialização resolve a disputa observada por uma única casa de ataque.
+
+Na fatia Máquina × Jogadores, o anfitrião usa a detecção válida de um inimigo automático do encontro previsto para abrir o primeiro combate. O comando `detect` é revalidado pelo mesmo executor. A detecção de outro encontro não antecipa participantes. Ações hostis válidas mantêm o fluxo de abertura existente.
+
+#### Evidência no Mac
+
+- **Núcleo (.NET SDK 11.0.100, macOS 27.2.1 arm64).** 729 verificações, com 14 novas no recorte. Cobertura de prioridade, desempate, passagem, escolha manual, provocação oculta, invariância à posição oculta, corredor com destino disputado, reavaliação de ocupação, porta, isolamento entre encontros e entrada de reforço autorizado apenas na rodada seguinte. Replay reproduziu a ordem de ativações. A restauração completa e por checkpoint com sufixo chegou ao mesmo hash. [Cenários CLI](../Tests/Rules/EnemyCoordinationTests.cs).
+- **ARQ-06/08.** As duas fixtures conferiram com o manifesto de E4-B. O coordenador deriva a decisão do estado autoritativo vigente e dispensa novos campos ou uma nova versão do checkpoint. [Manifesto](evidence/e1-fixtures.sha256).
+- **VS-01/02 (Unity 6000.3.28f1 Mono, UDP loopback nas portas 17923–17924).** A gravação e a reabertura de ficha passaram em processos distintos. O mesmo encontro passou em Mestre × Jogadores e Máquina × Jogadores, com derrota, retomada, vitória e reabertura da ficha premiada. O roteiro confirmou o turno manual e a ação automática do goblin nos respectivos modos. Logs em `/tmp/rpgzin-e4c-evidence`.
+
+A revisão local usa o diff de projeto sobre a base acima, com SHA-256 `b8708c639ad929cd5ec3bff42716a8e15bae749a067c3732da419b9abd8b7f74` (`git diff --binary HEAD -- Assets Packages ProjectSettings Tests/Network`). O cenário novo de regras tem SHA-256 `87b14e5935553547bc5190f2f21a6286a686dc4478838b55f39aa916bbbafb7f`.
+
+```sh
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-06 /tmp/rpgzin-e4c-evidence/arq-06.json
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 /tmp/rpgzin-e4c-evidence/arq-08.bin
+RPGZIN_E3_PORT=17923 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4c-evidence/unity
+```
+
+**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-D aguarda autorização específica.
+
+**Escopo pendente.** O contrato DEC-45 precisa dos vínculos explícitos de cada encontro e das regras de propagação para alertas e reforços. Patrulhas precisam de trajetos e condições do conteúdo. A execução sequencial coordena os destinos pela ocupação confirmada. A calibração de PARAM-02/03, Windows, Relay da [issue #22](https://github.com/Jota0404/RPGzin-Prototipo/issues/22) e o polimento têm rodadas próprias. Para o polimento, repetir o primeiro encontro nos dois modos e observar a abertura automática por detecção. O cenário CLI de corredor permite conferir a ocupação exclusiva e a passagem do segundo inimigo.

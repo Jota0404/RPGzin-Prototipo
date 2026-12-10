@@ -44,6 +44,7 @@ class Program
   if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --arq-06 arquivo.json | --arq-08 arquivo.bin | --verify-arq-08-v2 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
+  EnemyCoordinationTests.Run(Check);
   OpeningTests.Run(Check);
   EffectsTests.Run(Check);
   TimingTests.Run(Check);

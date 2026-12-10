@@ -405,12 +405,15 @@ namespace RPGzin.Core
             int radius=a.monster?12:a.species=="anão"?24:a.species=="elfo"?12:5;
             return Distance(a.x,a.y,x,y)<=radius && map.HasLineOfSight(a.x,a.y,x,y);
         }
+        bool CanReachBasicTarget(DungeonActor actor, DungeonActor target) =>
+            target != null && target.hp > 0 && target.monster != actor.monster &&
+            (!target.monster || target.encounter == encounters) && HasNumericSheet(actor) == HasNumericSheet(target) &&
+            Distance(actor.x, actor.y, target.x, target.y) <= BasicRange(actor) && CanSee(actor, target);
+
         bool TryAttack(ulong sender, bool master, DungeonActor actor, DungeonActor target)
         {
-            if (!CanAct(sender, master, actor, true) || IsPrevented(actor.id) || target == null || target.hp <= 0 ||
-                target.monster == actor.monster || (target.monster && target.encounter != encounters) ||
-                !CanUseBasic(actor) || !ThreatAllows(actor, target) || !CanSee(actor, target) ||
-                Distance(actor.x, actor.y, target.x, target.y) > BasicRange(actor) ||
+            if (!CanAct(sender, master, actor, true) || IsPrevented(actor.id) || !CanUseBasic(actor) ||
+                !CanReachBasicTarget(actor, target) || !ThreatAllows(actor, target) ||
                 !TryPrepareBasic(actor, target, out var basic)) return false;
 
             ConsumeBasic(actor);
