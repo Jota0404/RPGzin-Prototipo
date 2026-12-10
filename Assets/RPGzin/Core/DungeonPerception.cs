@@ -26,6 +26,24 @@ namespace RPGzin.Core
 
     public sealed partial class DungeonGame
     {
+        // The scheduler supplies the eligible automatic enemies in initiative order.
+        // Opening effects and the executor still decide whether the selected actor can act.
+        DungeonActor NextAutomaticEnemy(List<DungeonActor> eligible)
+        {
+            foreach (var enemy in eligible)
+            {
+                if (IsPrevented(enemy.id) || automaticAbilities.ContainsKey(enemy.id) || BasicRange(enemy) == 0)
+                    continue;
+
+                var focus = ThreatFocus(enemy);
+                if (focus != null ? CanReachBasicTarget(enemy, focus) :
+                    actors.Any(target => CanReachBasicTarget(enemy, target)))
+                    return enemy;
+            }
+
+            return eligible[0];
+        }
+
         void RunEnemyTurn(ulong sender, DungeonActor actor, DungeonCommand command)
         {
             if (automaticAbilities.TryGetValue(actor.id, out var selected))

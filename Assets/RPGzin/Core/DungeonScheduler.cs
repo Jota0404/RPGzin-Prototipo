@@ -43,6 +43,26 @@ namespace RPGzin.Core
         bool ValidDetection(DungeonActor detector, DungeonActor target) =>
             target != null && !target.monster && target.hp > 0 && CanSee(detector, target);
 
+        internal DungeonCommand FindAutomaticDetection()
+        {
+            lock (commandLock)
+            {
+                if (phase != "exploração") return null;
+
+                int encounter = NextEncounterNumber();
+                var targets = actors.Where(actor => !actor.monster && actor.hp > 0).OrderBy(actor => actor.id);
+                foreach (var detector in actors.Where(actor => actor.monster && actor.automatic &&
+                    actor.hp > 0 && actor.encounter == encounter).OrderBy(actor => actor.id))
+                {
+                    var target = targets.FirstOrDefault(actor => ValidDetection(detector, actor));
+                    if (target != null)
+                        return new DungeonCommand { action = "detect", actor = detector.id, target = target.id };
+                }
+
+                return null;
+            }
+        }
+
         void BeginEncounter(DungeonActor opener = null)
         {
             int next = NextEncounterNumber();
@@ -220,9 +240,10 @@ namespace RPGzin.Core
                     SetDeadline(true);
                     return;
                 }
-                OpenActivation(eligible[0], false);
-                if (phase != "combate" || (eligible[0].hp > 0 && !IsPrevented(turnId))) return;
-                CloseActivation(eligible[0].hp <= 0 ? "morte" : "controle");
+                var next = eligible.Count > 1 ? NextAutomaticEnemy(eligible) : eligible[0];
+                OpenActivation(next, false);
+                if (phase != "combate" || (next.hp > 0 && !IsPrevented(turnId))) return;
+                CloseActivation(next.hp <= 0 ? "morte" : "controle");
             }
         }
 
