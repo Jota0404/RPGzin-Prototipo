@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using RPGzin.Core;
+using RPGzin.Lab;
 using RPGzin.Online;
 using RPGzin.Preparation;
 using Unity.Netcode;
@@ -22,6 +23,14 @@ public sealed class E3Probe : MonoBehaviour
     ushort port;
     E2PreparationView ui;
     E3Snapshot View => ui.Network.View;
+    string Proof => mode.StartsWith("vs-01-", StringComparison.Ordinal) ? "VS-01" :
+        mode.StartsWith("vs-02-", StringComparison.Ordinal) ? "VS-02" : "E3-A";
+    string VsProfile => Path.Combine(directory, "vs-02-profile");
+    string DurableCase => Environment.GetEnvironmentVariable("RPGZIN_VS_DURABLE");
+    string RewardProfile => Path.Combine(directory, "vs-01-warrior-profile");
+    string VsExpected => Path.Combine(directory, "vs-02-expected.json");
+    const string VsCharacter = "Vigia da bancada VS";
+    static readonly string[] VsBar = { "defesa-da-vigia", "desafiar-da-vigia" };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
@@ -42,7 +51,7 @@ public sealed class E3Probe : MonoBehaviour
         // Start after the normal scene/menu initialization.
         yield return null;
         var scenario = Run();
-        float stop = Time.realtimeSinceStartup + 40;
+        float stop = Time.realtimeSinceStartup + (Proof == "VS-01" ? 120 : 40);
         while (true)
         {
             try
@@ -60,7 +69,7 @@ public sealed class E3Probe : MonoBehaviour
             }
             yield return scenario.Current;
         }
-        Debug.Log($"PASS E3-A {mode} completed");
+        Debug.Log($"PASS {Proof} {mode} completed");
         Mark(mode + ".pass");
         Application.Quit();
     }
@@ -69,8 +78,44 @@ public sealed class E3Probe : MonoBehaviour
     {
         ui = FindFirstObjectByType<E2PreparationView>();
         Check(ui != null, "menu da cena abre a preparação");
-        ui.OpenWithProfile(() => {}, Path.Combine(directory, mode + "-profile"));
+        string profile = mode switch
+        {
+            "vs-02-save" or "vs-02-join" => VsProfile,
+            "vs-01-reopen" or "vs-01-reclaim" or "vs-01-quit" => RewardProfile,
+            "vs-01-rehost" => Path.Combine(directory, "vs-01-host-profile"),
+            _ => Path.Combine(directory, mode + "-profile")
+        };
+        ui.OpenWithProfile(() => {}, profile);
         yield return null;
+        if (mode.StartsWith("vs-02-", StringComparison.Ordinal))
+        {
+            var proof = CheckSavedSheet();
+            while (proof.MoveNext()) yield return proof.Current;
+            yield break;
+        }
+        if (mode == "vs-01-reopen")
+        {
+            var written = new LocalProfileStore(RewardProfile).Open();
+            var character = written.Characters.Single();
+            CheckProof(character.Id == written.ActiveCharacterId && character.Name == "Guerreiro E3" &&
+                character.Loadouts.Single().Bar.SequenceEqual(new[] { "corte-do-braseiro" }) &&
+                character.Experience == 1 && character.RewardReceipts.Count == 1 &&
+                ui.NetworkControls.Query<Label>().ToList().Any(label => label.text == "Experiência: 1 XP"),
+                "novo processo reabre a mesma ficha com 1 XP e um recibo no XML");
+            yield break;
+        }
+        if (mode is "vs-01-rehost" or "vs-01-reclaim" or "vs-01-impostor" or "vs-01-quit")
+        {
+            var replay = CheckRewardReplay();
+            while (replay.MoveNext()) yield return replay.Current;
+            yield break;
+        }
+        if (mode.StartsWith("vs-01-", StringComparison.Ordinal))
+        {
+            var proof = CheckEncounter();
+            while (proof.MoveNext()) yield return proof.Current;
+            yield break;
+        }
         if (mode == "relay-offline")
         {
             var proof = CheckRelay();
@@ -289,6 +334,445 @@ public sealed class E3Probe : MonoBehaviour
         while (!Exists("host.release")) yield return null;
     }
 
+    IEnumerator CheckEncounter()
+    {
+        bool machine = capacity == 3;
+        bool host = mode == "vs-01-host";
+        Button("e3-options");
+        ui.NetworkControls.Q<TextField>("e3-port").value = port.ToString();
+        ui.NetworkControls.Q<IntegerField>().value = capacity;
+        Button(host ? (machine ? "e3-host-machine" : "e3-host-master") : "e3-join");
+        while (View == null) yield return null;
+        if (host)
+        {
+            CheckProof(ui.NetworkControls.Q<Button>("e3-play") == null, "abertura aguarda o grupo");
+            Mark(mode + ".ready");
+        }
+        if (mode == "vs-01-mage")
+        {
+            while (!View.ownedActors.Contains(1)) yield return null;
+            Mark(mode + ".ready");
+        }
+        if (mode == "vs-01-warrior")
+        {
+            var prepare = PrepareSheet();
+            while (prepare.MoveNext()) yield return prepare.Current;
+            while (!View.sheetAdmitted) yield return null;
+            Mark(mode + ".admitted");
+        }
+
+        while (View.connections != capacity || !View.sheetAdmitted ||
+            (View.role == E3Role.Player && View.ownedActors.Length == 0)) yield return null;
+        int actor = mode switch
+        {
+            "vs-01-warrior" => 2, "vs-01-shaman" => 3, "vs-01-mage" => 1,
+            _ => machine ? 1 : 0
+        };
+        CheckProof(View.automatic == machine && View.masterPresent == !machine &&
+            (actor == 0 ? View.role == E3Role.Master && View.ownedActors.Length == 0 :
+                View.role == E3Role.Player && View.ownedActors.SequenceEqual(new[] { actor })),
+            actor == 0 ? "Mestre conduz sem vaga de personagem" : $"Jogador controla o personagem #{actor}");
+        if (machine) CheckMachineView();
+        Mark(mode + ".seated");
+
+        string[] guests = machine ? new[] { "vs-01-warrior", "vs-01-shaman" } :
+            new[] { "vs-01-warrior", "vs-01-mage", "vs-01-shaman" };
+        if (host)
+        {
+            while (!guests.All(guest => Exists(guest + ".seated"))) yield return null;
+            if (machine) Button("e3-play");
+            else
+            {
+                Button("e3-begin");
+                Button("e3-combat");
+            }
+        }
+        while (View.phase != "combate") yield return null;
+        var enemy = View.actors.Single(a => a.monster && a.name.StartsWith("goblin"));
+        CheckProof(enemy.id == 4, "núcleo abre o encontro de bancada contra o mesmo goblin");
+
+        var defeat = PlayEncounter(actor, machine, winning: false);
+        while (defeat.MoveNext()) yield return null;
+        CheckProof(View.phase == "derrota" && !View.encounterWon && View.Reward == null &&
+            ui.NetworkControls.Q<Label>("e3-reward-saved") == null,
+            "derrota pelo combate sem prêmio confirmado");
+        if (actor == 2)
+        {
+            AssertWarriorReward(0);
+            if (machine && DurableCase == null)
+                File.WriteAllText(Path.Combine(RewardProfile, "rewards"), "bloqueio de escrita da prova");
+        }
+        string recover = machine ? "e3-retry" : "e3-recover";
+        CheckProof((ui.NetworkControls.Q<Button>(recover) != null) == host,
+            "controle de retomada aparece somente para o condutor autorizado");
+        Mark(mode + ".defeated");
+        if (host)
+        {
+            while (!guests.All(guest => Exists(guest + ".defeated"))) yield return null;
+            Button(recover);
+            if (!machine) Button("e3-combat");
+        }
+        while (View.phase != "combate") yield return null;
+        var restored = actor == 0 ? View.actors.Where(a => !a.monster).ToArray() :
+            View.actors.Where(a => a.id == actor).ToArray();
+        CheckProof(restored.Length == (actor == 0 ? 3 : 1) &&
+            restored.All(a => a.health.Contains("/") && a.health.Split('/')[0] == a.health.Split('/')[1]) &&
+            !View.encounterWon, "checkpoint recupera os PV e mantém o encontro sem prêmio");
+        Mark(mode + ".restored");
+        if (host)
+        {
+            while (!guests.All(guest => Exists(guest + ".restored"))) yield return null;
+            Mark(mode + ".continue");
+        }
+        else while (!Exists("vs-01-host.continue")) yield return null;
+
+        if (actor == 2 && DurableCase != null)
+        {
+            ui.Network.Received += _ =>
+            {
+                if (View.Reward is not { settled: false } offer) return;
+                if (DurableCase == "after")
+                {
+                    var award = E2LocalAdventure.VictoryReward(Guid.Parse(offer.instance), 1,
+                        Guid.Parse(offer.profile), Guid.Parse(offer.character));
+                    new LocalProfileStore(RewardProfile).GrantReward(award);
+                    AssertWarriorReward(1);
+                }
+                else AssertWarriorReward(0);
+                File.WriteAllText(Path.Combine(directory, "expected-award"), offer.receipt);
+                CheckProof(true, DurableCase == "after" ? "interrupção após persistir e antes do ACK" :
+                    "interrupção antes de registrar a intenção no cliente");
+                Mark("reward.interrupted");
+                // Stop before the application can dispatch the offer to the save/ACK handler.
+                Thread.Sleep(Timeout.Infinite);
+            };
+        }
+        var victory = PlayEncounter(actor, machine, winning: true);
+        while (victory.MoveNext()) yield return null;
+        CheckProof(View.phase == "exploração" && View.encounterWon &&
+            ui.NetworkControls.Q<Label>("e3-encounter-won") != null,
+            "mesmo encontro termina com vitória autoritativa visível");
+        if (DurableCase != null)
+        {
+            if (!host) Mark("reward.observed");
+            while (!Exists("reward.interrupted")) yield return null;
+            if (host)
+            {
+                while (!Exists("reward.observed")) yield return null;
+                var owner = new LocalProfileStore(RewardProfile).Open();
+                var hostStore = new LocalProfileStore(Path.Combine(directory, mode + "-profile"));
+                var key = new LocalProfileStore(RewardProfile)
+                    .ReadRewardKeys(hostStore.OpenRewardHost(), owner.Id, owner.ActiveCharacterId).Single();
+                var record = hostStore.ClaimReward(RewardProof.Locator(key), "probe", RewardProof.Sign(key, "probe"));
+                CheckProof(ui.Network.IsHost && record != null && !record.Settled &&
+                    record.Award.Id == File.ReadAllText(Path.Combine(directory, "expected-award")),
+                    "anfitrião preserva o prêmio pendente em disco antes do ACK");
+                Mark("reward.host-interrupted");
+                Thread.Sleep(Timeout.Infinite);
+            }
+            yield break;
+        }
+        if (actor == 2)
+        {
+            CheckProof(Guid.TryParseExact(View.Reward?.instance, "D", out var instance) && instance != Guid.Empty,
+                "autoridade confirma prêmio à ficha admitida");
+            if (machine)
+            {
+                CheckProof(ui.NetworkControls.Q<Label>("e3-reward-pending") != null &&
+                    ui.NetworkControls.Q<Label>("e3-reward-saved") == null,
+                    "falha de escrita mantém a confirmação pendente na interface");
+                AssertWarriorReward(0);
+                Button("e3-leave");
+                CheckProof(ui.NetworkControls.Q<Label>("exit-saving") != null && ui.Network != null,
+                    "voltar ao menu mantém o transporte durante a tentativa de gravação");
+                while (ui.NetworkControls.Q<Label>("exit-failed") == null) yield return null;
+                Button("exit-cancel");
+                File.Delete(Path.Combine(RewardProfile, "rewards"));
+            }
+            else
+            {
+                CheckProof(ui.NetworkControls.Q<Label>("e3-reward-saved") != null,
+                    "vitória dispara a gravação pelo fluxo normal");
+                AssertWarriorReward(1);
+            }
+
+            Button("e3-reward-review");
+            AssertWarriorReward(1);
+            var rewardStore = new LocalProfileStore(RewardProfile);
+            var revision = rewardStore.Open().Revision;
+            Button("e3-reward-review");
+            CheckProof(rewardStore.Open().Revision == revision &&
+                ui.NetworkControls.Q<Label>("e3-reward-saved") != null,
+                "reprocessamento da mesma confirmação preserva a revisão e o recibo");
+            AssertWarriorReward(1);
+            while (!View.Reward.settled) yield return null;
+            CheckProof(true, "o anfitrião conclui o registro após o ACK durável");
+        }
+        else
+        {
+            var other = new LocalProfileStore(Path.Combine(directory, mode + "-profile")).Open();
+            CheckProof(View.Reward == null &&
+                ui.NetworkControls.Q<Button>("e3-reward-review") == null &&
+                other.Characters.All(c => c.Experience == 0 && c.RewardReceipts.Count == 0),
+                "demais papéis veem a vitória sem concessão de ficha");
+        }
+        Mark(mode + ".won");
+        if (host)
+        {
+            while (!guests.All(guest => Exists(guest + ".won"))) yield return null;
+            Mark(mode + ".release");
+        }
+        else while (!Exists("vs-01-host.release")) yield return null;
+    }
+
+    IEnumerator CheckRewardReplay()
+    {
+        bool host = mode == "vs-01-rehost";
+        Button("e3-options");
+        ui.NetworkControls.Q<TextField>("e3-port").value = port.ToString();
+        ui.NetworkControls.Q<IntegerField>().value = capacity;
+        Button(host ? "e3-host-master" : "e3-join");
+        while (View == null) yield return null;
+        var expected = File.ReadAllText(Path.Combine(directory, "expected-award"));
+        if (host)
+        {
+            CheckProof(View.phase == "preparação" && !View.encounterWon && !View.sheetAdmitted,
+                "host reiniciado abre nova mesa sem estado de combate");
+            Mark(mode + ".ready");
+            while (!Exists("reward.reclaimed")) yield return null;
+            yield break;
+        }
+        CheckProof(View.Reward == null && View.phase == "preparação",
+            "nova conexão não recebe oferta sem prova");
+        if (mode == "vs-01-impostor")
+        {
+            var profile = new LocalProfileStore(RewardProfile).Open();
+            var victim = profile.Characters.Single();
+            var key = new LocalProfileStore(RewardProfile)
+                .ReadRewardKeys(Guid.Parse(View.rewardHost), profile.Id, victim.Id).Single();
+            // The copied XML carries the same GUIDs, but the profile directory has no recovery key.
+            Button("e3-reward-recover");
+            int request = ui.Network.Send(new E3Request
+            {
+                action = "reward-claim", locator = RewardProof.Locator(key), proof = new string('A', 64)
+            });
+            while (View.acknowledged != request) yield return null;
+            CheckProof(View.Reward == null, "GUIDs copiados e comprovante inválido não liberam a oferta");
+            request = ui.Network.Send(new E3Request { action = "reward-ack", receipt = expected });
+            while (View.acknowledged != request) yield return null;
+            CheckProof(View.Reward == null && !string.IsNullOrEmpty(View.error),
+                "conexão sem oferta não conclui o prêmio mesmo conhecendo o recibo");
+            yield break;
+        }
+
+        if (mode == "vs-01-quit")
+        {
+            string journal = Path.Combine(RewardProfile, "rewards");
+            File.WriteAllText(journal, "bloqueio de escrita da prova");
+            Button("e3-reward-recover");
+            while (View.Reward == null) yield return null;
+            CheckProof(View.Reward.receipt == expected && !View.Reward.settled &&
+                ui.NetworkControls.Q<Label>("e3-reward-pending") != null,
+                "reinício oferece o mesmo prêmio ainda pendente");
+            Application.Quit();
+            while (ui.NetworkControls.Q<Label>("exit-saving") == null) yield return null;
+            CheckProof(ui.Network != null,
+                "pedido de encerramento do player adia a saída e mantém a rede");
+            while (ui.NetworkControls.Q<Label>("exit-failed") == null) yield return null;
+            CheckProof(ui.NetworkControls.Q<Button>("exit-defer") != null,
+                "falha real permanece visível e prêmio durável permite sair para recuperar depois");
+            File.Delete(journal);
+            Mark("reward.quit");
+            Button("exit-defer");
+            while (true) yield return null;
+        }
+
+        AssertWarriorReward(DurableCase == "after" ? 1 : 0);
+        Button("e3-reward-recover");
+        while (View.Reward == null || !View.Reward.settled) yield return null;
+        CheckProof(View.Reward.receipt == expected && ui.NetworkControls.Q<Label>("e3-reward-saved") != null,
+            "prova legítima recupera o mesmo prêmio e confirma a conclusão no host");
+        AssertWarriorReward(1);
+        Button("e3-reward-review");
+        AssertWarriorReward(1);
+        Button("e3-leave");
+        CheckProof(!ui.IsOpen, "sair pelo controle volta ao menu após a gravação");
+        Mark("reward.reclaimed");
+    }
+
+    void AssertWarriorReward(int amount)
+    {
+        var character = new LocalProfileStore(RewardProfile).Open().Characters.Single();
+        CheckProof(character.Experience == amount && character.RewardReceipts.Count == amount,
+            $"XML descartável contém {amount} XP e {amount} recibo(s)");
+    }
+
+    IEnumerator PlayEncounter(int actor, bool machine, bool winning)
+    {
+        bool enemyActed = false;
+        int turns = 0;
+        while (View.phase == "combate")
+        {
+            if (machine)
+            {
+                CheckMachineView();
+                enemyActed |= View.actors.Any(a => a.id == 4 && (a.x != 4 || a.y != 2)) ||
+                    View.history.Any(entry => entry.Contains("goblin 4 →"));
+            }
+            if (actor > 0 && View.eligible.FirstOrDefault() == actor)
+            {
+                if (View.nominated != actor)
+                {
+                    var nominate = PressAndConfirm("e3-select-" + actor);
+                    while (nominate.MoveNext()) yield return null;
+                }
+                var accept = PressAndConfirm("e3-accept-" + actor);
+                while (accept.MoveNext()) yield return null;
+            }
+            bool playerTurn = actor > 0 && View.turn == actor;
+            bool masterTurn = actor == 0 && View.turn == 4;
+            if (!playerTurn && !masterTurn)
+            {
+                yield return null;
+                continue;
+            }
+
+            turns++;
+            int active = View.turn;
+            if (masterTurn && !winning)
+            {
+                int victim = View.actors.First(a => !a.monster && !a.health.StartsWith("0/")).id;
+                var attack = PressAndConfirm("e3-ability-" + victim + "-lab-letal");
+                while (attack.MoveNext()) yield return null;
+            }
+            if (winning && (masterTurn || actor == 2 && DistanceFrom(actor, View.actors.Single(a => a.id == 4)) > 1) &&
+                ui.NetworkControls.Q<Button>("e3-cell-3-2") != null)
+            {
+                var move = PressAndConfirm("e3-cell-3-2");
+                while (move.MoveNext()) yield return null;
+            }
+            if (winning && playerTurn && DistanceFrom(actor, View.actors.Single(a => a.id == 4)) <= (actor == 2 ? 1 : 3))
+            {
+                var attack = PressAndConfirm("e3-attack-4");
+                while (attack.MoveNext()) yield return null;
+            }
+            if (View.phase == "combate" && View.turn == active)
+            {
+                var pass = PressAndConfirm("e3-pass");
+                while (pass.MoveNext()) yield return null;
+            }
+            yield return null;
+        }
+
+        if (!winning && mode == "vs-01-host")
+            CheckProof(machine ? enemyActed : turns > 0, machine
+                ? "núcleo executou ação automática do goblin" : "Mestre conduziu o goblin pelos controles do encontro");
+    }
+
+    void CheckMachineView()
+    {
+        if (View.role != E3Role.Player || View.masterPresent || View.pause == "master" ||
+            ui.Network.Status.Contains("Mestre") || View.spawns.Length != 0 || View.diagnostics.Length != 0 ||
+            new[] { "e3-begin", "e3-combat", "e3-recover", "e3-select-4" }.Any(id => ui.NetworkControls.Q<Button>(id) != null))
+            throw new Exception("Mesa automática expôs papel ou ferramenta de Mestre.");
+    }
+
+    int DistanceFrom(int actor, E3Actor other)
+    {
+        var origin = View.actors.Single(a => a.id == actor);
+        return Math.Max(Math.Abs(origin.x - other.x), Math.Abs(origin.y - other.y));
+    }
+
+    IEnumerator PressAndConfirm(string control)
+    {
+        int previous = View.revision;
+        Button(control);
+        while (View.revision == previous && string.IsNullOrEmpty(View.error)) yield return null;
+        if (!string.IsNullOrEmpty(View.error)) throw new Exception($"{control}: {View.error}");
+    }
+
+    IEnumerator CheckSavedSheet()
+    {
+        if (mode == "vs-02-save")
+        {
+            ui.NetworkControls.Q<TextField>("character-name").value = VsCharacter;
+            foreach (string control in new[] { "create", "fixture", "role-Tank", "gear-WeaponAndShield",
+                "ability-desafiar-da-vigia", "ability-defesa-da-vigia", "down-0", "save", "confirm" })
+            {
+                Button(control);
+                yield return null;
+            }
+            CheckProof(ui.NetworkControls.Q<Button>("start").enabledInHierarchy, "processo de gravação confirma ficha válida");
+            var profile = new LocalProfileStore(VsProfile).Open();
+            var character = profile.Characters.Single(c => c.Id == profile.ActiveCharacterId);
+            var loadout = character.Loadouts.Single(c => c.Id == character.ActiveLoadoutId);
+            CheckProof(profile.Id != Guid.Empty && character.Id != Guid.Empty && loadout.Id != Guid.Empty &&
+                character.Name == VsCharacter && character.RaceId == nameof(E1Race.Human) &&
+                character.ClassId == nameof(E1Class.Warrior) && loadout.RoleId == nameof(E1Role.Tank) &&
+                loadout.Equipment.SequenceEqual(new[] { nameof(E1Gear.WeaponAndShield) }) &&
+                loadout.Bar.SequenceEqual(VsBar) && File.Exists(Path.Combine(VsProfile, "profile.xml")),
+                "XML contém a ficha de Proteção e a barra na ordem escolhida");
+            File.WriteAllText(VsExpected, JsonUtility.ToJson(new E3Sheet
+            {
+                profileId = profile.Id.ToString("D"), characterId = character.Id.ToString("D"),
+                loadoutId = loadout.Id.ToString("D"), name = character.Name,
+                race = (int)E1Race.Human, actorClass = (int)E1Class.Warrior, role = (int)E1Role.Tank,
+                gear = (int)E1Gear.WeaponAndShield, bar = loadout.Bar.ToArray()
+            }));
+            yield break;
+        }
+
+        if (mode == "vs-02-host")
+        {
+            ui.ConnectNetwork(E3Role.Master, port, null, capacity);
+            while (View == null) yield return null;
+            Mark(mode + ".ready");
+            while (!View.sheetAdmitted) yield return null;
+            CheckProof(View.role == E3Role.Master && View.connections == 2 && View.OwnSheet == null &&
+                View.actors.Any(actor => actor.id == 2 && actor.name == VsCharacter),
+                "autoridade admite o guerreiro e mantém os dados privados fora da visão do Mestre");
+            Button("e3-begin");
+            while (!Exists("vs-02-join.pass")) yield return null;
+            yield break;
+        }
+
+        CheckProof(mode == "vs-02-join", "processo separado abre a preparação");
+        var expected = JsonUtility.FromJson<E3Sheet>(File.ReadAllText(VsExpected));
+        CheckProof(ui.NetworkControls.Q<Button>("role-Tank").text.Contains("Selecionado") &&
+            ui.NetworkControls.Q<Button>("gear-WeaponAndShield").text.Contains("Selecionado") &&
+            ui.NetworkControls.Q<Button>("loadout-" + Guid.Parse(expected.loadoutId).ToString("N")).text.Contains("Selecionado") &&
+            ui.NetworkControls.Query<Label>().ToList().Where(label => label.text == "1. Defesa da Vigia" ||
+                label.text == "2. Desafiar da Vigia").Select(label => label.text)
+                .SequenceEqual(new[] { "1. Defesa da Vigia", "2. Desafiar da Vigia" }),
+            "preparação reabre na configuração gravada e restaura a ordem visível da barra");
+
+        ui.ConnectNetwork(null, port, null, capacity);
+        while (View == null) yield return null;
+        var submit = ui.NetworkControls.Q<Button>("e3-sheet");
+        CheckProof(View.role == E3Role.Player && View.ownedActors.Length == 0 && !submit.enabledInHierarchy,
+            "Jogador entra sem ator e precisa confirmar novamente a ficha reaberta");
+        Button("confirm");
+        Button("e3-sheet");
+        while (!View.sheetAdmitted) yield return null;
+        var admitted = View.OwnSheet;
+        CheckProof(admitted != null && admitted.profileId == expected.profileId &&
+            admitted.characterId == expected.characterId && admitted.loadoutId == expected.loadoutId &&
+            admitted.name == expected.name && admitted.race == expected.race && admitted.actorClass == expected.actorClass &&
+            admitted.role == expected.role && admitted.gear == expected.gear && admitted.bar.SequenceEqual(expected.bar) &&
+            View.ownedActors.SequenceEqual(new[] { 2 }) &&
+            ui.NetworkControls.Q<Label>("e3-confirmed-bar")?.text == string.Join(" · ", expected.bar),
+            "projeção da autoridade confirma os mesmos IDs de perfil, personagem e configuração e a mesma barra");
+        while (View.phase != "exploração") yield return null;
+        CheckProof(View.ownedActors.SequenceEqual(new[] { 2 }) && View.OwnSheet.loadoutId == expected.loadoutId,
+            "ficha admitida entra em exploração com controle sobre o guerreiro");
+    }
+
+    void CheckProof(bool condition, string description)
+    {
+        if (!condition) throw new Exception(description);
+        Debug.Log($"PASS {Proof} {description}");
+    }
+
     static void CheckContracts()
     {
         using var source = new MemoryStream(Resources.Load<TextAsset>("E1/" + PreparationCatalog.PackageId).bytes);
@@ -313,12 +797,13 @@ public sealed class E3Probe : MonoBehaviour
             ? authority.Execute(sender, request) : E3Wire.Invalid;
 
         string valid = Wire("sheet");
+        string version = $"\"version\":{E3Wire.Version}";
         string[] invalid =
         {
             "", "[]", valid + "{}",
-            valid.Replace("\"version\":2", "\"version\":1"),
-            valid.Replace("\"version\":2", "\"version\":02"),
-            valid.Replace("\"version\":2", "version:2"),
+            valid.Replace(version, $"\"version\":{E3Wire.Version - 1}"),
+            valid.Replace(version, $"\"version\":0{E3Wire.Version}"),
+            valid.Replace(version, $"version:{E3Wire.Version}"),
             valid.Replace("\"sequence\":1,", ""),
             valid.Replace("\"sequence\":1", "\"sequence\":\"1\""),
             valid.Replace("\"sequence\":1", "\"sequence\":1,\"sequence\":2"),
@@ -438,6 +923,47 @@ public sealed class E3Probe : MonoBehaviour
         Check(Configure(1, "sheet", 1) == null && Configure(0, "begin", 1) == null &&
             Configure(0, "combat", 2) == null && configured.Game.RemainingDecisionMilliseconds is 4000 or 9000,
             "configuração alternativa de prazos chega ao agendador autoritativo");
+
+        CheckSliceRecovery(package, sheet);
+    }
+
+    static void CheckSliceRecovery(E1AbilityPackage package, E3Sheet sheet)
+    {
+        var authority = new E3Authority(new E3Capacity(3), package, () => 0, E3Role.Player, null, new string('a', 64),
+            automatic: true);
+        var game = authority.Game;
+        authority.Connected(0);
+        foreach (ulong connection in new ulong[] { 1, 2 })
+        {
+            Check(authority.Reserve(connection, null) == null, "VS retoma com três conexões de Jogador");
+            authority.Connected(connection);
+        }
+
+        string Apply(ulong connection, string action, int sequence)
+        {
+            string message = E3Wire.Write(new E3Request
+                { action = action, sequence = sequence, revision = game.Revision, sheet = sheet });
+            return E3Wire.TryRead(message, out var request) ? authority.Execute(connection, request) : E3Wire.Invalid;
+        }
+        Check(Apply(1, "sheet", 1) == null && Apply(0, "play", 1) == null && authority.Poll() &&
+            authority.Project(0, null).phase == "combate", "VS abre encontro automático com o trio admitido");
+        int sequence = 0;
+        foreach (int actor in new[] { 1, 2, 3 })
+            Check(game.Apply(900, true, new DungeonCommand { action = "hp", actor = actor, value = -100,
+                sequence = ++sequence, revision = game.Revision }, out _), "VS prepara derrota controlada");
+        var defeated = authority.Project(0, null);
+        Check(defeated.phase == "derrota" && !defeated.masterPresent && defeated.canRetry &&
+            !authority.Project(1, null).canRetry && !authority.Project(2, null).canRetry && !authority.Poll(),
+            "VS derrota aguarda retentativa explícita do host-jogador, sem ferramentas de Mestre");
+        string hash = game.ResolvedStateHash();
+        Check(Apply(1, "retry", 2) == E3Authority.Denied && Apply(0, "recover", 2) == E3Authority.Denied &&
+            game.ResolvedStateHash() == hash, "VS recusa retentativa de convidado e preserva o comando reservado ao Mestre");
+        Check(Apply(0, "retry", 2) == null && authority.Project(0, null).phase == "exploração" &&
+            authority.Project(1, null).ownedActors.SequenceEqual(new[] { 2 }) &&
+            game.View(0, true).actors.Where(actor => !actor.monster).All(actor => actor.hp == actor.maxHp) &&
+            game.RewardedEncounters.Count == 0, "VS host-jogador recupera o trio e a ficha sem conceder recompensa pela derrota");
+        Check(Apply(0, "retry", 3) == E3Authority.Denied && authority.Poll() &&
+            authority.Project(0, null).phase == "combate", "VS retomada reabre o encontro uma vez");
     }
     IEnumerator CheckRelay()
     {

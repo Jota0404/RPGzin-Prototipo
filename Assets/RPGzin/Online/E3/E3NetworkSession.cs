@@ -14,7 +14,7 @@ namespace RPGzin.Online
     {
         internal const ushort DefaultPort = 7783;
         const string Endpoint = "127.0.0.1";
-        const string Protocol = "rpgzin-e3-a/2";
+        static readonly string Protocol = $"rpgzin-e3-a/{E3Wire.Version}";
         const string RequestMessage = "rpgzin-e3-a/request";
         const string ViewMessage = "rpgzin-e3-a/view";
         const string TicketMessage = "rpgzin-e3-a/return";
@@ -42,6 +42,14 @@ namespace RPGzin.Online
         internal string Status { get; private set; }
         internal string RelayJoinCode { get; }
         internal string ReturnTicket { get; private set; }
+        internal bool IsHost => authority != null;
+        internal bool RewardWriteFailed => authority?.RewardWriteFailed == true;
+        internal bool WaitingForReward => authority?.WaitingForReward == true;
+        internal void RetryHostReward()
+        {
+            if (authority?.RecordVictory() == true) Publish();
+        }
+
         internal bool Interrupted { get; private set; }
         internal long? ConfirmationMilliseconds { get; private set; }
         internal int ReceivedSamples => samplesReceived;
@@ -55,14 +63,15 @@ namespace RPGzin.Online
         internal event Action<string> Received;
 
         internal E3NetworkSession(ushort port, string invite, E3Role? hostRole,
-            E3Capacity capacity, E1AbilityPackage package, string auditContentHash = null, string returnTicket = null)
-            : this(port, null, invite, hostRole, capacity, package, auditContentHash, returnTicket) { }
+            E3Capacity capacity, E1AbilityPackage package, string auditContentHash = null, string returnTicket = null, bool automatic = false,
+            LocalProfileStore rewards = null)
+            : this(port, null, invite, hostRole, capacity, package, auditContentHash, returnTicket, automatic, rewards) { }
 
         internal E3NetworkSession(E3Relay relay, string invite, E3Role? hostRole, E1AbilityPackage package, string returnTicket = null)
-            : this(0, relay, invite, hostRole, relay.HostCapacity, package, null, returnTicket) { }
+            : this(0, relay, invite, hostRole, relay.HostCapacity, package, null, returnTicket, false, null) { }
 
         E3NetworkSession(ushort port, E3Relay relay, string invite, E3Role? hostRole,
-            E3Capacity capacity, E1AbilityPackage package, string auditContentHash, string returnTicket)
+            E3Capacity capacity, E1AbilityPackage package, string auditContentHash, string returnTicket, bool automatic, LocalProfileStore rewards)
         {
             if ((relay == null && port == 0) || (invite?.Length ?? 0) > 64)
                 throw new ArgumentException("Porta ou convite inválido.");
@@ -72,7 +81,8 @@ namespace RPGzin.Online
             ReturnTicket = returnTicket;
             audit = auditContentHash != null;
             if (hostRole.HasValue)
-                authority = new E3Authority(capacity, package, () => stopwatch.ElapsedMilliseconds, hostRole.Value, invite, auditContentHash);
+                authority = new E3Authority(capacity, package, () => stopwatch.ElapsedMilliseconds, hostRole.Value, invite,
+                    auditContentHash, automatic: automatic, rewards: rewards);
 
             Status = authority == null ? "Conectando…" : "Abrindo sala…";
             host = new GameObject("E3-A · Transporte");
@@ -227,15 +237,16 @@ namespace RPGzin.Online
             network.CustomMessagingManager.SendNamedMessage(SampleMessage, recipient, writer, NetworkDelivery.Unreliable);
         }
 
-        internal void Send(E3Request command)
+        internal int Send(E3Request command)
         {
-            if (disposed || View == null) return;
+            if (disposed || View == null) return 0;
             command.revision = View.revision;
             command.sequence = ++sequence;
             submittedAt = stopwatch.ElapsedMilliseconds;
             string json = E3Wire.Write(command);
             if (authority == null) SendMessage(RequestMessage, NetworkManager.ServerClientId, json);
             else HandleRequest(NetworkManager.ServerClientId, json);
+            return command.sequence;
         }
 
         void ReceiveRequest(ulong sender, FastBufferReader reader)
@@ -305,6 +316,7 @@ namespace RPGzin.Online
             {
                 diagnostics.receivedBytes += bytes;
                 ReturnTicket = ticket;
+                Changed?.Invoke();
             }
         }
 
@@ -326,7 +338,7 @@ namespace RPGzin.Online
             View = snapshot;
             lastViewAt = stopwatch.ElapsedMilliseconds;
             Status = !string.IsNullOrEmpty(snapshot.error) ? snapshot.error :
-                snapshot.masterPresent ? "" : "Aguardando o Mestre.";
+                snapshot.masterPresent || snapshot.automatic ? "" : "Aguardando o Mestre.";
             Received?.Invoke(json);
             Changed?.Invoke();
             if (snapshot.acknowledged != 0 && snapshot.acknowledged == sequence)

@@ -168,5 +168,61 @@ static class E2RewardTests
             check(conflict && store.Open().Characters.Single().Inventory[item] == 3,
                 "E2 ARQ-09 repetição com destinatário ou quantidade divergente é recusada");
         });
+
+        ProfileTests.WithDirectory(directory =>
+        {
+            var client = new LocalProfileStore(Path.Combine(directory, "client"));
+            var clientGame = Create(client);
+            var owner = client.Open();
+            var character = owner.Characters.Single();
+            string hostPath = Path.Combine(directory, "host");
+            var host = new LocalProfileStore(hostPath);
+            Guid identity = host.OpenRewardHost();
+            string key = RewardProof.Key(new string('A', 64));
+            string locator = RewardProof.Locator(key);
+            string proof = RewardProof.Sign(key, "first");
+            var grant = E2LocalAdventure.VictoryReward(clientGame.Progress.AdventureId, 1, owner.Id, character.Id);
+
+            client.SaveRewardKey(identity, owner.Id, character.Id, key);
+            check(client.ReadRewardKeys(identity, owner.Id, character.Id).SequenceEqual(new[] { key }) &&
+                client.ReadRewardKeys(identity, owner.Id, Guid.NewGuid()).Length == 0 &&
+                client.ReadRewardKeys(Guid.NewGuid(), owner.Id, character.Id).Length == 0,
+                "VS ARQ-09 credencial persistente tem escopo de anfitrião e ficha");
+            var beforeWrite = new LocalProfileStore(hostPath, point =>
+            {
+                if (point == ProfileWritePoint.AfterFlush) throw new IOException("host write interrupted");
+            });
+            bool failed = false;
+            try { beforeWrite.HoldReward(grant, key); }
+            catch (IOException) { failed = true; }
+            check(failed && host.ClaimReward(locator, "first", proof) == null,
+                "VS ARQ-09 intenção interrompida antes da troca permanece invisível");
+
+            host.HoldReward(grant, key);
+            host = new LocalProfileStore(hostPath);
+            var offer = host.ClaimReward(locator, "first", proof);
+            check(host.OpenRewardHost() == identity && offer != null && !offer.Settled &&
+                offer.Award.Id == grant.Id && host.ClaimReward(locator, "next", proof) == null,
+                "VS ARQ-09 host reinicia com a mesma concessão e recusa prova de outro desafio");
+            check(client.GrantReward(offer.Award) && !client.GrantReward(offer.Award),
+                "VS ARQ-09 cliente mantém um recibo mesmo sem ACK");
+
+            failed = false;
+            try { beforeWrite.SettleReward(offer); }
+            catch (IOException) { failed = true; }
+            check(failed && !host.ClaimReward(locator, "first", proof).Settled,
+                "VS ARQ-09 ACK interrompido antes da troca preserva o reenvio");
+            var afterWrite = new LocalProfileStore(hostPath, point =>
+            {
+                if (point == ProfileWritePoint.AfterReplace) throw new IOException("host response interrupted");
+            });
+            failed = false;
+            try { afterWrite.SettleReward(offer); }
+            catch (IOException) { failed = true; }
+            check(failed && host.SettleReward(offer).Settled &&
+                host.HoldReward(grant, key).Settled && host.ClaimReward(locator, "first", proof).Settled &&
+                client.Open().Characters.Single().Experience == 1,
+                "VS ARQ-09 ACK reaplicado após a troca preserva a conclusão e o XP");
+        });
     }
 }

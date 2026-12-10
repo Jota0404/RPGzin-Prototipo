@@ -1,7 +1,11 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
+using RPGzin.Core;
+using RPGzin.Lab;
 using RPGzin.Online;
 using UnityEngine.UIElements;
 
@@ -22,33 +26,40 @@ namespace RPGzin.Preparation
         long lastDecisionSecond;
         CancellationTokenSource openingRelay;
         E3NetworkSession network;
+        E3Sheet submittedSheet;
+        readonly Queue<string> rewardKeys = new Queue<string>();
+        Guid rewardClaimCharacter;
+        int claimSequence;
+        E3Reward pendingReward;
+        string attemptedReward;
+        bool victorySaved;
 
         internal E3NetworkSession Network => network;
         internal VisualElement NetworkControls => content;
 
         internal void ConnectNetwork(E3Role? hostRole, ushort port, string invite, int capacity, bool audit = false,
-            string ticket = null)
+            string ticket = null, bool automatic = false)
         {
             var limit = hostRole.HasValue ? new E3Capacity(capacity) : null;
             returnPort = port;
             returnCode = null;
             AttachNetwork(new E3NetworkSession(port, invite, hostRole, limit, catalog.Package,
-                audit && hostRole.HasValue ? contentHash : null, ticket));
+                audit && hostRole.HasValue ? contentHash : null, ticket, automatic, hostRole.HasValue ? store : null));
         }
 
         void AttachNetwork(E3NetworkSession session)
         {
             network = session;
-            network.Changed += Render;
+            network.Changed += UpdateNetworkView;
             networkOptions = true;
             Render();
         }
 
-        void ConnectNetwork(E3Role? hostRole)
+        void ConnectNetwork(E3Role? hostRole, bool automatic = false)
         {
             returnTicket = null;
-            string invite = networkInvite.Trim();
-            if (hostRole == E3Role.Player && !Guid.TryParseExact(invite, "N", out _))
+            string invite = automatic ? null : networkInvite.Trim();
+            if (!automatic && hostRole == E3Role.Player && !Guid.TryParseExact(invite, "N", out _))
             {
                 ShowNetworkStatus("network.error.invite");
                 return;
@@ -75,11 +86,16 @@ namespace RPGzin.Preparation
             }
             try
             {
-                ConnectNetwork(hostRole, port, invite, networkCapacity);
+                ConnectNetwork(hostRole, port, invite, networkCapacity, automatic: automatic);
             }
             catch (Exception failure) when (failure is ArgumentException || failure is InvalidOperationException)
             {
                 ShowNetworkStatus("network.error.local");
+            }
+            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException ||
+                failure is InvalidDataException)
+            {
+                ShowNetworkStatus("network.rewardHostError");
             }
         }
 
@@ -132,6 +148,13 @@ namespace RPGzin.Preparation
             networkStatusKey = null;
             network?.Dispose();
             network = null;
+            submittedSheet = null;
+            pendingReward = null;
+            attemptedReward = null;
+            rewardKeys.Clear();
+            claimSequence = 0;
+            rewardClaimCharacter = Guid.Empty;
+            victorySaved = false;
         }
 
         void ReturnToNetwork()
@@ -140,6 +163,7 @@ namespace RPGzin.Preparation
             if (returnTicket == null) return;
             network?.Dispose();
             network = null;
+            claimSequence = 0;
             waitingForTransport = true;
             ShowNetworkStatus("network.returning");
             StartCoroutine(ReturnAfterShutdown(++returnAttempt));
@@ -169,10 +193,101 @@ namespace RPGzin.Preparation
             }
         }
 
-        void SubmitNetworkSheet() => Run(() => network.Send(new E3Request
+        void SubmitNetworkSheet() => Run(() =>
         {
-            action = "sheet", sheet = preparation.Start(E3Sheet.From)
-        }));
+            var sheet = preparation.Start(E3Sheet.From);
+            if (Guid.TryParse(network.View.rewardHost, out var rewardHost))
+            {
+                if (!E3Authority.IsTicket(network.ReturnTicket)) throw new InvalidOperationException("reward.ticket");
+                try
+                {
+                    store.SaveRewardKey(rewardHost, Guid.Parse(sheet.profileId), Guid.Parse(sheet.characterId),
+                        RewardProof.Key(network.ReturnTicket));
+                }
+                catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException ||
+                    failure is InvalidDataException)
+                {
+                    ShowNetworkStatus("network.rewardRecoveryError");
+                    return;
+                }
+            }
+            submittedSheet = sheet;
+            network.Send(new E3Request { action = "sheet", sheet = sheet });
+        });
+
+        void UpdateNetworkView()
+        {
+            var view = network.View;
+            var offer = view?.Reward;
+            if (KnownReward(offer))
+            {
+                pendingReward = offer;
+                if (attemptedReward != offer.receipt) SaveNetworkVictory(offer);
+            }
+            if (claimSequence != 0 && view?.acknowledged == claimSequence)
+                claimSequence = 0;
+            if (claimSequence == 0 && view != null && string.IsNullOrEmpty(view.error) &&
+                (offer == null || offer.settled))
+                RequestNextReward();
+            Render();
+        }
+
+        bool KnownReward(E3Reward offer) =>
+            offer != null && Guid.TryParseExact(offer.profile, "D", out var owner) && owner == profile?.Id &&
+            Guid.TryParseExact(offer.character, "D", out var character) &&
+            (character == rewardClaimCharacter || offer.character == submittedSheet?.characterId) &&
+            Guid.TryParseExact(offer.instance, "D", out var instance) && instance != Guid.Empty;
+
+        void SaveNetworkVictory(E3Reward offer)
+        {
+            attemptedReward = offer.receipt;
+            try
+            {
+                var award = E2LocalAdventure.VictoryReward(Guid.Parse(offer.instance), 1,
+                    Guid.Parse(offer.profile), Guid.Parse(offer.character));
+                if (offer.receipt != award.Id) throw new InvalidDataException("reward.receipt");
+                store.GrantReward(award);
+                LoadSelection(store.Open());
+                victorySaved = true;
+                if (!offer.settled && network?.View?.Reward?.receipt == offer.receipt)
+                    network.Send(new E3Request { action = "reward-ack", receipt = offer.receipt });
+            }
+            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException ||
+                failure is InvalidDataException || failure is OverflowException)
+            {
+                victorySaved = false;
+            }
+        }
+
+        void RecoverNetworkRewards()
+        {
+            if (profile == null || selected == Guid.Empty || !Guid.TryParse(network.View.rewardHost, out var rewardHost))
+                return;
+            try
+            {
+                rewardKeys.Clear();
+                rewardClaimCharacter = selected;
+                foreach (string key in store.ReadRewardKeys(rewardHost, profile.Id, selected))
+                    rewardKeys.Enqueue(key);
+                RequestNextReward();
+            }
+            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException ||
+                failure is InvalidDataException)
+            {
+                ShowNetworkStatus("network.rewardRecoveryError");
+            }
+        }
+
+        void RequestNextReward()
+        {
+            if (rewardKeys.Count == 0 || network?.View?.rewardChallenge == null) return;
+            string key = rewardKeys.Dequeue();
+            claimSequence = network.Send(new E3Request
+            {
+                action = "reward-claim", locator = RewardProof.Locator(key),
+                proof = RewardProof.Sign(key, network.View.rewardChallenge)
+            });
+        }
 
         void DrawNetwork()
         {
@@ -204,7 +319,7 @@ namespace RPGzin.Preparation
                 }
                 else
                 {
-                    var port = new TextField(Text("network.port")) { value = networkPort };
+                    var port = new TextField(Text("network.port")) { name = "e3-port", value = networkPort };
                     port.RegisterValueChangedCallback(e => networkPort = e.newValue);
                     content.Add(port);
                 }
@@ -221,11 +336,14 @@ namespace RPGzin.Preparation
                 var actions = Row();
                 ActionButton(actions, "e3-host-player", Text("network.hostPlayer"), () => ConnectNetwork(E3Role.Player));
                 ActionButton(actions, "e3-host-master", Text("network.hostMaster"), () => ConnectNetwork(E3Role.Master));
+                if (!useRelay)
+                    ActionButton(actions, "e3-host-machine", "Hospedar encontro com Máquina", () =>
+                        ConnectNetwork(E3Role.Player, automatic: true));
                 ActionButton(actions, "e3-join", Text(useRelay ? "network.joinRelay" : "network.joinLocal"), () => ConnectNetwork(null));
                 return;
             }
 
-            ActionButton(content, "e3-leave", Text("network.leave"), () => { LeaveNetwork(); Render(); });
+            ActionButton(content, "e3-leave", Text("menu.back"), () => BeginExit(ExitDestination.Menu));
             if (network.RelayJoinCode is string joinCode)
             {
                 Line(Text("network.shareCode", joinCode));
@@ -245,7 +363,25 @@ namespace RPGzin.Preparation
             }
 
             bool master = view.role == E3Role.Master;
-            Heading(master ? "Sessão · Mestre" : "Sessão · Jogador");
+            Heading(view.automatic ? "Sessão · Máquina × Jogadores" : master ? "Sessão · Mestre" : "Sessão · Jogador");
+            if (view.encounterWon)
+                Line("Primeiro encontro vencido").name = "e3-encounter-won";
+            if (network.RewardWriteFailed)
+            {
+                Line(Text("network.rewardHostError")).name = "e3-reward-host-error";
+                ActionButton(content, "e3-reward-host-retry", Text("exit.retry"), network.RetryHostReward);
+            }
+            if (KnownReward(view.Reward))
+            {
+                var offer = view.Reward;
+                Line(Text(victorySaved ? "network.rewardSaved" : "network.rewardPending")).name =
+                    victorySaved ? "e3-reward-saved" : "e3-reward-pending";
+                ActionButton(content, "e3-reward-review", Text("board.rewardReview"),
+                    () => { SaveNetworkVictory(offer); Render(); });
+            }
+            if (view.rewardChallenge != null && selected != Guid.Empty && claimSequence == 0 &&
+                (view.Reward == null || view.Reward.settled))
+                ActionButton(content, "e3-reward-recover", Text("network.rewardRecover"), RecoverNetworkRewards);
             Line($"{view.phase} · Revisão {view.revision} · Conexões {view.connections}/{view.maxConnections} · " +
                 $"{view.characterSlots} vagas de personagem").name = "e3-revision";
             if (!string.IsNullOrEmpty(view.pause))
@@ -272,6 +408,8 @@ namespace RPGzin.Preparation
 
             if (view.phase == "preparação")
             {
+                if (view.canPlay)
+                    ActionButton(content, "e3-play", "Jogar encontro", () => SendNetwork("play"));
                 if (master)
                     ActionButton(content, "e3-begin", "Iniciar aventura", () => SendNetwork("begin"), view.sheetAdmitted);
                 foreach (int actor in view.controllerCandidates)
@@ -282,6 +420,8 @@ namespace RPGzin.Preparation
                 ActionButton(content, "e3-combat", "Iniciar combate", () => SendNetwork("combat"));
             else if (master && view.phase == "derrota")
                 ActionButton(content, "e3-recover", Text("network.recover"), () => SendNetwork("recover"));
+            else if (view.canRetry)
+                ActionButton(content, "e3-retry", Text("network.retry"), () => SendNetwork("retry"));
 
             foreach (int actor in view.ownedActors)
             {

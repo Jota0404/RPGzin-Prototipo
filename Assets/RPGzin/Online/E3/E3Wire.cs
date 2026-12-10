@@ -12,7 +12,7 @@ namespace RPGzin.Online
     {
         internal const int RequestBytes = 8192;
         internal const string Invalid = "Pedido com formato inválido.";
-        const int Version = 2;
+        internal const int Version = 4;
 
         internal static string Write(E3Request request)
         {
@@ -23,6 +23,8 @@ namespace RPGzin.Online
             };
             switch (request.action)
             {
+                case "reward-claim": json["locator"] = request.locator; json["proof"] = request.proof; break;
+                case "reward-ack": json["receipt"] = request.receipt; break;
                 case "sheet": json["sheet"] = JToken.FromObject(request.sheet); break;
                 case "move": json["actor"] = request.actor; json["x"] = request.x; json["y"] = request.y; break;
                 case "ability": json["ability"] = request.ability; goto case "attack";
@@ -49,12 +51,14 @@ namespace RPGzin.Online
                 string action = (string)json["action"];
                 string[] fields = action switch
                 {
+                    "reward-claim" => new[] { "locator", "proof" },
+                    "reward-ack" => new[] { "receipt" },
                     "sheet" => new[] { "sheet" },
                     "move" => new[] { "actor", "x", "y" },
                     "attack" => new[] { "actor", "target" },
                     "ability" => new[] { "actor", "target", "ability" },
                     "share" or "view" or "choose" or "accept" or "nominate" or "turn" => new[] { "actor" },
-                    "begin" or "combat" or "recover" => Array.Empty<string>(),
+                    "begin" or "combat" or "recover" or "play" or "retry" => Array.Empty<string>(),
                     _ => null
                 };
                 if (fields == null || !Shape(json, fields, 4)) return false;
@@ -63,6 +67,9 @@ namespace RPGzin.Online
                     JToken value = json[field];
                     bool valid = field switch
                     {
+                        "locator" or "proof" => value?.Type == JTokenType.String && RewardProof.IsHex((string)value),
+                        "receipt" => String(value, 64) && ((string)value).Length == 64 &&
+                            RewardProof.IsHex(((string)value).ToUpperInvariant()),
                         "sheet" => Sheet(value),
                         "x" => Integer(value, 0, DungeonGame.Width - 1),
                         "y" => Integer(value, 0, DungeonGame.Height - 1),
