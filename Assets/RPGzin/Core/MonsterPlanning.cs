@@ -41,36 +41,67 @@ namespace RPGzin.Core
                 if (unit.monster != actor.monster) hostile.Add(cell);
             }
             bool Traversable(int x, int y) => !Blocked(map, x, y) && !hostile.Contains(x + y * map.Width);
-            for(int k=0;k<movement;k++) for(int current=0;current<size;current++)
+            var candidates = new List<(TacticalUnit Unit, int Allies)>();
+            foreach (var unit in units)
             {
-                if(risk[k,current]==int.MaxValue) continue;
-                int x=current%map.Width, y=current/map.Width;
-                for(int dy=-1;dy<=1;dy++) for(int dx=-1;dx<=1;dx++)
-                {
-                    if(dx==0 && dy==0) continue;
-                    int nx=x+dx, ny=y+dy;
-                    if (!GridMovement.CanStep(x, y, nx, ny, Traversable)) continue;
-                    int nextRisk=risk[k,current];
-                    foreach(var enemy in units)
-                        if(enemy.alive && !enemy.monster && enemy.reaction && Adjacent(x,y,enemy.x,enemy.y) && !Adjacent(nx,ny,enemy.x,enemy.y)) nextRisk++;
-                    int next=nx+ny*map.Width;
-                    if(nextRisk<risk[k+1,next]) { risk[k+1,next]=nextRisk; previous[k+1,next]=current; }
-                }
+                if (!unit.alive || unit.monster || !unit.targetable) continue;
+                int adjacentAllies = 0;
+                foreach (var ally in units)
+                    if (ally.alive && ally.active && ally.monster && ally != actor && Adjacent(ally.x, ally.y, unit.x, unit.y))
+                        adjacentAllies++;
+                candidates.Add((unit, adjacentAllies));
             }
-            TacticalUnit target=null; int end=-1, endStep=-1, allies=-1;
-            foreach(var candidate in units)
+            if (candidates.Count == 0) return null;
+
+            TacticalUnit target = null;
+            int end = -1, endStep = -1, allies = -1, bestRisk = int.MaxValue;
+            for (int step = 0; step <= movement; step++)
             {
-                if(!candidate.alive || candidate.monster || !candidate.targetable) continue;
-                int adjacentAllies=0;
-                foreach(var other in units) if(other.alive && other.active && other.monster && other!=actor && Adjacent(other.x,other.y,candidate.x,candidate.y)) adjacentAllies++;
-                for(int k=0;k<=movement;k++) for(int i=0;i<size;i++)
+                foreach (var (candidate, adjacentAllies) in candidates)
+                    for (int cell = 0; cell < size; cell++)
+                    {
+                        int cellRisk = risk[step, cell], x = cell % map.Width, y = cell / map.Width;
+                        if (cellRisk == int.MaxValue || cellRisk > bestRisk || occupied.Contains(cell) ||
+                            Math.Max(Math.Abs(x - candidate.x), Math.Abs(y - candidate.y)) > range ||
+                            !map.HasLineOfSight(x, y, candidate.x, candidate.y))
+                            continue;
+
+                        bool better = target == null || Better(cellRisk, step, bestRisk, endStep);
+                        if (!better && cellRisk == bestRisk && step == endStep)
+                            better = candidate.hp < target.hp || (candidate.hp == target.hp &&
+                                (adjacentAllies > allies || adjacentAllies == allies && candidate.id < target.id));
+                        if (!better) continue;
+                        (target, end, endStep, allies, bestRisk) = (candidate, cell, step, adjacentAllies, cellRisk);
+                    }
+
+                // All destinations at this distance have been compared. A longer
+                // route cannot beat zero risk or tie this step count.
+                if (bestRisk == 0 || step == movement) break;
+
+                bool expanded = false;
+                for (int current = 0; current < size; current++)
                 {
-                    if(risk[k,i]==int.MaxValue || occupied.Contains(i) || Math.Max(Math.Abs(i%map.Width-candidate.x), Math.Abs(i/map.Width-candidate.y)) > range || !map.HasLineOfSight(i%map.Width,i/map.Width,candidate.x,candidate.y)) continue;
-                    bool better=end<0 || Better(risk[k,i],k,risk[endStep,end],endStep);
-                    if(!better && end>=0 && risk[k,i]==risk[endStep,end] && k==endStep)
-                        better=candidate.hp<target.hp || (candidate.hp==target.hp && adjacentAllies>allies) || (candidate.hp==target.hp && adjacentAllies==allies && candidate.id<target.id);
-                    if(better) { target=candidate; end=i; endStep=k; allies=adjacentAllies; }
+                    if (risk[step, current] == int.MaxValue) continue;
+                    int x = current % map.Width, y = current / map.Width;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            if (dx == 0 && dy == 0) continue;
+                            int nx = x + dx, ny = y + dy;
+                            if (!GridMovement.CanStep(x, y, nx, ny, Traversable)) continue;
+                            int nextRisk = risk[step, current];
+                            foreach (var enemy in units)
+                                if (enemy.alive && !enemy.monster && enemy.reaction &&
+                                    Adjacent(x, y, enemy.x, enemy.y) && !Adjacent(nx, ny, enemy.x, enemy.y))
+                                    nextRisk++;
+                            int next = nx + ny * map.Width;
+                            if (nextRisk >= risk[step + 1, next]) continue;
+                            risk[step + 1, next] = nextRisk;
+                            previous[step + 1, next] = current;
+                            expanded = true;
+                        }
                 }
+                if (!expanded) break;
             }
             if(target==null) return null;
             var result=new MonsterPlan {targetId=target.id, opportunityRisk=risk[endStep,end]};

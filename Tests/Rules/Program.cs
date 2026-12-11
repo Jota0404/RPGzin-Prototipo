@@ -33,6 +33,11 @@ class Program
    E2RewardTests.InterruptReward(rewardDirectory);
    return;
   }
+  if (args is ["--e4-matrix", string replay, string timing])
+  {
+   E4Matrix.Run(replay, timing);
+   return;
+  }
   if (args is ["--e4-director"])
   {
    DirectorTests.Run(Check);
@@ -53,7 +58,7 @@ class Program
    Console.WriteLine($"{checks} verificações de E2 aprovadas.");
    return;
   }
-  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e2 | --e4-director | --e4-boss | --arq-06 arquivo.json | --arq-08 arquivo.bin | --verify-arq-08-v2 arquivo.bin]");
+  if (args.Length != 0) throw new ArgumentException("Uso: Rules [--e4-matrix replay.json tempos.csv | --e2 | --e4-director | --e4-boss | --arq-06 arquivo.json | --arq-08 arquivo.bin | --verify-arq-08-v2 arquivo.bin]");
   AbilityTests.Run(Check);
   SchedulerTests.Run(Check);
   EnemyCoordinationTests.Run(Check);
@@ -148,6 +153,16 @@ class Program
   ally.active=false;
   var inactivePlan=MonsterPlanning.FindMeleePlan(equalArena,new System.Collections.Generic.List<TacticalUnit>{lead,left,right,ally},lead,5);
   Check(inactivePlan!=null && inactivePlan.targetId==1,"grupo futuro não desempata alvo como aliado ativo");
+  var riskArena = new DungeonMap(8, 6);
+  var mover = new TacticalUnit { id = 10, x = 1, y = 1, monster = true };
+  var guard = new TacticalUnit { id = 1, x = 3, y = 1, targetable = false };
+  var victim = new TacticalUnit { id = 2, x = 6, y = 1, reaction = false };
+  var riskyUnits = new[] { mover, guard, victim };
+  var direct = MonsterPlanning.FindMeleePlan(riskArena, riskyUnits, mover, 4);
+  var detour = MonsterPlanning.FindMeleePlan(riskArena, riskyUnits, mover, 6);
+  Check(direct != null && direct.targetId == victim.id && direct.opportunityRisk == 1 && direct.path.Count == 4 &&
+      detour != null && detour.targetId == victim.id && detour.opportunityRisk == 0 && detour.path.Count > direct.path.Count,
+      "IA considera um caminho mais longo quando ele elimina o risco de reação");
   var inaccessible=new DungeonMap(7,5); for(int y=0;y<5;y++) inaccessible.Set(3,y,Terrain.Wall);
   Check(MonsterPlanning.FindMeleePlan(inaccessible,units,monster,6)==null,"IA não escolhe alvo inalcançável");
   var dungeon=new DungeonGame(new FixedDice()); var seqs=new System.Collections.Generic.Dictionary<ulong,int>();

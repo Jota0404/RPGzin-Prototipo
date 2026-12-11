@@ -1,6 +1,6 @@
 # RPGzin | Acompanhamento
 
-**Atualizado em 10/12/2026 para registrar o aceite do recorte de E4-E no Mac.** Base integrada `3d1f9fcb723308164637f1acf697301ff94b8850` ([PR #31](https://github.com/Jota0404/RPGzin-Prototipo/pull/31)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
+**Atualizado em 11/12/2026 para registrar o aceite do recorte de E4-F no Mac e no Linux.** Base integrada `4037284692a088d5e321e6b3b0b14067d6f22f30` ([PR #32](https://github.com/Jota0404/RPGzin-Prototipo/pull/32)). Referência técnica inicial `295a870`, confirmada pelo idealizador e fixada pela tag local anotada `baseline-e0-20261202`. Este registro vivo segue o [roadmap canônico](blueprint/03-ROADMAP.md), o [guia de contribuição](blueprint/06-GUIA-DE-CONTRIBUICAO.md) e o [modelo v2.5](blueprint/TRACKER-MODELO.md).
 
 ## Etapas e aceite do usuário
 
@@ -15,7 +15,8 @@
 | E4-B | aceito no recorte validado no Mac | IA-02 e recortes de IA-03/04/05 na partida automática. Integrado na `main` pelo PR #29. | João aceitou e fez o merge em 10/12/2026. |
 | E4-C | recorte técnico aceito no Mac | Coordenação de turnos e detecção na fatia. Alertas, patrulhas e reforços automáticos aguardam definição do encontro. | João aceitou e fez o merge em 10/12/2026. |
 | E4-D | recorte sintético aceito no Mac | IA-06 e recorte de ARQ-16, com duas fases, sinais, respostas e encerramentos exercitados. | João aceitou e fez o merge em 10/12/2026. |
-| E4-E | recorte do diretor aceito no Mac | Ciclo sintético sem mestre, fuga, derrota e retomada por checkpoint. Fatia no Mac em loopback. | João aceitou em 10/12/2026. O merge fica com João. |
+| E4-E | recorte do diretor aceito no Mac | Ciclo sintético sem mestre, fuga, derrota e retomada por checkpoint. Fatia no Mac em loopback. | João aceitou e fez o merge em 10/12/2026. |
+| E4-F | piloto técnico aceito no Mac e no Linux | Matriz de laboratório, paridade Mac/Linux e medição de desempenho. Prova em Windows real e limites de desempenho pendentes. | João aceitou em 11/12/2026. O merge fica com João. |
 
 Em 03/12/2026, João autorizou avançar em desenvolvimento independente do roteiro gráfico de ARQ-04, começando pela simulação de REG-06. Em 04/12 confirmou a passagem de E0, E1 e E2. Em cada fechamento de bloco, registrar responsável e estimativa quando definidos, ID do critério pai, revisão, evidência, impeditivo e aceite aplicável. Ao atender os critérios técnicos da etapa, registrar **em validação**, apresentar um roteiro e aguardar aceite explícito. Se houver defeito, corrigir e reapresentar a mesma etapa.
 
@@ -628,6 +629,63 @@ RPGZIN_E3_PORT=17943 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4e-evidence
 RPGZIN_E3_PORT=17953 bash Tests/Network/smoke-mac.sh durable-run /tmp/rpgzin-e4e-evidence/unity
 ```
 
-**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac e autorizou commit, push e abertura do PR. O merge fica com João. E4-F aguarda autorização específica.
+**Aceite em 10/12/2026.** João aceitou o recorte validado no Mac, fez o merge do PR #32 e autorizou iniciar E4-F.
 
 **Limites do recorte.** A aventura de dois encontros roda na bancada com um personagem. A fatia de rede continua com três personagens e um encontro. A solicitação de fuga foi exercitada na bancada e a autoridade reutiliza as regras de zona de saída testadas também com mais participantes em REG-08. A matriz PARAM-01, o laboratório ampliado e a calibração de performance seguem em E4-F. Windows e Relay mantêm suas rodadas. **Teste de polimento pendente.** Conferir em uma sessão humana as mensagens de derrota, pedido de retomada e preservação do crédito após a vitória.
+
+
+### E4-F · Laboratório, replay e desempenho
+
+**Iniciado após o merge do [PR #32](https://github.com/Jota0404/RPGzin-Prototipo/pull/32).** Branch `feature/e4-f-laboratorio-replay`, base limpa `4037284692a088d5e321e6b3b0b14067d6f22f30`. Recorte de IA-08/11, REQ-NF-01 e dos oráculos de terminação IA-03/04. A matriz usa oito sementes fixadas no piloto, cenário sintético e relógio lógico. Orçamento e limites de produto de PARAM-01–03 seguem para aceite explícito.
+
+
+A matriz combina as sementes `1, 7, 19, 32, 97, 509, 858, 1081` com oito casos. A campanha reaproveita o diretor e o chefe de E4-E. Os outros casos exercitam corredor, foco isolado por ocupação, ameaça concorrente com provocação, três turnos consecutivos sem alvo, ação recusada, espera e expiração de relógio, e aproximação no mapa aberto 32 × 24. As composições sintéticas usam um ou dois jogadores e de um a dois inimigos. As rolagens de iniciativa mantêm a ordem do roteiro e as sementes variam os impactos no intervalo que leva ao ramo desejado. O prazo de 25 ms pertence ao relógio lógico da fixture.
+
+Cada caso é executado duas vezes, depois de um aquecimento por cenário. O artefato canônico contém hash final, hash da cadeia de envelopes resolvidos, assinatura do replay e contagens. A reconstrução autoritativa verifica a extremidade esperada a partir do checkpoint inicial. O replay de comandos confere aberturas, deslocamentos, preparações, impactos e resultados. A campanha também conserva os oráculos de retomada e deduplicação de E4-E. O CSV registra dimensões, atores, revisões, passos, efeitos, alternativas e duração de cada chamada medida. `Stopwatch` cobre a decisão e a aplicação síncrona no núcleo com o diário habilitado. [Matriz executável](../Tests/Rules/E4Matrix.cs).
+
+#### Resultado do piloto
+
+**MacBook Air Apple M4, 16 GiB, macOS 27.2.1 arm64, .NET SDK 11.0.100, Release.** A matriz comparou 64 pares e mediu 496 chamadas. Os cenários de ausência de alvo passam o turno em todas as repetições. A recusa registra uma alternativa sem efeito. O acionamento antes do prazo mantém o turno, e no limite o encerra uma vez. A matriz confere o resultado esperado de cada caso. Ela conta passos e efeitos observáveis. A instrumentação de expansões internas e a amostra de aceite de PARAM-01–03 continuam pendentes.
+
+| Caso no Mac | n | p50 | p95 | Máximo |
+| --- | ---: | ---: | ---: | ---: |
+| Corredor | 16 | 0,368 ms | 7,797 ms | 7,797 ms |
+| Foco bloqueado | 16 | 0,227 ms | 0,485 ms | 0,485 ms |
+| Ameaça concorrente | 16 | 0,240 ms | 0,570 ms | 0,570 ms |
+| Sem alvo | 48 | 0,158 ms | 0,782 ms | 0,804 ms |
+| Ação recusada | 16 | 0,138 ms | 0,325 ms | 0,325 ms |
+| Espera de relógio | 48 | 0,093 ms | 0,221 ms | 0,223 ms |
+| Expiração de relógio | 16 | 0,126 ms | 0,300 ms | 0,300 ms |
+| Turno do chefe na campanha | 32 | 0,512 ms | 1,212 ms | 1,310 ms |
+| Mapa 32 × 24 antes da otimização | 16 | 102,712 ms | 118,435 ms | 118,435 ms |
+| Mapa 32 × 24 com a otimização | 16 | 5,972 ms | 8,719 ms | 8,719 ms |
+
+O planejador agora encerra a expansão após comparar todos os destinos da primeira distância que oferece risco zero. Uma rota de maior distância pode vencer enquanto o risco da melhor rota for positivo. A suíte contém um caso que exige o desvio mais longo para eliminar o risco. Os 64 casos mantiveram a mesma assinatura antes e depois da mudança. Nesta amostra, p95 é calculado pelo posto mais próximo e coincide com o máximo nas linhas com 16 amostras. [Planejador](../Assets/RPGzin/Core/MonsterPlanning.cs).
+
+**Paridade comprovada no Mac arm64 e Linux arm64 local.** Ambos passaram 762 verificações e produziram arquivos idênticos para ARQ-06, ARQ-08 e a matriz E4. O Linux rodou no Docker no mesmo Mac, com SDK .NET 11.0.100 e rede desligada. O CI Linux passa a comparar a matriz contra a assinatura registrada. A prova obrigatória de IA-08 em Windows real e a aprovação de equipamento, percentil e orçamento de PARAM-02 seguem pendentes. [Manifesto E4](evidence/e4-replay.sha256) · [Manifesto E1](evidence/e1-fixtures.sha256).
+
+**Fatia no Mac (Unity 6000.3.28f1 Mono, UDP loopback nas portas 17963–17964).** VS-01 e VS-02 passaram no player compilado com o planejador otimizado. O roteiro confirmou os modos Mestre × Jogadores e Máquina × Jogadores, o percurso de derrota, retomada e vitória, e a reabertura da ficha em outro processo. SHA-256 do diff de projeto compilado `a69079ccec892053a669e7489d164598335e280a0134602b1e6e97206f9e2af2`.
+
+A revisão usa o diff sobre a base acima. SHA-256 de `git diff --binary HEAD -- Assets Tests .github` é `38405485fda9d8699a04ba791477193a635e4d5bd38557002d977d06cf277cc2`. Logs, assinaturas e tempos brutos das duas revisões ficaram em `/tmp/rpgzin-e4f-evidence`.
+
+#### Reprodução
+
+```sh
+mkdir -p /tmp/rpgzin-e4f-evidence
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --e4-matrix /tmp/rpgzin-e4f-evidence/e4-replay.json /tmp/rpgzin-e4f-evidence/e4-tempos.csv
+shasum -a 256 /tmp/rpgzin-e4f-evidence/e4-replay.json
+RPGZIN_E3_PORT=17963 bash Tests/Network/smoke-mac.sh vs /tmp/rpgzin-e4f-evidence/unity
+```
+
+No Windows x64, execute na raiz da mesma revisão com .NET SDK 11.0.100. Compare o resultado com `docs/evidence/e4-replay.sha256` e registre arquitetura e versão do SDK junto à evidência.
+
+```powershell
+dotnet run --project Tests/Rules/Rules.csproj --configuration Release --disable-build-servers -- --e4-matrix e4-replay.json e4-tempos.csv
+(Get-FileHash e4-replay.json -Algorithm SHA256).Hash.ToLowerInvariant()
+Get-Content docs/evidence/e4-replay.sha256
+```
+
+**Aceite em 11/12/2026.** João aceitou o recorte validado no Mac e no Linux e autorizou commit, push e abertura do PR. Windows real e os limites de desempenho seguem pendentes. O merge fica com João. E5 aguarda autorização específica.
+
+**Teste de polimento pendente.** Repetir a fatia no Mac em partida humana e observar a transição do turno automático no corredor. As rodadas de Windows, Relay e os limites de produto seguem os registros correspondentes.

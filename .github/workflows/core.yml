@@ -38,6 +38,12 @@ jobs:
           dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --arq-08 arq-08.bin
           sha256sum arq-06.json arq-08.bin | tee fixtures.sha256
 
+      - name: Comparar a matriz de replay de E4 com o Mac
+        shell: bash
+        run: |
+          dotnet run --project Tests/Rules/Rules.csproj --configuration Release --no-build -- --e4-matrix e4-replay.json e4-tempos.csv
+          sha256sum -c docs/evidence/e4-replay.sha256
+
       - name: Resumir o resultado
         if: always()
         shell: bash
