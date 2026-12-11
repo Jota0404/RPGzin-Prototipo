@@ -8,11 +8,13 @@ static class DirectorTests
 {
     sealed class CampaignDice : IDice
     {
+        readonly MatrixDice rolls;
         int initiative;
+        internal CampaignDice(int? seed = null) => rolls = seed.HasValue ? new MatrixDice(seed.Value) : null;
         public int Roll(int sides) => sides switch
         {
             20 => initiative++ % 2 == 0 ? 20 : 1,
-            10000 => 501,
+            10000 => rolls?.Roll(sides) ?? 501,
             _ => (sides + 1) / 2
         };
     }
@@ -36,12 +38,21 @@ static class DirectorTests
         Require(accepted, $"{action}: {error}");
     }
 
-    static void Campaign(LocalProfileStore store, Action<bool, string> check)
+    internal static void RunPilot(int seed, E4Matrix.Recorder recorder) =>
+        ProfileTests.WithDirectory(directory => Campaign(new LocalProfileStore(directory),
+            (pass, name) => Require(pass, name), seed, recorder));
+
+    static void Campaign(LocalProfileStore store, Action<bool, string> check, int? seed = null,
+        E4Matrix.Recorder recorder = null)
     {
-        var lab = new E4BossLab(new CampaignDice(), new SchedulerTiming(() => 0, recordReplay: true),
+        var lab = new E4BossLab(new CampaignDice(seed), new SchedulerTiming(() => 0, recordReplay: true),
             includeOpeningEncounter: true);
         var game = lab.Game;
         var proof = new ResolvedJournalTests.Proof(game);
+        recorder?.Begin(game);
+        bool Advance(string kind) => recorder == null ? lab.PollAdventure() : recorder.Measure(kind, lab.PollAdventure);
+        bool Request(AdventureDirective request) => recorder == null ? lab.RequestAdventure(Player, request) :
+            recorder.Measure(request.ToString(), () => lab.RequestAdventure(Player, request));
         var profile = store.Open();
         Guid characterId = Guid.NewGuid(), instanceId = Guid.NewGuid();
         store.Update(profile.Revision, data => data.Characters.Add(new CharacterProfile
@@ -58,14 +69,14 @@ static class DirectorTests
 
         var ids = game.View(0, true).actors.Select(actor => actor.id).ToArray();
         check(!lab.PollAdventure() && !lab.RequestAdventure(8, AdventureDirective.Start) &&
-            lab.RequestAdventure(Player, AdventureDirective.Start) && !lab.RequestAdventure(Player, AdventureDirective.Start),
+            Request(AdventureDirective.Start) && !Request(AdventureDirective.Start),
             "IA-01 diretor aguarda a solicitação autorizada para abrir a aventura uma vez");
 
-        Require(lab.PollAdventure(), "O primeiro encontro precisa detectar o grupo.");
+        Require(Advance("detectar"), "O primeiro encontro precisa detectar o grupo.");
         check(lab.Board.encounters == 1 && lab.Board.turnId == Hero && Actor(game, Boss).initiative == 0 &&
             !lab.PollAdventure(), "IA-01 detecção abre somente o encontro previsto e o diretor respeita a vez do jogador");
         PlayerAction(lab, "turn");
-        Require(lab.PollAdventure(), "Esperado o turno automático do primeiro inimigo.");
+        Require(Advance("inimigo"), "Esperado o turno automático do primeiro inimigo.");
         check(lab.Board.turnId == Hero && game.NumericResults.Any(result => result.SourceId == OpeningEnemy),
             "IA-01 turno inimigo executa pelo despachante comum sem comando humano de mestre");
 
@@ -76,27 +87,27 @@ static class DirectorTests
             "IA-01/07 vitória fixa o primeiro checkpoint e a fatia de um encontro para no limite");
         var firstVictory = proof.Checkpoint();
 
-        Require(lab.PollAdventure(), "O segundo encontro precisa detectar o grupo.");
+        Require(Advance("detectar"), "O segundo encontro precisa detectar o grupo.");
         PlayerAction(lab, "move", x: 2, y: 3);
         PlayerAction(lab, "move", x: 2, y: 4);
         string before = game.ResolvedStateHash();
-        check(!lab.RequestAdventure(Player, AdventureDirective.Retreat) && game.ResolvedStateHash() == before,
+        check(!Request(AdventureDirective.Retreat) && game.ResolvedStateHash() == before,
             "IA-07 executor recusa fuga fora da saída sem alterar o estado autoritativo");
         PlayerAction(lab, "move", x: 2, y: 3);
         PlayerAction(lab, "move", x: 2, y: 2);
         int health = Actor(game, Hero).hp;
-        check(lab.RequestAdventure(Player, AdventureDirective.Retreat) && lab.Board.phase == "exploração" &&
+        check(Request(AdventureDirective.Retreat) && lab.Board.phase == "exploração" &&
             lab.Board.encounters == 1 && Actor(game, Hero).hp == health &&
-            !lab.RequestAdventure(Player, AdventureDirective.Retreat) && Actor(game, OpeningEnemy).hp == 0 &&
+            !Request(AdventureDirective.Retreat) && Actor(game, OpeningEnemy).hp == 0 &&
             game.RewardedEncounters.SequenceEqual(new[] { 1 }) && Settle(game) == 0 && Paid(1),
             "IA-07 fuga válida volta ao checkpoint e preserva a vitória e o recibo anteriores");
 
         for (int attempt = 0; attempt < 2; attempt++)
         {
-            Require(lab.PollAdventure(), "O encontro abandonado deve voltar a ser detectável.");
+            Require(Advance("detectar"), "O encontro abandonado deve voltar a ser detectável.");
             PlayerAction(lab, "ability", Pressure, Boss);
             PlayerAction(lab, "turn");
-            Require(lab.PollAdventure(), "Esperado o sinal automático do chefe.");
+            Require(Advance("chefe"), "Esperado o sinal automático do chefe.");
             check(lab.Board.casting.Single().ability == Wounded && lab.Board.turnId == Hero,
                 $"IA-01 diretor entrega a ativação ao script de chefe na tentativa {attempt + 1}");
             PlayerAction(lab, "turn");
@@ -108,19 +119,19 @@ static class DirectorTests
                 ResolvedJournalTests.Content, now: () => 0, dice: new CampaignDice());
             var resumed = new E4BossLab(fork, lab.CommandSequence);
             check(resumed.RequestAdventure(Player, AdventureDirective.Recover) &&
-                lab.RequestAdventure(Player, AdventureDirective.Recover) &&
+                Request(AdventureDirective.Recover) &&
                 fork.ResolvedStateHash() == game.ResolvedStateHash() &&
-                !lab.RequestAdventure(Player, AdventureDirective.Recover) && lab.Board.encounters == 1 &&
+                !Request(AdventureDirective.Recover) && lab.Board.encounters == 1 &&
                 Actor(game, OpeningEnemy).hp == 0 && Actor(game, Boss).hp == 20 &&
                 ids.SequenceEqual(game.View(0, true).actors.Select(actor => actor.id)),
                 $"IA-07 checkpoint da derrota {attempt + 1} restaura os mesmos atores e reinicia só o encontro aberto");
         }
 
-        Require(lab.PollAdventure(), "O chefe precisa voltar após as retomadas.");
+        Require(Advance("detectar"), "O chefe precisa voltar após as retomadas.");
         PlayerAction(lab, "ability", Finish, Boss);
         check(!lab.Send(Player, new DungeonCommand { action = "complete" }, out _) &&
-            lab.PollAdventure() && lab.Board.phase == "concluída" && !lab.PollAdventure() &&
-            !lab.RequestAdventure(Player, AdventureDirective.Recover) &&
+            Advance("concluir") && lab.Board.phase == "concluída" && !lab.PollAdventure() &&
+            !Request(AdventureDirective.Recover) &&
             game.RewardedEncounters.SequenceEqual(new[] { 1, 2 }) && Settle(game) == 1 && Settle(game) == 0 && Paid(2),
             "IA-01/07 diretor conclui após o último objetivo e cada vitória paga uma vez");
 
